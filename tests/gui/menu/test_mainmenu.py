@@ -19,6 +19,8 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+from unittest import mock
+
 import horizons.globals
 import horizons.main
 from horizons.gui.gui import MainMenu
@@ -100,3 +102,44 @@ def test_main_menu_hover(gui):
 	assert entry.background_color != normal
 	gui.trigger(entry, 'mouseExited')
 	assert entry.background_color == normal
+
+
+@gui_test(timeout=60)
+def test_main_menu_after_dialog(gui):
+	"""Closing a dialog leaves no stale hover highlight, no dimmed background and
+	the same layout (the entry got no mouseExited while the menu was hidden)."""
+	background = horizons.main.gui._background
+	logo_size = gui.find('menu_logo').size
+	positions = {name: gui.find(name).position for name in MainMenu.ENTRIES}
+	normal = gui.find('help_label').background_color
+	assert not background.dimmed
+
+	gui.trigger('menu/help_label', 'mouseEntered')
+	gui.trigger('menu/help_label')
+	assert background.dimmed
+	gui.trigger('help_window/okButton')
+
+	assert not background.dimmed
+	assert gui.find('help_label').background_color == normal
+	assert gui.find('menu_logo').size == logo_size
+	assert {name: gui.find(name).position for name in MainMenu.ENTRIES} == positions
+
+
+@gui_test(timeout=60)
+def test_editor_start_menu_on_top_of_background(gui):
+	"""The editor start menu was shown from its constructor, before the main menu
+	hid; it must only be shown by the window manager (else the dim covered it)."""
+	shown = []
+	from horizons.gui.modules.editorstartmenu import EditorStartMenu
+	original = EditorStartMenu.show
+
+	def record_show(self):
+		shown.append(self._gui._top_added)  # already on screen?
+		return original(self)
+
+	with mock.patch.object(EditorStartMenu, 'show', record_show):
+		gui.trigger('menu/editor_label')
+	assert shown == [False], "the editor start menu was already visible before it was opened"
+	gui.trigger('editor_start_menu/load_existing_map')
+	assert gui.find('editor_start_menu').isVisible()
+	gui.trigger('editor_start_menu/cancel')

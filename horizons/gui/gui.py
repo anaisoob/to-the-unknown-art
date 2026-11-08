@@ -70,6 +70,8 @@ class MainMenu(Window):
 
 		self._gui = load_uh_widget('mainmenu.xml', 'menu')
 		self._background = gui._background
+		self._can_continue = False
+		self._shown = False
 		events = {
 			'continue_label': self.continue_game,
 			'single_label': lambda: self._windows.open(gui.singleplayermenu),
@@ -113,7 +115,7 @@ class MainMenu(Window):
 		panel.position = 0, 0
 		panel.size = min(self.PANEL_WIDTH, width), height
 
-		entries = [name for name in self.ENTRIES if self._gui.findChildByName(name).isVisible()]
+		entries = [name for name in self.ENTRIES if name != 'continue_label' or self._can_continue]
 		entries_height = len(entries) * (self.ENTRY_SIZE[1] + self.ENTRY_SPACING)
 
 		# logo above the entries, shrunk on small windows
@@ -152,14 +154,21 @@ class MainMenu(Window):
 		import horizons.main
 		horizons.main.start_singleplayer(StartGameOptions(savegame))
 
+	def _clear_highlights(self):
+		for name in self.ENTRIES:
+			self._highlight(name, False)
+
 	def _highlight(self, name, hovered):
 		self._gui.findChildByName(name).background_color = self.ENTRY_BACKGROUND_COLOR[int(hovered)]
 
 	def show(self):
+		self._shown = True
 		self._background.set_dimmed(False)
+		self._clear_highlights()
 		# "Continue" only when there is something to continue
+		self._can_continue = SavegameManager.get_newest_save() is not None
 		entry = self._gui.findChildByName('continue_label')
-		if SavegameManager.get_newest_save() is not None:
+		if self._can_continue:
 			entry.show()
 		else:
 			entry.hide()
@@ -167,13 +176,17 @@ class MainMenu(Window):
 		self._gui.show()
 
 	def hide(self):
+		self._shown = False
+		# the entry under the mouse gets no mouseExited once the menu is hidden
+		self._clear_highlights()
 		self._gui.hide()
 		# a dialog opens in front of the background
 		self._background.set_dimmed(True)
 
 	@property
 	def visible(self):
-		return self._gui.isVisible()
+		# pychan's isVisible() is also True for a never shown widget
+		return self._shown
 
 	def on_escape(self):
 		"""Shows the quit dialog. Closes the game unless the dialog is cancelled."""
@@ -196,6 +209,7 @@ class Background:
 	Display a background image covering the window on top of a black screen.
 	"""
 	DIM_COLOR = (0, 0, 0, 120)
+	NO_DIM_COLOR = (0, 0, 0, 0)
 
 	def __init__(self):
 		available_images = glob.glob('content/gui/images/background/mainmenu/bg_*.png')
@@ -212,9 +226,12 @@ class Background:
 
 		self._black_box = Container()
 		self._black_box.base_color = (0, 0, 0, 255)
-		# darkens the picture behind dialogs (everything but the main menu)
+		# darkens the picture behind dialogs (everything but the main menu). It is
+		# shown together with the picture, so it always stays below every window;
+		# dimming only changes its color (showing it later would put it on top).
 		self._dim = Container()
-		self._dim.base_color = self.DIM_COLOR
+		self._dim.base_color = self.NO_DIM_COLOR
+		self._dim.background_color = self.NO_DIM_COLOR
 		self._dimmed = False
 
 		self._image = Icon(scale=True)
@@ -252,8 +269,7 @@ class Background:
 		self._cover_window()
 		self._black_box.show()
 		self._image.show()
-		if self._dimmed:
-			self._dim.show()
+		self._dim.show()
 
 	def hide(self):
 		self._dim.hide()
@@ -263,11 +279,13 @@ class Background:
 	def set_dimmed(self, dimmed):
 		"""Darken the picture, e.g. while a dialog is shown in front of it."""
 		self._dimmed = dimmed
-		if dimmed and self.visible:
-			self._dim.size = horizons.globals.fife.get_screen_size()
-			self._dim.show()
-		else:
-			self._dim.hide()
+		color = self.DIM_COLOR if dimmed else self.NO_DIM_COLOR
+		self._dim.base_color = color
+		self._dim.background_color = color
+
+	@property
+	def dimmed(self):
+		return self._dimmed
 
 	@property
 	def visible(self):

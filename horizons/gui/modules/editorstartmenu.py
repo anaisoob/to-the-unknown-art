@@ -40,9 +40,11 @@ class EditorStartMenu(Window):
 		self._gui = load_uh_widget('editor_start_menu.xml')
 		self._gui.position_technique = "center:center"
 		self._right_side = None
+		self._shown = False  # pychan's isVisible() is True for never shown widgets
 		self._select_mode('create_new_map')
 
 	def show(self):
+		self._shown = True
 		self._right_side.show()
 		self._gui.show()
 
@@ -66,16 +68,22 @@ class EditorStartMenu(Window):
 		if isinstance(self._right_side, modes[mode]):
 			return
 
-		self._gui.hide()
+		# only re-show if already shown: the window manager shows the window when it
+		# opens it (showing it from __init__ put it below widgets shown meanwhile)
+		visible = self._shown
+		if visible:
+			self._gui.hide()
 		self._gui.findChild(name=mode).marked = True
 		self._right_side = modes[mode](self._windows, self._gui.findChild(name='right_side'))
 		self._right_side.show()
-		self._gui.show()
+		if visible:
+			self._gui.show()
 
 	def on_return(self):
 		self.act()
 
 	def hide(self):
+		self._shown = False
 		self._gui.hide()
 
 	def act(self):
