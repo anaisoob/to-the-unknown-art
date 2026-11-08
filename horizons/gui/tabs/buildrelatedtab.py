@@ -44,6 +44,11 @@ class BuildRelatedTab(OverviewTab):
 	helptext = LazyT("Build related buildings")
 	template_gui_xml = 'related_buildings_container.xml'
 
+	# Set by the 'b' hotkey (IngameGui.show_build_related_menu): the next refresh
+	# starts building the related building right away if it is the only one.
+	# Opening the tab with the mouse only shows the buttons (see ticket #1371).
+	auto_select_single = False
+
 	def refresh(self):
 		"""
 		This function is called by the TabWidget to redraw the widget.
@@ -73,8 +78,10 @@ class BuildRelatedTab(OverviewTab):
 		# Still need to add last container
 		parent_container.addChild(container)
 
-		# Auto-select if only one buildable related building exists
-		if len(buildable_ids) == 1:
+		# Auto-select if only one buildable related building exists (hotkey only, once)
+		auto_select = BuildRelatedTab.auto_select_single
+		BuildRelatedTab.auto_select_single = False
+		if auto_select and len(buildable_ids) == 1:
 			building_id = buildable_ids[0][0]
 			# Small delay to let the tab show first
 			Scheduler().add_new_object(Callback(self.build_related, building_id), self, run_in=1)

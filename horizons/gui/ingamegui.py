@@ -303,8 +303,12 @@ class IngameGui(LivingObject):
 		if not has_build_related:
 			return False
 
-		# Show menu and jump to BuildRelatedTab
-		selectable.show_menu(jump_to_tabclass=BuildRelatedTab)
+		# Show menu and jump to BuildRelatedTab, starting the build if there is a single choice
+		BuildRelatedTab.auto_select_single = True
+		try:
+			selectable.show_menu(jump_to_tabclass=BuildRelatedTab)
+		finally:
+			BuildRelatedTab.auto_select_single = False
 		return True
 
 	def deselect_all(self):
