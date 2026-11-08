@@ -75,6 +75,10 @@ class Dummy:
 	def __call__(self, *args, **kwargs):
 		return self
 
+	def __int__(self):
+		# int() no longer falls back to __trunc__ (deprecated in 3.11, removed in 3.14)
+		return 0
+
 	def __trunc__(self):
 		return 0
 
