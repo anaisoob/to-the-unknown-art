@@ -1,0 +1,87 @@
+From eb0eeabf35c7ab9e555e1ab51be3b1ec0b68c7d8 Mon Sep 17 00:00:00 2001
+From: anaisoob <anaisoob@tutamail.com>
+Date: Sun, 8 Nov 2026 20:39:34 +0100
+Subject: [PATCH 2/2] docs: fork notes, change notices in the modified files
+ (LGPL 2.1 section 2a)
+
+---
+ FORK.md                                 | 19 +++++++++++++++++++
+ src/fife/video/cursor.cpp               |  1 +
+ src/fife/video/cursor.h                 |  1 +
+ src/fife/video/sdl/renderbackendsdl.cpp |  1 +
+ src/fife/video/sdl/renderbackendsdl.h   |  1 +
+ 5 files changed, 23 insertions(+)
+ create mode 100644 FORK.md
+
+diff --git a/FORK.md b/FORK.md
+new file mode 100644
+index 000000000..21509b962
+--- /dev/null
++++ b/FORK.md
+@@ -0,0 +1,19 @@
++# Fork notes
++
++This is a fork of [fifengine](https://github.com/fifengine/fifengine), used by a
++fork of the game Unknown Horizons. It is fifengine `main` at commit
++`1f4f20235` (2026-11-07) plus the changes listed here. Licensed like
++fifengine: LGPL-2.1-or-later (see LICENSE.md).
++
++## Changes
++
++- 2026-11-08, `src/fife/video/sdl/renderbackendsdl.{h,cpp}`: on HiDPI windows
++  (e.g. Wayland with display scaling) the SDL renderer output is in pixels
++  while FIFE draws and gets mouse events in points; `startFrame()` scales the
++  window view by the pixel density, so the frame fills the window.
++- 2026-11-08, `src/fife/video/cursor.{h,cpp}`: the SDL3 port replaced
++  `SDL_ShowCursor(0/1)` with the query `SDL_CursorVisible()`, so the system
++  cursor was never hidden while FIFE draws an image cursor (two cursors).
++  `showNativeCursor()` hides/shows it again.
++
++The full list is `git log 1f4f20235..HEAD`.
+diff --git a/src/fife/video/cursor.cpp b/src/fife/video/cursor.cpp
+index 0e732acda..1de62bb6d 100644
+--- a/src/fife/video/cursor.cpp
++++ b/src/fife/video/cursor.cpp
+@@ -1,5 +1,6 @@
+ // SPDX-License-Identifier: LGPL-2.1-or-later
+ // SPDX-FileCopyrightText: 2005 - 2026 Fifengine contributors
++// Modified 2026-11-08 in the Unknown Horizons fork (see FORK.md): hide/show the system cursor again (SDL3 port)
+ 
+ // Corresponding header include
+ #include "cursor.h"
+diff --git a/src/fife/video/cursor.h b/src/fife/video/cursor.h
+index b6272fbf7..872298189 100644
+--- a/src/fife/video/cursor.h
++++ b/src/fife/video/cursor.h
+@@ -1,5 +1,6 @@
+ // SPDX-License-Identifier: LGPL-2.1-or-later
+ // SPDX-FileCopyrightText: 2005 - 2026 Fifengine contributors
++// Modified 2026-11-08 in the Unknown Horizons fork (see FORK.md): showNativeCursor()
+ 
+ #ifndef FIFE_CURSOR_H
+ #define FIFE_CURSOR_H
+diff --git a/src/fife/video/sdl/renderbackendsdl.cpp b/src/fife/video/sdl/renderbackendsdl.cpp
+index 5a8061e2d..715a80611 100644
+--- a/src/fife/video/sdl/renderbackendsdl.cpp
++++ b/src/fife/video/sdl/renderbackendsdl.cpp
+@@ -1,5 +1,6 @@
+ // SPDX-License-Identifier: LGPL-2.1-or-later
+ // SPDX-FileCopyrightText: 2005 - 2026 Fifengine contributors
++// Modified 2026-11-08 in the Unknown Horizons fork (see FORK.md): HiDPI render scale in startFrame()
+ 
+ // Corresponding header include
+ #include "renderbackendsdl.h"
+diff --git a/src/fife/video/sdl/renderbackendsdl.h b/src/fife/video/sdl/renderbackendsdl.h
+index bcef70a32..2d614220f 100644
+--- a/src/fife/video/sdl/renderbackendsdl.h
++++ b/src/fife/video/sdl/renderbackendsdl.h
+@@ -1,5 +1,6 @@
+ // SPDX-License-Identifier: LGPL-2.1-or-later
+ // SPDX-FileCopyrightText: 2005 - 2026 Fifengine contributors
++// Modified 2026-11-08 in the Unknown Horizons fork (see FORK.md): startFrame() override
+ 
+ #ifndef FIFE_VIDEO_RENDERBACKENDS_SDL_RENDERBACKENDSDL_H
+ #define FIFE_VIDEO_RENDERBACKENDS_SDL_RENDERBACKENDSDL_H
+-- 
+2.47.3
+

@@ -54,6 +54,54 @@ cp -a "$FIFE_PKG" "$SITE/"
 cp -a "$FIFE_OUT"/install/lib/libfifengine.so* "$STAGE/lib/"
 find "$FIFE_OUT/fife-dependencies/install/lib" -maxdepth 1 -name 'libfifechan*.so*' -exec cp -a {} "$STAGE/lib/" \;
 
+step "Licenses"
+LIC="$STAGE/licenses"
+FIFECHAN_SRC="$FIFE_OUT/fife-dependencies/extracted/src/fifechan"
+mkdir -p "$LIC/fifengine" "$LIC/fifechan" "$LIC/libraries"
+cp "$FIFE_DIR/LICENSE.md" "$LIC/fifengine/"
+[ -f "$FIFE_DIR/FORK.md" ] && cp "$FIFE_DIR/FORK.md" "$LIC/fifengine/"
+cp -r "$UH_DIR/development/fife-patches" "$LIC/fifengine/patches"
+cp "$FIFECHAN_SRC/LICENSE.md" "$LIC/fifechan/"
+# libraries built by vcpkg and linked into FIFE (build tools and header-only test deps left out)
+for dir in "$FIFE_DIR"/vcpkg_installed/x64-linux/share/*/; do
+	name="$(basename "$dir")"
+	case "$name" in vcpkg-*|catch2) continue ;; esac
+	if [ -f "$dir/copyright" ]; then
+		mkdir -p "$LIC/libraries/$name"
+		cp "$dir/copyright" "$LIC/libraries/$name/"
+	fi
+done
+FIFE_COMMIT="$(git -C "$FIFE_DIR" rev-parse HEAD)"
+FIFE_BASE="$(cat "$UH_DIR/development/fife-patches/BASE")"
+FIFECHAN_COMMIT="$(git -C "$FIFECHAN_SRC" rev-parse HEAD 2>/dev/null || echo unknown)"
+cat > "$LIC/README.md" <<EOF
+# Licenses of this package
+
+**The game** (code: GPL-2.0-or-later; art, music, sounds and fonts: see
+\`doc/LICENSE\` and \`doc/licenses/\`) is a fork of Unknown Horizons,
+https://github.com/unknown-horizons/unknown-horizons. Its source code is in the
+repository this package was built from (version $VERSION).
+
+**fifengine** (LGPL-2.1-or-later, \`fifengine/LICENSE.md\`), the game engine in
+\`python/lib/python$PY_VERSION/site-packages/fife\` and \`lib/libfifengine.so*\`,
+is modified: it is fifengine (https://github.com/fifengine/fifengine) at commit
+$FIFE_BASE plus the patches in \`fifengine/patches/\`, described in
+\`fifengine/FORK.md\` (resulting commit $FIFE_COMMIT). You may replace
+\`lib/libfifengine.so*\` with your own build of it.
+
+**fifechan** (LGPL-2.1-or-later, \`fifechan/LICENSE.md\`), the GUI library in
+\`lib/libfifechan*.so*\`, unmodified: https://github.com/fifengine/fifechan at
+commit $FIFECHAN_COMMIT.
+
+**Libraries linked into fifengine** (SDL3, SDL3_image, SDL3_ttf, OpenAL Soft,
+FreeType, libpng, zlib, Ogg/Vorbis, GLEW, TinyXML-2, spdlog, ...): their
+licenses are in \`libraries/<name>/copyright\`.
+
+**Python** $PY_VERSION (python-build-standalone): \`python/lib/python$PY_VERSION/LICENSE.txt\`;
+the Python packages in \`site-packages\` carry their licenses in their
+\`*.dist-info\` folders.
+EOF
+
 step "Game files"
 # tracked files of the game itself plus the generated content .gitignore hides
 git ls-files -z -- horizons content run_uh.py README.md doc | tar --null -T - -cf - | tar -xf - -C "$STAGE"

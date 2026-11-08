@@ -1,0 +1,150 @@
+From 3df1d2a50e87dade011000a9440b776f50ed48b2 Mon Sep 17 00:00:00 2001
+From: anaisoob <anaisoob@tutamail.com>
+Date: Sun, 8 Nov 2026 15:05:22 +0100
+Subject: [PATCH 1/2] fix(video): HiDPI render scale for the SDL backend, hide
+ the system cursor again
+
+On HiDPI windows (Wayland with display scaling) the SDL renderer output
+is in pixels while FIFE draws and gets mouse events in points: the frame
+filled only part of the window and the drawn cursor drifted from the
+pointer. Scale the window view by the pixel density each frame.
+
+The SDL3 port replaced SDL_ShowCursor(0/1) with the query
+SDL_CursorVisible(), so the system cursor was never hidden while FIFE
+draws an image cursor: two cursors. Restore show/hide.
+---
+ src/fife/video/cursor.cpp               | 38 ++++++++++++++++---------
+ src/fife/video/cursor.h                 |  3 ++
+ src/fife/video/sdl/renderbackendsdl.cpp | 22 ++++++++++++++
+ src/fife/video/sdl/renderbackendsdl.h   |  1 +
+ 4 files changed, 51 insertions(+), 13 deletions(-)
+
+diff --git a/src/fife/video/cursor.cpp b/src/fife/video/cursor.cpp
+index 81bcb6d3d..0e732acda 100644
+--- a/src/fife/video/cursor.cpp
++++ b/src/fife/video/cursor.cpp
+@@ -53,13 +53,27 @@ namespace FIFE
+         set(m_cursor_id);
+     }
+ 
++    void Cursor::showNativeCursor(bool show)
++    {
++        // SDL2's SDL_ShowCursor(0/1) both changed and reported the state; the
++        // SDL3 port only kept the query (SDL_CursorVisible), so the system
++        // cursor was never hidden and stayed visible next to the drawn one.
++        if (show == SDL_CursorVisible()) {
++            return;
++        }
++        if (show) {
++            SDL_ShowCursor();
++        } else {
++            SDL_HideCursor();
++        }
++        SDL_PumpEvents();
++    }
++
+     void Cursor::set(uint32_t cursor_id)
+     {
+         m_cursor_type = CURSOR_NATIVE;
+ 
+-        if (!SDL_CursorVisible()) {
+-            SDL_PumpEvents();
+-        }
++        showNativeCursor(true);
+         setNativeCursor(cursor_id);
+ 
+         m_cursor_image.reset();
+@@ -77,11 +91,10 @@ namespace FIFE
+             if (!setNativeImageCursor(image)) {
+                 return;
+             }
+-            if (!SDL_CursorVisible()) {
+-                SDL_PumpEvents();
+-            }
+-        } else if (SDL_CursorVisible()) {
+-            SDL_PumpEvents();
++            showNativeCursor(true);
++        } else {
++            // the image is drawn by draw(), hide the system cursor
++            showNativeCursor(false);
+         }
+ 
+         m_cursor_id = NC_ARROW;
+@@ -99,11 +112,10 @@ namespace FIFE
+             if (!setNativeImageCursor(anim->getFrameByTimestamp64(0))) {
+                 return;
+             }
+-            if (!SDL_CursorVisible()) {
+-                SDL_PumpEvents();
+-            }
+-        } else if (SDL_CursorVisible()) {
+-            SDL_PumpEvents();
++            showNativeCursor(true);
++        } else {
++            // the image is drawn by draw(), hide the system cursor
++            showNativeCursor(false);
+         }
+         m_animtime = m_timemanager->now64();
+ 
+diff --git a/src/fife/video/cursor.h b/src/fife/video/cursor.h
+index e19654e88..b6272fbf7 100644
+--- a/src/fife/video/cursor.h
++++ b/src/fife/video/cursor.h
+@@ -197,6 +197,9 @@ namespace FIFE
+             bool isNativeImageCursorEnabled() const;
+ 
+         protected:
++            /** Shows or hides the system cursor (no-op if already in that state). */
++            static void showNativeCursor(bool show);
++
+             /** Sets the cursor to a native type.
+              * @param cursor_id One of the values in NativeCursor
+              */
+diff --git a/src/fife/video/sdl/renderbackendsdl.cpp b/src/fife/video/sdl/renderbackendsdl.cpp
+index 851733309..5a8061e2d 100644
+--- a/src/fife/video/sdl/renderbackendsdl.cpp
++++ b/src/fife/video/sdl/renderbackendsdl.cpp
+@@ -214,6 +214,28 @@ namespace FIFE
+         }
+     }
+ 
++    void RenderBackendSDL::startFrame()
++    {
++        // HiDPI windows (e.g. Wayland with display scaling) have more pixels
++        // than points. FIFE lays out, draws and receives mouse events in
++        // points, so scale the window's view by the pixel density; otherwise
++        // the frame fills only the top-left 1/density of the window and the
++        // drawn cursor drifts away from the pointer. Integer scaling uses
++        // SDL's logical presentation instead (see setScalingMode()).
++        if (m_renderer != nullptr && m_window != nullptr && getScalingMode() != ScalingMode::Integer &&
++            SDL_GetRenderTarget(m_renderer) == nullptr) {
++            float const density = SDL_GetWindowPixelDensity(m_window);
++            float scaleX        = 1.0F;
++            float scaleY        = 1.0F;
++            SDL_GetRenderScale(m_renderer, &scaleX, &scaleY);
++            if (density > 0.0F && (scaleX != density || scaleY != density)) {
++                FL_LOG(_log(), std::format("window pixel density {}, setting render scale", density));
++                SDL_SetRenderScale(m_renderer, density, density);
++            }
++        }
++        RenderBackend::startFrame();
++    }
++
+     void RenderBackendSDL::endFrame()
+     {
+         SDL_RenderPresent(m_renderer);
+diff --git a/src/fife/video/sdl/renderbackendsdl.h b/src/fife/video/sdl/renderbackendsdl.h
+index 590c2bee6..bcef70a32 100644
+--- a/src/fife/video/sdl/renderbackendsdl.h
++++ b/src/fife/video/sdl/renderbackendsdl.h
+@@ -34,6 +34,7 @@ namespace FIFE
+             RenderBackendSDL& operator=(RenderBackendSDL const &) = delete;
+ 
+             std::string const & getName() const override;
++            void startFrame() override;
+             void endFrame() override;
+             void init(std::string const & driver) override;
+             void clearBackBuffer() override;
+-- 
+2.47.3
+

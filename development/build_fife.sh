@@ -7,14 +7,22 @@
 #   external/fifengine   fifengine source (cloned if missing), build in out/
 #   external/vcpkg       vcpkg (cloned + bootstrapped if missing)
 #
-# Environment overrides: FIFE_DIR, VCPKG_ROOT, FIFE_REF (clone only),
+# The fifengine we use is upstream at the commit in development/fife-patches/BASE
+# plus the patches next to it (see FORK.md in them). A fresh clone gets exactly
+# that; FIFE_REPO can point at a published fork instead (then FIFE_REF is used
+# as is and no patches are applied).
+#
+# Environment overrides: FIFE_DIR, VCPKG_ROOT, FIFE_REPO, FIFE_REF (clone only),
 # CC/CXX (default clang-19), FIFE_PRESET (default clang18-x64-linux-rel).
 set -euo pipefail
 
 UH_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 FIFE_DIR="${FIFE_DIR:-$UH_DIR/external/fifengine}"
 VCPKG_ROOT="${VCPKG_ROOT:-$UH_DIR/external/vcpkg}"
-FIFE_REF="${FIFE_REF:-main}"
+FIFE_UPSTREAM=https://github.com/fifengine/fifengine
+FIFE_REPO="${FIFE_REPO:-$FIFE_UPSTREAM}"
+PATCH_DIR="$UH_DIR/development/fife-patches"
+FIFE_REF="${FIFE_REF:-local/main}"
 FIFE_PRESET="${FIFE_PRESET:-clang18-x64-linux-rel}"
 CC="${CC:-clang-19}"
 CXX="${CXX:-clang++-19}"
@@ -31,8 +39,17 @@ export VCPKG_FEATURE_FLAGS=manifests,versions,binarycaching,registries
 step() { printf '\n==> %s\n' "$*"; }
 
 if [ ! -d "$FIFE_DIR/.git" ]; then
-	step "Cloning fifengine ($FIFE_REF)"
-	git clone --branch "$FIFE_REF" https://github.com/fifengine/fifengine "$FIFE_DIR"
+	if [ "$FIFE_REPO" = "$FIFE_UPSTREAM" ]; then
+		base="$(cat "$PATCH_DIR/BASE")"
+		step "Cloning fifengine at $base and applying development/fife-patches"
+		git clone "$FIFE_REPO" "$FIFE_DIR"
+		git -C "$FIFE_DIR" switch -c local/main "$base"
+		git -C "$FIFE_DIR" -c user.name="fife-patches" -c user.email="fife-patches@localhost" \
+			am "$PATCH_DIR"/*.patch
+	else
+		step "Cloning fifengine fork $FIFE_REPO ($FIFE_REF)"
+		git clone --branch "$FIFE_REF" "$FIFE_REPO" "$FIFE_DIR"
+	fi
 fi
 step "fifengine at $(git -C "$FIFE_DIR" log -1 --format='%h %ad %s' --date=short)"
 
