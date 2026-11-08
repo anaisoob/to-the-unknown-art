@@ -31,7 +31,9 @@ if [ ! -f content/atlas.sql ] || [ ! -d content/lang ]; then
 	uv run python setup.py build_i18n
 fi
 
-rm -rf "$STAGE"
+# keep only the newest package in dist/ (a game unpacked there from an older
+# package is deleted too)
+rm -rf "$DIST"/unknown-horizons-*-linux-x86_64 "$DIST"/unknown-horizons-*-linux-x86_64.tar.gz
 mkdir -p "$STAGE/lib"
 
 step "Relocatable Python $PY_VERSION"
