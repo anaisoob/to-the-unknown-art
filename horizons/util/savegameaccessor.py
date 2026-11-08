@@ -98,16 +98,21 @@ class SavegameAccessor(DbReader):
 			if options.map_padding is not None:
 				self("INSERT INTO map_properties VALUES(?, ?)", 'padding', options.map_padding)
 
+		self._is_random_map = is_random_map
+		named_map_path = self._map_path  # the name to keep, even if the embedded copy is used
+		if not is_random_map and not os.path.exists(self._map_path):
+			self._use_embedded_map()
+
 		if not os.path.exists(self._map_path):
 			raise MapFileNotFound("Map file " + str(self._map_path) + " not found!")
 
 		self('ATTACH ? AS map_file', self._map_path)
 		if is_random_map:
 			self.map_name = random_island_sequence
-		elif os.path.isabs(self._map_path):
-			self.map_name = self._map_path
+		elif os.path.isabs(named_map_path):
+			self.map_name = named_map_path
 		else:
-			self.map_name = SavegameManager.get_savegamename_from_filename(self._map_path)
+			self.map_name = SavegameManager.get_savegamename_from_filename(named_map_path)
 
 		map_padding = self("SELECT value FROM map_properties WHERE name = 'padding'")
 		self.map_padding = int(map_padding[0][0]) if map_padding else MAP.PADDING
@@ -127,6 +132,26 @@ class SavegameAccessor(DbReader):
 		self._load_fish_data()
 		self._hash = None
 
+	def _use_embedded_map(self):
+		"""The map file is gone (e.g. a deleted user map, upstream #2263): use the
+		copy that savegames carry since then, if this one has it."""
+		if self._temp_path is not None:
+			return  # a new game, not a savegame
+		data = self("SELECT value FROM metadata_blob WHERE name = ?", 'map')
+		if not data:
+			return
+		handle, self._temp_path3 = tempfile.mkstemp(suffix='.sqlite')
+		with os.fdopen(handle, 'wb') as map_file:
+			map_file.write(data[0][0])
+		self._map_path = self._temp_path3
+
+	def get_map_data(self):
+		"""Contents of the map file, to embed in savegames; None for random maps."""
+		if self._is_random_map:
+			return None
+		with open(self._map_path, 'rb') as map_file:
+			return map_file.read()
+
 	def close(self):
 		super().close()
 		if self.upgrader is not None:
@@ -135,6 +160,8 @@ class SavegameAccessor(DbReader):
 			os.unlink(self._temp_path)
 		if hasattr(self, '_temp_path2'):
 			os.unlink(self._temp_path2)
+		if hasattr(self, '_temp_path3'):
+			os.unlink(self._temp_path3)
 
 	def _load_building(self):
 		self._building = {}

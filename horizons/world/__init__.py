@@ -23,6 +23,7 @@ import copy
 import importlib
 import json
 import logging
+import sqlite3
 from collections import deque
 from functools import partial
 
@@ -257,6 +258,8 @@ class World(BuildingOwner, WorldObject):
 
 	def load_raw_map(self, savegame_db, preview=False):
 		self.map_name = savegame_db.map_name
+		# kept to embed the map in savegames, so they load without the map file
+		self._map_data = None if preview else savegame_db.get_map_data()
 
 		# Load islands.
 		for (islandid,) in savegame_db("SELECT DISTINCT island_id + 1001 FROM ground"):
@@ -655,6 +658,8 @@ class World(BuildingOwner, WorldObject):
 			if self.map_name.startswith(PATHS.USER_MAPS_DIR):
 				simplified_name = 'USER_MAPS_DIR:' + simplified_name[len(PATHS.USER_MAPS_DIR):]
 			db("INSERT INTO metadata VALUES(?, ?)", 'map_name', simplified_name)
+			if getattr(self, '_map_data', None):
+				db("INSERT INTO metadata_blob VALUES(?, ?)", 'map', sqlite3.Binary(self._map_data))
 
 		for island in self.islands:
 			island.save(db)
