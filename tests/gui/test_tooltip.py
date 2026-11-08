@@ -22,7 +22,6 @@
 from fife.extensions.pychan.widgets import Icon, Label
 
 import horizons.globals
-
 from tests.gui import gui_test
 
 
