@@ -457,6 +457,16 @@ class Fife:
 			keys = self._setting.get(SETTINGS.KEY_MODULE, action)
 		return keys
 
+	def get_key_bindings(self):
+		"""All hotkey bindings as {action: [keys]} (a copy)."""
+		actions = self._setting.get_module_template_settings(SETTINGS.KEY_MODULE)
+		return {action: list(self.get_keys_for_action(action) or []) for action in actions}
+
+	def set_key_bindings(self, bindings):
+		"""Set the bindings returned by get_key_bindings()."""
+		for action, keys in bindings.items():
+			self.set_key_for_action(action, keys)
+
 	def set_key_for_action(self, action, newkey):
 		"""Replaces all existing hotkeys for *action* with *newkey*."""
 		self._setting.set(SETTINGS.KEY_MODULE, action, newkey)

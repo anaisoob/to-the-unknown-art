@@ -73,7 +73,7 @@ class SettingsDialog(PickBeltWidget, Window):
 		self.widget.mapEvents({
 			'okButton': self.apply_settings,
 			'defaultButton': self.set_defaults,
-			'cancelButton': self._windows.close,
+			'cancelButton': self._cancel,
 		})
 
 	def _init_settings(self):
@@ -130,6 +130,24 @@ class SettingsDialog(PickBeltWidget, Window):
 		number = self.sections.index(('hotkeys_settings', T('Hotkeys')))
 		self.page_widgets[number].removeAllChildren()
 		self.page_widgets[number].addChild(self.hotkey_interface.widget)
+
+	def open(self, **kwargs):
+		# Hotkey changes are written to the settings right away; remember the
+		# bindings to undo them on cancel. Not in show(): that also runs when a
+		# popup on top of the dialog (e.g. 'overwrite this key?') closes.
+		self._saved_key_bindings = horizons.globals.fife.get_key_bindings()
+		return super().open(**kwargs)
+
+	def _cancel(self):
+		"""Close without applying anything, including changed hotkeys (see #2306)."""
+		saved = getattr(self, '_saved_key_bindings', None)
+		if saved is not None:
+			horizons.globals.fife.set_key_bindings(saved)
+			self._saved_key_bindings = None
+		self._windows.close()
+
+	def on_escape(self):
+		self._cancel()
 
 	def show(self):
 		self._init_settings()

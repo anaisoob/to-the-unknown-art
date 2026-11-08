@@ -143,3 +143,44 @@ def test_editor_start_menu_on_top_of_background(gui):
 	gui.trigger('editor_start_menu/load_existing_map')
 	assert gui.find('editor_start_menu').isVisible()
 	gui.trigger('editor_start_menu/cancel')
+
+
+def _change_pause_key_in_settings(gui):
+	"""Open the settings and bind PAUSE to Q, as the hotkey page does."""
+	gui.trigger('menu/settings_label')
+	horizons.globals.fife.set_key_for_action('PAUSE', ['Q'])
+	horizons.main.gui.settings_dialog.hotkey_interface.update_buttons_text()
+
+
+@gui_test(timeout=60)
+def test_hotkey_change_discarded_on_cancel(gui):
+	"""Hotkey changes are undone when the settings are closed without OK (#2306)."""
+	original = list(horizons.globals.fife.get_keys_for_action('PAUSE'))
+	assert original != ['Q']
+
+	_change_pause_key_in_settings(gui)
+	gui.trigger('settings_window/cancelButton')
+	assert horizons.globals.fife.get_keys_for_action('PAUSE') == original
+
+	# a popup on top of the settings (e.g. 'overwrite this key?') re-shows them
+	_change_pause_key_in_settings(gui)
+
+	def popup():
+		gui.trigger('popup_window/okButton')
+
+	with gui.handler(popup):
+		horizons.main.gui.open_popup("Confirmation for overwriting", "?", show_cancel_button=True)
+	assert gui.find('settings_window')
+	gui.trigger('settings_window/cancelButton')
+	assert horizons.globals.fife.get_keys_for_action('PAUSE') == original
+
+	_change_pause_key_in_settings(gui)
+	gui.press_key(gui.Key.ESCAPE)
+	assert not gui.find('settings_window')
+	assert horizons.globals.fife.get_keys_for_action('PAUSE') == original
+
+	_change_pause_key_in_settings(gui)
+	gui.trigger('settings_window/okButton')
+	assert horizons.globals.fife.get_keys_for_action('PAUSE') == ['Q']
+	horizons.globals.fife.set_key_for_action('PAUSE', original)
+	horizons.globals.fife.save_settings()
