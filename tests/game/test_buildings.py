@@ -21,12 +21,10 @@
 
 from itertools import product
 
-import pytest
-
 from horizons.command.building import Build, Tear
 from horizons.command.unit import CreateUnit
 from horizons.component.storagecomponent import StorageComponent
-from horizons.constants import BUILDINGS, RES, UNITS
+from horizons.constants import BUILDINGS, PRODUCTIONLINES, RES, UNITS
 from horizons.util.worldobject import WorldObject, WorldObjectNotFound
 from horizons.world.production.producer import Producer
 from tests.game import game_test, settle
@@ -636,11 +634,14 @@ def test_weaponsmith_production_chain(s, p):
 	assert weaponsmith.get_component(StorageComponent).inventory[RES.SWORD]
 
 
-@pytest.mark.xfail(strict=True, reason="Not implemented yet: The barracks production chain does not produce a swordsman.")
 @game_test()
 def test_barracks_production_chain(s, p):
 	"""
 	The weaponsmith produces swords, which are later used to equip soldiers in the barracks.
+
+	Like the boat builder, the barracks only produces on order. The sword is collected
+	from the weaponsmith, the gold is paid by the player, and the swordsman appears
+	in the world (units are not stored in the inventory).
 	"""
 	settlement, island = settle(s)
 
@@ -650,16 +651,23 @@ def test_barracks_production_chain(s, p):
 	barracks = Build(BUILDINGS.BARRACKS, 26, 30, island, settlement=settlement)(p)
 	assert barracks
 
-	assert weaponsmith.get_component(StorageComponent).inventory[RES.CHARCOAL] == 0
-	assert weaponsmith.get_component(StorageComponent).inventory[RES.IRON_INGOTS] == 0
-
-	assert barracks.get_component(StorageComponent).inventory[RES.GOLD] == 0
-	assert barracks.get_component(StorageComponent).inventory[UNITS.SWORDSMAN] == 0
+	assert barracks.get_component(StorageComponent).inventory[RES.SWORD] == 0
+	assert not s.world.ground_units
 
 	# weaponsmith production chain tested already so supply resources directly
 	weaponsmith.get_component(StorageComponent).inventory.alter(RES.CHARCOAL, 10)
 	weaponsmith.get_component(StorageComponent).inventory.alter(RES.IRON_INGOTS, 10)
-	barracks.get_component(StorageComponent).inventory.alter(RES.GOLD, 1000)
-	s.run(seconds=200)
-	assert barracks.get_component(StorageComponent).inventory[UNITS.SWORDSMAN]
+
+	player_gold = p.get_component(StorageComponent).inventory
+	gold_before = player_gold[RES.GOLD]
+
+	producer = barracks.get_component(Producer)
+	producer.add_production_by_id(PRODUCTIONLINES.SWORDSMAN)
+	assert producer.is_active()
+
+	s.run(seconds=300)
+
+	assert not producer.is_active()
+	assert [unit.id for unit in s.world.ground_units] == [UNITS.SWORDSMAN]
+	assert player_gold[RES.GOLD] <= gold_before - 500
 	#TODO: expand test when more units are added to the game
