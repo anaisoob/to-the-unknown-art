@@ -89,8 +89,8 @@ STYLES = {
 			'font': 'headline_light',
 		},
 		'Label': {
-			'background_color': Color(0, 0, 0, 102),
-			'font': 'mainmenu',
+			'background_color': Color(0, 0, 0, 0),
+			'font': 'mainmenu_entry',
 		},
 },
 

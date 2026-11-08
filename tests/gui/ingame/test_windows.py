@@ -43,7 +43,7 @@ def test_settings_dialog_crash(gui):
 		gui.trigger('menu/closeButton')
 
 	# start a new game (development map)
-	gui.trigger('menu/single_button')
+	gui.trigger('menu/single_label')
 	gui.trigger('singleplayermenu/free_maps')
 	gui.find('maplist').select('development')
 	gui.trigger('singleplayermenu/okay')
@@ -59,11 +59,11 @@ def test_settings_dialog_crash(gui):
 @gui_test(timeout=60)
 def test_settings_dialog_crash2(gui):
 	# open settings in main menu
-	gui.trigger('menu/settings_button')
+	gui.trigger('menu/settings_label')
 	gui.trigger('settings_window/cancelButton')
 
 	# start game
-	gui.trigger('menu/single_button')
+	gui.trigger('menu/single_label')
 	gui.trigger('singleplayermenu/free_maps')
 	gui.trigger('singleplayermenu/okay')
 

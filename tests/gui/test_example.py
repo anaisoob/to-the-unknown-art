@@ -43,7 +43,7 @@ def test_example(gui):
 	gui.disable_autoscroll()
 
 	# Main menu
-	gui.trigger('menu/single_button')
+	gui.trigger('menu/single_label')
 	gui.trigger('singleplayermenu/okay')
 
 	# Hopefully we're ingame now
@@ -118,7 +118,7 @@ def test_gold_label_initialized_immediately(gui):
 	gui.disable_autoscroll()
 
 	# Main menu -> in-game.  ResourceOverviewBar.load() runs during load.
-	gui.trigger('menu/single_button')
+	gui.trigger('menu/single_label')
 	gui.trigger('singleplayermenu/okay')
 
 	assert gui.active_widgets

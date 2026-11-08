@@ -32,7 +32,7 @@ from tests.gui import gui_test
 @gui_test()
 def test_show_menu(gui):
 	"""Test that the singleplayer page shows up and closes correctly."""
-	gui.trigger('menu/single_button')
+	gui.trigger('menu/single_label')
 	gui.trigger('singleplayermenu/cancel')
 
 
@@ -47,7 +47,7 @@ def _start_game(gui):
 @gui_test()
 def test_start_scenario(gui):
 	"""Test starting a scenario."""
-	gui.trigger('menu/single_button')
+	gui.trigger('menu/single_label')
 	gui.trigger('singleplayermenu/scenario')
 
 	# trigger update of scenario infos
@@ -62,7 +62,7 @@ def test_start_scenario(gui):
 @gui_test()
 def test_start_random_map(gui):
 	"""Test starting a new random map."""
-	gui.trigger('menu/single_button')
+	gui.trigger('menu/single_label')
 	gui.trigger('singleplayermenu/random')
 
 	# disable pirates and disasters
@@ -84,7 +84,7 @@ def test_start_random_map(gui):
 @gui_test()
 def test_start_map(gui):
 	"""Test starting an existing map."""
-	gui.trigger('menu/single_button')
+	gui.trigger('menu/single_label')
 	gui.trigger('singleplayermenu/free_maps')
 
 	# trigger update of map info
@@ -126,7 +126,7 @@ def test_scenario_selection_extra_information(gui):
 				}
 				yaml.dump(data, f)
 
-			gui.trigger('menu/single_button')
+			gui.trigger('menu/single_label')
 			gui.trigger('singleplayermenu/scenario')
 
 			# trigger update of scenario infos

@@ -19,6 +19,9 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+import horizons.globals
+import horizons.main
+from horizons.gui.gui import MainMenu
 from tests.gui import gui_test
 
 
@@ -26,7 +29,7 @@ from tests.gui import gui_test
 def test_credits(gui):
 	"""Test that the credits page shows up."""
 
-	gui.trigger('menu/credits_button')
+	gui.trigger('menu/credits_label')
 	gui.trigger('credits_window/okButton')
 	assert not gui.find('credits_window')
 
@@ -35,12 +38,63 @@ def test_credits(gui):
 def test_help(gui):
 	"""Test that the help page shows up."""
 
-	gui.trigger('menu/help_button')
+	gui.trigger('menu/help_label')
 	gui.trigger('help_window/okButton')
 	assert not gui.find('help_window')
 
 
 @gui_test(timeout=60)
 def test_settings(gui):
-	gui.trigger('menu/settings_button')
+	gui.trigger('menu/settings_label')
 	gui.trigger('settings_window/cancelButton')
+
+
+def _main_menu_layout_fits(gui):
+	width, height = horizons.globals.fife.get_screen_size()
+	menu = gui.find('menu')
+	assert menu.size == (width, height)
+
+	bottoms = []
+	for name in MainMenu.ENTRIES:
+		entry = gui.find(name)
+		x, y = entry.position
+		assert x >= 0 and x + entry.size[0] <= width, name
+		bottoms.append(y + entry.size[1])
+	# entries are in a column, above the footer
+	assert bottoms == sorted(bottoms)
+	assert bottoms[-1] <= gui.find('changeBackground').position[1]
+
+	background = horizons.main.gui._background._image
+	bx, by = background.position
+	bw, bh = background.size
+	assert bx <= 0 and by <= 0 and bx + bw >= width and by + bh >= height
+
+
+@gui_test(timeout=60)
+def test_main_menu_layout(gui):
+	"""All entries are visible in a column and the background covers the window."""
+	_main_menu_layout_fits(gui)
+
+
+@gui_test(timeout=60)
+def test_main_menu_follows_window_size(gui):
+	window = horizons.globals.fife.engine.getWindow()
+	old_size = window.getWidthInPoints(), window.getHeightInPoints()
+	window.setSize(1280, 720)
+	gui.run()
+	try:
+		assert horizons.globals.fife.get_screen_size() == (1280, 720)
+		_main_menu_layout_fits(gui)
+	finally:
+		window.setSize(*old_size)
+		gui.run()
+
+
+@gui_test(timeout=60)
+def test_main_menu_hover(gui):
+	entry = gui.find('load_label')
+	normal = entry.background_color
+	gui.trigger(entry, 'mouseEntered')
+	assert entry.background_color != normal
+	gui.trigger(entry, 'mouseExited')
+	assert entry.background_color == normal

@@ -257,6 +257,9 @@ class Fife:
 						for widget in list(pychan_module.manager.allTopHierachyWidgets.keys()):
 							if hasattr(widget, 'position_technique') and widget.position_technique != "explicit":
 								placeWidget(widget, widget.position_technique)
+						# widgets laid out in code (main menu, background) follow on this
+						from horizons.messaging import WindowResized
+						WindowResized.broadcast(None, width, height)
 			except Exception as e:
 				logger.warning(f"Failed to update PyChan screen size: {e}")
 		
@@ -370,6 +373,14 @@ class Fife:
 			# mainmenu: bold italic, size 22
 			f'  <family id="mainmenu">',
 			f'    <face weight="600" style="italic" size="22" color="255,255,255">{os.path.join(font_dir, "LinLibertineBI.ttf")}</face>',
+			'  </family>',
+			# mainmenu_entry: caps, size 28 (main menu column entries)
+			'  <family id="mainmenu_entry">',
+			f'    <face weight="400" style="caps" size="28" color="238,229,208">{os.path.join(font_dir, "LinLibertineC.ttf")}</face>',
+			'  </family>',
+			# mainmenu_small: italic, size 15 (main menu footer)
+			'  <family id="mainmenu_small">',
+			f'    <face weight="400" style="italic" size="15" color="190,180,160">{os.path.join(font_dir, "LinLibertineI.ttf")}</face>',
 			'  </family>',
 			# large_load: bold italic, size 34
 			f'  <family id="large_load">',
@@ -487,6 +498,9 @@ class Fife:
 				return locale_code
 		try:
 			default_locale, default_encoding = locale.getdefaultlocale()
+			if default_locale in ('C', 'POSIX'):
+				# no language configured (e.g. LANG unset): English, not the unifont fallback
+				return "en"
 			return default_locale.split('_')[0]
 		except (ValueError, AttributeError):
 			# OS X sometimes returns 'UTF-8' as locale, which is a ValueError.

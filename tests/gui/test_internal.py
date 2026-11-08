@@ -107,7 +107,7 @@ def test_dialog(gui):
 		gui.trigger('popup_window/okButton')
 
 	with gui.handler(func):
-		gui.trigger('menu/quit_button')
+		gui.trigger('menu/quit_label')
 
 
 @pytest.mark.xfail(strict=True)

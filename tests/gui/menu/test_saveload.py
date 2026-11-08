@@ -54,7 +54,7 @@ def test_load_game(gui):
 			assert options.game_identifier == SavegameManager.create_filename('boatbuilder')
 
 	with gui.handler(func1):
-		gui.trigger('menu/load_button')
+		gui.trigger('menu/load_label')
 
 
 @gui_test(timeout=60)
@@ -64,7 +64,7 @@ def test_load_game_no_savegames(gui):
 		gui.trigger('popup_window/okButton')
 
 	with gui.handler(func1):
-		gui.trigger('menu/load_button')
+		gui.trigger('menu/load_label')
 
 
 @gui_test(timeout=60, use_dev_map=True, cleanup_userdir=True)
@@ -137,7 +137,7 @@ def test_delete_game(gui):
 			gui.trigger('load_game_window/deleteButton')
 
 	with gui.handler(func1):
-		gui.trigger('menu/load_button')
+		gui.trigger('menu/load_label')
 
 	assert not os.path.exists(SavegameManager.create_filename('boatbuilder'))
 	assert os.path.exists(SavegameManager.create_filename('ai_settlement'))
@@ -164,6 +164,6 @@ def test_delete_game_abort(gui):
 			gui.trigger('load_game_window/deleteButton')
 
 	with gui.handler(func1):
-		gui.trigger('menu/load_button')
+		gui.trigger('menu/load_label')
 
 	assert os.path.exists(SavegameManager.create_filename('boatbuilder'))

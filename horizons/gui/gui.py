@@ -42,49 +42,113 @@ from horizons.gui.widgets.fpsdisplay import FPSDisplay
 from horizons.gui.widgets.pickbeltwidget import CreditsPickbeltWidget
 from horizons.gui.windows import Window, WindowManager
 from horizons.i18n import gettext as T
-from horizons.messaging import GuiAction, GuiCancelAction, GuiHover
+from horizons.messaging import GuiAction, GuiCancelAction, GuiHover, WindowResized
+from horizons.util.python.callback import Callback
 from horizons.util.startgameoptions import StartGameOptions
 
 
 class MainMenu(Window):
+	"""Main menu: a column of entries on a dark panel at the left edge of the window."""
+
+	# (entry name, translatable action) in display order
+	ENTRIES = ('single_label', 'load_label', 'multi_label', 'editor_label',
+	           'settings_label', 'help_label', 'credits_label', 'quit_label')
+
+	PANEL_WIDTH = 620
+	LEFT = 48           # left edge of the entries
+	ENTRY_SIZE = (320, 48)
+	ENTRY_SPACING = 4
+	ENTRY_MARGINS = (6, 20)  # (top/bottom, left/right)
+	LOGO_MAX_HEIGHT = 230
 	# normal and hover
-	CHANGE_BACKGROUND_LABEL_BACKGROUND_COLOR = [(0, 0, 0, 70), (0, 0, 0, 175)]
+	ENTRY_BACKGROUND_COLOR = [(0, 0, 0, 0), (198, 160, 92, 90)]
+	CHANGE_BACKGROUND_LABEL_BACKGROUND_COLOR = [(0, 0, 0, 0), (255, 255, 255, 40)]
 
 	def __init__(self, gui, windows):
 		super().__init__(windows)
 
 		self._gui = load_uh_widget('mainmenu.xml', 'menu')
-		self._gui.mapEvents({
-			'single_button': lambda: self._windows.open(gui.singleplayermenu),
+		events = {
 			'single_label': lambda: self._windows.open(gui.singleplayermenu),
-			'multi_button': lambda: self._windows.open(gui.multiplayermenu),
-			'multi_label': lambda: self._windows.open(gui.multiplayermenu),
-			'settings_button': lambda: self._windows.open(gui.settings_dialog),
-			'settings_label': lambda: self._windows.open(gui.settings_dialog),
-			'help_button': gui.on_help,
-			'help_label': gui.on_help,
-			'quit_button': self.on_escape,
-			'quit_label': self.on_escape,
-			'editor_button': gui.show_editor_start_menu,
-			'editor_label': gui.show_editor_start_menu,
-			'credits_button': gui.show_credits,
-			'credits_label': gui.show_credits,
-			'load_button': gui.load_game,
 			'load_label': gui.load_game,
+			'multi_label': lambda: self._windows.open(gui.multiplayermenu),
+			'editor_label': gui.show_editor_start_menu,
+			'settings_label': lambda: self._windows.open(gui.settings_dialog),
+			'help_label': gui.on_help,
+			'credits_label': gui.show_credits,
+			'quit_label': self.on_escape,
 			'changeBackground': gui._background.rotate_image,
-			'changeBackground/mouseEntered': self.mouse_entered_changebackground,
-			'changeBackground/mouseExited': self.mouse_exited_changebackground,
-		})
+		}
+		for name in self.ENTRIES:
+			events[name + '/mouseEntered'] = Callback(self._highlight, name, True)
+			events[name + '/mouseExited'] = Callback(self._highlight, name, False)
+		events['changeBackground/mouseEntered'] = self.mouse_entered_changebackground
+		events['changeBackground/mouseExited'] = self.mouse_exited_changebackground
+		self._gui.mapEvents(events)
 
-		# non-default background color for this Label
+		for name in self.ENTRIES:
+			entry = self._gui.findChildByName(name)
+			entry.fixed_size = self.ENTRY_SIZE
+			entry.padding = self.ENTRY_MARGINS
+			entry.background_color = self.ENTRY_BACKGROUND_COLOR[0]
+		for name in ('changeBackground', 'version_label'):
+			self._gui.findChildByName(name).font = 'mainmenu_small'
 		w = self._gui.findChildByName('changeBackground')
 		w.background_color = self.CHANGE_BACKGROUND_LABEL_BACKGROUND_COLOR[0]
+		w.padding = (2, 6)
+
+		logo = horizons.globals.fife.imagemanager.load(self._gui.findChildByName('menu_logo').image.source)
+		self._logo_size = logo.getWidth(), logo.getHeight()
+
+	def _layout(self):
+		"""Place everything for the current window size."""
+		width, height = horizons.globals.fife.get_screen_size()
+		self._gui.position = 0, 0
+		self._gui.size = width, height
+
+		panel = self._gui.findChildByName('menu_panel')
+		panel.position = 0, 0
+		panel.size = min(self.PANEL_WIDTH, width), height
+
+		entries_height = len(self.ENTRIES) * (self.ENTRY_SIZE[1] + self.ENTRY_SPACING)
+
+		# logo above the entries, shrunk on small windows
+		logo_w, logo_h = self._logo_size
+		top = max(16, height // 16)
+		logo_height = max(0, min(self.LOGO_MAX_HEIGHT, logo_h, height - entries_height - 140 - top))
+		logo = self._gui.findChildByName('menu_logo')
+		logo.size = logo_w * logo_height // logo_h, logo_height
+		logo.position = self.LEFT - self.ENTRY_MARGINS[1] + (self.ENTRY_SIZE[0] - logo.size[0]) // 2, top
+		logo.visible = logo_height >= 60
+
+		y = top + logo_height + 32
+		for name in self.ENTRIES:
+			# the highlight bar starts left of the text by the margin
+			self._gui.findChildByName(name).position = self.LEFT - self.ENTRY_MARGINS[1], y
+			y += self.ENTRY_SIZE[1] + self.ENTRY_SPACING
+
+		version = self._gui.findChildByName('version_label')
+		version.adaptLayout()
+		version.position = self.LEFT, height - version.size[1] - 18
+		change = self._gui.findChildByName('changeBackground')
+		change.adaptLayout()
+		# its margins make the hover highlight; shift it so the text lines up
+		change.position = self.LEFT - change.padding[3], version.position[1] - change.size[1] - 4
+		self._gui.adaptLayout(recurse=False)
+
+	def _highlight(self, name, hovered):
+		self._gui.findChildByName(name).background_color = self.ENTRY_BACKGROUND_COLOR[int(hovered)]
 
 	def show(self):
+		self._layout()
 		self._gui.show()
 
 	def hide(self):
 		self._gui.hide()
+
+	@property
+	def visible(self):
+		return self._gui.isVisible()
 
 	def on_escape(self):
 		"""Shows the quit dialog. Closes the game unless the dialog is cancelled."""
@@ -122,7 +186,7 @@ class Background:
 		self._black_box = Container()
 		self._black_box.base_color = (0, 0, 0, 255)
 
-		self._image = Icon(position_technique='center:center')
+		self._image = Icon(scale=True)
 		self.rotate_image()
 
 	def rotate_image(self):
@@ -132,13 +196,28 @@ class Background:
 		"""
 		self.bg_images.rotate(1)
 		self._image.image = self.bg_images[0]
+		if self._image.isVisible():
+			self._cover_window()
 		# Save current background choice to settings.
 		# This keeps the background image consistent between sessions.
 		horizons.globals.fife.set_uh_setting("LatestBackground", self.bg_images[0])
 		horizons.globals.fife.save_settings()
 
+	def _cover_window(self):
+		"""Scale the image (keeping its aspect ratio) so that it covers the whole
+		window, centered; the parts that do not fit are cut off."""
+		width, height = horizons.globals.fife.get_screen_size()
+		image = horizons.globals.fife.imagemanager.load(self.bg_images[0])
+		img_w, img_h = image.getWidth(), image.getHeight()
+		scale = max(width / img_w, height / img_h)
+		size = int(img_w * scale + 0.5), int(img_h * scale + 0.5)
+		self._image.position_technique = 'explicit'
+		self._image.size = size
+		self._image.position = (width - size[0]) // 2, (height - size[1]) // 2
+
 	def show(self):
 		self._black_box.size = horizons.globals.fife.get_screen_size()
+		self._cover_window()
 		self._black_box.show()
 		self._image.show()
 
@@ -181,6 +260,7 @@ class Gui:
 		GuiAction.subscribe(self._on_gui_click_action)
 		GuiHover.subscribe(self._on_gui_hover_action)
 		GuiCancelAction.subscribe(self._on_gui_cancel_action)
+		WindowResized.subscribe(self._on_window_resized)
 
 		if not self._background.visible:
 			self._background.show()
@@ -209,6 +289,12 @@ class Gui:
 		window = CreditsPickbeltWidget(self.windows)
 		self.windows.open(window)
 
+	def _on_window_resized(self, message):
+		if self._background.visible:
+			self._background.show()  # covers the new window size
+		if self.mainmenu.visible:
+			self.mainmenu.show()  # lays out for the new window size
+
 	def on_escape(self):
 		self.windows.on_escape()
 
@@ -219,6 +305,7 @@ class Gui:
 		GuiAction.discard(self._on_gui_click_action)
 		GuiHover.discard(self._on_gui_hover_action)
 		GuiCancelAction.discard(self._on_gui_cancel_action)
+		WindowResized.discard(self._on_window_resized)
 		self.windows.close_all()
 		self._background.hide()
 

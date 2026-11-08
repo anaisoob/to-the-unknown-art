@@ -292,6 +292,11 @@ class MineEmpty(Message):
 	arguments = ('mine', )
 
 
+class WindowResized(Message):
+	"""Sent when the game window got a new size (in points)."""
+	arguments = ('width', 'height', )
+
+
 class LoadingProgress(Message):
 	"""Sent when loading screen is updated with a new progress hint."""
 	arguments = ('stage', )

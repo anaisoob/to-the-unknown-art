@@ -30,9 +30,10 @@ Linux tarball in `dist/`).
 ## Next
 
 1. **Nicer main menu** (first priority)
-   - Modern layout that scales with the window instead of a fixed 1024x768 picture
-     with black borders.
-   - Keep the existing art style and assets where possible.
+   - Done: column of entries on a dark panel at the left, background covering the
+     whole window, hover highlight, follows window resizes.
+   - Next: "Continue" entry (load the newest save), restyle the other out-of-game
+     dialogs (singleplayer, load game, settings) to match.
 
 2. **Find and fix crashes**
    - AI soak games (random maps, AI players, fast-forwarded) and the long tutorial
