@@ -62,6 +62,12 @@ test = [
   "setuptools>=61",      # required by setup.py build_i18n
 ]
 
+[tool.uv]
+# UH runs from source (run_uh.py); building the package needs FIFE for the
+# atlases, so `uv sync` / `uv run` only install the dependencies.
+package = false
+default-groups = ["dev", "test"]
+
 [tool.ruff]
 line-length = 100
 target-version = "py313"
