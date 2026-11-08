@@ -34,12 +34,14 @@ def test_message_box_fits_text(gui):
 		widget.add('NEED_MORE_RES', message_dict=message_dict, play_sound=False)
 		gui.run()
 		label = widget.text_widget.findChild(name='text')
-		box = widget.text_widget.findChild(name='msg_box')
+		edge = widget._box_layers[1]
 		pad_x, pad_y = widget.TEXT_PADDING
 		assert label.text.startswith('You need more')
-		assert box.size[0] + 2 >= label.size[0] + 2 * pad_x
-		assert box.size[1] + 2 >= label.size[1] + 2 * pad_y
-		assert widget.text_widget.size == widget.text_widget.findChild(name='msg_edge').size
+		assert label.position == (pad_x, pad_y)
+		assert edge.size[0] >= label.size[0] + 2 * pad_x
+		assert edge.size[1] >= label.size[1] + 2 * pad_y
+		assert widget.text_widget.size[0] >= edge.size[0]
+		assert widget.text_widget.size[1] >= edge.size[1]
 
 
 def test_capitalize_first():

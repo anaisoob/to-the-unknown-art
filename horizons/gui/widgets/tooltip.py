@@ -24,11 +24,12 @@ import textwrap
 import time
 
 from fife import fife
-from fife.extensions.pychan.widgets import ABox, Container, HBox, Icon, Label
+from fife.extensions.pychan.widgets import ABox, HBox, Icon, Label
 
 import horizons.globals
 from horizons.extscheduler import ExtScheduler
 from horizons.gui.util import get_res_icon_path
+from horizons.gui.widgets.textbox import create_box_layers, size_box_layers
 
 
 def wrap_paragraphs(text, width):
@@ -42,10 +43,8 @@ class _Tooltip:
 
 	# Character count after which we start new line.
 	CHARS_PER_LINE = 30
-	# Look: a dark box with a thin gold edge (like the main menu), sized to its text.
-	PADDING = (10, 6)
-	EDGE_COLOR = (198, 160, 92, 230)
-	BOX_COLOR = (18, 24, 33, 238)
+	# Look: a light box like the dialog cards (see textbox.py), sized to its text.
+	PADDING = (12, 7)  # from the outer edge to the text
 	FONT = 'tooltip'
 	# Find and replace horribly complicated elements that allow simple icons.
 	icon_regexp = re.compile(r'\[\[Buildmenu((?: \d+\:\d+)+)\]\]')
@@ -78,14 +77,12 @@ class _Tooltip:
 
 	def __init_gui(self):
 		self.gui = ABox()
-		# the edge is the outer box showing 1px around the inner one
-		self.bg = Container(position=(0, 0))
-		self.bg.base_color = self.bg.background_color = self.EDGE_COLOR
-		self._box = Container(position=(1, 1))
-		self._box.base_color = self._box.background_color = self.BOX_COLOR
+		self._layers = create_box_layers()
+		self.bg = self._layers[1]  # the outer edge of the box
 		self.label = Label(position=self.PADDING, font=self.FONT)
 		self._icons = None
-		self.gui.addChildren(self.bg, self._box, self.label)
+		self.gui.addChildren(*self._layers)
+		self.gui.addChild(self.label)
 
 	def _wrap(self, text):
 		return wrap_paragraphs(text, self.CHARS_PER_LINE)
@@ -217,9 +214,7 @@ class _Tooltip:
 			width = max(width, self._icons.size[0])
 		width += 2 * self.PADDING[0]
 		height += 2 * self.PADDING[1]
-		self.bg.size = width, height
-		self._box.size = width - 2, height - 2
-		self.gui.size = width, height
+		self.gui.size = size_box_layers(self._layers, width, height)
 		self.gui.show()
 
 		# NOTE: the below code in this method is a hack to resolve #2227

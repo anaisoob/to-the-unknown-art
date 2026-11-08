@@ -1,9 +1,7 @@
 <?xml version="1.0"?>
-<!-- Text of a message, next to its icon (see messagewidget_icon.xml): a dark box
-     with a thin gold edge like the tooltips, sized to the text in
-     horizons/gui/widgets/messagewidget.py (MessageWidget.show_text). -->
+<!-- Text of a message, next to its icon (see messagewidget_icon.xml). The box
+     around it (horizons/gui/widgets/textbox.py, like the tooltips) is added and
+     sized to the text in horizons/gui/widgets/messagewidget.py (show_text). -->
 <Container name="message" is_focusable="0" background_color="0,0,0,0" base_color="0,0,0,0">
-	<Container name="msg_edge" position="0,0" background_color="198,160,92,230" base_color="198,160,92,230" />
-	<Container name="msg_box" position="1,1" background_color="18,24,33,238" base_color="18,24,33,238" />
-	<Label name="text" position="10,6" font="tooltip" />
+	<Label name="text" position="12,7" font="tooltip" />
 </Container>

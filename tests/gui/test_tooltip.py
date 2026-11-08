@@ -36,7 +36,8 @@ def _box_contains_text(widget):
 	box_w, box_h = widget.bg.size
 	assert box_w >= label_w + 2 * pad_x
 	assert box_h >= label_h + 2 * pad_y
-	assert widget.gui.size == widget.bg.size
+	# the widget also holds the shadow
+	assert widget.gui.size[0] >= box_w and widget.gui.size[1] >= box_h
 
 
 @gui_test(timeout=60)

@@ -27,6 +27,7 @@ from horizons.component.ambientsoundcomponent import AmbientSoundComponent
 from horizons.extscheduler import ExtScheduler
 from horizons.gui.util import load_uh_widget
 from horizons.gui.widgets.imagebutton import ImageButton
+from horizons.gui.widgets.textbox import create_box_layers, size_box_layers
 from horizons.gui.widgets.tooltip import wrap_paragraphs
 from horizons.i18n import gettext as T
 from horizons.i18n.voice import get_speech_file
@@ -44,7 +45,7 @@ class MessageWidget(LivingObject):
 	ICON_TEMPLATE = 'messagewidget_icon.xml'
 	MSG_TEMPLATE = 'messagewidget_message.xml'
 	CHARS_PER_LINE = 34 # character count after which we start new line
-	TEXT_PADDING = (10, 6) # around the text in its box
+	TEXT_PADDING = (12, 7) # from the outer edge of the box to the text
 	TEXT_OFFSET_Y = 6 # box top relative to the message icon
 	SHOW_NEW_MESSAGE_TEXT = 7 # seconds
 	MAX_MESSAGES = 5
@@ -69,6 +70,12 @@ class MessageWidget(LivingObject):
 		self.widget.position = (5, (screenheight // 2) - (self.widget.size[1] // 2))
 
 		self.text_widget = load_uh_widget(self.MSG_TEMPLATE)
+		# the box goes behind the label
+		label = self.text_widget.findChild(name='text')
+		self.text_widget.removeChild(label)
+		self._box_layers = create_box_layers()
+		self.text_widget.addChildren(*self._box_layers)
+		self.text_widget.addChild(label)
 		self.reference_text_widget_position = (self.widget.x + self.widget.width, self.widget.y)
 
 		self.widget.show()
@@ -212,9 +219,7 @@ class MessageWidget(LivingObject):
 		width = label.size[0] + 2 * self.TEXT_PADDING[0]
 		height = label.size[1] + 2 * self.TEXT_PADDING[1]
 		label.position = self.TEXT_PADDING
-		self.text_widget.findChild(name='msg_edge').size = (width, height)
-		self.text_widget.findChild(name='msg_box').size = (width - 2, height - 2)
-		self.text_widget.size = (width, height)
+		self.text_widget.size = size_box_layers(self._box_layers, width, height)
 
 		button = self.widget.findChild(name=str(index))
 		# y position relative to parent
