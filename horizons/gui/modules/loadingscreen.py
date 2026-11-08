@@ -130,12 +130,14 @@ class LoadingScreen(Window):
 	total_steps = len(stage_text)
 
 	def __init__(self):
-		(width, height) = horizons.globals.fife.get_fife_setting('ScreenResolution').split('x')
-
-		res_width = int(width)
-		res_height = int(height)
-
 		self._widget = load_uh_widget('loadingscreen.xml')
+		self._quote_area_size = self._widget.findChild(name='quote_area').size
+		self._current_step = 0
+
+	def _layout(self):
+		"""Fit the loading screen to the current screen size (the window may have
+		been resized since the game started)."""
+		res_width, res_height = horizons.globals.fife.get_screen_size()
 
 		loadingscreen = self._widget.findChild(name='loadingscreen')
 		loadingscreen.size = res_width, res_height
@@ -152,8 +154,8 @@ class LoadingScreen(Window):
 
 		# set size to visible size, to make aligning children resolution independent
 		quote_area.size = (
-			min(res_width, quote_area.size[0]),
-			min(res_height, quote_area.size[1])
+			min(res_width, self._quote_area_size[0]),
+			min(res_height, self._quote_area_size[1])
 		)
 
 		quote_area.position = (
@@ -176,8 +178,6 @@ class LoadingScreen(Window):
 			90
 		)
 
-		self._current_step = 0
-
 	def show(self):
 		quote_type_label = self._widget.findChild(name='quote_type_label')
 		quote_label = self._widget.findChild(name='quote_label')
@@ -186,6 +186,7 @@ class LoadingScreen(Window):
 		quote_type_label.text = name
 		quote_label.text = quote
 
+		self._layout()
 		self._widget.show()
 		LoadingProgress.subscribe(self._update)
 

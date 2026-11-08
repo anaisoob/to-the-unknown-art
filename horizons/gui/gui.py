@@ -119,9 +119,7 @@ class Background:
 		except ValueError:
 			pass
 
-		(res_width, res_height) = horizons.globals.fife.get_fife_setting('ScreenResolution').split('x')
 		self._black_box = Container()
-		self._black_box.size = int(res_width), int(res_height)
 		self._black_box.base_color = (0, 0, 0, 255)
 
 		self._image = Icon(position_technique='center:center')
@@ -140,6 +138,7 @@ class Background:
 		horizons.globals.fife.save_settings()
 
 	def show(self):
+		self._black_box.size = horizons.globals.fife.get_screen_size()
 		self._black_box.show()
 		self._image.show()
 

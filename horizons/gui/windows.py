@@ -101,8 +101,7 @@ class Window:
 		Loads transparent background that de facto prohibits access to other
 		gui elements by eating all input events.
 		"""
-		height = horizons.globals.fife.engine_settings.getScreenHeight()
-		width = horizons.globals.fife.engine_settings.getScreenWidth()
+		width, height = horizons.globals.fife.get_screen_size()
 		image = horizons.globals.fife.imagemanager.loadBlank(width, height)
 		image = fife.GuiImage(image)
 		self._modal_background = Icon(image=image)

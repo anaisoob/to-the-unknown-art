@@ -398,6 +398,25 @@ class Fife:
 		See definition of cursor_images for reference."""
 		self.cursor.set(self.cursor_images[which])
 
+	def get_screen_size(self):
+		"""Current size of the game screen in points.
+
+		Follows window resizes (the pychan hook is updated by the engine change
+		listener), unlike the ScreenResolution setting, which is only the requested
+		size: e.g. a maximized window on Wayland is larger than that, a window on a
+		desktop with panels can be smaller.
+		"""
+		window = self.engine.getWindow()
+		if window:
+			width, height = window.getWidthInPoints(), window.getHeightInPoints()
+			if width > 0 and height > 0:
+				return width, height
+		manager = getattr(self.pychan, 'manager', None)
+		hook = getattr(manager, 'hook', None)
+		if hook is not None and hook.screen_width and hook.screen_height:
+			return int(hook.screen_width), int(hook.screen_height)
+		return self.engine_settings.getScreenWidth(), self.engine_settings.getScreenHeight()
+
 	def get_fife_setting(self, settingname):
 		return self._setting.get(SETTINGS.FIFE_MODULE, settingname)
 
