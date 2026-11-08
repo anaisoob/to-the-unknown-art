@@ -19,6 +19,7 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+from horizons.constants import BUILDINGS
 from tests.gui import gui_test
 from tests.gui.helper import found_settlement
 
@@ -42,79 +43,84 @@ def test_tearing(gui):
 	gui.cursor_drag((5, 15), (15, 3), 'left')
 
 
-@gui_test(use_dev_map=True, timeout=60)
+def _storage_with_outlying_trail(gui):
+	"""
+	Found a settlement, build a storage tent at the edge of the warehouse range and a
+	trail on land that only the storage tent brought into the settlement.
+	Tearing the storage tent would abandon the trail. Returns (storage, trail).
+	"""
+	settlement = found_settlement(gui, (68, 10), (64, 12))
+	ground_map = gui.session.world.islands[0].ground_map
+
+	before = set(settlement.ground_map)
+	gui.trigger('mainhud/build')
+	gui.trigger('tab/button_11')  # storage tent
+	gui.cursor_click(55, 15, 'left')
+	storage = ground_map[(55, 15)].object
+	assert storage.id == BUILDINGS.STORAGE
+	gained = set(settlement.ground_map) - before
+	assert gained, "the storage tent should extend the settlement"
+
+	gui.trigger('tab/button_21')  # trail
+	for coords in sorted(gained, key=lambda c: (c[0] - 55) ** 2 + (c[1] - 15) ** 2):
+		if ground_map[coords].object is None:
+			gui.cursor_click(coords[0], coords[1], 'left')
+			trail = ground_map[coords].object
+			if trail is not None and trail.id == BUILDINGS.TRAIL:
+				break
+	else:
+		raise AssertionError("no free tile for a trail outside the warehouse range")
+	gui.cursor_click(*coords, 'right')
+	return storage, trail
+
+
+def _tear_with_popup(gui, building, button):
+	def answer_popup():
+		assert gui.find('popup_window') is not None, "Confirmation popup should appear"
+		gui.trigger('popup_window/' + button)
+
+	x, y = building.position.origin.to_tuple()
+	gui.trigger('mainhud/destroy_tool')
+	gui.cursor_move(x, y)
+	gui.cursor_press_button(x, y, 'left')
+	# only the action that opens the dialog (the release) goes inside the handler block
+	with gui.handler(answer_popup):
+		gui.cursor_release_button(x, y, 'left')
+	gui.run()
+
+
+@gui_test(use_fixture='plain', timeout=120)
 def test_tearing_confirmation_accept(gui):
 	"""
-	Test that tearing down a warehouse with outlying buildings shows confirmation
-	and accepting it abandons the buildings.
+	Tearing a range-extending building that would abandon others asks first;
+	accepting tears it and abandons the outlying buildings.
 	"""
-	found_settlement(gui, (11, 1), (11, 6))
+	storage, trail = _storage_with_outlying_trail(gui)
+	storage_pos, trail_pos = storage.position.origin.to_tuple(), trail.position.origin.to_tuple()
+	ground_map = gui.session.world.islands[0].ground_map
 
-	# Build some tents outside warehouse range but within a market's range
-	# First build a market to extend range
-	gui.trigger('mainhud/build')
-	gui.trigger('tab/button_01')  # residential/tents
-	gui.cursor_drag((7, 9), (10, 12), 'left')
+	_tear_with_popup(gui, storage, 'okButton')
 
-	# Build a market to extend range further
-	gui.trigger('mainhud/build')
-	# Find market button (assuming it's available)
-	# For simplicity, we'll just test with warehouse
-
-	# Now tear down the warehouse - this should show confirmation
-	# since the tents will be outside the new range
-	def accept_popup():
-		assert gui.find('popup_window') is not None, "Confirmation popup should appear"
-		# Verify popup title/message
-		popup = gui.find('popup_window')
-		assert popup is not None
-		gui.trigger('popup_window/okButton')
-
-	with gui.handler(accept_popup):
-		gui.trigger('mainhud/destroy_tool')
-		# Click on warehouse to select it
-		gui.cursor_click(11, 1, 'left')
-		# Click again to confirm tear (release)
-		gui.cursor_click(11, 1, 'left')
-
-	# Verify warehouse is gone and tents are abandoned
-	warehouse = gui.session.world.get_building((11, 1))
-	assert warehouse is None or warehouse.id != 1, "Warehouse should be torn down"
-
-	# Check that tents were abandoned (they were outside new range)
-	# This is harder to verify in GUI test without knowing exact positions
-	# At minimum verify the tear action completed
-	gui.run(seconds=0.5)
+	assert ground_map[storage_pos].object is None, "the storage tent should be torn"
+	assert ground_map[trail_pos].object is None, "the outlying trail should be abandoned"
 
 
-@gui_test(use_dev_map=True, timeout=60)
+@gui_test(use_fixture='plain', timeout=120)
 def test_tearing_confirmation_cancel(gui):
 	"""
-	Test that cancelling the confirmation preserves outlying buildings.
+	Cancelling the confirmation tears nothing: the storage tent, the outlying
+	trail and the settlement range stay as they were.
 	"""
-	found_settlement(gui, (11, 1), (11, 6))
+	storage, trail = _storage_with_outlying_trail(gui)
+	settlement = storage.settlement
+	range_before = set(settlement.ground_map)
 
-	# Build some tents
-	gui.trigger('mainhud/build')
-	gui.trigger('tab/button_01')
-	gui.cursor_drag((7, 9), (10, 12), 'left')
+	_tear_with_popup(gui, storage, 'cancelButton')
 
-	# Tear down warehouse but cancel the confirmation
-	def cancel_popup():
-		assert gui.find('popup_window') is not None, "Confirmation popup should appear"
-		gui.trigger('popup_window/cancelButton')
-
-	with gui.handler(cancel_popup):
-		gui.trigger('mainhud/destroy_tool')
-		gui.cursor_click(11, 1, 'left')
-		gui.cursor_click(11, 1, 'left')
-
-	# Verify warehouse is still torn down (direct target) but tents preserved
-	# Note: The warehouse itself is always torn down, only outlying buildings are preserved
-	warehouse = gui.session.world.get_building((11, 1))
-	# Warehouse is the direct target so it should be gone
-	# But outlying buildings should remain
-	gui.run(seconds=0.5)
+	ground_map = gui.session.world.islands[0].ground_map
+	assert ground_map[storage.position.origin.to_tuple()].object is storage
+	assert ground_map[trail.position.origin.to_tuple()].object is trail
+	assert set(settlement.ground_map) == range_before
 
 
 @gui_test(use_dev_map=True)

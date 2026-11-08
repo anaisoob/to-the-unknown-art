@@ -107,9 +107,22 @@ class TearingTool(NavigationTool):
 			evt.consume()
 
 	def confirm_ranged_delete(self, building):
-		# Confirmation is now handled centrally in Island.remove_settlement()
-		# to cover all code paths (tear tool, AI, multiplayer sync, scenarios)
-		return True
+		"""Ask before tearing a building whose removal shrinks the settlement range so
+		that other buildings get abandoned. Asked here, before the Tear command is sent:
+		the command itself runs on every client (and for AI players) and must not depend
+		on a dialog. Cancel keeps everything, nothing is torn."""
+		buildings_to_destroy = len(Tear.additional_removals_after_tear(building)[0])
+		if buildings_to_destroy == 0:
+			return True
+
+		title = T("Destroy all buildings")
+		msg = T("This will destroy all the buildings that fall outside of"
+		        " the settlement range.")
+		msg += "\n\n"
+		msg += NT("%s additional building will be destroyed.",
+		          "%s additional buildings will be destroyed",
+		          buildings_to_destroy) % buildings_to_destroy
+		return building.session.ingame_gui.open_popup(title, msg, show_cancel_button=True)
 
 	def mousePressed(self, evt):
 		if evt.getButton() == fife.MouseEvent.RIGHT:
