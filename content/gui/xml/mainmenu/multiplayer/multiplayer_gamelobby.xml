@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <Container name="multiplayer_gamelobby" size="800,580" position_technique="center:center"
-	background_image="content/gui/images/background/book.png">
+	background_image="content/gui/images/background/cards/card_book.png">
 
 	<Container size="320,500"  position="55,32"  name="left_page">
 		<Label text="Gamelobby"  position="115,10"  name="headline" />

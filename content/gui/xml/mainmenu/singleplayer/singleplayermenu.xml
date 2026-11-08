@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <Container name="singleplayermenu"  size="800,580"  position_technique="center:center"
-	background_image="content/gui/images/background/book.png">
+	background_image="content/gui/images/background/cards/card_book.png">
 
 	<Container size="340,510"  position="60,32">
 		<Label text="New game - Singleplayer" position="70,10"  name="headline" />

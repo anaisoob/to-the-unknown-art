@@ -5,6 +5,8 @@
 	<Icon name="menu_panel" image="content/gui/images/background/mainmenu/menu_panel.png" scale="1" />
 	<Icon name="menu_logo" image="content/gfx/uh.png" scale="1" />
 
+	<Label name="continue_label" text="Continue" font="mainmenu_entry"
+		comment="Loads the most recently saved game (regular, auto- or quicksave)" />
 	<Label name="single_label" text="Singleplayer" font="mainmenu_entry"
 		comment="Opens widget to create singleplayer games (scenarios, random maps, free play)" />
 	<Label name="load_label" text="Load game" font="mainmenu_entry"

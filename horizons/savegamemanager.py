@@ -345,6 +345,12 @@ class SavegameManager:
 		return cls.__get_saves_from_dirs(where, include_displaynames, None, True)
 
 	@classmethod
+	def get_newest_save(cls):
+		"""Path of the most recently written regular, auto- or quicksave, or None."""
+		saves = cls.get_saves(include_displaynames=False)[0]
+		return saves[0] if saves else None
+
+	@classmethod
 	def get_multiplayersaves(cls, include_displaynames=True):
 		where = [cls.multiplayersave_dir]
 		cls.log.debug("Savegamemanager: get saves from %s", where)

@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <Container name="popup_window"  size="569,350"  position_technique="center:center"
-	background_image="content/gui/images/background/notice350.png">
+	background_image="content/gui/images/background/cards/card_350.png">
 
 <VBox position="30,0"  name="message_box" padding="20,0">
 	<Label name="headline" />

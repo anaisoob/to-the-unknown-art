@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!-- widget for ingame save and load -->
 <Container name="load_game_window" size="800,580" position_technique="center:center"
-	 background_image="content/gui/images/background/book.png">
+	 background_image="content/gui/images/background/cards/card_book.png">
 
 	<VBox name="left_page" fixed_size="335,495" position="85,45">
 		<Label name="headline" wrap_text="1" />

@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <Container name="editor_start_menu" size="800,580" position_technique="center:center"
-	background_image="content/gui/images/background/book.png">
+	background_image="content/gui/images/background/cards/card_book.png">
 
 	<Container name="editor_start_menu_content" position="70,40" size="660,510">
 		<VBox name="left_side" size="320,465">

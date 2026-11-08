@@ -167,3 +167,27 @@ def test_delete_game_abort(gui):
 		gui.trigger('menu/load_label')
 
 	assert os.path.exists(SavegameManager.create_filename('boatbuilder'))
+
+
+def _reopen_main_menu(gui):
+	gui.trigger('menu/credits_label')
+	gui.trigger('credits_window/okButton')
+
+
+@gui_test(timeout=60, cleanup_userdir=True)
+def test_continue_hidden_without_savegames(gui):
+	"""The 'Continue' entry only shows when there is a savegame to continue."""
+	_reopen_main_menu(gui)
+	assert not gui.find('continue_label').isVisible()
+
+
+@gui_test(timeout=60, cleanup_userdir=True)
+def test_continue_loads_newest_savegame(gui):
+	_copy_savegame('boatbuilder')
+	_reopen_main_menu(gui)
+	assert gui.find('continue_label').isVisible()
+
+	with mock.patch('horizons.main.start_singleplayer') as start_mock:
+		gui.trigger('menu/continue_label')
+		options = start_mock.call_args[0][0]
+	assert options.game_identifier == SavegameManager.create_filename('boatbuilder')

@@ -1158,6 +1158,11 @@ msgstr "読み込み中…"
 msgid "Change Background"
 msgstr "背景を変更"
 
+#. Loads the most recently saved game (regular, auto- or quicksave)
+#: content/gui/xml/mainmenu/mainmenu.xml
+msgid "Continue"
+msgstr "続ける"
+
 #. Opens widget to create singleplayer games (scenarios, random maps, free
 #. play)
 #: content/gui/xml/mainmenu/mainmenu.xml:11

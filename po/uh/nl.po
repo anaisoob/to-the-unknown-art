@@ -1170,6 +1170,11 @@ msgstr "Laden…"
 msgid "Change Background"
 msgstr "Achtergrond veranderen"
 
+#. Loads the most recently saved game (regular, auto- or quicksave)
+#: content/gui/xml/mainmenu/mainmenu.xml
+msgid "Continue"
+msgstr "Doorgaan"
+
 #. Opens widget to create singleplayer games (scenarios, random maps, free
 #. play)
 #: content/gui/xml/mainmenu/mainmenu.xml:11

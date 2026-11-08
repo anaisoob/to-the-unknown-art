@@ -1177,6 +1177,11 @@ msgstr "भारित हो रहा है…"
 msgid "Change Background"
 msgstr "prushthabhumi badle"
 
+#. Loads the most recently saved game (regular, auto- or quicksave)
+#: content/gui/xml/mainmenu/mainmenu.xml
+msgid "Continue"
+msgstr "जारी रखें"
+
 #. Opens widget to create singleplayer games (scenarios, random maps, free
 #. play)
 #: content/gui/xml/mainmenu/mainmenu.xml:11

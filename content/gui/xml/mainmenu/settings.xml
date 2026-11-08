@@ -2,7 +2,7 @@
 <!-- Pychan is designed to overwrite style definitions like font="" by the style
      assigned to the settings in horizons.engine._setup_settings. -->
 <Container name="settings_window" size="1000,580">
-	<Icon image="content/gui/images/background/book.png" position="100,0" />
+	<Icon image="content/gui/images/background/cards/card_book.png" position="100,0" />
 <!-- Pickbelts to the left -->
 	<Container name="left_pickbelts" size="170,580" position="30,0" />
 

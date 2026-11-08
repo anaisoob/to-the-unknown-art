@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <Container name="help_window" size="800,580" position_technique="center:center"
-	background_image="content/gui/images/background/book.png">
+	background_image="content/gui/images/background/cards/card_book.png">
 
 <VBox position="72,40">
 	<Label name="headline" />

@@ -7,7 +7,7 @@ afterwards run development/generate_credits.py to refresh this file.
 -->
 
 <Container name="credits_window" size="1000,580">
-	<Icon image="content/gui/images/background/book.png" position="100,0" />
+	<Icon image="content/gui/images/background/cards/card_book.png" position="100,0" />
 	<Container name="left_pickbelts" size="170,580" position="30,0" />
 
 <HBox name="credits_team_2016" position="185,45">

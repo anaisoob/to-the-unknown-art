@@ -1168,6 +1168,11 @@ msgstr "Ladataan…"
 msgid "Change Background"
 msgstr "Päivitä taustakuva"
 
+#. Loads the most recently saved game (regular, auto- or quicksave)
+#: content/gui/xml/mainmenu/mainmenu.xml
+msgid "Continue"
+msgstr "Jatka"
+
 #. Opens widget to create singleplayer games (scenarios, random maps, free
 #. play)
 #: content/gui/xml/mainmenu/mainmenu.xml:11

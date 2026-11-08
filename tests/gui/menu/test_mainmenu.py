@@ -57,6 +57,8 @@ def _main_menu_layout_fits(gui):
 	bottoms = []
 	for name in MainMenu.ENTRIES:
 		entry = gui.find(name)
+		if not entry.isVisible():
+			continue
 		x, y = entry.position
 		assert x >= 0 and x + entry.size[0] <= width, name
 		bottoms.append(y + entry.size[1])

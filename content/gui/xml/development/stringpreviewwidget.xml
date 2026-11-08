@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<Container name="foo" size="569,350" position="200,200" background_image="content/gui/images/background/notice350.png">
+<Container name="foo" size="569,350" position="200,200" background_image="content/gui/images/background/cards/card_350.png">
 
 	<Label name="headline" text="String Previewer Tool for Scenario files" position="15,15" />
 

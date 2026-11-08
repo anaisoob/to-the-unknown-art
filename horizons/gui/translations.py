@@ -576,6 +576,7 @@ def set_translations():
 
 	'mainmenu.xml' : {
 		('changeBackground'             , 'text'    ): T("Change Background"),
+		('continue_label'               , 'text'    ): T("Continue"),
 		('credits_label'                , 'text'    ): T("Credits"),
 		('editor_label'                 , 'text'    ): T("Editor"),
 		('help_label'                   , 'text'    ): T("Help"),

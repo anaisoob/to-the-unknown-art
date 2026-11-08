@@ -43,6 +43,7 @@ from horizons.gui.widgets.pickbeltwidget import CreditsPickbeltWidget
 from horizons.gui.windows import Window, WindowManager
 from horizons.i18n import gettext as T
 from horizons.messaging import GuiAction, GuiCancelAction, GuiHover, WindowResized
+from horizons.savegamemanager import SavegameManager
 from horizons.util.python.callback import Callback
 from horizons.util.startgameoptions import StartGameOptions
 
@@ -51,7 +52,7 @@ class MainMenu(Window):
 	"""Main menu: a column of entries on a dark panel at the left edge of the window."""
 
 	# (entry name, translatable action) in display order
-	ENTRIES = ('single_label', 'load_label', 'multi_label', 'editor_label',
+	ENTRIES = ('continue_label', 'single_label', 'load_label', 'multi_label', 'editor_label',
 	           'settings_label', 'help_label', 'credits_label', 'quit_label')
 
 	PANEL_WIDTH = 620
@@ -68,7 +69,9 @@ class MainMenu(Window):
 		super().__init__(windows)
 
 		self._gui = load_uh_widget('mainmenu.xml', 'menu')
+		self._background = gui._background
 		events = {
+			'continue_label': self.continue_game,
 			'single_label': lambda: self._windows.open(gui.singleplayermenu),
 			'load_label': gui.load_game,
 			'multi_label': lambda: self._windows.open(gui.multiplayermenu),
@@ -110,7 +113,8 @@ class MainMenu(Window):
 		panel.position = 0, 0
 		panel.size = min(self.PANEL_WIDTH, width), height
 
-		entries_height = len(self.ENTRIES) * (self.ENTRY_SIZE[1] + self.ENTRY_SPACING)
+		entries = [name for name in self.ENTRIES if self._gui.findChildByName(name).isVisible()]
+		entries_height = len(entries) * (self.ENTRY_SIZE[1] + self.ENTRY_SPACING)
 
 		# logo above the entries, shrunk on small windows
 		logo_w, logo_h = self._logo_size
@@ -119,10 +123,13 @@ class MainMenu(Window):
 		logo = self._gui.findChildByName('menu_logo')
 		logo.size = logo_w * logo_height // logo_h, logo_height
 		logo.position = self.LEFT - self.ENTRY_MARGINS[1] + (self.ENTRY_SIZE[0] - logo.size[0]) // 2, top
-		logo.visible = logo_height >= 60
+		if logo_height >= 60:
+			logo.show()
+		else:
+			logo.hide()
 
 		y = top + logo_height + 32
-		for name in self.ENTRIES:
+		for name in entries:
 			# the highlight bar starts left of the text by the margin
 			self._gui.findChildByName(name).position = self.LEFT - self.ENTRY_MARGINS[1], y
 			y += self.ENTRY_SIZE[1] + self.ENTRY_SPACING
@@ -136,15 +143,33 @@ class MainMenu(Window):
 		change.position = self.LEFT - change.padding[3], version.position[1] - change.size[1] - 4
 		self._gui.adaptLayout(recurse=False)
 
+	def continue_game(self):
+		"""Load the most recently saved game."""
+		savegame = SavegameManager.get_newest_save()
+		if savegame is None:
+			return
+		self._highlight('continue_label', False)
+		import horizons.main
+		horizons.main.start_singleplayer(StartGameOptions(savegame))
+
 	def _highlight(self, name, hovered):
 		self._gui.findChildByName(name).background_color = self.ENTRY_BACKGROUND_COLOR[int(hovered)]
 
 	def show(self):
+		self._background.set_dimmed(False)
+		# "Continue" only when there is something to continue
+		entry = self._gui.findChildByName('continue_label')
+		if SavegameManager.get_newest_save() is not None:
+			entry.show()
+		else:
+			entry.hide()
 		self._layout()
 		self._gui.show()
 
 	def hide(self):
 		self._gui.hide()
+		# a dialog opens in front of the background
+		self._background.set_dimmed(True)
 
 	@property
 	def visible(self):
@@ -168,8 +193,10 @@ class MainMenu(Window):
 
 class Background:
 	"""
-	Display a centered background image on top of a black screen.
+	Display a background image covering the window on top of a black screen.
 	"""
+	DIM_COLOR = (0, 0, 0, 120)
+
 	def __init__(self):
 		available_images = glob.glob('content/gui/images/background/mainmenu/bg_*.png')
 		self.bg_images = deque(available_images)
@@ -185,6 +212,10 @@ class Background:
 
 		self._black_box = Container()
 		self._black_box.base_color = (0, 0, 0, 255)
+		# darkens the picture behind dialogs (everything but the main menu)
+		self._dim = Container()
+		self._dim.base_color = self.DIM_COLOR
+		self._dimmed = False
 
 		self._image = Icon(scale=True)
 		self.rotate_image()
@@ -217,13 +248,26 @@ class Background:
 
 	def show(self):
 		self._black_box.size = horizons.globals.fife.get_screen_size()
+		self._dim.size = self._black_box.size
 		self._cover_window()
 		self._black_box.show()
 		self._image.show()
+		if self._dimmed:
+			self._dim.show()
 
 	def hide(self):
+		self._dim.hide()
 		self._image.hide()
 		self._black_box.hide()
+
+	def set_dimmed(self, dimmed):
+		"""Darken the picture, e.g. while a dialog is shown in front of it."""
+		self._dimmed = dimmed
+		if dimmed and self.visible:
+			self._dim.size = horizons.globals.fife.get_screen_size()
+			self._dim.show()
+		else:
+			self._dim.hide()
 
 	@property
 	def visible(self):
