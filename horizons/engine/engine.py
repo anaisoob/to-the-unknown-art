@@ -382,9 +382,9 @@ class Fife:
 			'  <family id="mainmenu_small">',
 			f'    <face weight="400" style="italic" size="15" color="190,180,160">{os.path.join(font_dir, "LinLibertineI.ttf")}</face>',
 			'  </family>',
-			# tooltip: regular, size 15, light (dark tooltip box)
+			# tooltip: regular, size 17 (small sizes lose the i/j dots), near white (dark tooltip box)
 			'  <family id="tooltip">',
-			f'    <face weight="400" size="15" color="236,229,208">{os.path.join(font_dir, "LinLibertine.ttf")}</face>',
+			f'    <face weight="400" size="17" color="248,244,234">{os.path.join(font_dir, "LinLibertine.ttf")}</face>',
 			'  </family>',
 			# large_load: bold italic, size 34
 			f'  <family id="large_load">',

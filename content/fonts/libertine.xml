@@ -11,6 +11,6 @@
 	<font name="mainmenu" type="truetype" source="content/fonts/LinLibertineBI.ttf" size="22" antialias="1" color="255,255,255"/>
 	<font name="mainmenu_entry" type="truetype" source="content/fonts/LinLibertineC.ttf" size="28" antialias="1" color="238,229,208"/>
 	<font name="mainmenu_small" type="truetype" source="content/fonts/LinLibertineI.ttf" size="15" antialias="1" color="190,180,160"/>
-	<font name="tooltip" type="truetype" source="content/fonts/LinLibertine.ttf" size="15" antialias="1" color="236,229,208"/>
+	<font name="tooltip" type="truetype" source="content/fonts/LinLibertine.ttf" size="17" antialias="1" color="248,244,234"/>
 	<font name="large_load" type="truetype" source="content/fonts/LinLibertineBI.ttf" size="34" antialias="1" color="120,100,65"/>
 </fonts>
