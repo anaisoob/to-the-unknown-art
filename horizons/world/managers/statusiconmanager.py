@@ -172,6 +172,7 @@ class StatusIconManager:
 
 			self.tooltip_icon.helptext = icon.helptext
 
+			# show first, so the box has the size of this text when it is positioned
+			self.tooltip_icon.show_tooltip()
 			pos = NavigationTool.last_event_pos
 			self.tooltip_icon.position_tooltip((pos.x, pos.y))
-			self.tooltip_icon.show_tooltip()

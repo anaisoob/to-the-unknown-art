@@ -24,20 +24,23 @@ import textwrap
 import time
 
 from fife import fife
-from fife.extensions.pychan.widgets import ABox, HBox, Icon, Label
+from fife.extensions.pychan.widgets import ABox, Container, HBox, Icon, Label
 
 import horizons.globals
 from horizons.extscheduler import ExtScheduler
 from horizons.gui.util import get_res_icon_path
-from horizons.gui.widgets.icongroup import TooltipBG
-from horizons.gui.widgets.imagebutton import ImageButton
 
 
 class _Tooltip:
 	"""Base class for pychan widgets overloaded with tooltip functionality"""
 
 	# Character count after which we start new line.
-	CHARS_PER_LINE = 19
+	CHARS_PER_LINE = 30
+	# Look: a dark box with a thin gold edge (like the main menu), sized to its text.
+	PADDING = (10, 6)
+	EDGE_COLOR = (198, 160, 92, 230)
+	BOX_COLOR = (18, 24, 33, 238)
+	FONT = 'tooltip'
 	# Find and replace horribly complicated elements that allow simple icons.
 	icon_regexp = re.compile(r'\[\[Buildmenu((?: \d+\:\d+)+)\]\]')
 
@@ -69,9 +72,20 @@ class _Tooltip:
 
 	def __init_gui(self):
 		self.gui = ABox()
-		self.label = Label(position=(10, 5))
-		self.bg = TooltipBG()
-		self.gui.addChildren(self.bg, self.label)
+		# the edge is the outer box showing 1px around the inner one
+		self.bg = Container(position=(0, 0))
+		self.bg.base_color = self.bg.background_color = self.EDGE_COLOR
+		self._box = Container(position=(1, 1))
+		self._box.base_color = self._box.background_color = self.BOX_COLOR
+		self.label = Label(position=self.PADDING, font=self.FONT)
+		self._icons = None
+		self.gui.addChildren(self.bg, self._box, self.label)
+
+	def _wrap(self, text):
+		"""Wrap each paragraph (separated by \\n or [br]) on its own."""
+		paragraphs = re.split(r'\\n|\n|\[br\]', text)
+		return '\n'.join(textwrap.fill(p, self.CHARS_PER_LINE) if p.strip() else ''
+		                  for p in paragraphs)
 
 	def position_tooltip(self, event):
 		"""Calculates a nice position for the tooltip.
@@ -113,7 +127,7 @@ class _Tooltip:
 			#ExtScheduler().add_new_object(self.show_tooltip, self, run_in=0.3, loops=0)
 			self.tooltip_shown = True
 
-		screen_width = horizons.globals.fife.engine_settings.getScreenWidth()
+		screen_width, screen_height = horizons.globals.fife.get_screen_size()
 
 		if not isinstance(self, Icon):
 			# exclude building statusicons (eg low productivity) and minimap
@@ -145,7 +159,10 @@ class _Tooltip:
 				offset = x - self.gui.size[0] - 5
 			xpos = widget_position[0] + offset
 
-		self.gui.x = xpos
+		# keep the whole box on the screen
+		if ypos + self.gui.size[1] > screen_height - 5:
+			ypos = max(5, screen_height - self.gui.size[1] - 5)
+		self.gui.x = max(5, xpos)
 		self.gui.y = ypos
 
 	def show_tooltip(self):
@@ -168,31 +185,38 @@ class _Tooltip:
 		buildmenu_icons = self.icon_regexp.findall(str(self.helptext))
 		# Remove the weird stuff before displaying text.
 		replaced = self.icon_regexp.sub('', str(self.helptext))
+		if self._icons is not None:
+			# the icon row of the previous show
+			self.gui.removeChild(self._icons)
+			self._icons = None
 		# Specification looks like [[Buildmenu 1:250 4:2 6:2]]
 		if buildmenu_icons:
-			hbox = HBox(position=(7, 5))
+			hbox = HBox(position=self.PADDING, padding=0)
 			for spec in buildmenu_icons[0].split():
 				(res_id, amount) = spec.split(':')
-				label = Label(text=amount + '  ')
+				label = Label(text=amount + '  ', font=self.FONT)
 				icon = Icon(image=get_res_icon_path(int(res_id)), size=(16, 16),
 				            scale=True)
 				hbox.addChildren(icon, label)
 			hbox.adaptLayout()
-			# Now display the 16x16px "required resources" icons in the last line.
+			# Now display the 16x16px "required resources" icons in the first line.
 			self.gui.addChild(hbox)
+			self._icons = hbox
 
-		#HACK: wrap tooltip text
-		# This looks better than splitting into several lines and joining them.
-		# It works because replace_whitespace in `fill` defaults to True.
-		replaced = replaced.replace(r'\n', self.CHARS_PER_LINE * ' ')
-		replaced = replaced.replace('[br]', self.CHARS_PER_LINE * ' ')
-		tooltip = textwrap.fill(replaced, self.CHARS_PER_LINE)
-
-		# Finish up the actual tooltip (text, background panel amount, layout).
+		tooltip = self._wrap(replaced.strip())
 		# To display build menu icons, we need another empty (first) line.
-		self.bg.amount = len(tooltip.splitlines()) - 1 + bool(buildmenu_icons)
 		self.label.text = bool(buildmenu_icons) * '\n' + tooltip
-		self.gui.adaptLayout()
+		self.label.adaptLayout()
+
+		# size the box to the text (and icon row)
+		width, height = self.label.size
+		if self._icons is not None:
+			width = max(width, self._icons.size[0])
+		width += 2 * self.PADDING[0]
+		height += 2 * self.PADDING[1]
+		self.bg.size = width, height
+		self._box.size = width - 2, height - 2
+		self.gui.size = width, height
 		self.gui.show()
 
 		# NOTE: the below code in this method is a hack to resolve #2227
