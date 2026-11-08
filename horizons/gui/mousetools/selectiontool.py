@@ -24,7 +24,7 @@ import traceback
 from fife import fife
 
 from horizons.command.unit import Act
-from horizons.component.selectablecomponent import SelectableComponent
+from horizons.component.selectablecomponent import SelectableBuildingComponent, SelectableComponent
 from horizons.constants import LAYERS
 from horizons.gui.mousetools.navigationtool import NavigationTool
 from horizons.util.worldobject import WorldObject, WorldObjectNotFound
@@ -207,6 +207,14 @@ class SelectionTool(NavigationTool):
 		                 fife.RendererNode(start), fife.RendererNode(end),
 		                 200, 200, 200)
 
+	def _redraw_ranges(self, components):
+		buildings = [comp.instance for comp in components
+		             if isinstance(comp, SelectableBuildingComponent) and comp.instance.owner is not None
+		             and comp.instance.owner.is_local_player and comp.instance.settlement is not None]
+		if buildings:
+			renderer = self.session.view.renderer['InstanceRenderer']
+			SelectableBuildingComponent.select_many(buildings, renderer)
+
 	def _update_selection(self, instances, do_multi=False):
 		"""
 		self.select_old are old instances still relevant now (esp. on ctrl)
@@ -233,8 +241,13 @@ class SelectionTool(NavigationTool):
 		# apply changes
 		selected_components = set(self.filter_component(SelectableComponent,
 		                          self.filter_selectable(self.session.selected_instances)))
-		for sel_comp in selected_components - selectable:
+		deselected = selected_components - selectable
+		for sel_comp in deselected:
 			sel_comp.deselect()
+		if deselected:
+			# deselecting a building clears all range highlights (removeAllColored),
+			# so redraw the ranges of the buildings that stay selected (upstream #1627)
+			self._redraw_ranges(selectable & selected_components)
 		for sel_comp in selectable - selected_components:
 			sel_comp.select()
 
