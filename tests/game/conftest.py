@@ -23,6 +23,7 @@ import pytest
 
 import horizons.globals
 import horizons.main
+from horizons.entities import Entities
 
 
 @pytest.fixture
@@ -51,4 +52,6 @@ def database(request):
 
 	yield db
 
+	# entities keep a reference to the db they were loaded from
+	Entities.reset()
 	db.close()

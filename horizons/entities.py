@@ -40,8 +40,10 @@ class _EntitiesLazyDict(dict):
 		try:
 			return super().__getitem__(key)
 		except KeyError:
-			fun = self._future_entries.pop(key)
-			elem = fun()
+			# construct before removing the recipe: if construction fails, a later
+			# access must fail the same way instead of with a bare KeyError
+			elem = self._future_entries[key]()
+			del self._future_entries[key]
 			self[key] = elem
 			return elem
 
@@ -55,6 +57,17 @@ class Entities:
 	loaded = False
 
 	log = logging.getLogger('entities')
+
+	@classmethod
+	def reset(cls):
+		"""Forget all loaded entities, the next load() reads them again.
+
+		Ground classes are built lazily from the db passed to load(), so this is
+		needed when that db is closed (e.g. tests use a fresh db per test)."""
+		for name in ('grounds', 'buildings', 'units'):
+			if hasattr(cls, name):
+				delattr(cls, name)
+		cls.loaded = False
 
 	@classmethod
 	def load(cls, db, load_now=False):
