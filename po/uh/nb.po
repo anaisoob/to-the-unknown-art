@@ -1185,6 +1185,26 @@ msgstr "Lagre og avslutt"
 msgid "Quit without saving"
 msgstr "Avslutt uten å lagre"
 
+#, python-brace-format
+#: horizons/gui/tabs/productiontabs.py
+msgid "Produced by: {buildings}"
+msgstr "Produseres av: {buildings}"
+
+#, python-brace-format
+#: horizons/gui/tabs/productiontabs.py
+msgid "Click: show your {building}"
+msgstr "Klikk: vis din {building}"
+
+#, python-brace-format
+#: horizons/gui/tabs/productiontabs.py
+msgid "Click: build {building}"
+msgstr "Klikk: bygg {building}"
+
+#, python-brace-format
+#: horizons/gui/tabs/productiontabs.py
+msgid "Available from the {tier} tier"
+msgstr "Tilgjengelig fra nivået {tier}"
+
 #. Opens widget to create singleplayer games (scenarios, random maps, free
 #. play)
 #: content/gui/xml/mainmenu/mainmenu.xml:11

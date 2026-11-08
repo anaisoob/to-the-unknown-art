@@ -1202,6 +1202,26 @@ msgstr "Salva ed esci"
 msgid "Quit without saving"
 msgstr "Esci senza salvare"
 
+#, python-brace-format
+#: horizons/gui/tabs/productiontabs.py
+msgid "Produced by: {buildings}"
+msgstr "Prodotto da: {buildings}"
+
+#, python-brace-format
+#: horizons/gui/tabs/productiontabs.py
+msgid "Click: show your {building}"
+msgstr "Clic: mostra il tuo {building}"
+
+#, python-brace-format
+#: horizons/gui/tabs/productiontabs.py
+msgid "Click: build {building}"
+msgstr "Clic: costruisci {building}"
+
+#, python-brace-format
+#: horizons/gui/tabs/productiontabs.py
+msgid "Available from the {tier} tier"
+msgstr "Disponibile dal livello {tier}"
+
 #. Opens widget to create singleplayer games (scenarios, random maps, free
 #. play)
 #: content/gui/xml/mainmenu/mainmenu.xml:11

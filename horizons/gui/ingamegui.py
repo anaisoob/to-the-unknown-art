@@ -316,6 +316,10 @@ class IngameGui(LivingObject):
 			instance.get_component(SelectableComponent).deselect()
 		self.session.selected_instances.clear()
 
+	def start_building(self, building_id):
+		"""Switch to building mode for `building_id`, as if picked in the build menu."""
+		self._build(building_id)
+
 	def _build(self, building_id, unit=None):
 		"""Calls the games buildingtool class for the building_id.
 		@param building_id: int with the building id that is to be built.

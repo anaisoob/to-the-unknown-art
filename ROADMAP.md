@@ -47,6 +47,8 @@ Linux tarball in `dist/`).
    - Ground combat and its use by the AI.
 
 4. **Quality of life**
+   - Done: input resources in the production overview lead to their producers
+     (select the nearest own one, cycling; or start building one), tooltip says how.
    - Warnings when a production chain runs short (e.g. tools).
    - Better trade route overview.
    - Autosave: show the time of the last autosave in the pause menu.

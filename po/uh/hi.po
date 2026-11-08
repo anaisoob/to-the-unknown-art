@@ -1194,6 +1194,26 @@ msgstr "सहेजें और बाहर निकलें"
 msgid "Quit without saving"
 msgstr "बिना सहेजे बाहर निकलें"
 
+#, python-brace-format
+#: horizons/gui/tabs/productiontabs.py
+msgid "Produced by: {buildings}"
+msgstr "उत्पादक: {buildings}"
+
+#, python-brace-format
+#: horizons/gui/tabs/productiontabs.py
+msgid "Click: show your {building}"
+msgstr "क्लिक: अपना {building} दिखाएँ"
+
+#, python-brace-format
+#: horizons/gui/tabs/productiontabs.py
+msgid "Click: build {building}"
+msgstr "क्लिक: {building} बनाएँ"
+
+#, python-brace-format
+#: horizons/gui/tabs/productiontabs.py
+msgid "Available from the {tier} tier"
+msgstr "{tier} स्तर से उपलब्ध"
+
 #. Opens widget to create singleplayer games (scenarios, random maps, free
 #. play)
 #: content/gui/xml/mainmenu/mainmenu.xml:11

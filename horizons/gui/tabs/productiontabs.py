@@ -27,8 +27,10 @@ from fife.extensions.pychan.widgets import ABox, Icon, Label
 from horizons.command.building import Tear
 from horizons.command.production import ToggleActive
 from horizons.component.fieldbuilder import FieldBuilder
+from horizons.component.selectablecomponent import SelectableComponent
 from horizons.component.storagecomponent import StorageComponent
 from horizons.constants import GAME_SPEED, PRODUCTION
+from horizons.entities import Entities
 from horizons.gui.util import load_uh_widget
 from horizons.gui.widgets.imagebutton import ImageButton
 from horizons.gui.widgets.imagefillstatusbutton import ImageFillStatusButton
@@ -37,6 +39,11 @@ from horizons.scheduler import Scheduler
 from horizons.util.pychananimation import PychanAnimation
 from horizons.util.python.callback import Callback
 from horizons.world.production.producer import Producer
+from horizons.world.production.producers import (
+	find_own_producers,
+	get_buildable_producer,
+	get_producer_building_ids,
+)
 
 from .overviewtab import OverviewTab
 
@@ -244,7 +251,55 @@ class ProductionOverviewTab(OverviewTab):
 			marker_level = calculate_position(-resources[res]) if marker else 0
 			image_button = ImageFillStatusButton.init_for_res(self.instance.session.db, res,
 					inventory[res], filled, marker=marker_level, use_inactive_icon=False, uncached=True)
+			if marker:
+				# inputs lead to the buildings that produce them
+				self._link_to_producers(image_button, res)
 			container.addChild(image_button)
+
+	# (settlement worldid, res id) -> index of the producer shown last, so that
+	# repeated clicks go through all of them (the tab is recreated meanwhile)
+	_producer_cycle = {}
+
+	def _link_to_producers(self, image_button, res):
+		"""Explain in the tooltip who produces `res` and what a click does."""
+		producer_ids = get_producer_building_ids(res)
+		if not producer_ids:
+			return
+		db = self.instance.session.db
+		names = ', '.join(str(Entities.buildings[b].name) for b in producer_ids)
+		lines = [db.get_res_name(res), T("Produced by: {buildings}").format(buildings=names)]
+		own = find_own_producers(res, self.instance)
+		buildable = get_buildable_producer(res, self.instance.owner)
+		if own:
+			name = Entities.buildings[own[0].id].name
+			lines.append(T("Click: show your {building}").format(building=name))
+		elif buildable is not None:
+			name = Entities.buildings[buildable].name
+			lines.append(T("Click: build {building}").format(building=name))
+		else:
+			tier = db.get_settler_name(Entities.buildings[producer_ids[0]].settler_level)
+			lines.append(T("Available from the {tier} tier").format(tier=T(tier)))
+		image_button.button.helptext = '[br]'.join(lines)
+		image_button.button.capture(Callback(self.go_to_producer, res))
+
+	def go_to_producer(self, res):
+		"""Select the next own building producing `res`, or start building one."""
+		session = self.instance.session
+		own = find_own_producers(res, self.instance)
+		if own:
+			key = (self.instance.settlement.worldid, res)
+			index = (self._producer_cycle.get(key, -1) + 1) % len(own)
+			ProductionOverviewTab._producer_cycle[key] = index
+			target = own[index]
+			session.ingame_gui.deselect_all()
+			session.selected_instances = {target}
+			selectable = target.get_component(SelectableComponent)
+			selectable.select(reset_cam=True)
+			selectable.show_menu()
+			return
+		buildable = get_buildable_producer(res, self.instance.owner)
+		if buildable is not None:
+			session.ingame_gui.start_building(buildable)
 
 	def show(self):
 		super().show()

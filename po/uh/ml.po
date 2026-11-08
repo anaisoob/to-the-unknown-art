@@ -1167,6 +1167,26 @@ msgstr "സേവ് ചെയ്ത് പുറത്തുകടക്കു�
 msgid "Quit without saving"
 msgstr "സേവ് ചെയ്യാതെ പുറത്തുകടക്കുക"
 
+#, python-brace-format
+#: horizons/gui/tabs/productiontabs.py
+msgid "Produced by: {buildings}"
+msgstr "ഉത്പാദിപ്പിക്കുന്നത്: {buildings}"
+
+#, python-brace-format
+#: horizons/gui/tabs/productiontabs.py
+msgid "Click: show your {building}"
+msgstr "ക്ലിക്ക്: നിങ്ങളുടെ {building} കാണിക്കുക"
+
+#, python-brace-format
+#: horizons/gui/tabs/productiontabs.py
+msgid "Click: build {building}"
+msgstr "ക്ലിക്ക്: {building} നിർമ്മിക്കുക"
+
+#, python-brace-format
+#: horizons/gui/tabs/productiontabs.py
+msgid "Available from the {tier} tier"
+msgstr "{tier} തലം മുതൽ ലഭ്യം"
+
 #. Opens widget to create singleplayer games (scenarios, random maps, free
 #. play)
 #: content/gui/xml/mainmenu/mainmenu.xml:11
