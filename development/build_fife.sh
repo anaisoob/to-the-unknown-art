@@ -43,6 +43,20 @@ if [ ! -x "$VCPKG_ROOT/vcpkg" ]; then
 	"$VCPKG_ROOT/bootstrap-vcpkg.sh" -disableMetrics
 fi
 
+# fifengine needs CMake >= 4.3, newer than most distributions ship.
+CMAKE_MIN=4.3
+cmake_ok() { printf '%s\n%s\n' "$CMAKE_MIN" "$(cmake --version 2>/dev/null | sed -n 's/cmake version //p')" | sort -VC; }
+if ! cmake_ok; then
+	TOOLS_VENV="$FIFE_DIR/out/tools-venv"
+	if [ ! -x "$TOOLS_VENV/bin/cmake" ]; then
+		step "Installing CMake >= $CMAKE_MIN into $TOOLS_VENV"
+		uv venv -q "$TOOLS_VENV"
+		uv pip install -q --python "$TOOLS_VENV/bin/python" "cmake>=$CMAKE_MIN" ninja
+	fi
+	export PATH="$TOOLS_VENV/bin:$PATH"
+fi
+step "Using $(cmake --version | head -1), ninja $(ninja --version)"
+
 step "vcpkg install (fifengine manifest)"
 (cd "$FIFE_DIR" && "$VCPKG_ROOT/vcpkg" install --triplet "$TRIPLET" --x-install-root="$VCPKG_INSTALLED_DIR")
 
