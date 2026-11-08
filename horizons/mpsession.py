@@ -78,8 +78,10 @@ class MPSession(Session):
 		super().end()
 
 	def autosave(self):
-		self.ingame_gui.open_popup(T("Not possible"), T("Save/load for multiplayer games is not possible yet"))
-		return  #TODO disabled for now, see #2151 for details
+		# Called by the autosave timer: saving multiplayer games is disabled
+		# (see #2151), so skip silently instead of a popup every few minutes.
+		self.log.debug("Session: multiplayer autosave skipped, not supported yet")
+		return
 		SaveCommand(SavegameManager.create_multiplayer_autosave_name()).execute(self)
 
 	def quicksave(self):

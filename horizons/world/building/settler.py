@@ -160,10 +160,24 @@ class Settler(BuildableRect, BuildingResourceHandler, BasicBuilding):
 		return self.session.world.get_settlement(self.position.origin).upgrade_permissions[self.level]
 
 	def _on_change_upgrade_permissions(self, message):
+		self._update_upgrade_production()
+
+	def _update_upgrade_production(self):
+		"""Collect upgrade material only while upgrading is allowed and the residents
+		are happy enough: unhappy settlers must not get the material and upgrade
+		anyway, just to level down again soon after (upstream #997)."""
 		production = self._upgrade_production
-		if production is not None:
-			if production.is_paused() == self.upgrade_allowed:
-				ToggleActive(self.get_component(Producer), production).execute(self.session, True)
+		if production is None:
+			return
+		should_run = self.upgrade_allowed and self.can_level_up()
+		if production.is_paused() == should_run:
+			ToggleActive(self.get_component(Producer), production).execute(self.session, True)
+
+	def _cancel_upgrade_production(self):
+		"""Drop a pending upgrade (its material is for the level we just left)."""
+		if self._upgrade_production is not None:
+			self.get_component(Producer).remove_production(self._upgrade_production)
+			self._upgrade_production = None
 
 	@property
 	def happiness(self):
@@ -294,15 +308,15 @@ class Settler(BuildableRect, BuildingResourceHandler, BasicBuilding):
 							point=self.position.center, string_id='MAX_TIER_REACHED')
 					self.owner.max_tier_notification = self.level_max
 				return
-			if self._upgrade_production:
-				return # already waiting for res
+			if not self._upgrade_production:
+				self._add_upgrade_production_line()
+			# (re)start waiting for the material, if allowed
+			self._update_upgrade_production()
+			return
 
-			self._add_upgrade_production_line()
-
-			if not self.upgrade_allowed:
-				ToggleActive(self.get_component(Producer), self._upgrade_production).execute(self.session, True)
-
-		elif self.happiness < self.__get_data("happiness_level_down_limit") or \
+		# not happy enough to upgrade: stop collecting upgrade material
+		self._update_upgrade_production()
+		if self.happiness < self.__get_data("happiness_level_down_limit") or \
 		     self.inhabitants < self.inhabitants_min:
 			self.level_down()
 			self._changed()
@@ -344,6 +358,7 @@ class Settler(BuildableRect, BuildingResourceHandler, BasicBuilding):
 				self.session.ingame_gui.message_widget.add(point=self.position.center,
 			                                           string_id='SETTLERS_MOVED_OUT', check_duplicate=True)
 		else:
+			self._cancel_upgrade_production()
 			self.level -= 1
 			self._update_level_data()
 			# reset happiness value for new level
