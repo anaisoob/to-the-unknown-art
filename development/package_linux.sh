@@ -6,8 +6,6 @@
 #
 #   development/package_linux.sh        ->  dist/unknown-horizons-<version>-linux-x86_64.tar.gz
 #
-# Only the tarball goes to dist/; the files are assembled in build/linux-package/.
-#
 # Unpack anywhere and run ./unknown-horizons. Needs only what every desktop
 # Linux has (glibc >= the build machine's, libGL, X11 or Wayland, ALSA/Pulse).
 set -euo pipefail
@@ -21,9 +19,7 @@ cd "$UH_DIR"
 VERSION="$(git describe --tags --always --dirty 2>/dev/null || echo unknown)"
 NAME="unknown-horizons-$VERSION-linux-x86_64"
 DIST="$UH_DIR/dist"
-# assemble outside dist/, where the tarball may be unpacked and running
-STAGE_ROOT="$UH_DIR/build/linux-package"
-STAGE="$STAGE_ROOT/$NAME"
+STAGE="$DIST/$NAME"
 
 step() { printf '\n==> %s\n' "$*"; }
 
@@ -36,7 +32,7 @@ if [ ! -f content/atlas.sql ] || [ ! -d content/lang ]; then
 fi
 
 rm -rf "$STAGE"
-mkdir -p "$STAGE/lib" "$DIST"
+mkdir -p "$STAGE/lib"
 
 step "Relocatable Python $PY_VERSION"
 uv python install "$PY_VERSION" >/dev/null
@@ -47,9 +43,9 @@ rm -f "$STAGE/python/lib/python$PY_VERSION/EXTERNALLY-MANAGED"
 SITE="$("$PY" -c 'import sysconfig; print(sysconfig.get_paths()["purelib"])')"
 
 step "Runtime dependencies"
-uv export --quiet --frozen --no-default-groups --no-hashes --no-emit-project > "$STAGE_ROOT/requirements.txt"
-uv pip install --quiet --python "$PY" -r "$STAGE_ROOT/requirements.txt"
-rm "$STAGE_ROOT/requirements.txt"
+uv export --quiet --frozen --no-default-groups --no-hashes --no-emit-project > "$DIST/requirements.txt"
+uv pip install --quiet --python "$PY" -r "$DIST/requirements.txt"
+rm "$DIST/requirements.txt"
 
 step "FIFE"
 cp -a "$FIFE_PKG" "$SITE/"
@@ -77,6 +73,6 @@ step "Smoke check"
 LD_LIBRARY_PATH="$STAGE/lib" "$PY" -s -c "from fife import fife; print('FIFE', fife.get_major(), fife.get_minor(), fife.get_patch())"
 
 step "Archive"
-tar -C "$STAGE_ROOT" -czf "$DIST/$NAME.tar.gz" "$NAME"
+tar -C "$DIST" -czf "$DIST/$NAME.tar.gz" "$NAME"
 du -h "$DIST/$NAME.tar.gz"
 echo "Unpack and run: ./$NAME/unknown-horizons"
