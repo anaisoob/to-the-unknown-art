@@ -1,20 +1,19 @@
 #!/usr/bin/env bash
-# Build fifengine (with Python bindings) next to this repository, mirroring
+# Build fifengine (with Python bindings) under external/, mirroring
 # .github/workflows/uh-tests.yml. Afterwards `source development/fife_env.sh`
 # makes `from fife import fife` work for run_uh.py and pytest.
 #
-# Layout (siblings of the UH checkout):
-#   ../fifengine   fifengine source (cloned if missing), build in out/
-#   ../vcpkg       vcpkg (cloned + bootstrapped if missing)
+# Layout (inside the UH checkout, ignored by git):
+#   external/fifengine   fifengine source (cloned if missing), build in out/
+#   external/vcpkg       vcpkg (cloned + bootstrapped if missing)
 #
 # Environment overrides: FIFE_DIR, VCPKG_ROOT, FIFE_REF (clone only),
 # CC/CXX (default clang-19), FIFE_PRESET (default clang18-x64-linux-rel).
 set -euo pipefail
 
 UH_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-WORKSPACE="$(dirname "$UH_DIR")"
-FIFE_DIR="${FIFE_DIR:-$WORKSPACE/fifengine}"
-VCPKG_ROOT="${VCPKG_ROOT:-$WORKSPACE/vcpkg}"
+FIFE_DIR="${FIFE_DIR:-$UH_DIR/external/fifengine}"
+VCPKG_ROOT="${VCPKG_ROOT:-$UH_DIR/external/vcpkg}"
 FIFE_REF="${FIFE_REF:-main}"
 FIFE_PRESET="${FIFE_PRESET:-clang18-x64-linux-rel}"
 CC="${CC:-clang-19}"

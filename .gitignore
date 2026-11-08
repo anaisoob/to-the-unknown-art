@@ -45,3 +45,6 @@ dist/
 # vscode settings
 .vscode
 .venv
+
+# fifengine + vcpkg checkouts and builds (development/build_fife.sh)
+external/

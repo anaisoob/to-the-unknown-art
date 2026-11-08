@@ -5,7 +5,7 @@
 # settings used by CI (run under xvfb-run).
 
 _uh_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-_fife_dir="${FIFE_DIR:-$(dirname "$_uh_dir")/fifengine}"
+_fife_dir="${FIFE_DIR:-$_uh_dir/external/fifengine}"
 _out="$_fife_dir/out"
 
 _fife_py="$(find "$_out/install" -path '*/fife/__init__.py' -print -quit 2>/dev/null)"

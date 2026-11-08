@@ -11,7 +11,7 @@
 set -euo pipefail
 
 UH_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-FIFE_DIR="${FIFE_DIR:-$(dirname "$UH_DIR")/fifengine}"
+FIFE_DIR="${FIFE_DIR:-$UH_DIR/external/fifengine}"
 FIFE_OUT="$FIFE_DIR/out"
 PY_VERSION=3.13
 
