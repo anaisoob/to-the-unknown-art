@@ -48,6 +48,7 @@ class SlowWait:
 # Long: runs the scenario in real time. test_tutorial_fast covers the same steps
 # for CI.
 @pytest.mark.long
-@gui_test(use_scenario='content/scenarios/tutorial_en', timeout=7 * 60)
+# Real time: about 35 min with software rendering (xvfb, llvmpipe).
+@gui_test(use_scenario='content/scenarios/tutorial_en', timeout=45 * 60)
 def test_tutorial(gui):
 	run_tutorial(gui, SlowWait(gui))
