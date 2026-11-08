@@ -23,6 +23,7 @@ import json
 import logging
 import os
 import os.path
+import sqlite3
 import time
 import traceback
 from random import Random
@@ -400,9 +401,11 @@ class Session(LivingObject):
 			else:
 				self.log.error('Unable to remove unknown object %s', instance)
 
-	def _do_save(self, savegame):
+	def _do_save(self, savegame, interactive=True):
 		"""Actual save code.
-		@param savegame: absolute path"""
+		@param savegame: absolute path
+		@param interactive: False for autosave/quicksave: on a file error just return
+		                    False instead of asking the player for another name"""
 		assert os.path.isabs(savegame)
 		self.log.debug("Session: Saving to %s", savegame)
 		try:
@@ -411,19 +414,22 @@ class Session(LivingObject):
 			self.savecounter += 1
 
 			db = DbReader(savegame)
-		except IOError as e: # usually invalid filename
-			headline = T("Failed to create savegame file")
-			descr = T("There has been an error while creating your savegame file.")
-			advice = T("This usually means that the savegame name contains unsupported special characters.")
-			self.ingame_gui.open_error_popup(headline, descr, advice, str(e))
+		except (OSError, sqlite3.OperationalError) as e:
+			if not interactive:
+				self.log.error("Could not create savegame file %s: %s", savegame, e)
+				return False
+			if not isinstance(e, PermissionError):
+				# usually invalid filename
+				headline = T("Failed to create savegame file")
+				descr = T("There has been an error while creating your savegame file.")
+				advice = T("This usually means that the savegame name contains unsupported special characters.")
+				self.ingame_gui.open_error_popup(headline, descr, advice, str(e))
+			else:
+				self.ingame_gui.open_error_popup(
+					T("Access is denied"),
+					T("The savegame file could be read-only or locked by another process.")
+				)
 			# retry with new savegamename entered by the user
-			# (this must not happen with quicksave/autosave)
-			return self.save()
-		except PermissionError:
-			self.ingame_gui.open_error_popup(
-				T("Access is denied"),
-				T("The savegame file could be read-only or locked by another process.")
-			)
 			return self.save()
 
 		try:

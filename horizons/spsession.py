@@ -32,6 +32,8 @@ from horizons.timer import Timer
 class SPSession(Session):
 	"""Session tailored for singleplayer games."""
 
+	_autosave_failure_reported = False
+
 	def create_manager(self):
 		return SPManager(self)
 
@@ -49,16 +51,21 @@ class SPSession(Session):
 	def autosave(self):
 		"""Called automatically in an interval"""
 		self.log.debug("Session: autosaving")
-		success = self._do_save(SavegameManager.create_autosave_filename())
+		success = self._do_save(SavegameManager.create_autosave_filename(), interactive=False)
 		if success:
 			SavegameManager.delete_dispensable_savegames(autosaves=True)
 			self.ingame_gui.message_widget.add('AUTOSAVE')
+		elif not self._autosave_failure_reported:
+			# tell the player once per game, not every interval
+			self._autosave_failure_reported = True
+			self.ingame_gui.open_error_popup(T("Failed to create savegame file"),
+			                                 T("Your game has not been saved."))
 
 	def quicksave(self):
 		"""Called when user presses the quicksave hotkey"""
 		self.log.debug("Session: quicksaving")
 		# call saving through horizons.main and not directly through session, so that save errors are handled
-		success = self._do_save(SavegameManager.create_quicksave_filename())
+		success = self._do_save(SavegameManager.create_quicksave_filename(), interactive=False)
 		if success:
 			SavegameManager.delete_dispensable_savegames(quicksaves=True)
 			self.ingame_gui.message_widget.add('QUICKSAVE')
