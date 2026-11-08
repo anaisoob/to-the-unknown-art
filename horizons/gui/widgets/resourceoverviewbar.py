@@ -34,7 +34,12 @@ from horizons.constants import RES, TIER
 from horizons.extscheduler import ExtScheduler
 from horizons.gui.mousetools.buildingtool import BuildingTool
 from horizons.gui.mousetools.navigationtool import NavigationTool
-from horizons.gui.util import create_resource_selection_dialog, get_res_icon_path, load_uh_widget
+from horizons.gui.util import (
+	capitalize_first,
+	create_resource_selection_dialog,
+	get_res_icon_path,
+	load_uh_widget,
+)
 from horizons.i18n import gettext as T
 from horizons.messaging import NewPlayerSettlementHovered, ResourceBarResize, TabWidgetChanged
 from horizons.util.lastactiveplayersettlementmanager import LastActivePlayerSettlementManager
@@ -237,7 +242,7 @@ class ResourceOverviewBar:
 			background_icon.capture(self._show_dummy_slot, 'mouseEntered', 'resbar')
 
 			if res != -1:
-				helptext = self.session.db.get_res_name(res)
+				helptext = capitalize_first(self.session.db.get_res_name(res))
 				icon = entry.findChild(name="res_icon")
 				icon.num = i
 				icon.image = get_res_icon_path(res)

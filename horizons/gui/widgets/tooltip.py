@@ -31,6 +31,12 @@ from horizons.extscheduler import ExtScheduler
 from horizons.gui.util import get_res_icon_path
 
 
+def wrap_paragraphs(text, width):
+	"""Wrap each paragraph (separated by a newline, a literal \\n or [br]) on its own."""
+	paragraphs = re.split(r'\\n|\n|\[br\]', text)
+	return '\n'.join(textwrap.fill(p, width) if p.strip() else '' for p in paragraphs)
+
+
 class _Tooltip:
 	"""Base class for pychan widgets overloaded with tooltip functionality"""
 
@@ -82,10 +88,7 @@ class _Tooltip:
 		self.gui.addChildren(self.bg, self._box, self.label)
 
 	def _wrap(self, text):
-		"""Wrap each paragraph (separated by \\n or [br]) on its own."""
-		paragraphs = re.split(r'\\n|\n|\[br\]', text)
-		return '\n'.join(textwrap.fill(p, self.CHARS_PER_LINE) if p.strip() else ''
-		                  for p in paragraphs)
+		return wrap_paragraphs(text, self.CHARS_PER_LINE)
 
 	def position_tooltip(self, event):
 		"""Calculates a nice position for the tooltip.

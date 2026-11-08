@@ -19,12 +19,11 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
-from typing import Dict
 
 from fife.extensions.pychan.widgets import Container, Icon, Label
 
 from horizons.constants import TRADER
-from horizons.gui.util import get_res_icon_path
+from horizons.gui.util import capitalize_first, get_res_icon_path
 from horizons.gui.widgets.imagebutton import ImageButton
 from horizons.i18n import gettext as T
 from horizons.util.python.callback import Callback
@@ -68,19 +67,20 @@ class ImageFillStatusButton(Container):
 		greyscale = use_inactive_icon and amount == 0
 		path = get_res_icon_path(res, cls.ICON_SIZE[0], greyscale, full_path=False)
 
+		res_name = capitalize_first(db.get_res_name(res))
 		if showprice:
 			value = db.get_res_value(res)
 			if TRADER.PRICE_MODIFIER_BUY == TRADER.PRICE_MODIFIER_SELL:
-				helptext = T('{resource_name}: {price} gold').format(resource_name=db.get_res_name(res), price=db.get_res_value(res))
+				helptext = T('{resource_name}: {price} gold').format(resource_name=res_name, price=db.get_res_value(res))
 			else:
 				buyprice = value * TRADER.PRICE_MODIFIER_BUY
 				sellprice = value * TRADER.PRICE_MODIFIER_SELL
-				helptext = ('{resource_name}[br]'.format(resource_name=db.get_res_name(res))
+				helptext = ('{resource_name}[br]'.format(resource_name=res_name)
 				            + T('buy for {buyprice} gold').format(buyprice=buyprice)
 				            + '[br]'
 				            + T('sell for {sellprice} gold').format(sellprice=sellprice))
 		else:
-			helptext = db.get_res_name(res)
+			helptext = res_name
 
 		return cls(path=path, text=str(amount), helptext=helptext,
 		           size=cls.CELL_SIZE, res_id=res, filled=filled,

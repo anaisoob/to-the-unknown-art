@@ -31,7 +31,7 @@ from horizons.component.selectablecomponent import SelectableComponent
 from horizons.component.storagecomponent import StorageComponent
 from horizons.constants import GAME_SPEED, PRODUCTION
 from horizons.entities import Entities
-from horizons.gui.util import load_uh_widget
+from horizons.gui.util import capitalize_first, load_uh_widget
 from horizons.gui.widgets.imagebutton import ImageButton
 from horizons.gui.widgets.imagefillstatusbutton import ImageFillStatusButton
 from horizons.i18n import gettext as T, gettext_lazy as LazyT
@@ -267,7 +267,7 @@ class ProductionOverviewTab(OverviewTab):
 			return
 		db = self.instance.session.db
 		names = ', '.join(str(Entities.buildings[b].name) for b in producer_ids)
-		lines = [db.get_res_name(res), T("Produced by: {buildings}").format(buildings=names)]
+		lines = [capitalize_first(db.get_res_name(res)), T("Produced by: {buildings}").format(buildings=names)]
 		own = find_own_producers(res, self.instance)
 		buildable = get_buildable_producer(res, self.instance.owner)
 		if own:

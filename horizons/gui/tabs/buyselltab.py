@@ -29,7 +29,12 @@ from horizons.component.tradepostcomponent import TradePostComponent
 from horizons.constants import STORAGE, TRADER
 from horizons.extscheduler import ExtScheduler
 from horizons.gui.tabs.tabinterface import TabInterface
-from horizons.gui.util import create_resource_selection_dialog, get_res_icon_path, load_uh_widget
+from horizons.gui.util import (
+	capitalize_first,
+	create_resource_selection_dialog,
+	get_res_icon_path,
+	load_uh_widget,
+)
 from horizons.gui.widgets.tradehistoryitem import TradeHistoryItem
 from horizons.i18n import gettext as T, gettext_lazy as LazyT
 from horizons.util.python.callback import Callback
@@ -220,7 +225,7 @@ class BuySellTab(TabInterface):
 			button.up_image = icon
 			button.down_image = icon
 			button.hover_image = icon_disabled
-			button.helptext = self.session.db.get_res_name(resource_id)
+			button.helptext = capitalize_first(self.session.db.get_res_name(resource_id))
 			slot.res = resource_id
 			# use some python magic to assign a res attribute to the slot to
 			# save which resource_id it stores

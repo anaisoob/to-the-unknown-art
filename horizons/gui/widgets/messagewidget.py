@@ -21,15 +21,13 @@
 
 import itertools
 import logging
-import textwrap
-
-from fife.extensions.pychan.widgets import Icon
 
 import horizons.globals
 from horizons.component.ambientsoundcomponent import AmbientSoundComponent
 from horizons.extscheduler import ExtScheduler
 from horizons.gui.util import load_uh_widget
 from horizons.gui.widgets.imagebutton import ImageButton
+from horizons.gui.widgets.tooltip import wrap_paragraphs
 from horizons.i18n import gettext as T
 from horizons.i18n.voice import get_speech_file
 from horizons.scheduler import Scheduler
@@ -43,12 +41,11 @@ class MessageWidget(LivingObject):
 	It uses _IngameMessage instances to store messages and manages the archive.
 	"""
 
-	BG_IMAGE_MIDDLE = 'content/gui/images/background/widgets/message_bg_middle.png'
-	IMG_HEIGHT = 24 # distance of above segments in px.
-	LINE_HEIGHT = 17
 	ICON_TEMPLATE = 'messagewidget_icon.xml'
 	MSG_TEMPLATE = 'messagewidget_message.xml'
-	CHARS_PER_LINE = 31 # character count after which we start new line. no wrap
+	CHARS_PER_LINE = 34 # character count after which we start new line
+	TEXT_PADDING = (10, 6) # around the text in its box
+	TEXT_OFFSET_Y = 6 # box top relative to the message icon
 	SHOW_NEW_MESSAGE_TEXT = 7 # seconds
 	MAX_MESSAGES = 5
 
@@ -206,33 +203,25 @@ class MessageWidget(LivingObject):
 		# stop hiding if a new text has been shown
 		ExtScheduler().rem_call(self, self.hide_text)
 
-		text = self.active_messages[index].message
-		text = text.replace(r'\n', self.CHARS_PER_LINE * ' ')
-		text = text.replace('[br]', self.CHARS_PER_LINE * ' ')
-		text = textwrap.fill(text, self.CHARS_PER_LINE)
+		text = wrap_paragraphs(self.active_messages[index].message.strip(), self.CHARS_PER_LINE)
+		label = self.text_widget.findChild(name='text')
+		label.text = text
+		label.adaptLayout()
 
-		self.bg_middle = self.text_widget.findChild(name='msg_bg_middle')
-		self.bg_middle.removeAllChildren()
-
-		line_count = len(text.splitlines()) - 1
-		for i in range(line_count * self.LINE_HEIGHT // self.IMG_HEIGHT):
-			middle_icon = Icon(image=self.BG_IMAGE_MIDDLE)
-			self.bg_middle.addChild(middle_icon)
+		# size the box to the text
+		width = label.size[0] + 2 * self.TEXT_PADDING[0]
+		height = label.size[1] + 2 * self.TEXT_PADDING[1]
+		label.position = self.TEXT_PADDING
+		self.text_widget.findChild(name='msg_edge').size = (width, height)
+		self.text_widget.findChild(name='msg_box').size = (width - 2, height - 2)
+		self.text_widget.size = (width, height)
 
 		button = self.widget.findChild(name=str(index))
 		# y position relative to parent
 		button_y = button.position[1]
 		# Show text next to corresponding icon
 		x, y = self.reference_text_widget_position
-		self.text_widget.position = (x, y + button_y)
-
-		message_container = self.text_widget.findChild(name='message')
-		message_container.size = (300, 21 + self.IMG_HEIGHT * line_count + 21)
-
-		self.bg_middle.adaptLayout()
-		label = self.text_widget.findChild(name='text')
-		label.text = text
-		label.adaptLayout()
+		self.text_widget.position = (x, y + button_y + self.TEXT_OFFSET_Y)
 		self.text_widget.show()
 
 	def hide_text(self):

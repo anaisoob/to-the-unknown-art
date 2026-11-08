@@ -22,7 +22,7 @@
 from fife.extensions.pychan.widgets import Container
 
 from horizons.constants import RES
-from horizons.gui.util import get_res_icon_path, load_uh_widget
+from horizons.gui.util import capitalize_first, get_res_icon_path, load_uh_widget
 
 
 class TradeHistoryItem(Container):
@@ -42,7 +42,7 @@ class TradeHistoryItem(Container):
 		gold_icon = self.findChild(name='gold_icon')
 		gold_icon.image = get_res_icon_path(RES.GOLD)
 		gold_icon.max_size = gold_icon.min_size = gold_icon.size = (16, 16)
-		gold_icon.helptext = player.session.db.get_res_name(RES.GOLD)
+		gold_icon.helptext = capitalize_first(player.session.db.get_res_name(RES.GOLD))
 
 		resource_amount_label = self.findChild(name='resource_amount')
 		resource_amount_label.text = '{amount:+5d}'.format(amount=amount)
@@ -50,6 +50,6 @@ class TradeHistoryItem(Container):
 		resource_icon = self.findChild(name='resource_icon')
 		resource_icon.image = get_res_icon_path(resource_id)
 		resource_icon.max_size = resource_icon.min_size = resource_icon.size = (16, 16)
-		resource_icon.helptext = player.session.db.get_res_name(resource_id)
+		resource_icon.helptext = capitalize_first(player.session.db.get_res_name(resource_id))
 
 		self.size = self.widget.size

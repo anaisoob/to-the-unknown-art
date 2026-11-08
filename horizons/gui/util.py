@@ -144,7 +144,7 @@ def create_resource_icon(res_id, db):
 	@param res_id: resource id
 	@param db: dbreader for main db"""
 	widget = Icon(image=get_res_icon_path(res_id))
-	widget.helptext = db.get_res_name(res_id)
+	widget.helptext = capitalize_first(db.get_res_name(res_id))
 	widget.scale = True
 	return widget
 
@@ -214,3 +214,9 @@ def create_resource_selection_dialog(on_click, inventory, db,
 	vbox.adaptLayout()
 
 	return dlg
+
+
+def capitalize_first(text):
+	"""First letter upper case, the rest unchanged ("iron ingots" -> "Iron ingots")."""
+	text = str(text)
+	return text[:1].upper() + text[1:]
