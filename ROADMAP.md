@@ -31,9 +31,10 @@ Linux tarball in `dist/`).
 
 1. **Nicer main menu** (first priority)
    - Done: column of entries on a dark panel at the left, background covering the
-     whole window, hover highlight, follows window resizes.
-   - Next: "Continue" entry (load the newest save), restyle the other out-of-game
-     dialogs (singleplayer, load game, settings) to match.
+     whole window, hover highlight, follows window resizes; "Continue" (newest
+     save); dialogs and popups as flat cards with a dark frame, dimmed background.
+   - Next: dialog contents (parchment-styled widgets, the unifont text in the
+     scenario details), settings tab ribbons.
 
 2. **Find and fix crashes**
    - AI soak games (random maps, AI players, fast-forwarded) and the long tutorial
