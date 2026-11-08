@@ -105,7 +105,7 @@ def test_traderoute(gui):
 	gui.trigger('mainhud/gameMenuButton')
 
 	def func1():
-		gui.trigger('popup_window/okButton')
+		gui.trigger('quit_session_window/deleteButton')
 
 	with gui.handler(func1):
 		gui.trigger('menu/closeButton')

@@ -29,6 +29,7 @@ from fife import fife
 
 import horizons.globals
 from horizons.constants import PATHS
+from horizons.i18n import gettext as T
 from horizons.util.living import LivingObject
 
 from .keyconfig import KeyConfig
@@ -102,10 +103,20 @@ class MainListener(fife.IKeyListener, fife.ICommandListener, LivingObject):
 	def keyReleased(self, evt):
 		pass
 
+	@staticmethod
+	def _may_quit():
+		"""Closing the window during a singleplayer game asks whether to save first."""
+		from horizons.gui.modules.quitsession import confirm_quit_session
+		from horizons.spsession import SPSession
+		session = _get_horizons_main().session
+		if isinstance(session, SPSession) and session.is_alive and session.ingame_gui is not None:
+			return confirm_quit_session(session, T("Quit Game"))
+		return True
+
 	def onCommand(self, command):
 		if command.getCommandType() == fife.CMD_QUIT_GAME:
 			# NOTE Sometimes we get two quit events from FIFE, ignore the second
 			#      if we are already shutting down the game
-			if not horizons.globals.fife.quit_requested:
+			if not horizons.globals.fife.quit_requested and self._may_quit():
 				_get_horizons_main().quit()
 			command.consume()

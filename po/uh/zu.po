@@ -1152,6 +1152,18 @@ msgstr ""
 msgid "Continue"
 msgstr "Qhubeka"
 
+#: horizons/gui/modules/quitsession.py
+msgid "Save the game before quitting? You can continue it later from the main menu."
+msgstr "Londoloza umdlalo ngaphambi kokuphuma? Ungawuqhubeka kamuva kusuka kumenyu eyinhloko."
+
+#: horizons/gui/modules/quitsession.py
+msgid "Save and quit"
+msgstr "Londoloza bese uphuma"
+
+#: horizons/gui/modules/quitsession.py
+msgid "Quit without saving"
+msgstr "Phuma ngaphandle kokulondoloza"
+
 #. Opens widget to create singleplayer games (scenarios, random maps, free
 #. play)
 #: content/gui/xml/mainmenu/mainmenu.xml:11

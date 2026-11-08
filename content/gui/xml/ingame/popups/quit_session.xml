@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<!-- Asked when leaving a singleplayer game: save and quit / quit without saving / back
+     to the game. Texts are set in horizons/gui/modules/quitsession.py. -->
+<Container name="quit_session_window" size="472,290" position_technique="center:center"
+	background_image="content/gui/images/background/cards/card_290.png">
+
+<VBox position="30,0" name="message_box" padding="20,0">
+	<Label name="headline" />
+	<hr />
+	<Label name="popup_message" wrap_text="1" fixed_size="400,150" />
+</VBox>
+
+<CancelButton position="25,230" />
+<DeleteButton position="219,230" />
+<OkButton position="405,230" is_focusable="1" />
+
+</Container>

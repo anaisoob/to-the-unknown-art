@@ -1164,6 +1164,18 @@ msgstr "배경 변경"
 msgid "Continue"
 msgstr "계속하기"
 
+#: horizons/gui/modules/quitsession.py
+msgid "Save the game before quitting? You can continue it later from the main menu."
+msgstr "종료하기 전에 게임을 저장하시겠습니까? 나중에 메인 메뉴에서 계속할 수 있습니다."
+
+#: horizons/gui/modules/quitsession.py
+msgid "Save and quit"
+msgstr "저장 후 종료"
+
+#: horizons/gui/modules/quitsession.py
+msgid "Quit without saving"
+msgstr "저장하지 않고 종료"
+
 #. Opens widget to create singleplayer games (scenarios, random maps, free
 #. play)
 #: content/gui/xml/mainmenu/mainmenu.xml:11

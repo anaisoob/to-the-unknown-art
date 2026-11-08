@@ -405,7 +405,7 @@ def test_ticket_2500(gui):
 	gui.press_key(gui.Key.P)
 
 	def dialog():
-		gui.trigger('popup_window/okButton')
+		gui.trigger('quit_session_window/deleteButton')
 
 	with gui.handler(dialog):
 		gui.trigger('menu/quit')

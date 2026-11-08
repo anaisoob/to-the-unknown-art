@@ -61,6 +61,15 @@ class SPSession(Session):
 			self.ingame_gui.open_error_popup(T("Failed to create savegame file"),
 			                                 T("Your game has not been saved."))
 
+	def save_on_quit(self):
+		"""Save without asking for a name when leaving the game (stored like a
+		quicksave, so the main menu's "Continue" picks it up)."""
+		self.log.debug("Session: saving before quitting")
+		success = self._do_save(SavegameManager.create_quicksave_filename(), interactive=False)
+		if success:
+			SavegameManager.delete_dispensable_savegames(quicksaves=True)
+		return success
+
 	def quicksave(self):
 		"""Called when user presses the quicksave hotkey"""
 		self.log.debug("Session: quicksaving")

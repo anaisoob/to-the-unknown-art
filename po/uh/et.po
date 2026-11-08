@@ -1170,6 +1170,18 @@ msgstr "Vaheta taustapilt"
 msgid "Continue"
 msgstr "Jätka"
 
+#: horizons/gui/modules/quitsession.py
+msgid "Save the game before quitting? You can continue it later from the main menu."
+msgstr "Kas salvestada mäng enne väljumist? Saad seda hiljem peamenüüst jätkata."
+
+#: horizons/gui/modules/quitsession.py
+msgid "Save and quit"
+msgstr "Salvesta ja välju"
+
+#: horizons/gui/modules/quitsession.py
+msgid "Quit without saving"
+msgstr "Välju salvestamata"
+
 #. Opens widget to create singleplayer games (scenarios, random maps, free
 #. play)
 #: content/gui/xml/mainmenu/mainmenu.xml:11

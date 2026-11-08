@@ -84,9 +84,9 @@ def test_example(gui):
 
 	# gui.trigger accepts both a string (container name), or a object returned by gui.find
 
-	# Cancel current game
+	# Cancel current game (without saving it)
 	def dialog():
-		gui.trigger('popup_window/okButton')
+		gui.trigger('quit_session_window/deleteButton')
 
 	# Dialog handling has to be done by a separate generator.
 	with gui.handler(dialog):

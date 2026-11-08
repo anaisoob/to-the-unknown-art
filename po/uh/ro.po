@@ -1166,6 +1166,18 @@ msgstr ""
 msgid "Continue"
 msgstr "Continuă"
 
+#: horizons/gui/modules/quitsession.py
+msgid "Save the game before quitting? You can continue it later from the main menu."
+msgstr "Salvezi jocul înainte de a ieși? Îl poți continua mai târziu din meniul principal."
+
+#: horizons/gui/modules/quitsession.py
+msgid "Save and quit"
+msgstr "Salvează și ieși"
+
+#: horizons/gui/modules/quitsession.py
+msgid "Quit without saving"
+msgstr "Ieși fără a salva"
+
 #. Opens widget to create singleplayer games (scenarios, random maps, free
 #. play)
 #: content/gui/xml/mainmenu/mainmenu.xml:11

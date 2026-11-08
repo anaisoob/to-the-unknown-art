@@ -1173,6 +1173,18 @@ msgstr "Bytt bakgrunn"
 msgid "Continue"
 msgstr "Fortsett"
 
+#: horizons/gui/modules/quitsession.py
+msgid "Save the game before quitting? You can continue it later from the main menu."
+msgstr "Lagre spillet før du avslutter? Du kan fortsette det senere fra hovedmenyen."
+
+#: horizons/gui/modules/quitsession.py
+msgid "Save and quit"
+msgstr "Lagre og avslutt"
+
+#: horizons/gui/modules/quitsession.py
+msgid "Quit without saving"
+msgstr "Avslutt uten å lagre"
+
 #. Opens widget to create singleplayer games (scenarios, random maps, free
 #. play)
 #: content/gui/xml/mainmenu/mainmenu.xml:11

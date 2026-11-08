@@ -1223,6 +1223,18 @@ msgstr "Canvia el fons"
 msgid "Continue"
 msgstr "Continua"
 
+#: horizons/gui/modules/quitsession.py
+msgid "Save the game before quitting? You can continue it later from the main menu."
+msgstr "Voleu desar la partida abans de sortir? La podreu continuar més tard des del menú principal."
+
+#: horizons/gui/modules/quitsession.py
+msgid "Save and quit"
+msgstr "Desa i surt"
+
+#: horizons/gui/modules/quitsession.py
+msgid "Quit without saving"
+msgstr "Surt sense desar"
+
 #. Opens widget to create singleplayer games (scenarios, random maps, free
 #. play)
 #: content/gui/xml/mainmenu/mainmenu.xml:11

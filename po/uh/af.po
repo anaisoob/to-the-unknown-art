@@ -1154,6 +1154,18 @@ msgstr ""
 msgid "Continue"
 msgstr "Gaan voort"
 
+#: horizons/gui/modules/quitsession.py
+msgid "Save the game before quitting? You can continue it later from the main menu."
+msgstr "Stoor die speletjie voordat jy ophou? Jy kan dit later vanaf die hoofkieslys voortsit."
+
+#: horizons/gui/modules/quitsession.py
+msgid "Save and quit"
+msgstr "Stoor en sluit af"
+
+#: horizons/gui/modules/quitsession.py
+msgid "Quit without saving"
+msgstr "Sluit af sonder om te stoor"
+
 #. Opens widget to create singleplayer games (scenarios, random maps, free
 #. play)
 #: content/gui/xml/mainmenu/mainmenu.xml:11

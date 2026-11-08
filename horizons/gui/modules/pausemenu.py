@@ -21,11 +21,13 @@
 
 from horizons.command.game import PauseCommand, UnPauseCommand
 from horizons.gui.modules.editorstartmenu import EditorStartMenu
+from horizons.gui.modules.quitsession import confirm_quit_session
 from horizons.gui.modules.select_savegame import SelectSavegameDialog
 from horizons.gui.modules.settings import SettingsDialog
 from horizons.gui.util import load_uh_widget
 from horizons.gui.windows import Window
 from horizons.i18n import gettext as T
+from horizons.spsession import SPSession
 from horizons.util.startgameoptions import StartGameOptions
 
 
@@ -91,6 +93,10 @@ class PauseMenu(Window):
 		UnPauseCommand(suggestion=True).execute(self._session)
 
 	def _do_quit(self):
+		if isinstance(self._session, SPSession):
+			if confirm_quit_session(self._session, T("Quit Session")):
+				self._session.quit()
+			return
 		message = T("Are you sure you want to abort the running session?")
 		if self._windows.open_popup(T("Quit Session"), message, show_cancel_button=True):
 			self._session.quit()

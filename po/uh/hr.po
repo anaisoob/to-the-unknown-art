@@ -1175,6 +1175,18 @@ msgstr "Promijeni pozadinu"
 msgid "Continue"
 msgstr "Nastavi"
 
+#: horizons/gui/modules/quitsession.py
+msgid "Save the game before quitting? You can continue it later from the main menu."
+msgstr "Spremiti igru prije izlaska? Kasnije je možeš nastaviti iz glavnog izbornika."
+
+#: horizons/gui/modules/quitsession.py
+msgid "Save and quit"
+msgstr "Spremi i izađi"
+
+#: horizons/gui/modules/quitsession.py
+msgid "Quit without saving"
+msgstr "Izađi bez spremanja"
+
 #. Opens widget to create singleplayer games (scenarios, random maps, free
 #. play)
 #: content/gui/xml/mainmenu/mainmenu.xml:11

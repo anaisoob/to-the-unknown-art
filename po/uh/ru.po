@@ -1167,6 +1167,18 @@ msgstr "Сменить фон"
 msgid "Continue"
 msgstr "Продолжить"
 
+#: horizons/gui/modules/quitsession.py
+msgid "Save the game before quitting? You can continue it later from the main menu."
+msgstr "Сохранить игру перед выходом? Позже её можно будет продолжить из главного меню."
+
+#: horizons/gui/modules/quitsession.py
+msgid "Save and quit"
+msgstr "Сохранить и выйти"
+
+#: horizons/gui/modules/quitsession.py
+msgid "Quit without saving"
+msgstr "Выйти без сохранения"
+
 #. Opens widget to create singleplayer games (scenarios, random maps, free
 #. play)
 #: content/gui/xml/mainmenu/mainmenu.xml:11

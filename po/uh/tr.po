@@ -1172,6 +1172,18 @@ msgstr "Arkaplanı Değiştir"
 msgid "Continue"
 msgstr "Devam et"
 
+#: horizons/gui/modules/quitsession.py
+msgid "Save the game before quitting? You can continue it later from the main menu."
+msgstr "Çıkmadan önce oyun kaydedilsin mi? Daha sonra ana menüden devam edebilirsiniz."
+
+#: horizons/gui/modules/quitsession.py
+msgid "Save and quit"
+msgstr "Kaydet ve çık"
+
+#: horizons/gui/modules/quitsession.py
+msgid "Quit without saving"
+msgstr "Kaydetmeden çık"
+
 #. Opens widget to create singleplayer games (scenarios, random maps, free
 #. play)
 #: content/gui/xml/mainmenu/mainmenu.xml:11

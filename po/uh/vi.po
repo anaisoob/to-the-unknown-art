@@ -1152,6 +1152,18 @@ msgstr ""
 msgid "Continue"
 msgstr "Tiếp tục"
 
+#: horizons/gui/modules/quitsession.py
+msgid "Save the game before quitting? You can continue it later from the main menu."
+msgstr "Lưu trò chơi trước khi thoát? Bạn có thể tiếp tục sau từ menu chính."
+
+#: horizons/gui/modules/quitsession.py
+msgid "Save and quit"
+msgstr "Lưu và thoát"
+
+#: horizons/gui/modules/quitsession.py
+msgid "Quit without saving"
+msgstr "Thoát không lưu"
+
 #. Opens widget to create singleplayer games (scenarios, random maps, free
 #. play)
 #: content/gui/xml/mainmenu/mainmenu.xml:11

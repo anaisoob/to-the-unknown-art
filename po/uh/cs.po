@@ -1167,6 +1167,18 @@ msgstr "Změnit pozadí"
 msgid "Continue"
 msgstr "Pokračovat"
 
+#: horizons/gui/modules/quitsession.py
+msgid "Save the game before quitting? You can continue it later from the main menu."
+msgstr "Uložit hru před ukončením? Později v ní můžete pokračovat z hlavní nabídky."
+
+#: horizons/gui/modules/quitsession.py
+msgid "Save and quit"
+msgstr "Uložit a ukončit"
+
+#: horizons/gui/modules/quitsession.py
+msgid "Quit without saving"
+msgstr "Ukončit bez uložení"
+
 #. Opens widget to create singleplayer games (scenarios, random maps, free
 #. play)
 #: content/gui/xml/mainmenu/mainmenu.xml:11

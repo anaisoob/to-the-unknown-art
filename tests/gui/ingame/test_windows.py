@@ -37,7 +37,7 @@ def test_settings_dialog_crash(gui):
 
 	# open pause menu, quit session
 	def func1():
-		gui.trigger('popup_window/okButton')
+		gui.trigger('quit_session_window/deleteButton')
 
 	with gui.handler(func1):
 		gui.trigger('menu/closeButton')

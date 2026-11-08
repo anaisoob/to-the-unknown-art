@@ -1183,6 +1183,18 @@ msgstr "Háttér módosítása"
 msgid "Continue"
 msgstr "Folytatás"
 
+#: horizons/gui/modules/quitsession.py
+msgid "Save the game before quitting? You can continue it later from the main menu."
+msgstr "Mented a játékot kilépés előtt? Később a főmenüből folytathatod."
+
+#: horizons/gui/modules/quitsession.py
+msgid "Save and quit"
+msgstr "Mentés és kilépés"
+
+#: horizons/gui/modules/quitsession.py
+msgid "Quit without saving"
+msgstr "Kilépés mentés nélkül"
+
 #. Opens widget to create singleplayer games (scenarios, random maps, free
 #. play)
 #: content/gui/xml/mainmenu/mainmenu.xml:11

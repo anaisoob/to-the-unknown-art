@@ -1182,6 +1182,18 @@ msgstr "prushthabhumi badle"
 msgid "Continue"
 msgstr "जारी रखें"
 
+#: horizons/gui/modules/quitsession.py
+msgid "Save the game before quitting? You can continue it later from the main menu."
+msgstr "बाहर निकलने से पहले खेल सहेजें? आप इसे बाद में मुख्य मेनू से जारी रख सकते हैं।"
+
+#: horizons/gui/modules/quitsession.py
+msgid "Save and quit"
+msgstr "सहेजें और बाहर निकलें"
+
+#: horizons/gui/modules/quitsession.py
+msgid "Quit without saving"
+msgstr "बिना सहेजे बाहर निकलें"
+
 #. Opens widget to create singleplayer games (scenarios, random maps, free
 #. play)
 #: content/gui/xml/mainmenu/mainmenu.xml:11
