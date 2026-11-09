@@ -72,11 +72,15 @@ STYLES = {
 			'base_color': BROWN[64],
 		},
 		#TODO combine the following two after the tuple notation bug is fixed
+		# the track (background) was transparent and the marker faint, so
+		# nothing showed that this is a slider
 		'Slider': {
-			'base_color': BROWN[96],
+			'background_color': BROWN[64],
+			'base_color': BROWN[255],
 		},
 		'StepSlider': {
-			'base_color': BROWN[96],
+			'background_color': BROWN[64],
+			'base_color': BROWN[255],
 		},
 		'TextField': {
 			'selection_color': BROWN[96],
