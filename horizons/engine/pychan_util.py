@@ -166,10 +166,10 @@ def setup_cursor_change_on_hover():
 
 	# set cursor to rename on hover for certain widgets
 	def set_cursor():
-		horizons.globals.fife.set_cursor_image("rename")
+		horizons.globals.fife.set_widget_cursor_image("rename")
 
 	def unset_cursor():
-		horizons.globals.fife.set_cursor_image("default")
+		horizons.globals.fife.set_widget_cursor_image(None)
 
 	def make_cursor_change_on_hover_class(cls):
 		# this can't be a regular class since vanilla TextFields should have it by default

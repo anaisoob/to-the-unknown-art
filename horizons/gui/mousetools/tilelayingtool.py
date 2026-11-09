@@ -69,7 +69,7 @@ class TileLayingTool(NavigationTool):
 			image = horizons.globals.fife.imagemanager.load(filename)
 			TileLayingTool.tile_images[tile] = image
 
-		horizons.globals.fife.cursor.set(image)
+		horizons.globals.fife.set_tool_cursor(image)
 
 	def remove(self):
 		self._remove_coloring()
@@ -80,6 +80,7 @@ class TileLayingTool(NavigationTool):
 		self.session.ingame_gui.set_cursor()
 
 	def mouseMoved(self, evt):
+		horizons.globals.fife.set_cursor_over_gui(evt.isConsumedByWidgets())
 		if evt.isConsumedByWidgets():
 			self._remove_coloring()
 		else:

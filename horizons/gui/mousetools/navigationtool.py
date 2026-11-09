@@ -145,6 +145,7 @@ class NavigationTool(CursorTool):
 			return
 
 		self.consumed_by_widgets = evt.isConsumedByWidgets()
+		horizons.globals.fife.set_cursor_over_gui(self.consumed_by_widgets)
 
 		self.tooltip.show_evt(evt)
 		# don't overwrite this last_event_pos instance. Due to class

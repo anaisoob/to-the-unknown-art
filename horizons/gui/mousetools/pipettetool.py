@@ -50,6 +50,7 @@ class PipetteTool(NavigationTool):
 		self.session.ingame_gui.set_cursor()
 
 	def mouseMoved(self, evt):
+		horizons.globals.fife.set_cursor_over_gui(evt.isConsumedByWidgets())
 		self.update_coloring(evt)
 
 	def mousePressed(self, evt):

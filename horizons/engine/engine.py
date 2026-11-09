@@ -196,7 +196,13 @@ class Fife:
 			'rename':    'content/gui/images/cursors/cursor_rename.png',
 		}
 		self.cursor_images = {k: self.imagemanager.load(v) for k, v in cursor_images.items()}
-		self.cursor.set(self.cursor_images['default'])
+		# A mouse tool (tearing, pipette, ...) sets its own cursor image, but
+		# over gui widgets the normal cursor is shown (upstream #1291); a
+		# hovered widget may ask for its own image (renaming).
+		self._tool_cursor = self.cursor_images['default']
+		self._widget_cursor = None
+		self._cursor_over_gui = False
+		self.cursor.set(self._tool_cursor)
 
 		# Init pychan.
 		# Enabling pychan's debug mode may have performance impacts.
@@ -409,9 +415,33 @@ class Fife:
 			self.animationloader = SQLiteAnimationLoader()
 
 	def set_cursor_image(self, which="default"):
-		"""Sets a certain cursor image.
+		"""Sets the cursor image of the current mouse tool, shown over the map.
 		See definition of cursor_images for reference."""
-		self.cursor.set(self.cursor_images[which])
+		self.set_tool_cursor(self.cursor_images[which])
+
+	def set_tool_cursor(self, image):
+		"""Like set_cursor_image, for an image that is not in cursor_images."""
+		self._tool_cursor = image
+		self._apply_cursor()
+
+	def set_widget_cursor_image(self, which=None):
+		"""Cursor image while a widget is hovered, None when it is left."""
+		self._widget_cursor = None if which is None else self.cursor_images[which]
+		self._apply_cursor()
+
+	def set_cursor_over_gui(self, over_gui):
+		"""Called by the mouse tools: whether the mouse is over a gui widget."""
+		if over_gui != self._cursor_over_gui:
+			self._cursor_over_gui = over_gui
+			self._apply_cursor()
+
+	def _apply_cursor(self):
+		if self._widget_cursor is not None:
+			self.cursor.set(self._widget_cursor)
+		elif self._cursor_over_gui:
+			self.cursor.set(self.cursor_images['default'])
+		else:
+			self.cursor.set(self._tool_cursor)
 
 	def get_screen_size(self):
 		"""Current size of the game screen in points.
