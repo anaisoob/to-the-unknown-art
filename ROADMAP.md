@@ -61,12 +61,12 @@ Linux tarball in `dist/`).
 
 Checked the open upstream bug/crash issues against this fork (2026-11-08).
 Fixed here: #2306 (hotkeys on cancel), #997 (unhappy settlers upgrading),
-#2263 (savegames carry their map), #1627 (ranges after deselecting).
+#2263 (savegames carry their map), #1627 (ranges after deselecting),
+#1291 (normal cursor over gui widgets), #1987 (savegames get new production lines).
 Not reproducible here: #2741, #2859, #2909 (X11; Wayland touchpad unchecked),
 #1545, #970, #2191, #2730 (dev builds; a release of the fork must not point to
 the upstream update check), #1687 (multiplayer saving is disabled).
-Open: #1987 (old savegames keep old production lines); to check by hand: #641,
-#1291, #1548; art/design: #645, #816, #1258, #993; multiplayer: #1638, #1639.
+To check by hand: #641, #1548; art/design: #645, #816, #1258, #993; multiplayer: #1638, #1639.
 
 ## Maintenance
 
