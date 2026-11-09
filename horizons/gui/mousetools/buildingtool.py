@@ -237,12 +237,14 @@ class BuildingTool(NavigationTool):
 		self.__class__.gui.mapEvents({"rotate_left": self.rotate_left,
 		                              "rotate_right": self.rotate_right})
 		# set translated building name in gui
-		self.__class__.gui.findChild(name='headline').text = T('Build {building}').format(building=T(self._class.name))
+		headline = self.__class__.gui.findChild(name='headline')
+		headline.text = T('Build {building}').format(building=T(self._class.name))
 		self.__class__.gui.findChild(name='running_costs').text = str(self._class.running_costs)
+		# Center the headline by the width of its text. The layout size of the
+		# box is stale while the widget is hidden, which shifted it to the right.
 		head_box = self.__class__.gui.findChild(name='head_box')
-		head_box.adaptLayout() # recalculates size of new content
-		# calculate and set new center
-		new_x = max(25, (self.__class__.gui.size[0] // 2) - (head_box.size[0] // 2))
+		text_width = headline.real_font.getWidth(headline.text)
+		new_x = max(0, (self.__class__.gui.size[0] - text_width) // 2)
 		head_box.position = (new_x, head_box.position[1])
 		head_box.adaptLayout()
 		self.draw_gui()
@@ -270,12 +272,14 @@ class BuildingTool(NavigationTool):
 		loaded_image = horizons.globals.fife.imagemanager.load(image)
 		building_icon.image = fife.GuiImage(loaded_image)
 		width = loaded_image.getWidth()
+		height = loaded_image.getHeight()
 		# TODO: Remove hardcoded 220
 		max_width = 220
-		if width > max_width:
-			height = loaded_image.getHeight()
-			size = (max_width, (height * max_width) // width)
-			building_icon.max_size = building_icon.min_size = building_icon.size = size
+		size = (max_width, (height * max_width) // width) if width > max_width else (width, height)
+		# The widget is shared by all building tools: always set the size, or
+		# the box of a previously shown (wider) building crops this image.
+		building_icon.scale = True # shrink wide buildings instead of cropping them
+		building_icon.max_size = building_icon.min_size = building_icon.size = size
 		# TODO: Remove hardcoded 70
 		gui_x, gui_y = self.__class__.gui.size
 		icon_x, icon_y = building_icon.size
