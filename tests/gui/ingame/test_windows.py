@@ -42,10 +42,10 @@ def test_settings_dialog_crash(gui):
 	with gui.handler(func1):
 		gui.trigger('menu/closeButton')
 
-	# start a new game (development map)
+	# start a new game
 	gui.trigger('menu/single_label')
 	gui.trigger('singleplayermenu/free_maps')
-	gui.find('maplist').select('development')
+	gui.find('maplist').select('quattro')
 	gui.trigger('singleplayermenu/okay')
 
 	# open pause menu

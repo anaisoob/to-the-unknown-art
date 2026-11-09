@@ -88,7 +88,7 @@ def test_start_map(gui):
 	gui.trigger('singleplayermenu/free_maps')
 
 	# trigger update of map info
-	gui.find('maplist').select('development')
+	gui.find('maplist').select('quattro')
 
 	gui.find('ai_players').select('1')
 
@@ -97,7 +97,7 @@ def test_start_map(gui):
 	gui.trigger('singleplayermenu/lbl_free_trader')
 
 	options = _start_game(gui)
-	assert options.game_identifier.endswith('development.sqlite')
+	assert options.game_identifier.endswith('quattro.sqlite')
 	assert not options.is_scenario
 	assert not options.pirate_enabled
 	assert not options.trader_enabled
@@ -137,3 +137,15 @@ def test_scenario_selection_extra_information(gui):
 			assert gui.find('uni_map_difficulty').text == 'Difficulty: Impossible'
 			assert gui.find('uni_map_desc').text == 'Description: A test'
 			assert gui.find('translation_status').text == 'Something something status'
+
+
+@gui_test(timeout=60)
+def test_free_play_hides_development_maps(gui):
+	"""Maps for development and tests are not offered for free play."""
+	gui.trigger('menu/single_label')
+	gui.trigger('singleplayermenu/free_maps')
+
+	maps = list(gui.find('maplist').items)
+	assert 'quattro' in maps
+	for name in ('development', 'mp-dev', 'test-map-tiny'):
+		assert name not in maps

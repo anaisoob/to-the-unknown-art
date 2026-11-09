@@ -369,6 +369,10 @@ class RandomMapWidget:
 class FreeMapsWidget:
 	"""Start a game by selecting an existing map."""
 
+	# maps shipped for development and tests, not for playing
+	# (--start-dev-map, the editor and multiplayer still offer them)
+	HIDDEN_MAPS = ('development', 'mp-dev', 'test-map-tiny')
+
 	def __init__(self, windows, singleplayer_menu, aidata):
 		self._windows = windows
 		self._singleplayer_menu = singleplayer_menu
@@ -398,7 +402,12 @@ class FreeMapsWidget:
 		_get_horizons_main().start_singleplayer(options)
 
 	def show(self):
-		self._files, maps_display = SavegameManager.get_maps()
+		files, names = SavegameManager.get_maps()
+		maps = [(f, name) for f, name in zip(files, names, strict=True)
+		        if not (name in self.HIDDEN_MAPS and
+		                os.path.dirname(os.path.abspath(f)) == os.path.abspath(SavegameManager.maps_dir))]
+		self._files = [f for f, _name in maps]
+		maps_display = [name for _f, name in maps]
 
 		self._gui.distributeInitialData({'maplist': maps_display})
 		self._gui.mapEvents({
