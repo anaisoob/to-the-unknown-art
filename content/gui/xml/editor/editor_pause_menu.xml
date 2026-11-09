@@ -10,14 +10,15 @@
 	<Icon image="content/gui/images/buttons/msg_button.png" />
 </VBox>
 
-<!-- each label is 22 high: 22 + 31 = 32 + 21, the icon step of button_images -->
-<VBox name="button_labels" spacing="31,0" position="68,32" fixed_size="185,312">
-	<Label font="headline" fixed_size="185,22" name="start" text="Return to editor" />
-	<Label font="headline" fixed_size="185,22" name="savegame" text="Save map" />
-	<Label font="headline" fixed_size="185,22" name="loadgame" text="Load map" />
-	<Label font="headline" fixed_size="185,22" name="settings" text="Settings" />
-	<Label font="headline" fixed_size="185,22" name="help" text="Help" />
-	<Label font="headline" fixed_size="185,22" name="quit" text="Exit editor" />
+<!-- each label is 22 high: 22 + 31 = 32 + 21, the icon step of button_images.
+     The labels start 6 px (their padding, see PauseMenu) left of the text. -->
+<VBox name="button_labels" spacing="31,0" position="62,32" fixed_size="172,312">
+	<Label font="headline" fixed_size="172,22" name="start" text="Return to editor" />
+	<Label font="headline" fixed_size="172,22" name="savegame" text="Save map" />
+	<Label font="headline" fixed_size="172,22" name="loadgame" text="Load map" />
+	<Label font="headline" fixed_size="172,22" name="settings" text="Settings" />
+	<Label font="headline" fixed_size="172,22" name="help" text="Help" />
+	<Label font="headline" fixed_size="172,22" name="quit" text="Exit editor" />
 </VBox>
 
 <VBox name="button_images"  spacing="21,0"  position="25,25">
