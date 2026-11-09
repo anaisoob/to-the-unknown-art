@@ -189,13 +189,37 @@ class Producer(Component):
 		super().load(db, worldid)
 		# load all productions
 		self.__init()
+		saved_lines = set()
 		for line_id in db.get_production_lines_by_owner(worldid):
+			saved_lines.add(line_id)
+			if line_id not in self.production_lines:
+				# the line was removed from the game data since the game was saved
+				self.log.warning('%s: dropping saved production line %s, it no longer exists',
+				                 self, line_id)
+				continue
 			production = self.create_production(line_id, load=True)
 			assert isinstance(production, Production)
 			production.load(db, worldid)
 			self.add_production(production)
+		self._add_new_production_lines(saved_lines)
 
 		self._update_decommissioned_icon()
+
+	def _add_new_production_lines(self, saved_lines):
+		"""Add the lines that were added to the game data since the game was
+		saved (upstream #1987), as a new building would get them.
+
+		Only for producers whose lines all exist from the start: settlers add
+		and remove theirs with their level, queue producers per order, so a
+		line missing there was removed on purpose."""
+		if not self.__auto_init or self.settler_upgrade_lines:
+			return
+		for line_id, attributes in self.production_lines.items():
+			if line_id in saved_lines or not attributes.get('enabled_by_default', True):
+				continue
+			self.log.debug('%s: adding production line %s, new since the game was saved',
+			               self, line_id)
+			self.add_production(self.create_production(line_id))
 
 	def save(self, db):
 		super().save(db)

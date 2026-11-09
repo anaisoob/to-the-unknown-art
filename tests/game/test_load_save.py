@@ -268,3 +268,39 @@ def test_settler_level_save_load(s, p):
 
 		# should have leveled up
 		assert settler.level == level + 1
+
+
+@game_test(manual_session=True)
+def test_load_adds_new_and_drops_removed_production_lines():
+	"""Upstream #1987: a building in an old savegame keeps the production lines
+	of the game data it was saved with. A line added since (e.g. for a new
+	field) was missing, a removed one made loading fail."""
+	import sqlite3
+
+	session, player = new_session()
+	settlement, island = settle(session)
+	farm = Build(BUILDINGS.FARM, 30, 30, island, settlement=settlement)(player)
+	worldid = farm.worldid
+	lines = set(farm.get_component(Producer).get_production_lines())
+	new_line = min(lines)
+	removed_line = 999999
+
+	fd, filename = tempfile.mkstemp()
+	os.close(fd)
+	assert session.save(savegamename=filename)
+	session.end(keep_map=True)
+
+	# make the savegame look as if it was saved with other game data
+	db = sqlite3.connect(filename)
+	db.execute("DELETE FROM production WHERE owner = ? AND prod_line_id = ?", (worldid, new_line))
+	db.execute("INSERT INTO production(state, prod_line_id, remaining_ticks, creation_tick, owner) "
+	           "SELECT state, ?, remaining_ticks, creation_tick, owner FROM production "
+	           "WHERE owner = ? LIMIT 1", (removed_line, worldid))
+	db.commit()
+	db.close()
+
+	session = load_session(filename)
+	producer = WorldObject.get_object_by_id(worldid).get_component(Producer)
+	assert set(producer.get_production_lines()) == lines
+
+	session.end()
