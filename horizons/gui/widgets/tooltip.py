@@ -206,6 +206,10 @@ class _Tooltip:
 		tooltip = self._wrap(replaced.strip())
 		# To display build menu icons, we need another empty (first) line.
 		self.label.text = bool(buildmenu_icons) * '\n' + tooltip
+		# the layout of a hidden widget does not run: measured hidden, the label
+		# would keep the size of the previous text (e.g. status icons on the map,
+		# whose tooltip is hidden between two houses)
+		self.gui.show()
 		self.label.adaptLayout()
 
 		# size the box to the text (and icon row)

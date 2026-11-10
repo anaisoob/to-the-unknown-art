@@ -84,3 +84,30 @@ def test_tooltip_stays_on_screen(gui):
 	assert 0 <= x and x + w <= width
 	assert 0 <= y and y + h <= height
 	icon.hide_tooltip()
+
+
+@gui_test(timeout=60)
+def test_reused_tooltip_resizes_to_each_text(gui):
+	"""A tooltip widget shown with changing texts (like the status icons on the map:
+	"These residents are unhappy.") gets the size of the current text, not of the previous one."""
+	one_line = "These residents are unhappy."
+	two_lines = "These residents don't have access to a main square."
+
+	def fresh_size(text):
+		widget = Icon(position=(1, 1), helptext=text)
+		_show(widget)
+		size = widget.gui.size
+		widget.hide_tooltip()
+		return size
+
+	expected = {text: fresh_size(text) for text in (one_line, two_lines)}
+	assert expected[two_lines][1] > expected[one_line][1]
+
+	reused = Icon(position=(1, 1))
+	for text in (one_line, two_lines, one_line, two_lines):
+		reused.helptext = text
+		_show(reused)
+		_box_contains_text(reused)
+		assert reused.gui.size == expected[text], text
+		# moving the mouse from one house to the next hides the tooltip in between
+		reused.hide_tooltip()
