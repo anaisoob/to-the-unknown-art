@@ -107,4 +107,5 @@ To check by hand: #641, #1548; art/design: #645, #816, #1258, #993; multiplayer:
 
 - Merge upstream changes of UH and fifengine from time to time.
 - Lint/type debt: full `ruff check` and `mypy` are informational only for now.
-- Multiplayer (known desync issues) is last.
+- Multiplayer (known desync issues) is last. Its main menu entry is hidden unless
+  the game runs with `INCLUDE_MULTIPLAYER=true`; the package has no enet bindings yet.
