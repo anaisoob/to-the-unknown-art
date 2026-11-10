@@ -383,13 +383,13 @@ class World(BuildingOwner, WorldObject):
 
 	def _init_depth_shading(self):
 		"""Darker water away from the islands (view only, see depthshading.py)."""
-		from horizons.world.depthshading import DepthShading, enabled
+		from horizons.world import depthshading
 		# not in the map editor, whose islands change while it runs;
 		# the game tests run without a real view
-		if (not enabled() or hasattr(self.session, 'world_editor')
+		if (not depthshading.enabled() or hasattr(self.session, 'world_editor')
 		    or not isinstance(getattr(self.session.view, 'layers', None), list)):
 			return
-		DepthShading(self).create()
+		depthshading.create(self)
 
 	def _init_water_bodies(self):
 		"""This function runs the flood fill algorithm on the water to make it easy

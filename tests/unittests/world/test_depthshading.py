@@ -20,7 +20,12 @@
 
 
 from horizons.world.depthshading import (
-	DEPTH_CELLS, LEVELS, cell_image, corner_levels, distance_to_land, level_of)
+	DEPTH_CELLS,
+	MAX_ALPHA,
+	corner_alphas,
+	darkness,
+	distance_to_land,
+)
 
 
 def test_distance_grows_away_from_land():
@@ -31,28 +36,20 @@ def test_distance_grows_away_from_land():
 	assert (DEPTH_CELLS + 5, 0) not in dist  # far away: not computed, the darkest
 
 
-def test_levels_from_coast_to_open_sea():
-	assert level_of(1) == 0          # next to the shallow ring: unchanged
-	assert level_of(DEPTH_CELLS) == LEVELS
-	assert level_of(None) == LEVELS  # beyond the computed distance
-	levels = [level_of(d) for d in range(1, DEPTH_CELLS + 1)]
-	assert levels == sorted(levels)
+def test_darkness_from_coast_to_open_sea():
+	assert darkness(1) == 0          # next to the shallow ring: unchanged
+	assert darkness(DEPTH_CELLS) == 1
+	assert darkness(None) == 1       # beyond the computed distance
+	values = [darkness(d) for d in range(1, DEPTH_CELLS + 1)]
+	assert values == sorted(values)
 
 
-def test_neighbouring_cells_share_their_corner_values():
-	"""No steps between cells: a corner has the same value seen from every cell around it."""
-	dist = distance_to_land({(0, 0)}, (-30, 30), (-30, 30))
-	a = corner_levels(dist, 4, 3)
-	right = corner_levels(dist, 5, 3)
-	below = corner_levels(dist, 4, 4)
-	assert a['B'] == right['A'] and a['C'] == right['D']
-	assert a['D'] == below['A'] and a['C'] == below['B']
-
-
-def test_cell_image_is_a_ground_tile_diamond():
-	img = cell_image({'A': LEVELS, 'B': LEVELS, 'C': LEVELS, 'D': LEVELS}, 45)
-	assert img.size == (64, 64)
-	alpha = img.getchannel('A')
-	assert alpha.getpixel((32, 10)) == 0       # upper half is empty
-	assert alpha.getpixel((32, 48)) > 0        # centre of the diamond
-	assert alpha.getpixel((1, 33)) == 0        # outside the diamond
+def test_corner_grid():
+	"""(w + 1) x (h + 1) corners; far from land the full darkness, at the land none."""
+	dist = distance_to_land({(0, 0)}, (-40, 40), (-40, 40))
+	alphas = corner_alphas(dist, -30, -30, 60, 60)
+	assert len(alphas) == 61 * 61
+	assert alphas[0] == round(MAX_ALPHA * 255)        # corner far away
+	centre = 30 * 61 + 30                              # corner at (-0.5, -0.5), next to the land cell
+	assert alphas[centre] == 0
+	assert max(alphas) == round(MAX_ALPHA * 255)
