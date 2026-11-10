@@ -1,0 +1,170 @@
+From 5c2f4926c73030c86bbee2ea2d89a2f60cb606e7 Mon Sep 17 00:00:00 2001
+From: anaisoob <anaisoob@tutamail.com>
+Date: Tue, 10 Nov 2026 19:36:32 +0100
+Subject: [PATCH 4/4] feat(video): nearest scaling for images, no dark lines
+ between ground tiles
+
+Image::setNearestScaling() makes the SDL backend scale the image without
+filtering. Filtering softened the diamond edges of flat ground tiles when
+the camera was zoomed, and the background showed through as dark lines
+between all tiles.
+---
+ FORK.md                         |  4 ++++
+ src/fife/video/image.cpp        | 13 +++++++------
+ src/fife/video/image.h          | 18 ++++++++++++++++++
+ src/fife/video/sdl/sdlimage.cpp |  3 +++
+ src/fife/video/video.i          |  3 +++
+ 5 files changed, 35 insertions(+), 6 deletions(-)
+
+diff --git a/FORK.md b/FORK.md
+index 11296c8a9..2d55f40ce 100644
+--- a/FORK.md
++++ b/FORK.md
+@@ -16,5 +16,9 @@ fifengine: LGPL-2.1-or-later (see LICENSE.md).
+   `SDL_ShowCursor(0/1)` with the query `SDL_CursorVisible()`, so the system
+   cursor was never hidden while FIFE draws an image cursor (two cursors).
+   `showNativeCursor()` hides/shows it again.
++- 2026-11-10, `src/fife/video/image.h`, `image.cpp`, `video.i`,
++  `sdl/sdlimage.cpp`: `Image::setNearestScaling()`. The SDL backend scales such
++  images without filtering; filtering softened the diamond edges of flat ground
++  tiles when zoomed, and the background showed as dark lines between them.
+ 
+ The full list is `git log 1f4f20235..HEAD`.
+diff --git a/src/fife/video/image.cpp b/src/fife/video/image.cpp
+index 55d955347..7cf5e8c04 100644
+--- a/src/fife/video/image.cpp
++++ b/src/fife/video/image.cpp
+@@ -1,5 +1,6 @@
+ // SPDX-License-Identifier: LGPL-2.1-or-later
+ // SPDX-FileCopyrightText: 2005 - 2026 Fifengine contributors
++// Modified 2026-11-10 in the To The Unknown fork (see FORK.md): nearest scaling for images (no dark lines between ground tiles when zoomed)
+ 
+ // Corresponding header include
+ #include "image.h"
+@@ -26,27 +27,27 @@
+ namespace FIFE
+ {
+     Image::Image(IResourceLoader* loader) :
+-        IResource(createUniqueImageName(), loader), m_surface(nullptr), m_xshift(0), m_yshift(0), m_shared(false)
++        IResource(createUniqueImageName(), loader), m_surface(nullptr), m_xshift(0), m_yshift(0), m_shared(false), m_nearestScaling(false)
+     {
+     }
+ 
+     Image::Image(std::string const & name, IResourceLoader* loader) :
+-        IResource(name, loader), m_surface(nullptr), m_xshift(0), m_yshift(0), m_shared(false)
++        IResource(name, loader), m_surface(nullptr), m_xshift(0), m_yshift(0), m_shared(false), m_nearestScaling(false)
+     {
+     }
+ 
+     Image::Image(SDL_Surface* surface) :
+-        IResource(createUniqueImageName(), nullptr), m_surface(surface), m_xshift(0), m_yshift(0), m_shared(false)
++        IResource(createUniqueImageName(), nullptr), m_surface(surface), m_xshift(0), m_yshift(0), m_shared(false), m_nearestScaling(false)
+     {
+     }
+ 
+     Image::Image(std::string const & name, SDL_Surface* surface) :
+-        IResource(name, nullptr), m_surface(surface), m_xshift(0), m_yshift(0), m_shared(false)
++        IResource(name, nullptr), m_surface(surface), m_xshift(0), m_yshift(0), m_shared(false), m_nearestScaling(false)
+     {
+     }
+ 
+     Image::Image(uint8_t const * data, uint32_t width, uint32_t height) :
+-        IResource(createUniqueImageName(), nullptr), m_surface(nullptr), m_xshift(0), m_yshift(0), m_shared(false)
++        IResource(createUniqueImageName(), nullptr), m_surface(nullptr), m_xshift(0), m_yshift(0), m_shared(false), m_nearestScaling(false)
+     {
+         if (data == nullptr || width == 0 || height == 0) {
+             return;
+@@ -94,7 +95,7 @@ namespace FIFE
+     }
+ 
+     Image::Image(std::string const & name, uint8_t const * data, uint32_t width, uint32_t height) :
+-        IResource(name, nullptr), m_surface(nullptr), m_xshift(0), m_yshift(0), m_shared(false)
++        IResource(name, nullptr), m_surface(nullptr), m_xshift(0), m_yshift(0), m_shared(false), m_nearestScaling(false)
+     {
+         if (data == nullptr || width == 0 || height == 0) {
+             return;
+diff --git a/src/fife/video/image.h b/src/fife/video/image.h
+index 0a45a0bf2..0cb4d875f 100644
+--- a/src/fife/video/image.h
++++ b/src/fife/video/image.h
+@@ -1,5 +1,6 @@
+ // SPDX-License-Identifier: LGPL-2.1-or-later
+ // SPDX-FileCopyrightText: 2005 - 2026 Fifengine contributors
++// Modified 2026-11-10 in the To The Unknown fork (see FORK.md): nearest scaling for images (no dark lines between ground tiles when zoomed)
+ 
+ #ifndef FIFE_VIDEO_IMAGE_H
+ #define FIFE_VIDEO_IMAGE_H
+@@ -179,6 +180,20 @@ namespace FIFE
+                 return m_yshift;
+             }
+ 
++            /** Scale this image without filtering (nearest pixel) when it is drawn zoomed.
++             * Meant for flat ground tiles: filtering softens the edges of their diamonds,
++             * and the background shows through as lines between the tiles.
++             * Used by the SDL render backend.
++             */
++            void setNearestScaling(bool nearest)
++            {
++                m_nearestScaling = nearest;
++            }
++            bool isNearestScaling() const
++            {
++                return m_nearestScaling;
++            }
++
+             void getPixelRGBA(int32_t x, int32_t y, uint8_t* r, uint8_t* g, uint8_t* b, uint8_t* a);
+ 
+             size_t getSize() override;
+@@ -232,6 +247,9 @@ namespace FIFE
+             // Does this image share data with another
+             bool m_shared;
+ 
++            // Scale without filtering (see setNearestScaling)
++            bool m_nearestScaling;
++
+         private:
+             std::string createUniqueImageName();
+     };
+diff --git a/src/fife/video/sdl/sdlimage.cpp b/src/fife/video/sdl/sdlimage.cpp
+index 4472c321c..2930415cd 100644
+--- a/src/fife/video/sdl/sdlimage.cpp
++++ b/src/fife/video/sdl/sdlimage.cpp
+@@ -1,5 +1,6 @@
+ // SPDX-License-Identifier: LGPL-2.1-or-later
+ // SPDX-FileCopyrightText: 2005 - 2026 Fifengine contributors
++// Modified 2026-11-10 in the To The Unknown fork (see FORK.md): nearest scaling for images (no dark lines between ground tiles when zoomed)
+ 
+ // Corresponding header include
+ #include "sdlimage.h"
+@@ -133,6 +134,8 @@ namespace FIFE
+             SDL_SetTextureBlendMode(m_texture, SDL_BLENDMODE_BLEND);
+         }
+ 
++        SDL_SetTextureScaleMode(m_texture, m_nearestScaling ? SDL_SCALEMODE_NEAREST : SDL_SCALEMODE_LINEAR);
++
+         // set additonal color and alpha mods
+         if (rgb != nullptr) {
+             std::array<uint8_t, 4> cc{};
+diff --git a/src/fife/video/video.i b/src/fife/video/video.i
+index 4c23f297f..ab7bb61cc 100644
+--- a/src/fife/video/video.i
++++ b/src/fife/video/video.i
+@@ -1,5 +1,6 @@
+ // SPDX-License-Identifier: LGPL-2.1-or-later
+ // SPDX-FileCopyrightText: 2005 - 2026 Fifengine contributors
++// Modified 2026-11-10 in the To The Unknown fork (see FORK.md): nearest scaling for images (no dark lines between ground tiles when zoomed)
+ 
+ %module fife
+ 
+@@ -52,6 +53,8 @@ namespace FIFE {
+ 		inline int32_t getXShift() const;
+ 		void setYShift(int32_t yshift);
+ 		inline int32_t getYShift() const;
++		void setNearestScaling(bool nearest);
++		bool isNearestScaling() const;
+ 		void getPixelRGBA(int32_t x, int32_t y, uint8_t* r, uint8_t* g, uint8_t* b, uint8_t* a);
+ 		void saveImage(const std::string& filename);
+ 
+-- 
+2.47.3
+
