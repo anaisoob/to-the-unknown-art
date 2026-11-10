@@ -78,7 +78,7 @@ Linux tarball in `dist/`).
      switches it off).
    - Known: without atlases (GUI tests only) animated beach tiles are drawn half a
      cell off in some rotations; the game uses atlases and is not affected.
-   - Branch `feat/water`: deeper, darker water away from the islands
+   - Done: deeper, darker water away from the islands
      (`horizons/world/depthshading.py`, drawn by the new FIFE ShadeRenderer as one
      vertex-coloured mesh, no seams; UH_DEPTH_SHADING=0 switches it off).
 
