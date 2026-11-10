@@ -1,23 +1,37 @@
 #!/usr/bin/env bash
-# Build a self-contained Linux x86_64 tarball of Unknown Horizons:
-# a relocatable CPython 3.13 (python-build-standalone via uv), the runtime
-# dependencies, the FIFE build from development/build_fife.sh and the game
-# with compiled translations and atlases.
+# Build a self-contained Linux x86_64 tarball of To The Unknown (a fork of
+# Unknown Horizons): a relocatable CPython 3.13 (python-build-standalone via uv),
+# the runtime dependencies, the FIFE build from development/build_fife.sh and
+# the game with compiled translations and atlases.
 #
-#   development/package_linux.sh        ->  dist/unknown-horizons-<version>-linux-x86_64.tar.gz
+#   development/package_linux.sh  ->  dist/to-the-unknown-<version>-linux-x86_64.tar.gz
+#                                     dist/to-the-unknown-<version>-engine-source.tar.gz
 #
-# Unpack anywhere and run ./unknown-horizons. Needs only what every desktop
+# The second archive is the source code of the (L)GPL libraries in the package
+# (fifengine with our patches, fifechan, OpenAL Soft, alsa-lib); publish it next
+# to the package. The source of the game itself is the git tag of the version.
+#
+# <version> is the release tag (v0.1.0 -> 0.1.0), otherwise e.g. 0.1.0-3-gabc1234
+# or the commit; -dirty means uncommitted changes (never publish such a package).
+#
+# Unpack anywhere and run ./to-the-unknown. Needs only what every desktop
 # Linux has (glibc >= the build machine's, libGL, X11 or Wayland, ALSA/Pulse).
 set -euo pipefail
 
 UH_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 FIFE_DIR="${FIFE_DIR:-$UH_DIR/external/fifengine}"
 FIFE_OUT="$FIFE_DIR/out"
+VCPKG_ROOT="${VCPKG_ROOT:-$UH_DIR/external/vcpkg}"
 PY_VERSION=3.13
+REPO_URL="https://github.com/anaisoob/to-the-unknown"
+FIFE_FORK_URL="https://github.com/anaisoob/fifengine"
 
 cd "$UH_DIR"
-VERSION="$(git describe --tags --always --dirty 2>/dev/null || echo unknown)"
-NAME="unknown-horizons-$VERSION-linux-x86_64"
+VERSION="$(git describe --tags --match 'v[0-9]*.[0-9]*.[0-9]*' --dirty 2>/dev/null \
+	|| git describe --always --dirty 2>/dev/null || echo unknown)"
+VERSION="${VERSION#v}"
+NAME="to-the-unknown-$VERSION-linux-x86_64"
+SRC_NAME="to-the-unknown-$VERSION-engine-source"
 DIST="$UH_DIR/dist"
 STAGE="$DIST/$NAME"
 
@@ -33,7 +47,9 @@ fi
 
 # keep only the newest package in dist/ (a game unpacked there from an older
 # package is deleted too)
-rm -rf "$DIST"/unknown-horizons-*-linux-x86_64 "$DIST"/unknown-horizons-*-linux-x86_64.tar.gz
+rm -rf "$DIST"/unknown-horizons-*-linux-x86_64 "$DIST"/unknown-horizons-*-linux-x86_64.tar.gz \
+	"$DIST"/to-the-unknown-*-linux-x86_64 "$DIST"/to-the-unknown-*-linux-x86_64.tar.gz \
+	"$DIST"/to-the-unknown-*-engine-source.tar.gz
 mkdir -p "$STAGE/lib"
 
 step "Relocatable Python $PY_VERSION"
@@ -43,6 +59,9 @@ cp -a "$PY_HOME" "$STAGE/python"
 PY="$STAGE/python/bin/python$PY_VERSION"
 rm -f "$STAGE/python/lib/python$PY_VERSION/EXTERNALLY-MANAGED"
 SITE="$("$PY" -c 'import sysconfig; print(sysconfig.get_paths()["purelib"])')"
+# start from an empty site-packages: the shared uv Python may carry packages
+# installed into it for development (pytest, coverage, ...)
+find "$SITE" -mindepth 1 -maxdepth 1 ! -name README.txt -exec rm -rf {} +
 
 step "Runtime dependencies"
 uv export --quiet --frozen --no-default-groups --no-hashes --no-emit-project > "$DIST/requirements.txt"
@@ -77,16 +96,22 @@ FIFECHAN_COMMIT="$(git -C "$FIFECHAN_SRC" rev-parse HEAD 2>/dev/null || echo unk
 cat > "$LIC/README.md" <<EOF
 # Licenses of this package
 
-**The game** (code: GPL-2.0-or-later; art, music, sounds and fonts: see
-\`doc/LICENSE\` and \`doc/licenses/\`) is a fork of Unknown Horizons,
-https://github.com/unknown-horizons/unknown-horizons. Its source code is in the
-repository this package was built from (version $VERSION).
+**The game**, To The Unknown $VERSION (code: GPL-2.0-or-later; art, music,
+sounds and fonts: see \`doc/LICENSE\` and \`doc/licenses/\`), is a fork of
+Unknown Horizons, https://github.com/unknown-horizons/unknown-horizons, and not
+affiliated with it. Its source code: $REPO_URL (tag v$VERSION, or the
+"Source code" archives of that release).
+
+The source code of the (L)GPL libraries below is in
+\`$SRC_NAME.tar.gz\`, published next to this package on
+$REPO_URL/releases.
 
 **fifengine** (LGPL-2.1-or-later, \`fifengine/LICENSE.md\`), the game engine in
 \`python/lib/python$PY_VERSION/site-packages/fife\` and \`lib/libfifengine.so*\`,
 is modified: it is fifengine (https://github.com/fifengine/fifengine) at commit
 $FIFE_BASE plus the patches in \`fifengine/patches/\`, described in
-\`fifengine/FORK.md\` (resulting commit $FIFE_COMMIT). You may replace
+\`fifengine/FORK.md\` (resulting commit $FIFE_COMMIT, also at
+$FIFE_FORK_URL, branch local/main). You may replace
 \`lib/libfifengine.so*\` with your own build of it.
 
 **fifechan** (LGPL-2.1-or-later, \`fifechan/LICENSE.md\`), the GUI library in
@@ -95,7 +120,10 @@ commit $FIFECHAN_COMMIT.
 
 **Libraries linked into fifengine** (SDL3, SDL3_image, SDL3_ttf, OpenAL Soft,
 FreeType, libpng, zlib, Ogg/Vorbis, GLEW, TinyXML-2, spdlog, ...): their
-licenses are in \`libraries/<name>/copyright\`.
+licenses are in \`libraries/<name>/copyright\`. OpenAL Soft (LGPL-2.0-or-later)
+and alsa-lib (LGPL-2.1-or-later) are linked statically into libfifengine; their
+sources and the vcpkg build recipes are in the engine source archive, so
+libfifengine can be rebuilt with modified versions of them.
 
 **Python** $PY_VERSION (python-build-standalone): \`python/lib/python$PY_VERSION/LICENSE.txt\`;
 the Python packages in \`site-packages\` carry their licenses in their
@@ -107,17 +135,17 @@ step "Game files"
 git ls-files -z -- horizons content run_uh.py README.md doc | tar --null -T - -cf - | tar -xf - -C "$STAGE"
 tar -cf - content/lang content/atlas.sql content/actionsets.json content/tilesets.json content/gfx/atlas \
 	| tar -xf - -C "$STAGE"
-git describe --tags --always > "$STAGE/content/packages/gitversion.txt" 2>/dev/null || true
+echo "$VERSION" > "$STAGE/content/packages/gitversion.txt"
 
-cat > "$STAGE/unknown-horizons" <<'EOF'
+cat > "$STAGE/to-the-unknown" <<'EOF'
 #!/bin/sh
-# Unknown Horizons launcher (self-contained build)
+# To The Unknown launcher (self-contained build)
 HERE="$(cd "$(dirname "$0")" && pwd)"
 export LD_LIBRARY_PATH="$HERE/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 unset PYTHONHOME PYTHONPATH
 exec "$HERE/python/bin/python3" -s "$HERE/run_uh.py" "$@"
 EOF
-chmod +x "$STAGE/unknown-horizons"
+chmod +x "$STAGE/to-the-unknown"
 
 step "Smoke check"
 LD_LIBRARY_PATH="$STAGE/lib" "$PY" -s -c "from fife import fife; print('FIFE', fife.get_major(), fife.get_minor(), fife.get_patch())"
@@ -125,4 +153,43 @@ LD_LIBRARY_PATH="$STAGE/lib" "$PY" -s -c "from fife import fife; print('FIFE', f
 step "Archive"
 tar -C "$DIST" -czf "$DIST/$NAME.tar.gz" "$NAME"
 du -h "$DIST/$NAME.tar.gz"
-echo "Unpack and run: ./$NAME/unknown-horizons"
+
+step "Engine source archive"
+SRC_STAGE="$(mktemp -d)"
+trap 'rm -rf "$SRC_STAGE"' EXIT
+SRC="$SRC_STAGE/$SRC_NAME"
+mkdir -p "$SRC/fifengine" "$SRC/fifechan" "$SRC/vcpkg-ports"
+# tracked files of the working trees the package was built from
+copy_tracked() {
+	git -C "$1" ls-files -z | (cd "$1" && tar --null -T - -cf -) | tar -xf - -C "$2"
+}
+copy_tracked "$FIFE_DIR" "$SRC/fifengine"
+copy_tracked "$FIFECHAN_SRC" "$SRC/fifechan"
+cp -r "$UH_DIR/development/fife-patches" "$SRC/fifengine-patches"
+cp "$UH_DIR/development/build_fife.sh" "$SRC/"
+for port in openal-soft alsa; do
+	cp -r "$VCPKG_ROOT/ports/$port" "$SRC/vcpkg-ports/"
+done
+cp "$VCPKG_ROOT"/downloads/kcat-openal-soft-*.tar.gz "$VCPKG_ROOT"/downloads/alsa-project-alsa-lib-*.tar.gz "$SRC/"
+cat > "$SRC/README.md" <<EOF
+# Source code of the (L)GPL libraries in To The Unknown $VERSION
+
+Corresponding source for the Linux package \`$NAME.tar.gz\`
+($REPO_URL/releases). The game's own source code is the tag v$VERSION of
+$REPO_URL.
+
+- \`fifengine/\`: fifengine as built (upstream commit $FIFE_BASE plus our
+  patches, commit $FIFE_COMMIT; the patches alone are in \`fifengine-patches/\`).
+- \`fifechan/\`: fifechan, unmodified, commit $FIFECHAN_COMMIT.
+- \`kcat-openal-soft-*.tar.gz\`, \`alsa-project-alsa-lib-*.tar.gz\`: OpenAL Soft and
+  alsa-lib as downloaded by vcpkg; \`vcpkg-ports/\` holds the patches and build
+  recipes vcpkg applied (vcpkg baseline in \`fifengine/vcpkg.json\`).
+- \`build_fife.sh\`: the script that builds all of it (vcpkg, fifechan, fifengine).
+
+The other libraries in the package are under permissive licenses (see
+\`licenses/\` in the package).
+EOF
+tar -C "$SRC_STAGE" -czf "$DIST/$SRC_NAME.tar.gz" "$SRC_NAME"
+du -h "$DIST/$SRC_NAME.tar.gz"
+
+echo "Unpack and run: ./$NAME/to-the-unknown"
