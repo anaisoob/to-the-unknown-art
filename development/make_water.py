@@ -45,8 +45,14 @@ STYLES = {
 		            (1.35, (128, 176, 150)), (1.75, (194, 181, 144))],
 		'foam': 0.6, 'foam_at': 1.45, 'foam_width': 0.08,
 	},
+	# the open sea of 'natural', the shallows and surf of 'lagoon'
+	'mix': {
+		'palette': [(0.0, (44, 100, 140)), (0.6, (42, 124, 160)), (1.0, (70, 180, 178)),
+		            (1.35, (140, 204, 184)), (1.75, (194, 181, 144))],
+		'foam': 0.7, 'foam_at': 1.45, 'foam_width': 0.08,
+	},
 }
-DEFAULT_STYLE = 'natural'
+DEFAULT_STYLE = 'mix'
 FOAM = np.array((238, 240, 232), float)
 
 
