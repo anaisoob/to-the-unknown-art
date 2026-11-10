@@ -32,8 +32,9 @@ from horizons.util.loaders.tilesetloader import TileSetLoader
 def _phase_animation(animation, name, offset):
 	"""Share image frames in a different order, so phase survives action restarts."""
 	shifted = horizons.globals.fife.animationmanager.create(name)
-	for frame in range(animation.getFrameCount()):
-		index = (frame + offset) % animation.getFrameCount()
+	count = int(animation.getFrameCount())
+	for frame in range(count):
+		index = (frame + offset) % count
 		shifted.addFrame(animation.getFrame(index), animation.getFrameDuration(index))
 	shifted.setActionFrame(-1)
 	return shifted
@@ -192,7 +193,7 @@ class GroundClass(type):
 					for phase, action in enumerate(actions):
 						phased = anim if phase == 0 else _phase_animation(
 							anim, f'{tile_set_id}+{cls.shape}+{rotation}+phase_{phase}',
-							phase * anim.getFrameCount() // len(actions))
+							phase * int(anim.getFrameCount()) // len(actions))
 						action.get2dGfxVisual().addAnimation(int(rotation), phased)
 						action.setDuration(phased.getDuration())
 
