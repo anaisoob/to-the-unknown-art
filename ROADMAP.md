@@ -33,6 +33,10 @@ Linux tarball in `dist/`).
   Horizons are copied on the first start; versions from tags `vX.Y.Z`; release
   builds look for new GitHub releases; no Unknown Horizons master server
   (multiplayer default `localhost:2002`); bug reports go to the fork's issues.
+- Graphics: no dark grid lines between ground tiles when zoomed (FIFE patch:
+  ground tiles scaled without filtering); animations with ten or more frames play
+  in order (pigsty, signal fire, ...).
+- Tooltips: a reused tooltip (status icons on the map) gets the size of its text.
 - Packaging: `to-the-unknown-<version>-linux-x86_64.tar.gz` plus
   `...-engine-source.tar.gz` (sources of the LGPL parts), only runtime packages.
 
@@ -62,7 +66,14 @@ Linux tarball in `dist/`).
    - Better trade route overview.
    - Autosave: show the time of the last autosave in the pause menu.
 
-5. **Balance and content**
+5. **Look of the game** (branch `feat/water`)
+   - Done there: clearer water, turquoise shallows, surf at the beach
+     (`development/make_water.py`, from the original tiles).
+   - Animated water: `make_water.py` can render loops, but tiles whose FIFE object
+     has an action are drawn half a cell off in some rotations (straight beach
+     tiles at 315). Find out why in FIFE before switching it on.
+
+6. **Balance and content**
    - Prices, production rates, inhabitant needs.
    - New scenarios and maps (data only, no engine changes).
 
