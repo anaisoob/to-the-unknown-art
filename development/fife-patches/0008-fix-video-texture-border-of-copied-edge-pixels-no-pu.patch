@@ -1,0 +1,184 @@
+From d46f4ad9404c77d09bec74bc5f4ecc185e99d598 Mon Sep 17 00:00:00 2001
+From: anaisoob <anaisoob@tutamail.com>
+Date: Tue, 10 Nov 2026 20:33:05 +0100
+Subject: [PATCH 8/9] fix(video): texture border of copied edge pixels, no
+ purple lines on Intel
+
+Intel's OpenGL driver sampled beyond the edge of scaled textures and drew
+purple lines along sprites whose picture reaches the edge of the image
+(the rocking pirate ship, whose shadow is cut by the frame). Textures
+created for drawing get a one pixel border that repeats the edge pixels,
+so sampling there gives what clamping would, and tiled GUI backgrounds
+still join without seams.
+---
+ FORK.md                         |  4 +++
+ src/fife/video/sdl/sdlimage.cpp | 51 +++++++++++++++++++++++++--------
+ src/fife/video/sdl/sdlimage.h   |  3 ++
+ 3 files changed, 46 insertions(+), 12 deletions(-)
+
+diff --git a/FORK.md b/FORK.md
+index 0b36e7df8..4b9172ad4 100644
+--- a/FORK.md
++++ b/FORK.md
+@@ -31,5 +31,9 @@ fifengine: LGPL-2.1-or-later (see LICENSE.md).
+   (`SDL_TEXTURE_ADDRESS_CLAMP`). With SDL's default (wrap outside 0..1),
+   scaled sprites showed thin coloured lines along their edges on some GPU
+   drivers. `FIFE_TEXTURE_ADDRESS=auto` restores the default.
++- 2026-11-10, `sdl/sdlimage.{h,cpp}`: textures get a border of one pixel,
++  a copy of the image's edge pixels. Intel's OpenGL driver sampled beyond the
++  edge of scaled textures and drew purple lines along sprites whose picture
++  reaches the edge (the rocking pirate ship); clamping did not help.
+ 
+ The full list is `git log 1f4f20235..HEAD`.
+diff --git a/src/fife/video/sdl/sdlimage.cpp b/src/fife/video/sdl/sdlimage.cpp
+index 89579eaaf..674d47fff 100644
+--- a/src/fife/video/sdl/sdlimage.cpp
++++ b/src/fife/video/sdl/sdlimage.cpp
+@@ -1,16 +1,18 @@
+ // SPDX-License-Identifier: LGPL-2.1-or-later
+ // SPDX-FileCopyrightText: 2005 - 2026 Fifengine contributors
+-// Modified 2026-11-10 in the To The Unknown fork (see FORK.md): nearest scaling for images (no dark lines between ground tiles when zoomed)
++// Modified 2026-11-10 in the To The Unknown fork (see FORK.md): nearest scaling for images (no dark lines between ground tiles when zoomed), texture border copying the edge pixels
+ 
+ // Corresponding header include
+ #include "sdlimage.h"
+ 
+ // Standard C++ library includes
++#include <algorithm>
+ #include <array>
+ #include <cassert>
+ #include <cstring>
+ #include <iostream>
+ #include <string>
++#include <vector>
+ 
+ // 3rd party library includes
+ 
+@@ -66,8 +68,9 @@ namespace FIFE
+ 
+     void SDLImage::resetSdlimage()
+     {
+-        m_colorkey = RenderBackend::instance()->getColorKey();
+-        m_texture  = nullptr;
++        m_colorkey    = RenderBackend::instance()->getColorKey();
++        m_texture     = nullptr;
++        m_texturePad  = 0;
+     }
+ 
+     SDLImage::~SDLImage()
+@@ -80,7 +83,8 @@ namespace FIFE
+         if ((m_texture != nullptr) && !m_shared) {
+             SDL_DestroyTexture(m_texture);
+         }
+-        m_texture = nullptr;
++        m_texture    = nullptr;
++        m_texturePad = 0;
+     }
+ 
+     void SDLImage::setSurface(SDL_Surface* surface)
+@@ -112,8 +116,6 @@ namespace FIFE
+ 
+         Rect const tmpRect = m_shared ? getSubImageRect() : getArea();
+         SDL_FRect srcRect;
+-        srcRect.x = static_cast<float>(tmpRect.x);
+-        srcRect.y = static_cast<float>(tmpRect.y);
+         srcRect.w = static_cast<float>(tmpRect.w);
+         srcRect.h = static_cast<float>(tmpRect.h);
+ 
+@@ -144,11 +146,32 @@ namespace FIFE
+             if (m_surface == nullptr) {
+                 load();
+             }
+-            m_texture = SDL_CreateTexture(
+-                renderer, SDL_PIXELFORMAT_RGBA8888, SDL_TEXTUREACCESS_STATIC, m_surface->w, m_surface->h);
+-            SDL_UpdateTexture(m_texture, nullptr, m_surface->pixels, m_surface->pitch);
++            // A border of one pixel around the image, a copy of its edge pixels: scaled
++            // with filtering, some GPU drivers (Intel, OpenGL) sample beyond the edge of a
++            // texture and drew coloured lines along sprites whose picture reaches the edge.
++            // Copying the edge keeps the result of sampling there as before (clamped), so
++            // images drawn side by side (GUI backgrounds) still join without seams.
++            int32_t const w  = m_surface->w;
++            int32_t const h  = m_surface->h;
++            int32_t const pw = w + 2;
++            int32_t const ph = h + 2;
++            std::vector<uint32_t> padded(static_cast<size_t>(pw) * static_cast<size_t>(ph));
++            auto const* src = static_cast<uint8_t const*>(m_surface->pixels);
++            for (int32_t y = 0; y < ph; ++y) {
++                int32_t const sy  = std::clamp(y - 1, 0, h - 1);
++                auto const* row   = reinterpret_cast<uint32_t const*>(src + (static_cast<size_t>(sy) * m_surface->pitch));
++                uint32_t* dst     = padded.data() + (static_cast<size_t>(y) * pw);
++                for (int32_t x = 0; x < pw; ++x) {
++                    dst[x] = row[std::clamp(x - 1, 0, w - 1)];
++                }
++            }
++            m_texture = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_RGBA8888, SDL_TEXTUREACCESS_STATIC, pw, ph);
++            SDL_UpdateTexture(m_texture, nullptr, padded.data(), pw * 4);
+             SDL_SetTextureBlendMode(m_texture, SDL_BLENDMODE_BLEND);
++            m_texturePad = 1;
+         }
++        srcRect.x = static_cast<float>(tmpRect.x + m_texturePad);
++        srcRect.y = static_cast<float>(tmpRect.y + m_texturePad);
+ 
+         SDL_SetTextureScaleMode(m_texture, m_nearestScaling ? SDL_SCALEMODE_NEAREST : SDL_SCALEMODE_LINEAR);
+ 
+@@ -201,7 +224,8 @@ namespace FIFE
+         m_atlas_img    = shared;
+         m_atlas_name   = shared->getName();
+ 
+-        m_texture = image->getTexture();
++        m_texture     = image->getTexture();
++        m_texturePad  = image->m_texturePad;
+ 
+         if (m_texture == nullptr) {
+             // create atlas texture once and share it across subimages
+@@ -270,7 +294,8 @@ namespace FIFE
+         if ((m_texture != nullptr) && !m_shared) {
+             SDL_DestroyTexture(m_texture);
+         }
+-        m_texture = texture;
++        m_texture    = texture;
++        m_texturePad = 0;
+     }
+ 
+     void SDLImage::updateTexture(uint8_t const * rgba, uint32_t width, uint32_t height)
+@@ -286,7 +311,8 @@ namespace FIFE
+         SDL_Renderer* renderer = backend->getRenderer();
+ 
+         if (m_texture != nullptr && width == getWidth() && height == getHeight()) {
+-            SDL_UpdateTexture(m_texture, nullptr, rgba, static_cast<int>(width) * 4);
++            SDL_Rect const inner{m_texturePad, m_texturePad, static_cast<int>(width), static_cast<int>(height)};
++            SDL_UpdateTexture(m_texture, &inner, rgba, static_cast<int>(width) * 4);
+             return;
+         }
+ 
+@@ -295,6 +321,7 @@ namespace FIFE
+             m_texture = nullptr;
+         }
+ 
++        m_texturePad = 0;
+         // STREAMING so the texture can be refreshed repeatedly.
+         m_texture = SDL_CreateTexture(
+             renderer,
+diff --git a/src/fife/video/sdl/sdlimage.h b/src/fife/video/sdl/sdlimage.h
+index be23a994b..6c9274682 100644
+--- a/src/fife/video/sdl/sdlimage.h
++++ b/src/fife/video/sdl/sdlimage.h
+@@ -1,5 +1,6 @@
+ // SPDX-License-Identifier: LGPL-2.1-or-later
+ // SPDX-FileCopyrightText: 2005 - 2026 Fifengine contributors
++// Modified 2026-11-10 in the To The Unknown fork (see FORK.md): texture border copying the edge pixels
+ 
+ #ifndef FIFE_VIDEO_RENDERBACKENDS_SDL_SDLIMAGE_H
+ #define FIFE_VIDEO_RENDERBACKENDS_SDL_SDLIMAGE_H
+@@ -62,6 +63,8 @@ namespace FIFE
+             SDL_Color m_colorkey{};
+             // texture of image
+             SDL_Texture* m_texture{nullptr};
++            // transparent border around the image in m_texture (see render())
++            int32_t m_texturePad{0};
+ 
+             // Holds Atlas ImagePtr if this is a shared image
+             ImagePtr m_atlas_img;
+-- 
+2.47.3
+
