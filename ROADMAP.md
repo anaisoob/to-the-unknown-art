@@ -37,6 +37,10 @@ Linux tarball in `dist/`).
   flickering lines on HiDPI displays (FIFE patches: ground tiles scaled without
   filtering, drawn a pixel larger so neighbours overlap); animations with ten or more frames play
   in order (pigsty, signal fire, ...).
+- Atlases: sprites are packed with a one pixel border of their own edge pixels on a
+  transparent background; filtering no longer pulls in the magenta background or
+  neighbouring sprites (purple lines along fish and the pirate ship when zoomed or
+  on HiDPI displays).
 - Tooltips: a reused tooltip (status icons on the map) gets the size of its text.
 - Packaging: `to-the-unknown-<version>-linux-x86_64.tar.gz` plus
   `...-engine-source.tar.gz` (sources of the LGPL parts), only runtime packages.
