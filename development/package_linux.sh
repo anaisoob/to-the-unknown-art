@@ -27,8 +27,8 @@ REPO_URL="https://github.com/anaisoob/to-the-unknown"
 FIFE_FORK_URL="https://github.com/anaisoob/fifengine"
 
 cd "$UH_DIR"
-VERSION="$(git describe --tags --match 'v[0-9]*.[0-9]*.[0-9]*' --dirty 2>/dev/null \
-	|| git describe --always --dirty 2>/dev/null || echo unknown)"
+# no release tag yet: the short commit (upstream tags like 2019.1 are not ours)
+VERSION="$(git describe --tags --match 'v[0-9]*.[0-9]*.[0-9]*' --always --dirty 2>/dev/null || echo unknown)"
 VERSION="${VERSION#v}"
 NAME="to-the-unknown-$VERSION-linux-x86_64"
 SRC_NAME="to-the-unknown-$VERSION-engine-source"

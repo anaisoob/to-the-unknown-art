@@ -82,5 +82,3 @@ To check by hand: #641, #1548; art/design: #645, #816, #1258, #993; multiplayer:
 - Merge upstream changes of UH and fifengine from time to time.
 - Lint/type debt: full `ruff check` and `mypy` are informational only for now.
 - Multiplayer (known desync issues) is last.
-- `run_uh.bat` shows as modified because of line endings; restore it with
-  `git checkout run_uh.bat`.
