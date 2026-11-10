@@ -1,8 +1,10 @@
-# Roadmap (local fork)
+# Roadmap (To The Unknown)
 
-Unknown Horizons on FIFE 0.5 (fifengine `main`, SDL3), developed locally on the
-`local/main` branches of this repository and of `external/fifengine`. Nothing is
-sent upstream; upstream changes are merged in when useful.
+To The Unknown, a fork of Unknown Horizons on FIFE 0.5 (fifengine `main`, SDL3),
+developed on the `local/main` branches of this repository and of
+`external/fifengine`, published as https://github.com/anaisoob/to-the-unknown
+and https://github.com/anaisoob/fifengine. Nothing is sent to Unknown Horizons;
+upstream changes are merged in when useful.
 
 How to build and run: `development/build_fife.sh` (FIFE under `external/`),
 `source development/fife_env.sh`, `development/package_linux.sh` (self-contained
@@ -26,6 +28,13 @@ Linux tarball in `dist/`).
   dialog or crashes on an unwritable directory, it reports once per game.
 - Tests: all unit/game tests and GUI tests pass; former xfails (barracks, trade
   route) fixed; order-dependent game test failures fixed.
+- Own name and home: "To The Unknown" in the window, menu, logo (`development/make_logo.py`)
+  and all translations; own user directories (`to-the-unknown`), those of Unknown
+  Horizons are copied on the first start; versions from tags `vX.Y.Z`; release
+  builds look for new GitHub releases; no Unknown Horizons master server
+  (multiplayer default `localhost:2002`); bug reports go to the fork's issues.
+- Packaging: `to-the-unknown-<version>-linux-x86_64.tar.gz` plus
+  `...-engine-source.tar.gz` (sources of the LGPL parts), only runtime packages.
 
 ## Next
 
@@ -39,7 +48,7 @@ Linux tarball in `dist/`).
 2. **Find and fix crashes**
    - AI soak games (random maps, AI players, fast-forwarded) and the long tutorial
      tests; fix every crash or hang they find.
-   - Collect logs from real games (`~/.config/unknown-horizons/log/`).
+   - Collect logs from real games (`~/.local/share/to-the-unknown/log/`).
 
 3. **Military and combat**
    - Barracks: more than the swordsman (the scout production line is an empty
@@ -64,8 +73,8 @@ Fixed here: #2306 (hotkeys on cancel), #997 (unhappy settlers upgrading),
 #2263 (savegames carry their map), #1627 (ranges after deselecting),
 #1291 (normal cursor over gui widgets), #1987 (savegames get new production lines).
 Not reproducible here: #2741, #2859, #2909 (X11; Wayland touchpad unchecked),
-#1545, #970, #2191, #2730 (dev builds; a release of the fork must not point to
-the upstream update check), #1687 (multiplayer saving is disabled).
+#1545, #970, #2191, #2730 (the update check now asks the fork's GitHub
+releases), #1687 (multiplayer saving is disabled).
 To check by hand: #641, #1548; art/design: #645, #816, #1258, #993; multiplayer: #1638, #1639.
 
 ## Maintenance
