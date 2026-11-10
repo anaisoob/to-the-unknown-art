@@ -1,8 +1,8 @@
 From 3df1d2a50e87dade011000a9440b776f50ed48b2 Mon Sep 17 00:00:00 2001
 From: anaisoob <anaisoob@tutamail.com>
 Date: Sun, 8 Nov 2026 15:05:22 +0100
-Subject: [PATCH 1/9] fix(video): HiDPI render scale for the SDL backend, hide
- the system cursor again
+Subject: [PATCH 01/10] fix(video): HiDPI render scale for the SDL backend,
+ hide the system cursor again
 
 On HiDPI windows (Wayland with display scaling) the SDL renderer output
 is in pixels while FIFE draws and gets mouse events in points: the frame

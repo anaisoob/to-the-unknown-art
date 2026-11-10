@@ -1,0 +1,384 @@
+From 04f3cacc44488ad64c2c2c6d9118b2db228f867e Mon Sep 17 00:00:00 2001
+From: anaisoob <anaisoob@tutamail.com>
+Date: Tue, 10 Nov 2026 23:22:42 +0100
+Subject: [PATCH 10/10] feat(view): ShadeRenderer, smooth translucent shading
+ over map cells
+
+Draws a colour over a grid of map cells with an alpha value at every cell
+corner, as one vertex-coloured triangle mesh of the visible cells (SDL
+backend). Neighbouring cells share their vertices, so there are no seams
+at any zoom or display scale, unlike translucent tiles. Registered at
+pipeline position 15, between the instances and the grid.
+---
+ CMakeLists.txt                            |   4 +
+ FORK.md                                   |   5 +
+ src/fife/controller/engine.cpp            |   3 +
+ src/fife/view/renderers/shaderenderer.cpp | 166 ++++++++++++++++++++++
+ src/fife/view/renderers/shaderenderer.h   |  70 +++++++++
+ src/fife/view/renderers/shaderenderer.i   |  29 ++++
+ 6 files changed, 277 insertions(+)
+ create mode 100644 src/fife/view/renderers/shaderenderer.cpp
+ create mode 100644 src/fife/view/renderers/shaderenderer.h
+ create mode 100644 src/fife/view/renderers/shaderenderer.i
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index ebf378023..14e72aa3b 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1,3 +1,4 @@
++# Modified 2026-11-10 in the To The Unknown fork (see FORK.md): ShadeRenderer sources added
+ #------------------------------------------------------------------------------
+ #                                 Fifengine
+ #------------------------------------------------------------------------------
+@@ -500,6 +501,7 @@ set(
+   src/fife/view/renderers/floatingtextrenderer.cpp
+   src/fife/view/renderers/genericrenderer.cpp
+   src/fife/view/renderers/gridrenderer.cpp
++  src/fife/view/renderers/shaderenderer.cpp
+   src/fife/view/renderers/instancerenderer.cpp
+   src/fife/view/renderers/lightrenderer.cpp
+   src/fife/view/renderers/offrenderer.cpp
+@@ -725,6 +727,7 @@ set(
+   src/fife/view/renderers/floatingtextrenderer.h
+   src/fife/view/renderers/genericrenderer.h
+   src/fife/view/renderers/gridrenderer.h
++  src/fife/view/renderers/shaderenderer.h
+   src/fife/view/renderers/instancerenderer.h
+   src/fife/view/renderers/lightrenderer.h
+   src/fife/view/renderers/offrenderer.h
+@@ -873,6 +876,7 @@ set(
+   src/fife/view/renderers/floatingtextrenderer.i
+   src/fife/view/renderers/genericrenderer.i
+   src/fife/view/renderers/gridrenderer.i
++  src/fife/view/renderers/shaderenderer.i
+   src/fife/view/renderers/instancerenderer.i
+   src/fife/view/renderers/lightrenderer.i
+   src/fife/view/renderers/offrenderer.i
+diff --git a/FORK.md b/FORK.md
+index 473724e6a..f02bf5631 100644
+--- a/FORK.md
++++ b/FORK.md
+@@ -27,5 +27,10 @@ fifengine: LGPL-2.1-or-later (see LICENSE.md).
+   `FIFE_PIXEL_DENSITY` overrides the window's pixel density (to test HiDPI
+   scaling on any display), and the name of the SDL renderer is printed at
+   startup (it matters for rendering bug reports).
++- 2026-11-10, `view/renderers/shaderenderer.{h,cpp,i}` (new), `controller/engine.cpp`,
++  `CMakeLists.txt`: ShadeRenderer, a translucent colour over a grid of map cells with
++  an alpha value at every cell corner, drawn as one vertex-coloured mesh (SDL
++  backend). Neighbouring cells share their vertices, so there are no seams at any
++  zoom or display scale; the game uses it for deeper water away from the islands.
+ 
+ The full list is `git log 1f4f20235..HEAD`.
+diff --git a/src/fife/controller/engine.cpp b/src/fife/controller/engine.cpp
+index 44e141e29..efdc11c4f 100644
+--- a/src/fife/controller/engine.cpp
++++ b/src/fife/controller/engine.cpp
+@@ -1,5 +1,6 @@
+ // SPDX-License-Identifier: LGPL-2.1-or-later
+ // SPDX-FileCopyrightText: 2005 - 2026 Fifengine contributors
++// Modified 2026-11-10 in the To The Unknown fork (see FORK.md): ShadeRenderer registered
+ 
+ // Corresponding header include
+ #include "engine.h"
+@@ -66,6 +67,7 @@
+ #include "view/renderers/floatingtextrenderer.h"
+ #include "view/renderers/genericrenderer.h"
+ #include "view/renderers/gridrenderer.h"
++#include "view/renderers/shaderenderer.h"
+ #include "view/renderers/instancerenderer.h"
+ #include "view/renderers/lightrenderer.h"
+ #include "view/renderers/offrenderer.h"
+@@ -655,6 +657,7 @@ namespace FIFE
+         m_offrenderer    = std::make_unique<OffRenderer>(m_renderbackend.get());
+         m_targetrenderer = std::make_unique<TargetRenderer>(m_renderbackend.get());
+         m_renderers.push_back(std::make_unique<InstanceRenderer>(m_renderbackend.get(), 10));
++        m_renderers.push_back(std::make_unique<ShadeRenderer>(m_renderbackend.get(), 15));
+         m_renderers.push_back(std::make_unique<GridRenderer>(m_renderbackend.get(), 20));
+         m_renderers.push_back(std::make_unique<CellSelectionRenderer>(m_renderbackend.get(), 30));
+         m_renderers.push_back(std::make_unique<BlockingInfoRenderer>(m_renderbackend.get(), 40));
+diff --git a/src/fife/view/renderers/shaderenderer.cpp b/src/fife/view/renderers/shaderenderer.cpp
+new file mode 100644
+index 000000000..de915044f
+--- /dev/null
++++ b/src/fife/view/renderers/shaderenderer.cpp
+@@ -0,0 +1,166 @@
++// SPDX-License-Identifier: LGPL-2.1-or-later
++// SPDX-FileCopyrightText: 2005 - 2026 Fifengine contributors
++// Added 2026-11-10 in the To The Unknown fork (see FORK.md): smooth shading over a grid of map cells
++
++// Corresponding header include
++#include "shaderenderer.h"
++
++// Standard C++ library includes
++#include <algorithm>
++#include <cmath>
++#include <memory>
++#include <vector>
++
++// 3rd party library includes
++#include <SDL3/SDL.h>
++
++// FIFE includes
++#include "model/metamodel/grids/cellgrid.h"
++#include "model/structures/layer.h"
++#include "video/renderbackend.h"
++#include "video/sdl/renderbackendsdl.h"
++#include "view/camera.h"
++
++namespace FIFE
++{
++    ShadeRenderer::ShadeRenderer(RenderBackend* renderbackend, int32_t position) :
++        RendererBase(renderbackend, position)
++    {
++        setEnabled(false);
++    }
++
++    ShadeRenderer::ShadeRenderer(ShadeRenderer const & old) :
++        RendererBase(old),
++        m_x0(old.m_x0),
++        m_y0(old.m_y0),
++        m_width(old.m_width),
++        m_height(old.m_height),
++        m_alpha(old.m_alpha),
++        m_r(old.m_r),
++        m_g(old.m_g),
++        m_b(old.m_b)
++    {
++        setEnabled(false);
++    }
++
++    std::unique_ptr<RendererBase> ShadeRenderer::clone()
++    {
++        return std::make_unique<ShadeRenderer>(*this);
++    }
++
++    ShadeRenderer::~ShadeRenderer() = default;
++
++    ShadeRenderer* ShadeRenderer::getInstance(IRendererContainer* cnt)
++    {
++        return dynamic_cast<ShadeRenderer*>(cnt->getRenderer("ShadeRenderer"));
++    }
++
++    void ShadeRenderer::setGrid(
++        int32_t x0, int32_t y0, int32_t width, int32_t height, std::vector<uint8_t> const & alpha)
++    {
++        if (width <= 0 || height <= 0 ||
++            alpha.size() != static_cast<size_t>(width + 1) * static_cast<size_t>(height + 1)) {
++            clear();
++            return;
++        }
++        m_x0     = x0;
++        m_y0     = y0;
++        m_width  = width;
++        m_height = height;
++        m_alpha  = alpha;
++    }
++
++    void ShadeRenderer::setColor(uint8_t r, uint8_t g, uint8_t b)
++    {
++        m_r = r;
++        m_g = g;
++        m_b = b;
++    }
++
++    void ShadeRenderer::clear()
++    {
++        m_width  = 0;
++        m_height = 0;
++        m_alpha.clear();
++    }
++
++    void ShadeRenderer::render(Camera* cam, Layer* layer, [[maybe_unused]] RenderList& instances)
++    {
++        auto* backend = dynamic_cast<RenderBackendSDL*>(m_renderbackend);
++        CellGrid* cg  = layer->getCellGrid();
++        if (m_alpha.empty() || backend == nullptr || cg == nullptr) {
++            return;
++        }
++
++        // the cells under the viewport (with a margin), clamped to the grid
++        Rect const & vp = cam->getViewPort();
++        double minX     = 1e300;
++        double minY     = 1e300;
++        double maxX     = -1e300;
++        double maxY     = -1e300;
++        for (int32_t const sx : {vp.x, vp.x + vp.w}) {
++            for (int32_t const sy : {vp.y, vp.y + vp.h}) {
++                ExactModelCoordinate const map = cam->toMapCoordinates(ScreenPoint(sx, sy, 0), false);
++                ExactModelCoordinate const lc  = cg->toExactLayerCoordinates(map);
++                minX                           = std::min(minX, lc.x);
++                minY                           = std::min(minY, lc.y);
++                maxX                           = std::max(maxX, lc.x);
++                maxY                           = std::max(maxY, lc.y);
++            }
++        }
++        int32_t const i0 = std::max(0, static_cast<int32_t>(std::floor(minX)) - m_x0 - 2);
++        int32_t const j0 = std::max(0, static_cast<int32_t>(std::floor(minY)) - m_y0 - 2);
++        int32_t const i1 = std::min(m_width, static_cast<int32_t>(std::ceil(maxX)) - m_x0 + 3);
++        int32_t const j1 = std::min(m_height, static_cast<int32_t>(std::ceil(maxY)) - m_y0 + 3);
++        if (i0 >= i1 || j0 >= j1) {
++            return;
++        }
++
++        // one vertex per visible corner, shared by the cells around it
++        int32_t const cols = i1 - i0 + 1;
++        std::vector<SDL_Vertex> vertices;
++        vertices.reserve(static_cast<size_t>(cols) * static_cast<size_t>(j1 - j0 + 1));
++        float const r = static_cast<float>(m_r) / 255.0F;
++        float const g = static_cast<float>(m_g) / 255.0F;
++        float const b = static_cast<float>(m_b) / 255.0F;
++        for (int32_t j = j0; j <= j1; ++j) {
++            for (int32_t i = i0; i <= i1; ++i) {
++                ExactModelCoordinate const lc(m_x0 + i - 0.5, m_y0 + j - 0.5, 0.0);
++                ScreenPoint const sp = cam->toScreenCoordinates(cg->toMapCoordinates(lc));
++                SDL_Vertex v{};
++                v.position.x = static_cast<float>(sp.x);
++                v.position.y = static_cast<float>(sp.y);
++                uint8_t const a =
++                    m_alpha[(static_cast<size_t>(j) * static_cast<size_t>(m_width + 1)) + static_cast<size_t>(i)];
++                v.color = SDL_FColor{r, g, b, static_cast<float>(a) / 255.0F};
++                vertices.push_back(v);
++            }
++        }
++
++        std::vector<int> indices;
++        indices.reserve(static_cast<size_t>(i1 - i0) * static_cast<size_t>(j1 - j0) * 6);
++        for (int32_t j = 0; j < j1 - j0; ++j) {
++            for (int32_t i = 0; i < i1 - i0; ++i) {
++                int const c00 = (j * cols) + i;
++                int const c10 = c00 + 1;
++                int const c01 = c00 + cols;
++                int const c11 = c01 + 1;
++                if (vertices[c00].color.a == 0.0F && vertices[c10].color.a == 0.0F &&
++                    vertices[c01].color.a == 0.0F && vertices[c11].color.a == 0.0F) {
++                    continue;
++                }
++                indices.insert(indices.end(), {c00, c10, c11, c00, c11, c01});
++            }
++        }
++        if (indices.empty()) {
++            return;
++        }
++        SDL_RenderGeometry(
++            backend->getRenderer(),
++            nullptr,
++            vertices.data(),
++            static_cast<int>(vertices.size()),
++            indices.data(),
++            static_cast<int>(indices.size()));
++    }
++} // namespace FIFE
+diff --git a/src/fife/view/renderers/shaderenderer.h b/src/fife/view/renderers/shaderenderer.h
+new file mode 100644
+index 000000000..2362a622b
+--- /dev/null
++++ b/src/fife/view/renderers/shaderenderer.h
+@@ -0,0 +1,70 @@
++// SPDX-License-Identifier: LGPL-2.1-or-later
++// SPDX-FileCopyrightText: 2005 - 2026 Fifengine contributors
++// Added 2026-11-10 in the To The Unknown fork (see FORK.md): smooth shading over a grid of map cells
++
++#ifndef FIFE_SHADERENDERER_H
++#define FIFE_SHADERENDERER_H
++
++// Platform specific includes
++#include "platform.h"
++
++// Standard C++ library includes
++#include <cstdint>
++#include <memory>
++#include <string>
++#include <vector>
++
++// 3rd party library includes
++
++// FIFE includes
++#include "view/rendererbase.h"
++
++namespace FIFE
++{
++    class RenderBackend;
++
++    /** Draws a translucent colour over a rectangle of map cells, with an alpha value at
++     * every cell corner that is interpolated smoothly across the cells.
++     *
++     * The cells are drawn as one triangle mesh whose neighbouring cells share their
++     * vertices, so there are no seams at any zoom or display scale (unlike tiles).
++     * Cells are centred on their integer coordinates: corner (i, j) of the grid lies
++     * at map point (x0 + i - 0.5, y0 + j - 0.5). Only the visible cells are drawn.
++     * Needs the SDL render backend.
++     */
++    class FIFE_API ShadeRenderer : public RendererBase
++    {
++        public:
++            ShadeRenderer(RenderBackend* renderbackend, int32_t position);
++            ShadeRenderer(ShadeRenderer const & old);
++            std::unique_ptr<RendererBase> clone() override;
++            ~ShadeRenderer() override;
++
++            void render(Camera* cam, Layer* layer, RenderList& instances) override;
++            std::string getName() override
++            {
++                return "ShadeRenderer";
++            }
++
++            /** Sets the grid: width x height cells starting at cell (x0, y0), and the alpha
++             * of the (width + 1) x (height + 1) corners, row by row (index j * (width + 1) + i).
++             */
++            void setGrid(int32_t x0, int32_t y0, int32_t width, int32_t height, std::vector<uint8_t> const & alpha);
++            void setColor(uint8_t r, uint8_t g, uint8_t b);
++            void clear();
++
++            static ShadeRenderer* getInstance(IRendererContainer* cnt);
++
++        private:
++            int32_t m_x0{0};
++            int32_t m_y0{0};
++            int32_t m_width{0};
++            int32_t m_height{0};
++            std::vector<uint8_t> m_alpha;
++            uint8_t m_r{0};
++            uint8_t m_g{0};
++            uint8_t m_b{0};
++    };
++} // namespace FIFE
++
++#endif
+diff --git a/src/fife/view/renderers/shaderenderer.i b/src/fife/view/renderers/shaderenderer.i
+new file mode 100644
+index 000000000..a896c23fc
+--- /dev/null
++++ b/src/fife/view/renderers/shaderenderer.i
+@@ -0,0 +1,29 @@
++// SPDX-License-Identifier: LGPL-2.1-or-later
++// SPDX-FileCopyrightText: 2005 - 2026 Fifengine contributors
++// Added 2026-11-10 in the To The Unknown fork (see FORK.md): smooth shading over a grid of map cells
++
++%module fife
++%{
++#include "view/renderers/shaderenderer.h"
++%}
++
++%include <std_vector.i>
++%template(Uint8Vector) std::vector<uint8_t>;
++
++namespace FIFE {
++	class RenderBackend;
++
++	class ShadeRenderer: public RendererBase {
++	public:
++		virtual ~ShadeRenderer();
++		std::string getName();
++		void setGrid(int32_t x0, int32_t y0, int32_t width, int32_t height, const std::vector<uint8_t>& alpha);
++		void setColor(uint8_t r, uint8_t g, uint8_t b);
++		void clear();
++
++		static ShadeRenderer* getInstance(IRendererContainer* cnt);
++
++	private:
++		ShadeRenderer(RenderBackend* renderbackend, int32_t position);
++	};
++}
+-- 
+2.47.3
+
