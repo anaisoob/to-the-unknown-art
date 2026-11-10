@@ -8,6 +8,11 @@ The fine painted grain of the original is kept, a soft ripple pattern is added
 that repeats once per map cell (so neighbouring tiles join without seams), foam
 marks the shore.
 
+With FRAMES > 1 every tile becomes an animation looping in DURATION_MS (the
+ripples travel a whole number of wavelengths per loop, the surf breathes).
+The game cannot show animated ground tiles yet: tiles whose FIFE object has an
+action are drawn half a cell off in some rotations. Until that is solved FRAMES is 1.
+
 	mkdir -p /tmp/water-orig && git archive 36c33abf8 content/gfx/base/moderate | tar -x -C /tmp/water-orig
 	uv run --no-project --with numpy --with pillow python development/make_water.py \
 		/tmp/water-orig/content/gfx/base/moderate content/gfx/base/moderate
@@ -29,13 +34,14 @@ ANCHOR_RB = (-88.0, -15.0, 50.0)   # red minus blue of deep, shallow, sand
 # new palette: (t, rgb)
 PALETTE = [
 	(0.00, (22, 86, 128)),
-	(0.45, (28, 112, 146)),
-	(0.85, (52, 152, 160)),
-	(1.10, (92, 178, 168)),
-	(1.40, (158, 200, 176)),
-	(1.60, (196, 206, 178)),
+	(0.50, (30, 114, 148)),
+	(1.00, (66, 160, 164)),
+	(1.30, (120, 190, 172)),
+	(1.55, (186, 204, 178)),
 ]
 FOAM = np.array((236, 242, 236), float)
+FRAMES = 1
+DURATION_MS = 4000
 SAND_FROM = 1.55   # above this the original (sand) shows through fully at 1.75
 SAND_TO = 1.75
 
@@ -60,13 +66,16 @@ def cell_coords(width, height, top_x, top_y, cell_w=64):
 	return dy / 2 + dx, dy / 2 - dx
 
 
-def ripples(u, v):
-	"""Soft wave crests, periodic with one map cell (integer frequencies only)."""
+def ripples(u, v, phase=0.0):
+	"""Soft wave crests, periodic with one map cell (integer frequencies only).
+	`phase` 0..1 is the time in the animation loop; every wave moves a whole number
+	of wavelengths per loop."""
 	tau = 2 * math.pi
-	warp = 0.08 * np.sin(tau * (u + 2 * v)) + 0.06 * np.sin(tau * (3 * u - v))
-	w = (np.sin(tau * (2 * u + 3 * v + warp)) * 0.55
-	     + np.sin(tau * (4 * u - 1 * v - warp)) * 0.30
-	     + np.sin(tau * (5 * u + 5 * v + 2 * warp)) * 0.15)
+	p = tau * phase
+	warp = 0.08 * np.sin(tau * (u + 2 * v) + p) + 0.06 * np.sin(tau * (3 * u - v) - p)
+	w = (np.sin(tau * (2 * u + 3 * v + warp) - p) * 0.55
+	     + np.sin(tau * (4 * u - 1 * v - warp) - 2 * p) * 0.30
+	     + np.sin(tau * (5 * u + 5 * v + 2 * warp) + p) * 0.15)
 	# sharpen into thin bright crests
 	return np.clip(w, 0, None) ** 4
 
@@ -93,26 +102,29 @@ def grain(rgb, alpha):
 	return (lum - smooth(lum, alpha, 3)) * (alpha > 0)
 
 
-def render(src, dst):
+def render(src, dst, phase=0.0):
 	img = np.asarray(Image.open(src).convert('RGBA')).astype(float)
 	rgb, alpha = img[..., :3], img[..., 3]
 	h, w = alpha.shape
 	big = w > 64
 	if big:   # deep sea: a 10x10 cell diamond with its top corner at (w/2, 0)
 		u, v = cell_coords(w, h, w / 2, 0)
-		t = np.zeros_like(alpha)
 	else:     # one cell, diamond in the lower half
 		u, v = cell_coords(w, h, w / 2, h / 2)
-		t = smooth(depth_from_colour(rgb), alpha, 2.5)
+	# depth per pixel from the colour, smoothed only a little: the originals already
+	# match along the tile edges, a wide blur inside each tile would break that
+	t = smooth(depth_from_colour(rgb), alpha, 1.0)
 
 	water = palette(t)
 	water += grain(rgb, alpha)[..., None] * 0.55
 	shade = np.interp(t, (0, 1.2, 1.5), (1.0, 0.7, 0.0))   # ripples fade out on the shore
-	water += ripples(u, v)[..., None] * 24 * shade[..., None]
+	water += ripples(u, v, phase)[..., None] * 24 * shade[..., None]
 
-	# foam: a broken band just before the sand
-	foam_band = np.exp(-((t - 1.47) / 0.07) ** 2)
-	broken = 0.55 + 0.45 * np.sin(2 * math.pi * (3 * u + 2 * v) + 2.0 * np.sin(2 * math.pi * (u - 3 * v)))
+	# foam: a broken band just before the sand that rolls in and out
+	wave = math.sin(2 * math.pi * phase)
+	foam_band = np.exp(-((t - 1.46 - 0.04 * wave) / (0.07 + 0.015 * wave)) ** 2)
+	broken = 0.55 + 0.45 * np.sin(2 * math.pi * (3 * u + 2 * v + phase)
+	                              + 2.0 * np.sin(2 * math.pi * (u - 3 * v)))
 	foam = (foam_band * broken).clip(0, 1)[..., None] * 0.8
 	water = water * (1 - foam) + FOAM * foam
 
@@ -125,8 +137,17 @@ def render(src, dst):
 def main(src_root, dst_root):
 	for name in SETS:
 		for src in sorted(glob.glob(os.path.join(src_root, name, '*', '*', '0.png'))):
-			dst = os.path.join(dst_root, os.path.relpath(src, src_root))
-			render(src, dst)
+			rotation_dir = os.path.dirname(os.path.join(dst_root, os.path.relpath(src, src_root)))
+			for old in glob.glob(os.path.join(rotation_dir, '*.png')):
+				os.remove(old)
+			for frame in range(FRAMES):
+				render(src, os.path.join(rotation_dir, f'{frame}.png'), frame / FRAMES)
+			# the animation length of a shape: an empty file tm_<milliseconds> next to the rotations
+			shape_dir = os.path.dirname(rotation_dir)
+			for old in glob.glob(os.path.join(shape_dir, 'tm_*')):
+				os.remove(old)
+			if FRAMES > 1:
+				open(os.path.join(shape_dir, f'tm_{DURATION_MS}'), 'w').close()
 
 
 if __name__ == '__main__':
