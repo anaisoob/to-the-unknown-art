@@ -1,11 +1,7 @@
 From a7cb7002a195376fb2c9b5ce02ae17e2316e43ff Mon Sep 17 00:00:00 2001
 From: anaisoob <anaisoob@tutamail.com>
 Date: Tue, 10 Nov 2026 20:12:39 +0100
-<<<<<<< HEAD
-Subject: [PATCH 6/6] feat(video): FIFE_PIXEL_DENSITY override, SDL renderer
-=======
 Subject: [PATCH 6/9] feat(video): FIFE_PIXEL_DENSITY override, SDL renderer
->>>>>>> local/main
  name on stdout
 
 FIFE_PIXEL_DENSITY sets the pixel density used for the HiDPI render scale,
