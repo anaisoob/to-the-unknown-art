@@ -3670,6 +3670,11 @@ msgstr "이 지점은 배에서 너무 멀리 떨어져 있습니다."
 msgid "This building can only be built on a resource source."
 msgstr "이 건물은 자원에을 기반으로 건설할 수 있습니다."
 
+#: horizons/world/building/buildable.py
+#, python-brace-format
+msgid "This building needs a resource source: {deposit}"
+msgstr "이 건물에는 자원이 필요합니다: {deposit}"
+
 #: horizons/world/building/buildable.py:52
 msgid "You have already settled this island."
 msgstr "이미 이 섬에 정착했습니다."

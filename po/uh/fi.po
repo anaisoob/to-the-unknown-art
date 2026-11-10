@@ -3734,6 +3734,11 @@ msgstr "Tämä sijainti on liian kaukana aluksesta."
 msgid "This building can only be built on a resource source."
 msgstr "Tämä rakennus voidaan rakentaa vain resurssilöydöksen päälle."
 
+#: horizons/world/building/buildable.py
+#, python-brace-format
+msgid "This building needs a resource source: {deposit}"
+msgstr "Tämä rakennus tarvitsee resurssilöydöksen: {deposit}"
+
 #: horizons/world/building/buildable.py:52
 msgid "You have already settled this island."
 msgstr "Olet jo asuttanut tämän saaren."

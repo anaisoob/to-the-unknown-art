@@ -3756,6 +3756,11 @@ msgstr "Deze plek is te ver weg van uw schip."
 msgid "This building can only be built on a resource source."
 msgstr "Ten budynek może być wybudowany tylko na źródle zasobu."
 
+#: horizons/world/building/buildable.py
+#, python-brace-format
+msgid "This building needs a resource source: {deposit}"
+msgstr "Ten budynek wymaga źródła zasobu: {deposit}"
+
 #: horizons/world/building/buildable.py:52
 msgid "You have already settled this island."
 msgstr "Już zasiedliłeś tą wyspę."

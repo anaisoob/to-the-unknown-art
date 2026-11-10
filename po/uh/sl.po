@@ -4218,6 +4218,11 @@ msgstr "Deze plek is te ver weg van uw schip."
 msgid "This building can only be built on a resource source."
 msgstr "Den här byggnaden kan endast byggas på en resurskälla."
 
+#: horizons/world/building/buildable.py
+#, python-brace-format
+msgid "This building needs a resource source: {deposit}"
+msgstr "Ta stavba potrebuje vir surovin: {deposit}"
+
 #: horizons/world/building/buildable.py:52
 #, fuzzy
 msgid "You have already settled this island."

@@ -3724,6 +3724,11 @@ msgstr "Ovo mjesto je predaleko od tvog broda."
 msgid "This building can only be built on a resource source."
 msgstr "Ova zgrada može biti sagrađena samo na izvoru resursa."
 
+#: horizons/world/building/buildable.py
+#, python-brace-format
+msgid "This building needs a resource source: {deposit}"
+msgstr "Ovoj zgradi treba izvor resursa: {deposit}"
+
 #: horizons/world/building/buildable.py:52
 msgid "You have already settled this island."
 msgstr "Već si naselio/la ovaj otok."

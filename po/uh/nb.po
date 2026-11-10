@@ -3723,6 +3723,11 @@ msgstr "Dette punktet er for langt unna skipet ditt."
 msgid "This building can only be built on a resource source."
 msgstr "Denne bygningen kan bare bygges på en ressurskilde."
 
+#: horizons/world/building/buildable.py
+#, python-brace-format
+msgid "This building needs a resource source: {deposit}"
+msgstr "Denne bygningen trenger en ressurskilde: {deposit}"
+
 #: horizons/world/building/buildable.py:52
 msgid "You have already settled this island."
 msgstr "Du har allerede bosatt deg på denne øyen."

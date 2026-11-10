@@ -3742,6 +3742,11 @@ msgstr "A megadott hely túl messze van a hajódtól."
 msgid "This building can only be built on a resource source."
 msgstr "Ez az épület csak egy nyersanyag forrásra építhető."
 
+#: horizons/world/building/buildable.py
+#, python-brace-format
+msgid "This building needs a resource source: {deposit}"
+msgstr "Ehhez az épülethez nyersanyagforrás kell: {deposit}"
+
 #: horizons/world/building/buildable.py:52
 msgid "You have already settled this island."
 msgstr "Már letelepedett ezen a szigeten."

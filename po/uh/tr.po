@@ -3722,6 +3722,11 @@ msgstr "Bu nokta sizin geminizden oldukça uzakta."
 msgid "This building can only be built on a resource source."
 msgstr "Bu bina yalnızca bir özkaynak yatağına kurulabilir."
 
+#: horizons/world/building/buildable.py
+#, python-brace-format
+msgid "This building needs a resource source: {deposit}"
+msgstr "Bu bina bir özkaynak yatağı gerektirir: {deposit}"
+
 #: horizons/world/building/buildable.py:52
 msgid "You have already settled this island."
 msgstr "Bu adaya zaten yerleştiniz."

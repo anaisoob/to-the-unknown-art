@@ -3641,6 +3641,11 @@ msgstr ""
 msgid "This building can only be built on a resource source."
 msgstr ""
 
+#: horizons/world/building/buildable.py
+#, python-brace-format
+msgid "This building needs a resource source: {deposit}"
+msgstr "Αυτό το κτίριο χρειάζεται πηγή πόρων: {deposit}"
+
 #: horizons/world/building/buildable.py:52
 msgid "You have already settled this island."
 msgstr ""

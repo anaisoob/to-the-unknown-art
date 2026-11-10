@@ -24,7 +24,8 @@ from collections import ChainMap
 
 from horizons.constants import BUILDINGS
 from horizons.entities import Entities
-from horizons.i18n import gettext_lazy as LazyT
+from horizons.ext.speaklater import make_lazy_string
+from horizons.i18n import gettext as T, gettext_lazy as LazyT
 from horizons.util.pathfinding.pathfinder import a_star_find_path
 from horizons.util.shapes import Circle, Point, Rect
 from horizons.util.worldobject import WorldObject
@@ -52,7 +53,26 @@ class BuildableErrorTypes:
 	  ISLAND_ALREADY_SETTLED: LazyT("You have already settled this island."),
 	  NO_FLAT_LAND: LazyT("This building must be partly on flat land.")
 	}
-	# TODO: say res source which one we need, maybe even highlight those
+
+	# Texts naming what exactly is missing, used when the error knows it.
+	# Deposits inside the settlement are already highlighted as buildable tiles.
+	detailed_text = {
+	  NEED_RES_SOURCE: LazyT("This building needs a resource source: {deposit}"),
+	}
+
+	@classmethod
+	def get_text(cls, errortype, details=None):
+		"""Returns the (lazy) text for an error, naming the details if there are any.
+		@param details: dict of values for the detailed text, e.g. {'deposit': building id}"""
+		if not details or errortype not in cls.detailed_text:
+			return cls.text[errortype]
+
+		def detailed():
+			values = dict(details)
+			if 'deposit' in values:
+				values['deposit'] = T(Entities.buildings[values['deposit']].name)
+			return str(cls.detailed_text[errortype]).format(**values)
+		return make_lazy_string(detailed)
 
 
 class _BuildPosition:
@@ -96,9 +116,10 @@ class _BuildPosition:
 
 class _NotBuildableError(Exception):
 	"""Internal exception."""
-	def __init__(self, errortype):
+	def __init__(self, errortype, **details):
 		super().__init__()
 		self.errortype = errortype
+		self.details = details # raw values, only turned into text when needed
 
 
 class Buildable:
@@ -142,7 +163,7 @@ class Buildable:
 				cls._check_settlement(session, position, ship=ship, issuer=issuer)
 		except _NotBuildableError as e:
 			buildable = False
-			problem = (e.errortype, BuildableErrorTypes.text[e.errortype])
+			problem = (e.errortype, BuildableErrorTypes.get_text(e.errortype, e.details))
 
 		return _BuildPosition(position, rotation, tearset, buildable, problem=problem)
 
@@ -562,7 +583,8 @@ class BuildableSingleOnDeposit(BuildableSingle):
 			if tile.object is None or \
 			   tile.object.id != cls.buildable_on_deposit_type or \
 			   (deposit is not None and tile.object != deposit): # only build on 1 deposit
-				raise _NotBuildableError(BuildableErrorTypes.NEED_RES_SOURCE)
+				raise _NotBuildableError(BuildableErrorTypes.NEED_RES_SOURCE,
+				                         deposit=cls.buildable_on_deposit_type)
 			deposit = tile.object
 		return {deposit.worldid}
 

@@ -3797,6 +3797,11 @@ msgstr "Bauplatz ist zu weit von Eurem Schiff entfernt."
 msgid "This building can only be built on a resource source."
 msgstr "Dieses Gebäude kann nur auf einem Rohstoffvorkommen errichtet werden."
 
+#: horizons/world/building/buildable.py
+#, python-brace-format
+msgid "This building needs a resource source: {deposit}"
+msgstr "Dieses Gebäude braucht ein Rohstoffvorkommen: {deposit}"
+
 #: horizons/world/building/buildable.py:52
 msgid "You have already settled this island."
 msgstr "Ihr habt bereits diese Insel besiedelt."

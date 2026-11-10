@@ -3701,6 +3701,11 @@ msgstr "Toto miesto je príliš ďaleko od vašej lodi."
 msgid "This building can only be built on a resource source."
 msgstr "Táto budova môže byť postavená len na ložisku surovín."
 
+#: horizons/world/building/buildable.py
+#, python-brace-format
+msgid "This building needs a resource source: {deposit}"
+msgstr "Táto budova potrebuje ložisko surovín: {deposit}"
+
 #: horizons/world/building/buildable.py:52
 msgid "You have already settled this island."
 msgstr "Tento ostrov si už osídlil."

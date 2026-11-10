@@ -28,6 +28,7 @@ from horizons.component.storagecomponent import StorageComponent
 from horizons.constants import BUILDINGS, RES
 from horizons.entities import Entities
 from horizons.scenario import CONDITIONS
+from horizons.scheduler import Scheduler
 from horizons.util.shapes import Point
 from horizons.util.worldobject import WorldObject, WorldObjectNotFound
 
@@ -86,6 +87,7 @@ class Build(Command):
 		self.rotation = build_position.rotation
 		self.tearset = build_position.tearset
 
+		missing_res = None
 		if build_position.buildable and issuer:
 			# building seems to buildable, check res too now
 			res_sources = [None if self.ship is None else WorldObject.get_object_by_id(self.ship),
@@ -95,7 +97,7 @@ class Build(Command):
 			    {}, buildable_class.costs, issuer, res_sources)
 		if not build_position.buildable:
 			self.log.debug("Build aborted. Seems like circumstances changed during EXECUTIONDELAY.")
-			# TODO: maybe show message to user
+			self._notify_aborted(session, issuer, build_position, missing_res)
 			return
 
 		# collect data before objs are torn
@@ -163,6 +165,31 @@ class Build(Command):
 		session.scenario_eventhandler.schedule_check(CONDITIONS.building_num_of_type_greater)
 
 		return building
+
+	# tick of the last abort message, so a dragged line of builds gives only one
+	_last_abort_message_tick = None
+
+	@classmethod
+	def _notify_aborted(cls, session, issuer, build_position, missing_res):
+		"""Tells the local player why a build did not happen after all, e.g. when
+		the resources were used up by something else in the meantime."""
+		if issuer is None or not issuer.is_local_player:
+			return # AI players and world setup, nobody to tell
+		message_widget = getattr(getattr(session, 'ingame_gui', None), 'message_widget', None)
+		if message_widget is None:
+			return
+		tick = Scheduler().cur_tick
+		if cls._last_abort_message_tick == tick:
+			return
+		cls._last_abort_message_tick = tick
+
+		point = build_position.position.origin
+		if build_position.problem is not None:
+			message_widget.add_custom(point=point, messagetext=build_position.problem[1])
+		elif missing_res is not None:
+			res_name = session.db.get_res_name(missing_res)
+			message_widget.add(point=point, string_id='NEED_MORE_RES',
+			                   message_dict={'resource': res_name})
 
 	@staticmethod
 	def check_resources(needed_res, costs, issuer, res_sources):
