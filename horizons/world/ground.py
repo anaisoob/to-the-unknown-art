@@ -20,6 +20,7 @@
 # ###################################################
 
 import logging
+import os
 
 from fife import fife
 
@@ -162,7 +163,8 @@ class GroundClass(type):
 				img.setYShift(img.getWidth() // 4 - img.getHeight() // 2)
 				# when zoomed, filtering would soften the diamond edges of the flat tiles
 				# and the background would show as dark lines between them (FIFE of this fork)
-				if hasattr(img, 'setNearestScaling'):
+				# (UH_GROUND_SMOOTH=1 switches this off, to compare rendering problems)
+				if hasattr(img, 'setNearestScaling') and not os.environ.get('UH_GROUND_SMOOTH'):
 					img.setNearestScaling(True)
 				visual.addStaticImage(rotation, img.getHandle())
 
