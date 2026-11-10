@@ -50,6 +50,8 @@ rm -rf "$DIST"/unknown-horizons-*-linux-x86_64 "$DIST"/unknown-horizons-*-linux-
 	"$DIST"/to-the-unknown-*-linux-x86_64 "$DIST"/to-the-unknown-*-linux-x86_64.tar.gz \
 	"$DIST"/to-the-unknown-*-engine-source.tar.gz
 mkdir -p "$STAGE/lib"
+# starter that picks a build from dist/<branch>/ (see the script)
+install -m 755 "$UH_DIR/development/run_ttu.sh" "$DIST/run_ttu"
 
 step "Relocatable Python $PY_VERSION"
 uv python install "$PY_VERSION" >/dev/null
