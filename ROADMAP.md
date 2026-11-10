@@ -88,6 +88,10 @@ Linux tarball in `dist/`).
      (`horizons/world/depthshading.py`, drawn by the new FIFE ShadeRenderer as one
      vertex-coloured mesh, no seams; UH_DEPTH_SHADING=0 switches it off).
 
+   - Trying (branch feat/fox): new animals from CC0 3D models (Quaternius), rendered
+     by `development/render_unit.py` in Blender (`development/get_blender.sh`). The fox
+     is for now a third look of the deer (same behaviour, hunted for meat).
+
 6. **Balance and content**
    - Prices, production rates, inhabitant needs.
    - New scenarios and maps (data only, no engine changes).
