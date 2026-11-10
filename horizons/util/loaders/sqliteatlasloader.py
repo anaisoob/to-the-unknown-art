@@ -74,8 +74,9 @@ class SQLiteAtlasLoader:
 		loader = self._get_loader(actionset)
 
 		frame_start, frame_end = 0.0, 0.0
-		for file in sorted(loader.get_sets()[actionset][action][int(rotation)].keys()):
-			entry = loader.get_sets()[actionset][action][int(rotation)][file]
+		frames = loader.get_sets()[actionset][action][int(rotation)]
+		# in the order of the frame end times: sorting the file names would put 10.png before 2.png
+		for file, entry in sorted(frames.items(), key=lambda item: item[1][0]):
 			# we don't need to load images at this point to query for its parameters
 			# such as width and height because we can get those from json file
 			xpos, ypos, width, height = entry[2:]

@@ -48,8 +48,9 @@ class SQLiteAnimationLoader:
 
 		ani = animationmanager.create(anim_id)
 		frame_start, frame_end = 0.0, 0.0
-		for f in sorted(loader.get_sets()[actionset][action][int(rotation)].keys()):
-			frame_end = loader.get_sets()[actionset][action][int(rotation)][f]
+		frames = loader.get_sets()[actionset][action][int(rotation)]
+		# in the order of the frame end times: sorting the file names would put 10.png before 2.png
+		for f, frame_end in sorted(frames.items(), key=lambda item: float(item[1])):
 			img = horizons.globals.fife.imagemanager.load(f)
 			img.setYShift(img.getWidth() // 4 - img.getHeight() // 2)
 			ani.addFrame(img, max(1, int((float(frame_end) - frame_start) * 1000)))
