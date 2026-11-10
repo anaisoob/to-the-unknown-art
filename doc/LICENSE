@@ -13,6 +13,12 @@ name on the banner replaced (development/make_logo.py), published under the
 terms of the Creative Commons Attribution Sharealike 3.0 Unported License
 (see CC-BY-SA), like the original.
 
+The water ground tiles in content/gfx/base/moderate/ts_deep0, ts_shallow0,
+ts_shallow-deep0 and ts_beach-shallow0 (and ts_beach-shallow-waves0, where it
+exists) are the Unknown Horizons tiles recoloured and, for the waves, animated
+by development/make_water.py, published under the terms of the Creative Commons
+Attribution Sharealike 3.0 Unported License (see CC-BY-SA), like the originals.
+
 
 UNKNOWN HORIZONS
 ----------------
