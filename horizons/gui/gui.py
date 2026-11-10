@@ -21,6 +21,7 @@
 
 import glob
 import logging
+import os
 from collections import deque
 
 from fife.extensions.pychan.widgets import Container, Icon
@@ -64,6 +65,22 @@ class MainMenu(Window):
 	# normal and hover
 	ENTRY_BACKGROUND_COLOR = [(0, 0, 0, 0), (198, 160, 92, 90)]
 	CHANGE_BACKGROUND_LABEL_BACKGROUND_COLOR = [(0, 0, 0, 0), (255, 255, 255, 40)]
+
+	# Multiplayer is untested in this fork; its menu entry is only shown when the
+	# game is started with this environment variable set, e.g. INCLUDE_MULTIPLAYER=true.
+	MULTIPLAYER_ENV = 'INCLUDE_MULTIPLAYER'
+
+	@classmethod
+	def multiplayer_enabled(cls):
+		return os.environ.get(cls.MULTIPLAYER_ENV, '').strip().lower() in ('1', 'true', 'yes', 'on')
+
+	def _visible_entries(self):
+		hidden = set()
+		if not self._can_continue:
+			hidden.add('continue_label')
+		if not self.multiplayer_enabled():
+			hidden.add('multi_label')
+		return [name for name in self.ENTRIES if name not in hidden], hidden
 
 	def __init__(self, gui, windows):
 		super().__init__(windows)
@@ -115,7 +132,9 @@ class MainMenu(Window):
 		panel.position = 0, 0
 		panel.size = min(self.PANEL_WIDTH, width), height
 
-		entries = [name for name in self.ENTRIES if name != 'continue_label' or self._can_continue]
+		entries, hidden = self._visible_entries()
+		for name in hidden:
+			self._gui.findChildByName(name).hide()
 		entries_height = len(entries) * (self.ENTRY_SIZE[1] + self.ENTRY_SPACING)
 
 		# logo above the entries, shrunk on small windows
@@ -167,11 +186,8 @@ class MainMenu(Window):
 		self._clear_highlights()
 		# "Continue" only when there is something to continue
 		self._can_continue = SavegameManager.get_newest_save() is not None
-		entry = self._gui.findChildByName('continue_label')
-		if self._can_continue:
-			entry.show()
-		else:
-			entry.hide()
+		for name in self._visible_entries()[0]:
+			self._gui.findChildByName(name).show()
 		self._layout()
 		self._gui.show()
 

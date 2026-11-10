@@ -45,7 +45,9 @@ def master_server():
 	process.terminate()
 
 
-mpmenu_test = functools.partial(gui_test, additional_cmdline=["--mp-master", "localhost:2002"])
+# the multiplayer entry of the main menu is hidden unless INCLUDE_MULTIPLAYER is set
+mpmenu_test = functools.partial(gui_test, additional_cmdline=["--mp-master", "localhost:2002"],
+                                env={'INCLUDE_MULTIPLAYER': 'true'})
 
 
 @mpmenu_test()

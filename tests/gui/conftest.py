@@ -97,6 +97,8 @@ def pytest_pyfunc_call(pyfuncitem):
 	env['FAIL_FAST'] = '1'
 	# Show additional information (e.g. about threads) when the interpreter crashes
 	env['PYTHONFAULTHANDLER'] = '1'
+	# extra environment variables for the game, e.g. env={'INCLUDE_MULTIPLAYER': 'true'}
+	env.update(info.kwargs.get('env', {}))
 
 	if pyfuncitem.config.option.capture == 'no':
 		# if pytest does not capture stdout, then most likely someone wants to
