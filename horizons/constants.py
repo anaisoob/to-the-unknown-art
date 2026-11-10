@@ -99,6 +99,8 @@ def get_git_version():
 	# 1. pip/Windows installer: content/packages/gitversion.txt (relative to horizons package)
 	# 2. development: content/gitversion.txt
 	gitversion_paths = [
+		# self-contained package (development/package_linux.sh): next to horizons/
+		os.path.join(os.path.dirname(__file__), "..", "content", "packages", "gitversion.txt"),
 		os.path.join(os.path.dirname(__file__), "..", "..", "content", "packages", "gitversion.txt"),
 		os.path.join("content", "gitversion.txt"),
 	]
