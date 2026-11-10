@@ -67,6 +67,12 @@ Linux tarball in `dist/`).
 4. **Quality of life**
    - Done: input resources in the production overview lead to their producers
      (select the nearest own one, cycling; or start building one), tooltip says how.
+   - Done: mines off their deposit name the deposit they need; a build dropped when
+     the command runs (resources used up meanwhile) tells the player why.
+   - Wishes from the code's TODOs: logbook loses the last line of a message
+     (#535), more than 12 units in the multi-selection, finished-production icon
+     for every produced resource, a ship next to several warehouses uses only the
+     first, a real music playlist (`horizons/engine/sound.py`).
    - Warnings when a production chain runs short (e.g. tools).
    - Better trade route overview.
    - Autosave: show the time of the last autosave in the pause menu.
