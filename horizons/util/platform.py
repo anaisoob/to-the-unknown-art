@@ -21,6 +21,7 @@
 
 import os
 import platform
+import shutil
 
 CSIDL_PERSONAL = 5 # 'My documents' folder for win32 API
 
@@ -42,7 +43,10 @@ def get_home_directory(home=None):
 
 
 # define here as string to reduce chance of typos
-UH = "unknown-horizons"
+# directory name of this fork (To The Unknown) in the user directories
+UH = "to-the-unknown"
+# directory name of Unknown Horizons; its settings and data are copied once
+ORIGINAL_UH = "unknown-horizons"
 
 
 def get_old_user_game_directory():
@@ -72,29 +76,31 @@ def _try_directories(paths, default=None):
 	return default
 
 
-# Mapping of (target_dir_key, env_var_name, suffix_or_None).
+# Mapping of (target_dir_key, env_var_name, use_suffix).
+# The suffix is the game's directory name (or 'cache' for UH_USER_DIR).
 # Applied in order; later entries override earlier ones, so highest-priority
 # overrides come last.
 _ENV_VAR_OVERRIDES = (
     # config_dir overrides (lowest to highest priority)
-    ('config_dir', 'XDG_CONFIG_HOME', UH),
+    ('config_dir', 'XDG_CONFIG_HOME', True),
     ('config_dir', 'UH_USER_DIR', None),
     ('config_dir', 'UH_USER_CONFIG_DIR', None),
     # data_dir overrides
-    ('data_dir', 'XDG_DATA_HOME', UH),
+    ('data_dir', 'XDG_DATA_HOME', True),
     ('data_dir', 'UH_USER_DIR', None),
     ('data_dir', 'UH_USER_DATA_DIR', None),
     # cache_dir overrides
-    ('cache_dir', 'XDG_CACHE_HOME', UH),
+    ('cache_dir', 'XDG_CACHE_HOME', True),
     ('cache_dir', 'UH_USER_DIR', 'cache'),
     ('cache_dir', 'UH_USER_CACHE_DIR', None),
 )
 
 
-def _resolve_directories_with_env(defaults: dict, env: dict) -> dict:
+def _resolve_directories_with_env(defaults: dict, env: dict, name: str = UH) -> dict:
 	"""
 	Pure function: applies environment variable overrides to default directory
 	paths. No global state is read — everything comes from ``env``.
+	``name`` is the game's directory name appended to the XDG directories.
 
 	Returns a new dict; ``defaults`` is not modified.
 	"""
@@ -102,11 +108,41 @@ def _resolve_directories_with_env(defaults: dict, env: dict) -> dict:
 	for key, env_var, suffix in _ENV_VAR_OVERRIDES:
 		value = env.get(env_var)
 		if value:
-			if suffix is not None:
+			if suffix is True:
+				resolved[key] = os.path.join(value, name)
+			elif suffix is not None:
 				resolved[key] = os.path.join(value, suffix)
 			else:
 				resolved[key] = value
 	return resolved
+
+
+def _default_directories(home_directory, name):
+	if platform.system() == "Windows":
+		user_dir = os.path.join(home_directory, 'My Games', name)
+		return {
+			'config_dir': user_dir,
+			'data_dir': user_dir,
+			'cache_dir': os.path.join(user_dir, "cache"),
+		}
+	return {
+		'config_dir': os.path.join(home_directory, ".config", name),
+		'data_dir': os.path.join(home_directory, ".local", "share", name),
+		'cache_dir': os.path.join(home_directory, ".cache", name),
+	}
+
+
+def _take_over_original_directories(resolved, original):
+	"""
+	On the first start of To The Unknown, copy the settings and the user data (savegames,
+	maps, screenshots) of Unknown Horizons, so a player of the original keeps them.
+	The originals stay untouched; the cache is rebuilt instead of copied.
+	"""
+	for key in ('config_dir', 'data_dir'):
+		new, old = resolved[key], original[key]
+		if new == old or os.path.exists(new) or not os.path.isdir(old):
+			continue # on Windows the data dir is the config dir, copied just before
+		shutil.copytree(old, new, symlinks=True, ignore=shutil.ignore_patterns('cache'))
 
 
 def get_user_game_directories(home_directory=None, env=None):
@@ -116,42 +152,26 @@ def get_user_game_directories(home_directory=None, env=None):
 	The second is the directory for game data (saves, maps, screenshots, logs)
 	The third is the directory for cache (atlas-metadata.cache, yamldata.cache)
 
+	If they do not exist yet, the config and data directories are copied from
+	those of Unknown Horizons.
+
 	``home_directory`` and ``env`` are explicit parameters, making this
 	function fully testable without mocking ``os.environ`` or
 	``platform.system``.
 	"""
 	home_directory = home_directory or get_home_directory()
+	env = env if env is not None else os.environ
 
-	# these are the default directories
-	if platform.system() == "Windows":
-		user_dir = os.path.join(home_directory, 'My Games', UH)
-		config_dir = user_dir
-		data_dir = user_dir
-		cache_dir = os.path.join(user_dir, "cache")
-	else:
-		config_dir = os.path.join(home_directory, ".config", UH)
-		data_dir = os.path.join(home_directory, ".local", "share", UH)
-		cache_dir = os.path.join(home_directory, ".cache", UH)
-
-	defaults = {
-		'config_dir': config_dir,
-		'data_dir': data_dir,
-		'cache_dir': cache_dir,
-	}
-
-	resolved = _resolve_directories_with_env(defaults, env if env is not None else os.environ)
+	resolved = _resolve_directories_with_env(_default_directories(home_directory, UH), env, UH)
+	original = _resolve_directories_with_env(
+		_default_directories(home_directory, ORIGINAL_UH), env, ORIGINAL_UH)
+	_take_over_original_directories(resolved, original)
 
 	config_dir = resolved['config_dir']
 	data_dir = resolved['data_dir']
 	cache_dir = resolved['cache_dir']
 
-	if not os.path.exists(config_dir):
-		os.makedirs(config_dir)
-
-	if not os.path.exists(data_dir):
-		os.makedirs(data_dir)
-
-	if not os.path.exists(cache_dir):
-		os.makedirs(cache_dir)
+	for directory in (config_dir, data_dir, cache_dir):
+		os.makedirs(directory, exist_ok=True)
 
 	return config_dir, data_dir, cache_dir

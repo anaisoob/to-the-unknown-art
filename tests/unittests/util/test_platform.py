@@ -29,10 +29,10 @@ def test_get_user_game_directory_windows(tmpdir, mocker):
 	_config_dir, _data_dir, _cache_dir = get_user_game_directories(
 		home_directory=tmpdir, env={})
 
-	assert _config_dir == os.path.join(tmpdir, 'My Games', 'unknown-horizons')
-	assert _data_dir == os.path.join(tmpdir, 'My Games', 'unknown-horizons')
+	assert _config_dir == os.path.join(tmpdir, 'My Games', 'to-the-unknown')
+	assert _data_dir == os.path.join(tmpdir, 'My Games', 'to-the-unknown')
 	assert _cache_dir == os.path.join(tmpdir, 'My Games',
-									  'unknown-horizons', 'cache')
+									  'to-the-unknown', 'cache')
 
 
 def test_get_user_game_directory_unix(tmpdir):
@@ -40,10 +40,10 @@ def test_get_user_game_directory_unix(tmpdir):
 	_config_dir, _data_dir, _cache_dir = get_user_game_directories(
 		home_directory=tmpdir, env={})
 
-	assert _config_dir == os.path.join(tmpdir, '.config', 'unknown-horizons')
+	assert _config_dir == os.path.join(tmpdir, '.config', 'to-the-unknown')
 	assert _data_dir == os.path.join(tmpdir, '.local', 'share',
-									 'unknown-horizons')
-	assert _cache_dir == os.path.join(tmpdir, '.cache', 'unknown-horizons')
+									 'to-the-unknown')
+	assert _cache_dir == os.path.join(tmpdir, '.cache', 'to-the-unknown')
 
 
 def test_xdg_config_home_overrides_config_dir(tmpdir):
@@ -52,7 +52,7 @@ def test_xdg_config_home_overrides_config_dir(tmpdir):
 	env = {'XDG_CONFIG_HOME': tmpdir}
 	config_dir, _, _ = get_user_game_directories(
 		home_directory=tmpdir, env=env)
-	assert config_dir == os.path.join(tmpdir, 'unknown-horizons')
+	assert config_dir == os.path.join(tmpdir, 'to-the-unknown')
 
 
 def test_xdg_data_home_overrides_data_dir(tmpdir):
@@ -61,7 +61,7 @@ def test_xdg_data_home_overrides_data_dir(tmpdir):
 	env = {'XDG_DATA_HOME': tmpdir}
 	_, data_dir, _ = get_user_game_directories(
 		home_directory=tmpdir, env=env)
-	assert data_dir == os.path.join(tmpdir, 'unknown-horizons')
+	assert data_dir == os.path.join(tmpdir, 'to-the-unknown')
 
 
 def test_xdg_cache_home_overrides_cache_dir(tmpdir):
@@ -70,7 +70,7 @@ def test_xdg_cache_home_overrides_cache_dir(tmpdir):
 	env = {'XDG_CACHE_HOME': tmpdir}
 	_, _, cache_dir = get_user_game_directories(
 		home_directory=tmpdir, env=env)
-	assert cache_dir == os.path.join(tmpdir, 'unknown-horizons')
+	assert cache_dir == os.path.join(tmpdir, 'to-the-unknown')
 
 
 def test_uh_user_dir_overrides_config_dir(tmpdir):
@@ -99,10 +99,10 @@ def test_env_missing_uses_defaults(tmpdir):
 	config_dir, data_dir, cache_dir = get_user_game_directories(
 		home_directory=tmpdir, env={})
 
-	assert config_dir == os.path.join(tmpdir, '.config', 'unknown-horizons')
+	assert config_dir == os.path.join(tmpdir, '.config', 'to-the-unknown')
 	assert data_dir == os.path.join(tmpdir, '.local', 'share',
-									 'unknown-horizons')
-	assert cache_dir == os.path.join(tmpdir, '.cache', 'unknown-horizons')
+									 'to-the-unknown')
+	assert cache_dir == os.path.join(tmpdir, '.cache', 'to-the-unknown')
 
 
 def test_cache_dir_uses_user_dir_cache_suffix(tmpdir):
@@ -122,3 +122,66 @@ def test_uh_user_dir_overrides_xdg_data_home(tmpdir):
 	_, data_dir, _ = get_user_game_directories(
 		home_directory=tmpdir, env=env)
 	assert data_dir == tmpdir
+
+
+def test_settings_and_savegames_of_unknown_horizons_are_copied(tmpdir):
+	"""On the first start, config and data of Unknown Horizons are copied, the originals stay."""
+	tmpdir = str(tmpdir)
+	old_config = os.path.join(tmpdir, '.config', 'unknown-horizons')
+	old_save = os.path.join(tmpdir, '.local', 'share', 'unknown-horizons', 'save')
+	os.makedirs(old_config)
+	os.makedirs(old_save)
+	with open(os.path.join(old_config, 'settings.xml'), 'w') as f:
+		f.write('<settings/>')
+	with open(os.path.join(old_save, 'game.sqlite'), 'w') as f:
+		f.write('save')
+
+	config_dir, data_dir, _ = get_user_game_directories(home_directory=tmpdir, env={})
+
+	with open(os.path.join(config_dir, 'settings.xml')) as f:
+		assert f.read() == '<settings/>'
+	with open(os.path.join(data_dir, 'save', 'game.sqlite')) as f:
+		assert f.read() == 'save'
+	assert os.path.isfile(os.path.join(old_config, 'settings.xml'))
+	assert os.path.isfile(os.path.join(old_save, 'game.sqlite'))
+
+
+def test_existing_directories_are_not_overwritten(tmpdir):
+	"""Once the game has its own directories, nothing is copied from Unknown Horizons again."""
+	tmpdir = str(tmpdir)
+	os.makedirs(os.path.join(tmpdir, '.local', 'share', 'unknown-horizons', 'save'))
+	new_data = os.path.join(tmpdir, '.local', 'share', 'to-the-unknown')
+	os.makedirs(new_data)
+
+	_, data_dir, _ = get_user_game_directories(home_directory=tmpdir, env={})
+
+	assert data_dir == new_data
+	assert not os.path.exists(os.path.join(new_data, 'save'))
+
+
+def test_windows_user_dir_copied_without_cache(tmpdir, mocker):
+	tmpdir = str(tmpdir)
+	mocker.patch('platform.system', return_value='Windows')
+	old = os.path.join(tmpdir, 'My Games', 'unknown-horizons')
+	os.makedirs(os.path.join(old, 'save'))
+	os.makedirs(os.path.join(old, 'cache'))
+	with open(os.path.join(old, 'cache', 'atlas-metadata.cache'), 'w') as f:
+		f.write('x')
+
+	config_dir, data_dir, cache_dir = get_user_game_directories(home_directory=tmpdir, env={})
+
+	assert config_dir == data_dir == os.path.join(tmpdir, 'My Games', 'to-the-unknown')
+	assert os.path.isdir(os.path.join(data_dir, 'save'))
+	assert os.listdir(cache_dir) == []
+
+
+def test_shared_user_dir_is_not_copied(tmpdir):
+	"""With UH_USER_DIR both games use the same directory, there is nothing to copy."""
+	tmpdir = str(tmpdir)
+	user_dir = os.path.join(tmpdir, 'mine')
+	os.makedirs(os.path.join(user_dir, 'save'))
+
+	config_dir, data_dir, _ = get_user_game_directories(
+		home_directory=tmpdir, env={'UH_USER_DIR': user_dir})
+
+	assert config_dir == data_dir == user_dir
