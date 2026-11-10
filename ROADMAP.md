@@ -73,7 +73,9 @@ Linux tarball in `dist/`).
 
 5. **Look of the game** (branch `feat/water`)
    - Done there: clearer water, turquoise shallows, surf at the beach
-     (`development/make_water.py`, from the original tiles).
+     (`development/make_water.py`, from the original tiles); deeper, darker water
+     away from the islands (`horizons/world/depthshading.py`, UH_DEPTH_SHADING=0
+     switches it off).
    - Animated water: `make_water.py` can render loops, but tiles whose FIFE object
      has an action are drawn half a cell off in some rotations (straight beach
      tiles at 315). Find out why in FIFE before switching it on.

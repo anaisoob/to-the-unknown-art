@@ -177,6 +177,7 @@ class World(BuildingOwner, WorldObject):
 		self.sea_number = self.water_body[(self.min_x, self.min_y)]
 		for island in self.islands:
 			island.terrain_cache.create_sea_cache()
+		self._init_depth_shading()
 
 		# assemble list of water and coastline for ship, that can drive through shallow water
 		# NOTE: this is rather a temporary fix to make the fisher be able to move
@@ -379,6 +380,16 @@ class World(BuildingOwner, WorldObject):
 						map_dict[coords2] = n
 						queue.append(coords2)
 			n += 1
+
+	def _init_depth_shading(self):
+		"""Darker water away from the islands (view only, see depthshading.py)."""
+		from horizons.world.depthshading import DepthShading, enabled
+		# not in the map editor, whose islands change while it runs;
+		# the game tests run without a real view
+		if (not enabled() or hasattr(self.session, 'world_editor')
+		    or not isinstance(getattr(self.session.view, 'layers', None), list)):
+			return
+		DepthShading(self).create()
 
 	def _init_water_bodies(self):
 		"""This function runs the flood fill algorithm on the water to make it easy
