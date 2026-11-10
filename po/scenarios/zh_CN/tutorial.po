@@ -36,9 +36,10 @@ msgid ""
 "Build a Warehouse on the coast to allow trade ships to visit your settlement."
 msgstr "在沿岸建一间仓库以允许商船来光顾你的领地。"
 
-#. This is a logbook page heading. Space is VERY short, please only translate to strings that fit (roughly 30 characters max).
-msgid "Welcome to Unknown Horizons!"
-msgstr "欢迎来到未知地平线！"
+#. This is a logbook page heading. Space is VERY short, please only translate
+#. to strings that fit (roughly 30 characters max).
+msgid "Welcome to To The Unknown!"
+msgstr "欢迎来到To The Unknown！"
 
 #. This is the text body of a logbook page.
 msgid ""
@@ -80,10 +81,10 @@ msgstr ""
 #. This is the text body of a logbook page.
 msgid ""
 "\n"
-"Visit www.unknown-horizons.org to find out how to contact the team."
+"Visit github.com/anaisoob/to-the-unknown to find out how to contact the team."
 msgstr ""
 "\n"
-"请访问 www.unknown-horizons.org 以了解如何与团队联系。"
+"请访问 github.com/anaisoob/to-the-unknown 以了解如何与团队联系。"
 
 #. This is the text body of a logbook page.
 msgid "And now, let's start the game!"
@@ -631,10 +632,10 @@ msgstr "如果自由贸易者只想购买或出售少于你的设置允许的数
 
 #. This is the text body of a logbook page.
 msgid ""
-"Unknown Horizons features smart pricing, so the value of one unit can vary.\n"
+"To The Unknown features smart pricing, so the value of one unit can vary.\n"
 "It is NOT possible to change prices manually!"
 msgstr ""
-"Unknown Horizons使用智能定价，因此一个单位的价值可能会有所变化。\n"
+"To The Unknown使用智能定价，因此一个单位的价值可能会有所变化。\n"
 "你无法手动更改价格！"
 
 #. This is the text body of a logbook page.
@@ -1147,8 +1148,8 @@ msgid ""
 msgstr "如果你对我们的游戏内容有任何删减改善的建议："
 
 #. This is the text body of a logbook page.
-msgid "www.unknown-horizons.org"
-msgstr "www.unknown-horizons.org"
+msgid "github.com/anaisoob/to-the-unknown"
+msgstr "github.com/anaisoob/to-the-unknown"
 
 #. This is the text body of a logbook page.
 msgid "#unknown-horizons @ irc.freenode.net"

@@ -19,6 +19,6 @@
 	<Label name="credits_label" text="Credits" font="mainmenu_entry" />
 	<Label name="quit_label" text="Quit" font="mainmenu_entry" comment="Completely shut down UH" />
 
-	<Label name="version_label" text="Unknown Horizons" font="mainmenu_small" />
+	<Label name="version_label" text="To The Unknown" font="mainmenu_small" />
 	<Label name="changeBackground" text="Change Background" font="mainmenu_small" />
 </Container>

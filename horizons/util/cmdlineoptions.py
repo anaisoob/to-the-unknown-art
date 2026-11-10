@@ -36,14 +36,14 @@ def get_option_parser():
 	             help="Specify the path to FIFE root directory.")
 	p.add_option("--restore-settings", dest="restore_settings", action="store_true", default=False,
 	             help="Restores the default settings. "
-	                  "Useful if Unknown Horizons crashes on startup due to misconfiguration.")
+	                  "Useful if the game crashes on startup due to misconfiguration.")
 	p.add_option("--mp-master", dest="mp_master", metavar="<ip:port>",
-	             help="Specify alternative multiplayer master server.")
+	             help="Specify the multiplayer master server (default: localhost:2002, see run_server.py).")
 	p.add_option("--mp-bind", dest="mp_bind", metavar="<ip:port>",
 	             help="Specify network address to bind local network client to. "
 	                  "This is useful if NAT holepunching is not working but you can forward a static port.")
 
-	start_uh = optparse.OptionGroup(p, "Starting Unknown Horizons")
+	start_uh = optparse.OptionGroup(p, "Starting a game")
 	start_uh.add_option("--start-map", dest="start_map", metavar="<map>",
 	             help="Starts <map>. <map> is the mapname.")
 	start_uh.add_option("--start-random-map", dest="start_random_map", action="store_true",

@@ -26,7 +26,7 @@ import time
 
 import horizons
 import horizons.globals
-from horizons.constants import GFX, PATHS
+from horizons.constants import GAME_NAME, GFX, PATHS
 
 
 def generate_atlases():
@@ -52,7 +52,7 @@ def generate_atlases():
 		window.protocol("WM_DELETE_WINDOW", window.iconify)
 		window.wm_withdraw()
 		window.attributes("-topmost", 1)
-		window.title("Unknown Horizons")
+		window.title(GAME_NAME)
 		window.maxsize(300, 150)
 
 		logo = Image.open(PATHS.UH_LOGO_FILE)

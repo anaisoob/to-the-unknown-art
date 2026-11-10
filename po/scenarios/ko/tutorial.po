@@ -34,8 +34,9 @@ msgid ""
 "Build a Warehouse on the coast to allow trade ships to visit your settlement."
 msgstr "무역상선들이 정착지에 방문할 수 있도록 해안에 창고를 건설하십시오."
 
-#. This is a logbook page heading. Space is VERY short, please only translate to strings that fit (roughly 30 characters max).
-msgid "Welcome to Unknown Horizons!"
+#. This is a logbook page heading. Space is VERY short, please only translate
+#. to strings that fit (roughly 30 characters max).
+msgid "Welcome to To The Unknown!"
 msgstr "이곳에 오신것을 환영합니다!"
 
 #. This is the text body of a logbook page.
@@ -80,10 +81,10 @@ msgstr ""
 #. This is the text body of a logbook page.
 msgid ""
 "\n"
-"Visit www.unknown-horizons.org to find out how to contact the team."
+"Visit github.com/anaisoob/to-the-unknown to find out how to contact the team."
 msgstr ""
 "\n"
-"팀에 문의하는 방법을 찾으려면 www.unknown-horizons.org에 방문하십시오."
+"팀에 문의하는 방법을 찾으려면 github.com/anaisoob/to-the-unknown에 방문하십시오."
 
 #. This is the text body of a logbook page.
 msgid "And now, let's start the game!"
@@ -646,11 +647,10 @@ msgstr ""
 
 #. This is the text body of a logbook page.
 msgid ""
-"Unknown Horizons features smart pricing, so the value of one unit can vary.\n"
+"To The Unknown features smart pricing, so the value of one unit can vary.\n"
 "It is NOT possible to change prices manually!"
 msgstr ""
-"Unknown Horizons의 특징은 스마트가격입니다, 때문에 한개의 값은 다양할 수 있습"
-"니다.\n"
+"To The Unknown의 특징은 스마트가격입니다, 때문에 한개의 값은 다양할 수 있습니다.\n"
 "값은 수동적으로 변할수 없습니다!"
 
 #. This is the text body of a logbook page.
@@ -1160,8 +1160,8 @@ msgid ""
 msgstr "우리가 할수있거나 개선, 추가, 삭제해야 하는 제안 사항이 있다면:"
 
 #. This is the text body of a logbook page.
-msgid "www.unknown-horizons.org"
-msgstr "www.unknown-horizons.org"
+msgid "github.com/anaisoob/to-the-unknown"
+msgstr "github.com/anaisoob/to-the-unknown"
 
 #. This is the text body of a logbook page.
 msgid "#unknown-horizons @ irc.freenode.net"

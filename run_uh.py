@@ -71,7 +71,7 @@ def exit_with_error(title, message):
 
 
 if sys.version_info[:2] < (3, 5):
-	exit_with_error('Unsupported Python version', 'Python3.5 or higher is required to run Unknown Horizons.')
+	exit_with_error('Unsupported Python version', 'Python 3.13 or higher is required to run To The Unknown.')
 
 
 def main():
@@ -122,7 +122,7 @@ def main():
 	ret = horizons.main.start(options)
 
 	if ret:
-		print(T('Thank you for using Unknown Horizons!'))
+		print(T('Thank you for using To The Unknown!'))
 
 	if logfile:
 		logfile.close()
@@ -169,7 +169,7 @@ def get_content_dir_parent_path():
 		if os.path.exists(content_path):
 			return path
 
-	exit_with_error('Error', 'Unable to find the path to the Unknown Horizons content dir.')
+	exit_with_error('Error', 'Unable to find the path to the To The Unknown content dir.')
 
 
 def excepthook_creator(outfilename):
@@ -181,14 +181,15 @@ def excepthook_creator(outfilename):
 		from horizons.i18n import gettext as T
 		with open(outfilename, 'a') as f:
 			# Add timestamp for easier diagnosis of multiple crash reports
-			f.write(f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] Unknown Horizons crash report:\n")
+			f.write(f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] To The Unknown crash report:\n")
 			traceback.print_exception(exception_type, value, tb, file=f)
 		traceback.print_exception(exception_type, value, tb)
-		print('\n', T('Unknown Horizons has crashed.'), '\n')
+		print('\n', T('To The Unknown has crashed.'), '\n')
 		print(T('We are very sorry for this and want to fix the underlying error.'))
 		print(T('In order to do this, we need the information from the logfile:'))
 		print(outfilename)
-		print(T('Please give it to us via Github bug tracker, Discord or IRC; see http://unknown-horizons.org/support/'))
+		print(T('If this error happens again, please contact the development team: '
+		        '{website}').format(website="https://github.com/anaisoob/to-the-unknown/issues"))
 	return excepthook
 
 

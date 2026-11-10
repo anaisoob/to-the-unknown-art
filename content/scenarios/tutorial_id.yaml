@@ -20,7 +20,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     - - content/gfx/uh.png
   - - Pagebreak
   - - Headline
-    - Selamat datang di Unknown Horizons!
+    - Selamat datang di To The Unknown!
   - - Image
     - content/gui/images/background/hr.png
   - '
@@ -42,7 +42,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     Jika Anda mempunyai beberapa masukan mengenai bagaimana tutorial ini dapat dikembangkan, atau jika Anda menemukan beberapa kesalahan, Mohon beritahu kami.'
   - '
 
-    Kunjungi www.unknown-horizons.org untuk menemukan bagaimana menghubungi tim kami.'
+    Kunjungi github.com/anaisoob/to-the-unknown untuk menemukan bagaimana menghubungi tim kami.'
   - ''
   - Dan sekarang, Ayo mulai permainannya!
   - - Pagebreak
@@ -243,7 +243,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     Kamu punya petak dagang yang kamu ''jual'' dengan persediaan yang kamu miliki 5 ton, tapi penggeser disebelah kanan menunjukkan batas di 9 ton. Maka kamu akan membeli 4 ton lagi sehingga mencapai batas 9 ton.'
   - Sama seperti 'Beli'. jika kamu punya satu petak 'Jual' dengan persediaan 18 ton dan penggeser dikanan menunjukkan batas 13 ton, makan persediaanmu akan terjual 5 ton hingga mencapai batas 13 ton. Jika persediaanmu sudah melebihi batas maka akan dijual kembali.
   - Jika pedagang bebas hanya ingin membeli/menjual kurang dari yang kamu atur, kamu harus menunggu hingga pedagang bebas kembali datang membeli/menjual lagi.
-  - 'Uknown Horizon menyediakan Harga Pintar, jadi nilai satu unit dapat berbeda-beda.
+  - 'To The Unknown menyediakan Harga Pintar, jadi nilai satu unit dapat berbeda-beda.
 
     Tapi, Ini TIDAK memungkinkan kamu untuk mengubah harganya secara manual!'
   - Kamu dapat melihat keseimbangan perdaganganmu di opsi 'Akun', dan tab perbandingan 'jual' dan 'beli' ada disana.
@@ -444,11 +444,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     - content/gui/images/background/hr.png
   - Kamu sudah menyelesaikaikan semua tugas yang dibebankan kepadamu. Sekarang dunia ada dalam genggamanmu, menunggu aspirasimu yang bebas dan keberanianmu menjelajah!
   - 'Jika kamu punya beberapa saran yang perlu kita lakukan atau beberapa perbaikan, tambahkan atau tinggalkan :'
-  - www.unknown-horizon.org
-  - '#unknown-horizons @ irc.freenode.net'
-  - team@unknown-horizons.org
-  - Forum kami terbuka untukmu!
-  - Hasil terbaik sampai sekarang yang diraih dengan bergabung channel kit IRC, jadi kamu dapat mencobanya pertama kali (-;
+  - github.com/anaisoob/to-the-unknown
   - - Pagebreak
   - - Headline
     - Terimakasih!

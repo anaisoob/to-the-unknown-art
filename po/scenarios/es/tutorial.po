@@ -37,9 +37,10 @@ msgstr ""
 "Construye un Almacén en la costa que permita a los barcos comerciales "
 "visitar tu asentamiento."
 
-#. This is a logbook page heading. Space is VERY short, please only translate to strings that fit (roughly 30 characters max).
-msgid "Welcome to Unknown Horizons!"
-msgstr "¡Bienvenido a Unknown Horizons!"
+#. This is a logbook page heading. Space is VERY short, please only translate
+#. to strings that fit (roughly 30 characters max).
+msgid "Welcome to To The Unknown!"
+msgstr "¡Bienvenido a To The Unknown!"
 
 #. This is the text body of a logbook page.
 msgid ""
@@ -90,10 +91,10 @@ msgstr ""
 #. This is the text body of a logbook page.
 msgid ""
 "\n"
-"Visit www.unknown-horizons.org to find out how to contact the team."
+"Visit github.com/anaisoob/to-the-unknown to find out how to contact the team."
 msgstr ""
 "\n"
-"Visita www.unknown-horizons.org para averiguar cómo contactar con el equipo."
+"Visita github.com/anaisoob/to-the-unknown para averiguar cómo contactar con el equipo."
 
 #. This is the text body of a logbook page.
 msgid "And now, let's start the game!"
@@ -774,11 +775,10 @@ msgstr ""
 
 #. This is the text body of a logbook page.
 msgid ""
-"Unknown Horizons features smart pricing, so the value of one unit can vary.\n"
+"To The Unknown features smart pricing, so the value of one unit can vary.\n"
 "It is NOT possible to change prices manually!"
 msgstr ""
-"Unknown Horizons calcula los precios automáticamente, así que el valor de "
-"una unidad puede variar.\n"
+"To The Unknown calcula los precios automáticamente, así que el valor de una unidad puede variar.\n"
 "¡NO es posible cambiar los precios manualmente!"
 
 #. This is the text body of a logbook page.
@@ -1402,8 +1402,8 @@ msgstr ""
 "añadir o quitar:"
 
 #. This is the text body of a logbook page.
-msgid "www.unknown-horizons.org"
-msgstr "www.unknown-horizons.org"
+msgid "github.com/anaisoob/to-the-unknown"
+msgstr "github.com/anaisoob/to-the-unknown"
 
 #. This is the text body of a logbook page.
 msgid "#unknown-horizons @ irc.freenode.net"

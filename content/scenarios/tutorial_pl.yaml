@@ -20,7 +20,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     - - content/gfx/uh.png
   - - Pagebreak
   - - Headline
-    - Witaj w grze Unknown Horizons!
+    - Witaj w grze To The Unknown!
   - - Image
     - content/gui/images/background/hr.png
   - '
@@ -42,7 +42,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     Jeżeli masz jakieś sugestie jak ten tutorial może być polepszony, lub jeśli napotkasz jakieś błędy, proszę zgłoś to.'
   - '
 
-    Odwiedź www.unknown-horizons.org, aby skontaktować się z twórcami.'
+    Odwiedź github.com/anaisoob/to-the-unknown, aby skontaktować się z twórcami.'
   - ''
   - A teraz rozpocznijmy zabawę!
   - - Pagebreak
@@ -243,7 +243,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     W magazynie jest 5 ton towaru, a pasek ustawiono na 9 ton ("ilość docelowa"). Spowoduje to zakup najwyżej 4 ton towaru.'
   - Sprzedaż działa podobnie. W magazynie znajduje się 18 ton sprzedawanego towaru, a suwak ustawiono na 13. W tej sytuacji zostanie sprzedane najwyżej 5 ton.
   - If the Free Trader however only wants to buy or sell less than your settings would allow him, you need to live with that and wait for him to return.
-  - 'W Unknown Horizons cena jednostki towaru jest zależna od wielu czynników i będzie zmieniać się z czasem.
+  - 'W To The Unknown cena jednostki towaru jest zależna od wielu czynników i będzie zmieniać się z czasem.
 
     Nie ma możliwości samodzielnego ustalania cen!'
   - Możesz zobaczyć swój bilans handlowy w zakładce "Konto", gdzie porównano wartości "Kupna" i "Sprzedaży".
@@ -444,11 +444,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     - content/gui/images/background/hr.png
   - Ukończyłeś pomyślnie wszystkie zadania, które zostały Ci przekazane. Świat jest teraz do twojej dyspozycji, czeka na twoje aspiracje i odważne poszukiwania!
   - 'Jeśli masz jakieś sugestie, co możemy lub powinniśmy poprawić, dodać lub pominąć:'
-  - www.unknown-horizons.org
-  - '#unknown-horizons @ irc.freenode.net'
-  - team@unknown-horizons.org
-  - Nasze fora są dla ciebie otwarte!
-  - Najlepsze rezultaty do tej pory były osiągane poprzez dołączenie do naszego kanału IRC, więc możesz spróbować tego w pierwszej kolejności (-;
+  - github.com/anaisoob/to-the-unknown
   - - Pagebreak
   - - Headline
     - Dziękuję!

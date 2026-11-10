@@ -82,7 +82,7 @@ class SPSession(Session):
 			headline = T("Failed to quicksave.")
 			descr = T("An error happened during quicksave.") + "\n" + T("Your game has not been saved.")
 			advice = T("If this error happens again, please contact the development team: "
-			           "{website}").format(website="http://unknown-horizons.org/support/")
+			           "{website}").format(website="https://github.com/anaisoob/to-the-unknown/issues")
 			self.ingame_gui.open_error_popup(headline, descr, advice)
 
 	def save(self, savegamename=None):

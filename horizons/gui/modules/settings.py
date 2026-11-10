@@ -158,7 +158,7 @@ class SettingsDialog(PickBeltWidget, Window):
 
 	def restart_promt(self):
 		headline = T("Restart required")
-		message = T("Some of your changes require a restart of Unknown Horizons. Do you want to restart Unknown Horizons now?")
+		message = T("Some of your changes require a restart of To The Unknown. Do you want to restart To The Unknown now?")
 		if self._windows.open_popup(headline, message, show_cancel_button=True):
 			return True
 

@@ -42,7 +42,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     이 자습서의 개선 방안이나 오류가 발생할 경우 우리에게 알려주십시오.'
   - '
 
-    팀에 문의하는 방법을 찾으려면 www.unknown-horizons.org에 방문하십시오.'
+    팀에 문의하는 방법을 찾으려면 github.com/anaisoob/to-the-unknown에 방문하십시오.'
   - ''
   - 그러면 이제, 게임을 시작합니다!
   - - Pagebreak
@@ -243,7 +243,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     ''구매'' 칸과 5톤의 재고를 가지고있고, 9톤으로 위치된 슬라이더는 대부분 추가로 4톤을 구매할것입니다.'
   - 판매도 유사하게 진행합니다.. 재고에있는 18톤의 칸 '판매'과 13톤에 위치한 슬라이더는 5톤을 판매 할것입니다.
   - 어쨌거나 자유 무역상선이 당신이 설정한 값보다 더 적은 양만을 구입하거나 판매하려 한다면, 무역상선이 다시 돌아올때까지 기다려야합니다.
-  - 'Unknown Horizons의 특징은 스마트가격입니다, 때문에 한개의 값은 다양할 수 있습니다.
+  - 'To The Unknown의 특징은 스마트가격입니다, 때문에 한개의 값은 다양할 수 있습니다.
 
     값은 수동적으로 변할수 없습니다!'
   - '''구매''와 ''판매''''회계''탭에서 무역수지를 볼 수 있습니다.'
@@ -444,11 +444,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     - content/gui/images/background/hr.png
   - 전달된 모든 임무를 성공적으로 완료하였습니다. 세계는 지금 자유로운 열망과 용감한 탐험을 위해여러분의 명령을 기다리고 있고 있습니다!
   - '우리가 할수있거나 개선, 추가, 삭제해야 하는 제안 사항이 있다면:'
-  - www.unknown-horizons.org
-  - '#unknown-horizons @ irc.freenode.net'
-  - team@unknown-horizons.org
-  - 우리 포럼은 당신에게도 열려있습니다!
-  - 지금까지 가장 좋은 결과들은 우리의 IRC 채널에 접속을 통해서 이뤄졌습니다,그렇기 때문에 여러분도 IRC에서 좋은결과를 위해 시도해보십시오 (-;
+  - github.com/anaisoob/to-the-unknown
   - - Pagebreak
   - - Headline
     - 고맙습니다!

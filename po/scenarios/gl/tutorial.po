@@ -42,9 +42,10 @@ msgstr ""
 "Constrúe un almacén na costa, para que outros barcos coma o comerciante "
 "libre poidan acceder a el facilmente."
 
-#. This is a logbook page heading. Space is VERY short, please only translate to strings that fit (roughly 30 characters max).
-msgid "Welcome to Unknown Horizons!"
-msgstr "Benvido a Unknown Horizons!"
+#. This is a logbook page heading. Space is VERY short, please only translate
+#. to strings that fit (roughly 30 characters max).
+msgid "Welcome to To The Unknown!"
+msgstr "Benvido a To The Unknown!"
 
 #. This is the text body of a logbook page.
 msgid ""
@@ -92,11 +93,10 @@ msgstr ""
 #| "Visit www.unknown-horizons.org for help on how to contact the team!"
 msgid ""
 "\n"
-"Visit www.unknown-horizons.org to find out how to contact the team."
+"Visit github.com/anaisoob/to-the-unknown to find out how to contact the team."
 msgstr ""
 "\n"
-"Visita www.unknown-horizons.org para informarte sobre como contactar co "
-"equipo."
+"Visita github.com/anaisoob/to-the-unknown para informarte sobre como contactar co equipo."
 
 #. This is the text body of a logbook page.
 #, fuzzy
@@ -840,11 +840,10 @@ msgstr ""
 
 #. This is the text body of a logbook page.
 msgid ""
-"Unknown Horizons features smart pricing, so the value of one unit can vary.\n"
+"To The Unknown features smart pricing, so the value of one unit can vary.\n"
 "It is NOT possible to change prices manually!"
 msgstr ""
-"Unknown Horizons utiliza un sistema intelixente de xestión dos prezos, o que "
-"significa que o valor dunha unidade pode variar.\n"
+"To The Unknown utiliza un sistema intelixente de xestión dos prezos, o que significa que o valor dunha unidade pode variar.\n"
 "Non é posíbel cambiar os prezos manualmente."
 
 #. This is the text body of a logbook page.
@@ -1608,8 +1607,8 @@ msgstr ""
 "engadir ou retirar:"
 
 #. This is the text body of a logbook page.
-msgid "www.unknown-horizons.org"
-msgstr "www.unknown-horizons.org"
+msgid "github.com/anaisoob/to-the-unknown"
+msgstr "github.com/anaisoob/to-the-unknown"
 
 #. This is the text body of a logbook page.
 msgid "#unknown-horizons @ irc.freenode.net"

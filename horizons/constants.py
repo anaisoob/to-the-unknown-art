@@ -24,6 +24,7 @@ import ctypes
 import os
 import os.path
 import platform
+import re
 import subprocess
 from pathlib import Path
 from typing import List, Optional
@@ -37,9 +38,22 @@ possible and instead import the proper classes of this file.
 """
 
 
+# Name of this fork of Unknown Horizons, shown to players (window title, menu, messages)
+GAME_NAME = "To The Unknown"
+# Home of the fork: bug reports, releases and the update check
+PROJECT_URL = "https://github.com/anaisoob/to-the-unknown"
+
 # Default version as fallback for installer distributions
 # This is used when git/gitversion.txt is not available (e.g., Windows installer)
-DEFAULT_VERSION = "2017.2.158"
+DEFAULT_VERSION = "0.0.0"
+
+
+RELEASE_TAG_PATTERN = "v[0-9]*.[0-9]*.[0-9]*"
+
+
+def is_release_version(version):
+	"""Whether `version` is exactly a release (0.1.0), not a build between releases (0.1.0-3-gabc1234)."""
+	return re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', version) is not None
 
 
 def get_git_version():
@@ -58,9 +72,12 @@ def get_git_version():
 	if uh_path is not None:
 		try:
 			git = "git" if platform.system() != "Windows" else "git.exe"
-			TAG_STRUCTURE = "20[0-9][0-9].[0-9]*"
-			describe = [git, "describe", "--tags", "--match", TAG_STRUCTURE]
-			return subprocess.check_output(describe, cwd=uh_path, universal_newlines=True).rstrip('\n')
+			# release tags of the fork are v<major>.<minor>.<patch>; the upstream
+			# tags (2019.1, ...) are not versions of this game
+			describe = [git, "describe", "--tags", "--match", RELEASE_TAG_PATTERN]
+			version = subprocess.check_output(describe, cwd=uh_path, universal_newlines=True,
+			                                  stderr=subprocess.DEVNULL).rstrip('\n')
+			return version.removeprefix('v')
 		except (subprocess.CalledProcessError, OSError, RuntimeError):
 			pass
 
@@ -98,11 +115,10 @@ def get_git_version():
 
 ##Versioning
 class VERSION:
-	RELEASE_NAME    = "Unknown Horizons %s"
+	RELEASE_NAME    = GAME_NAME + " %s"
 	RELEASE_VERSION = get_git_version()
-	# change for release:
-	IS_DEV_VERSION = True
-	#RELEASE_VERSION = u'2019.1'
+	# only a build of a release tag looks for newer releases
+	IS_DEV_VERSION = not is_release_version(RELEASE_VERSION)
 
 	REQUIRED_FIFE_MAJOR_VERSION = 0
 	REQUIRED_FIFE_MINOR_VERSION = 5
@@ -679,11 +695,13 @@ class MULTIPLAYER:
 
 
 class NETWORK:
-	SERVER_ADDRESS = "207.180.251.79"
-	# change port to 2022 for development server updated after UH commits
+	# The fork has no public master server and must not use the one of Unknown
+	# Horizons. Run run_server.py yourself, or pass --mp-master <host>:<port>.
+	SERVER_ADDRESS = "localhost"
 	SERVER_PORT = 2002
 	CLIENT_ADDRESS = None # type: Optional[str]
-	UPDATE_FILE_URL = "http://unknown-horizons.org/current-version.json"
+	# newest release of the fork (GitHub API: tag_name, html_url)
+	UPDATE_FILE_URL = "https://api.github.com/repos/anaisoob/to-the-unknown/releases/latest"
 
 
 ## TRANSLATIONS

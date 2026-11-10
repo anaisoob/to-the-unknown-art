@@ -39,9 +39,10 @@ msgstr ""
 "Construiește un depozit pe coastă pentru a putea lăsa vapoarele de comerț să "
 "viziteze așezarea ta."
 
-#. This is a logbook page heading. Space is VERY short, please only translate to strings that fit (roughly 30 characters max).
-msgid "Welcome to Unknown Horizons!"
-msgstr "Bine ai venit în Unknown Horizons!"
+#. This is a logbook page heading. Space is VERY short, please only translate
+#. to strings that fit (roughly 30 characters max).
+msgid "Welcome to To The Unknown!"
+msgstr "Bine ai venit în To The Unknown!"
 
 #. This is the text body of a logbook page.
 msgid ""
@@ -92,10 +93,10 @@ msgstr ""
 #. This is the text body of a logbook page.
 msgid ""
 "\n"
-"Visit www.unknown-horizons.org to find out how to contact the team."
+"Visit github.com/anaisoob/to-the-unknown to find out how to contact the team."
 msgstr ""
 "\n"
-"Vizitează www.unknown-horizons.org pentru a afla cum poți contacta echipa."
+"Vizitează github.com/anaisoob/to-the-unknown pentru a afla cum poți contacta echipa."
 
 #. This is the text body of a logbook page.
 msgid "And now, let's start the game!"
@@ -759,11 +760,10 @@ msgstr ""
 
 #. This is the text body of a logbook page.
 msgid ""
-"Unknown Horizons features smart pricing, so the value of one unit can vary.\n"
+"To The Unknown features smart pricing, so the value of one unit can vary.\n"
 "It is NOT possible to change prices manually!"
 msgstr ""
-"Unknown Horizons oferă prețuri inteligent, deci valoarea unei unități poate "
-"varia.\n"
+"To The Unknown oferă prețuri inteligent, deci valoarea unei unități poate varia.\n"
 "NU este posibil să schimbăm prețurile manual!"
 
 #. This is the text body of a logbook page.
@@ -1258,7 +1258,7 @@ msgid ""
 msgstr ""
 
 #. This is the text body of a logbook page.
-msgid "www.unknown-horizons.org"
+msgid "github.com/anaisoob/to-the-unknown"
 msgstr ""
 
 #. This is the text body of a logbook page.

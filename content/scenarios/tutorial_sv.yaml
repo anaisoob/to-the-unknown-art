@@ -20,7 +20,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     - - content/gfx/uh.png
   - - Pagebreak
   - - Headline
-    - Välkommen till Unknown Horizons!
+    - Välkommen till To The Unknown!
   - - Image
     - content/gui/images/background/hr.png
   - '
@@ -42,7 +42,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     Om du har några förslag om hur denna handledning kan förbättras eller om du anträffar några fel, berätta det för oss.'
   - '
 
-    Besök www.unknown-horizons.org för att ta reda på hur du kontaktar gruppen.'
+    Besök github.com/anaisoob/to-the-unknown för att ta reda på hur du kontaktar gruppen.'
   - ''
   - Låt oss nu börja spelet!
   - - Pagebreak
@@ -243,7 +243,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     Having a ''Buy'' slot and 5 tons in stock, a slider positioned at 9 tons will cause you to buy 4 additional tons at most.'
   - Selling works similarly. A 'Sell' slot with 18 tons in stock and the slider positioned at 13 will sell up to 5 tons.
   - If the Free Trader however only wants to buy or sell less than your settings would allow him, you need to live with that and wait for him to return.
-  - 'Unknown Horizons features smart pricing, so the value of one unit can vary.
+  - 'To The Unknown features smart pricing, so the value of one unit can vary.
 
     It is NOT possible to change prices manually!'
   - You can see your trade balance in the 'Account' tab comparing the 'Sale' and 'Buy' values there.
@@ -444,11 +444,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     - content/gui/images/background/hr.png
   - You have successfully completed all tasks that were handed to you. The world is now at your command, waiting for your free aspirations and brave explorations!
   - 'If you have any suggestions on what we could or should improve, add or leave out:'
-  - www.unknown-horizons.org
-  - '#unknown-horizons @ irc.freenode.net'
-  - team@unknown-horizons.org
-  - Our forums are open to you as well!
-  - The best results until now were achieved by joining our IRC channel, so you could try that out first (-;
+  - github.com/anaisoob/to-the-unknown
   - - Pagebreak
   - - Headline
     - Thanks!

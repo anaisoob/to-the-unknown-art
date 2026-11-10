@@ -18,12 +18,12 @@ msgstr ""
 "X-Generator: Weblate 4.3-dev\n"
 
 #: run_uh.py:132
-msgid "Thank you for using Unknown Horizons!"
-msgstr "Obrigado por utilizar o Unknown Horizons!"
+msgid "Thank you for using To The Unknown!"
+msgstr "Obrigado por utilizar o To The Unknown!"
 
 #: run_uh.py:188
-msgid "Unknown Horizons has crashed."
-msgstr "Unknown Horizons crachou."
+msgid "To The Unknown has crashed."
+msgstr "To The Unknown crachou."
 
 #: run_uh.py:189
 msgid "We are very sorry for this and want to fix the underlying error."
@@ -1717,8 +1717,8 @@ msgstr ""
 " {website}"
 
 #: horizons/gui/gui.py:86
-msgid "Are you sure you want to quit Unknown Horizons?"
-msgstr "Tens a certeza que queres sair do Unknown Horizons?"
+msgid "Are you sure you want to quit To The Unknown?"
+msgstr "Tens a certeza que queres sair do To The Unknown?"
 
 #: horizons/gui/gui.py:87
 msgid "Quit Game"
@@ -2237,10 +2237,10 @@ msgstr "É necessário reiniciar"
 
 #: horizons/gui/modules/settings.py:132
 msgid ""
-"Some of your changes require a restart of Unknown Horizons. Do you want to "
-"restart Unknown Horizons now?"
+"Some of your changes require a restart of To The Unknown. Do you want to "
+"restart To The Unknown now?"
 msgstr ""
-"Algumas das alterações necessitam que o Unknown Horizons seja reiniciado. "
+"Algumas das alterações necessitam que o To The Unknown seja reiniciado. "
 "Queres reiniciar agora?"
 
 #: horizons/gui/modules/settings.py:137
@@ -3676,16 +3676,16 @@ msgid "Your game has not been saved."
 msgstr "O teu jogo não foi guardado."
 
 #: horizons/util/checkupdates.py:89
-msgid "New version of Unknown Horizons"
-msgstr "A iniciar o Unknown Horizons"
+msgid "New version of To The Unknown"
+msgstr "Nova versão do To The Unknown"
 
 #: horizons/util/checkupdates.py:90
 #, python-brace-format
 msgid ""
-"There is a more recent release of Unknown Horizons ({new_version}) than the "
+"There is a more recent release of To The Unknown ({new_version}) than the "
 "one you are currently using ({old_version})."
 msgstr ""
-"Há uma versão mais recente do Unknown Horizons ({new_version}) do que a que "
+"Há uma versão mais recente do To The Unknown ({new_version}) do que a que "
 "estás a utilizar (({old_version})."
 
 #: horizons/util/checkupdates.py:100

@@ -37,9 +37,10 @@ msgstr ""
 "Zbuduj magazyn na wybrzeżu, tak aby statki handlowe mogły odwiedzić twoją "
 "osadę."
 
-#. This is a logbook page heading. Space is VERY short, please only translate to strings that fit (roughly 30 characters max).
-msgid "Welcome to Unknown Horizons!"
-msgstr "Witaj w grze Unknown Horizons!"
+#. This is a logbook page heading. Space is VERY short, please only translate
+#. to strings that fit (roughly 30 characters max).
+msgid "Welcome to To The Unknown!"
+msgstr "Witaj w grze To The Unknown!"
 
 #. This is the text body of a logbook page.
 msgid ""
@@ -90,10 +91,10 @@ msgstr ""
 #. This is the text body of a logbook page.
 msgid ""
 "\n"
-"Visit www.unknown-horizons.org to find out how to contact the team."
+"Visit github.com/anaisoob/to-the-unknown to find out how to contact the team."
 msgstr ""
 "\n"
-"Odwiedź www.unknown-horizons.org, aby skontaktować się z twórcami."
+"Odwiedź github.com/anaisoob/to-the-unknown, aby skontaktować się z twórcami."
 
 #. This is the text body of a logbook page.
 msgid "And now, let's start the game!"
@@ -754,11 +755,10 @@ msgstr ""
 
 #. This is the text body of a logbook page.
 msgid ""
-"Unknown Horizons features smart pricing, so the value of one unit can vary.\n"
+"To The Unknown features smart pricing, so the value of one unit can vary.\n"
 "It is NOT possible to change prices manually!"
 msgstr ""
-"W Unknown Horizons cena jednostki towaru jest zależna od wielu czynników i "
-"będzie zmieniać się z czasem.\n"
+"W To The Unknown cena jednostki towaru jest zależna od wielu czynników i będzie zmieniać się z czasem.\n"
 "Nie ma możliwości samodzielnego ustalania cen!"
 
 #. This is the text body of a logbook page.
@@ -1359,8 +1359,8 @@ msgstr ""
 "pominąć:"
 
 #. This is the text body of a logbook page.
-msgid "www.unknown-horizons.org"
-msgstr "www.unknown-horizons.org"
+msgid "github.com/anaisoob/to-the-unknown"
+msgstr "github.com/anaisoob/to-the-unknown"
 
 #. This is the text body of a logbook page.
 msgid "#unknown-horizons @ irc.freenode.net"

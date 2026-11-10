@@ -18,7 +18,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
   - - Gallery
     - [content/gfx/uh.png]
   - [Pagebreak]
-  - [Headline, Добро пожаловать к Неизведанным Горизонтам!]
+  - [Headline, Добро пожаловать в To The Unknown!]
   - [Image, content/gui/images/background/hr.png]
   - '
 
@@ -39,7 +39,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     Если у вас есть предложения о том, как этот урок можно улучшить, или если вы столкнулись с какими-либо ошибками, сообщите нам.'
   - '
 
-    Посетите www.unknown-horizons.org что бы узнать, как связаться с командой.'
+    Посетите github.com/anaisoob/to-the-unknown что бы узнать, как связаться с командой.'
   - ''
   - А теперь - приступим к игре!
   - [Pagebreak]
@@ -208,7 +208,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     При покупке, имея в запасе 5 тонн товара и установив бегунок на 9 тонн, Вы автоматически докупите не более 4 тонн.'
   - Продажа происходит схожим образом. Из ячейки с 18 тоннами в запасе и бегунком, установленным на 13 тонн, будет продано до 5 тонн товара.
   - Однако если Торговец намерен купить или продать меньше, чем предлагают Ваши установки, Вам придётся смириться с условиями и ждать его возвращения.
-  - 'Неизведанные Горизонты предлагают интеллектуальную калькуляцию цен, так что стоимость одной единицы товара может изменяться.
+  - 'To The Unknown предлагает интеллектуальную калькуляцию цен, так что стоимость одной единицы товара может изменяться.
 
     Вручную цены НЕ изменяются!'
   - Вы можете справиться о торговом балансе в разделе "Отчётность", сопоставив значения пунктов "Продажи" и "Закупки".
@@ -376,11 +376,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
   - [Image, content/gui/images/background/hr.png]
   - Вы с успехом выполнили все поставленные задачи. Теперь в Вашем распоряжении целый мир, ожидающий свободных устремлений и отважных поисков!
   - 'Для Ваших предложений по улучшениям, нововведениям или убавлениям:'
-  - www.unknown-horizons.org
-  - '#unknown-horizons @ irc.freenode.net'
-  - team@unknown-horizons.org
-  - Наши форумы также открыты для Вас!
-  - Самым продуктивным пока оказался наш IRC-канал, так что начинать лучше с него (-;
+  - github.com/anaisoob/to-the-unknown
   - [Pagebreak]
   - [Headline, Спасибо!]
   - [Image, content/gui/images/background/hr.png]

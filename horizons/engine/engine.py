@@ -27,7 +27,7 @@ import os
 from fife import fife
 from fife.extensions import fifelog, pychan
 
-from horizons.constants import LANGUAGENAMES, PATHS, SETTINGS
+from horizons.constants import GAME_NAME, LANGUAGENAMES, PATHS, SETTINGS
 from horizons.engine.pychan_util import init_pychan
 from horizons.engine.settings import Settings
 from horizons.engine.sound import Sound
@@ -126,7 +126,9 @@ class Fife:
 			pass
 
 		try:
-			self.engine_settings.setWindowTitle(self._finalSetting['WindowTitle'])
+			# the name of the game, not the setting: settings taken over from
+			# Unknown Horizons still carry its name
+			self.engine_settings.setWindowTitle(GAME_NAME)
 			self.engine_settings.setWindowIcon(self._finalSetting['WindowIcon'])
 		except:
 			pass
@@ -566,8 +568,8 @@ class Fife:
 				self.engine.pump()
 			except RuntimeError:
 				import sys
-				print("Unknown Horizons exited uncleanly via SIGINT")
-				self._log.log_warn("Unknown Horizons exited uncleanly via SIGINT")
+				print("The game exited uncleanly via SIGINT")
+				self._log.log_warn("The game exited uncleanly via SIGINT")
 				sys.exit(1)
 			except fife.Exception as e:
 				print(e.getMessage())

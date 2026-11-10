@@ -18,7 +18,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
   - - Gallery
     - [content/gfx/uh.png]
   - [Pagebreak]
-  - [Headline, Benvido a Unknown Horizons!]
+  - [Headline, Benvido a To The Unknown!]
   - [Image, content/gui/images/background/hr.png]
   - '
 
@@ -40,7 +40,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     Se tes calquera suxestión lingüística, ou sobre temas que che gustaría se tratasen, ou mesmo sobre erros que atopes, non dubides en contactar co equipo de desenvolvemento do xogo, e intentaremos ter as túas achegas en conta á hora de mellorar a aprendizaxe.'
   - '
 
-    Visita www.unknown-horizons.org para informarte sobre como contactar co equipo.'
+    Visita github.com/anaisoob/to-the-unknown para informarte sobre como contactar co equipo.'
   - E agora, a xogar.
   - [Pagebreak]
   - [Headline, Novo obxectivo — Asentarse]
@@ -213,7 +213,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     Cunha cela de «Mercar» e 5 toneladas almacenadas, se sitúas a barra nas 9 toneladas, mercaranse como moito outras catro toneladas.'
   - Vender funciona de xeito similar. Cunha cela de «Vender» e 18 toneladas almacenadas, se a barra se sitúa en 13, venderanse como máximo 5 toneladas.
   - Porén, se o comerciante libre só quere mercar ou vender menos do que permite a túa configuración, terás que asumilo e esperar a que volva.
-  - 'Unknown Horizons utiliza un sistema intelixente de xestión dos prezos, o que significa que o valor dunha unidade pode variar.
+  - 'To The Unknown utiliza un sistema intelixente de xestión dos prezos, o que significa que o valor dunha unidade pode variar.
 
     Non é posíbel cambiar os prezos manualmente.'
   - Pode ver os seus gastos e ingresos por comercio na lapela de «Conta», como «Vender» e «Mercar».
@@ -381,11 +381,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
   - [Image, content/gui/images/background/hr.png]
   - Completaches todos os obxectivos que se che encomendaron. O mundo está agora ás túas ordes, agardando a que o explores!
   - 'Se tes calquera suxestión sobre que poderíamos ou deberíamos mellorar, engadir ou retirar:'
-  - www.unknown-horizons.org
-  - '#unknown-horizons @ irc.freenode.net'
-  - team@unknown-horizons.org
-  - E tamén podes contactar connosco nos nosos foros!
-  - A mellor forma de contactar connosco é unirse á canle de IRC, así que podes comezar por aí ;-)
+  - github.com/anaisoob/to-the-unknown
   - [Pagebreak]
   - [Headline, Grazas!]
   - [Image, content/gui/images/background/hr.png]

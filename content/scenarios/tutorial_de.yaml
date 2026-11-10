@@ -18,7 +18,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
   - - Gallery
     - [content/gfx/uh.png]
   - [Pagebreak]
-  - [Headline, Willkommen bei Unknown Horizons!]
+  - [Headline, Willkommen bei To The Unknown!]
   - [Image, content/gui/images/background/hr.png]
   - '
 
@@ -39,7 +39,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     Solltet Ihr Vorschläge zur Verbesserung der Einführung haben oder Fehler finden, bitte teilt uns diese mit.'
   - '
 
-    Die Kontaktdaten des Teams findet Ihr auf www.unknown-horizons.org .'
+    Die Kontaktdaten des Teams findet Ihr auf github.com/anaisoob/to-the-unknown .'
   - ''
   - Und nun lasst uns das Spiel beginnen!
   - [Pagebreak]
@@ -208,7 +208,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     Falls 5 Tonnen auf Lager sind und der Regler auf 9 Tonnen „Einkauf“ gestellt ist, bedeutet dies, dass zusätzlich bis zu 4 Tonnen eingekauft werden.'
   - Ein Verkaufsposten, bei dem der Schieberegler auf 13 Tonnen gestellt ist, bewirkt bei einem Lagerstand von 18 Tonnen, dass bis zu 5 Tonnen verkauft werden.
   - Falls der Freie Händler jedoch weniger verkaufen möchte als Ihr abnehmen würdet, müsst ihr Geduld haben und auf den nächsten Besuch warten.
-  - 'Unknown Horizons hat ein ausgeklügeltes Preissystem, also kann der Wert einer Einheit variieren.
+  - 'To The Unknown hat ein ausgeklügeltes Preissystem, also kann der Wert einer Einheit variieren.
 
     Es ist NICHT möglich, die Preise manuell anzupassen!'
   - Ihr könnt Eure Handelsbilanz in der Schaltfläche „Finanzen“ einsehen, in dem die Posten Ein- und Verkauf gegenübergestellt sind.
@@ -376,11 +376,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
   - [Image, content/gui/images/background/hr.png]
   - Ihr habt alle Euch übertragenen Aufgaben erfolgreich abgeschlossen. Eine neue Welt liegt euch nun zu Füßen und wartet darauf, mit Tatendrang und Entdeckerwillen besiedelt zu werden!
   - 'Falls Ihr Vorschläge habt, was wir verbessern, hinzufügen oder auslassen könnten bzw. sollten:'
-  - www.unknown-horizons.org
-  - '#unknown-horizons @ irc.freenode.net'
-  - team@unknown-horizons.org
-  - Unsere Foren stehen Euch ebenfalls offen!
-  - Meist sind wir am besten in unserem IRC-Kanal zu erreichen, das solltet Ihr also zuerst probieren (-;
+  - github.com/anaisoob/to-the-unknown
   - [Pagebreak]
   - [Headline, Vielen Dank!]
   - [Image, content/gui/images/background/hr.png]

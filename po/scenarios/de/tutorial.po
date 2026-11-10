@@ -36,9 +36,10 @@ msgstr ""
 "Errichtet einen Kontor an der Küste, damit Handelsschiffe Eure Siedlung "
 "erreichen können."
 
-#. This is a logbook page heading. Space is VERY short, please only translate to strings that fit (roughly 30 characters max).
-msgid "Welcome to Unknown Horizons!"
-msgstr "Willkommen bei Unknown Horizons!"
+#. This is a logbook page heading. Space is VERY short, please only translate
+#. to strings that fit (roughly 30 characters max).
+msgid "Welcome to To The Unknown!"
+msgstr "Willkommen bei To The Unknown!"
 
 #. This is the text body of a logbook page.
 msgid ""
@@ -90,10 +91,10 @@ msgstr ""
 #. This is the text body of a logbook page.
 msgid ""
 "\n"
-"Visit www.unknown-horizons.org to find out how to contact the team."
+"Visit github.com/anaisoob/to-the-unknown to find out how to contact the team."
 msgstr ""
 "\n"
-"Die Kontaktdaten des Teams findet Ihr auf www.unknown-horizons.org ."
+"Die Kontaktdaten des Teams findet Ihr auf github.com/anaisoob/to-the-unknown ."
 
 #. This is the text body of a logbook page.
 msgid "And now, let's start the game!"
@@ -770,11 +771,10 @@ msgstr ""
 
 #. This is the text body of a logbook page.
 msgid ""
-"Unknown Horizons features smart pricing, so the value of one unit can vary.\n"
+"To The Unknown features smart pricing, so the value of one unit can vary.\n"
 "It is NOT possible to change prices manually!"
 msgstr ""
-"Unknown Horizons hat ein ausgeklügeltes Preissystem, also kann der Wert "
-"einer Einheit variieren.\n"
+"To The Unknown hat ein ausgeklügeltes Preissystem, also kann der Wert einer Einheit variieren.\n"
 "Es ist NICHT möglich, die Preise manuell anzupassen!"
 
 #. This is the text body of a logbook page.
@@ -1396,8 +1396,8 @@ msgstr ""
 "könnten bzw. sollten:"
 
 #. This is the text body of a logbook page.
-msgid "www.unknown-horizons.org"
-msgstr "www.unknown-horizons.org"
+msgid "github.com/anaisoob/to-the-unknown"
+msgstr "github.com/anaisoob/to-the-unknown"
 
 #. This is the text body of a logbook page.
 msgid "#unknown-horizons @ irc.freenode.net"

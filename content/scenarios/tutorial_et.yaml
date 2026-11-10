@@ -20,7 +20,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     - - content/gfx/uh.png
   - - Pagebreak
   - - Headline
-    - Tere tulemast mängima Unknown Horizons!
+    - Tere tulemast mängima To The Unknown!
   - - Image
     - content/gui/images/background/hr.png
   - '
@@ -42,7 +42,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     Kui sul on ettepanekuid selle juhendi parendamiseks või kui sa leidsid mõne vea, siis palun anna meile teada.'
   - '
 
-    Tiimiga ühenduse võtmiseks külasta saiti www.unknown-horizons.org.'
+    Tiimiga ühenduse võtmiseks külasta saiti github.com/anaisoob/to-the-unknown.'
   - ''
   - Ja nüüd alustagem mänguga!
   - - Pagebreak
@@ -243,7 +243,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     Kui sa oled kaardil "Ost" ja laos on kaupa 5 tonni ning liugur asub 9 tonnil, siis sa ei osta rohkem kui 4 tonni.'
   - Müümine käib sarnaselt. "Müügi" pesa, milles on 18 tonni kaupa ja mille liugur asub 13 tonnil müüb kuni 5 tonni.
   - Kui vaba kaupleja aga soovib ainult osta või müüb vähem, kui su seaded lubavad, siis pead sellega leppima ja ootama ta naasmist.
-  - 'Unknown Horizons kasutab tarka hindamist, mistõttu kaubaühiku hind on muutuv.
+  - 'To The Unknown kasutab tarka hindamist, mistõttu kaubaühiku hind on muutuv.
 
     Hinna määramine käsitsi EI OLE võimalik!'
   - Sa saad vaadata oma müügi bilanssi kaardil "Konto" ning võrrelda seal "Müügi" ja "Ostu" tulemusi.
@@ -444,11 +444,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     - content/gui/images/background/hr.png
   - Sa oled edukalt lõpetanud kõik sulle antud ülesanded. Maailm on nüüd sulle valla, oodates su suuri tegusid ja vapraid avastusi!
   - 'Kui sul on ettepanekuid parandusteks, täiendusteks aga ka eemaldamiseks, siis anna sellest meile teada:'
-  - www.unknown-horizons.org
-  - '#unknown-horizons @ irc.freenode.net'
-  - team@unknown-horizons.org
-  - Meie foorumid on sulle samuti avatud!
-  - Senised parimad tulemused arhiveeriti liitudes me IRC kanaliga, nii et sa võiksid hakatuseks proovida seda (-;
+  - github.com/anaisoob/to-the-unknown
   - - Pagebreak
   - - Headline
     - Suur aitäh!

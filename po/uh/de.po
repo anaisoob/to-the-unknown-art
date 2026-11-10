@@ -18,12 +18,12 @@ msgstr ""
 "X-Generator: Weblate 5.0-dev\n"
 
 #: run_uh.py:132
-msgid "Thank you for using Unknown Horizons!"
-msgstr "Danke, dass Ihr Unknown Horizons spielt!"
+msgid "Thank you for using To The Unknown!"
+msgstr "Danke, dass Ihr To The Unknown spielt!"
 
 #: run_uh.py:188
-msgid "Unknown Horizons has crashed."
-msgstr "Unknown Horizons ist abgestürzt."
+msgid "To The Unknown has crashed."
+msgstr "To The Unknown ist abgestürzt."
 
 #: run_uh.py:189
 msgid "We are very sorry for this and want to fix the underlying error."
@@ -1736,8 +1736,8 @@ msgstr ""
 "{website}"
 
 #: horizons/gui/gui.py:86
-msgid "Are you sure you want to quit Unknown Horizons?"
-msgstr "Seid Ihr sicher, dass Ihr Unknown Horizons beenden wollt?"
+msgid "Are you sure you want to quit To The Unknown?"
+msgstr "Seid Ihr sicher, dass Ihr To The Unknown beenden wollt?"
 
 #: horizons/gui/gui.py:87
 msgid "Quit Game"
@@ -2254,11 +2254,11 @@ msgstr "Neustart erforderlich"
 
 #: horizons/gui/modules/settings.py:132
 msgid ""
-"Some of your changes require a restart of Unknown Horizons. Do you want to "
-"restart Unknown Horizons now?"
+"Some of your changes require a restart of To The Unknown. Do you want to "
+"restart To The Unknown now?"
 msgstr ""
-"Einige Eurer Änderungen erfordern einen Neustart von Unknown Horizons. Wollt "
-"ihr Unknown Horzions jetzt neustarten?"
+"Einige Eurer Änderungen erfordern einen Neustart von To The Unknown. Wollt "
+"Ihr To The Unknown jetzt neu starten?"
 
 #: horizons/gui/modules/settings.py:137
 msgid "Restore default settings"
@@ -3720,17 +3720,17 @@ msgid "Your game has not been saved."
 msgstr "Spielstand wurde nicht gespeichert."
 
 #: horizons/util/checkupdates.py:89
-msgid "New version of Unknown Horizons"
-msgstr "Neue Version von Unknown Horizons"
+msgid "New version of To The Unknown"
+msgstr "Neue Version von To The Unknown"
 
 #: horizons/util/checkupdates.py:90
 #, python-brace-format
 msgid ""
-"There is a more recent release of Unknown Horizons ({new_version}) than the "
+"There is a more recent release of To The Unknown ({new_version}) than the "
 "one you are currently using ({old_version})."
 msgstr ""
-"Es ist eine aktuellere Version ({new_version}) von Unknown Horizons "
-"verfügbar als die momentan verwendete ({old_version})."
+"Es ist eine aktuellere Version ({new_version}) von To The Unknown verfügbar "
+"als die momentan verwendete ({old_version})."
 
 #: horizons/util/checkupdates.py:100
 msgid "Click to download"

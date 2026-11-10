@@ -18,7 +18,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
   - - Gallery
     - [content/gfx/uh.png]
   - [Pagebreak]
-  - [Headline, ¡Bienvenido a Unknown Horizons!]
+  - [Headline, ¡Bienvenido a To The Unknown!]
   - [Image, content/gui/images/background/hr.png]
   - '
 
@@ -39,7 +39,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     Si tienes alguna sugerencia para mejorar este tutorial o si encuentras algún error, por favor, avísanos.'
   - '
 
-    Visita www.unknown-horizons.org para averiguar cómo contactar con el equipo.'
+    Visita github.com/anaisoob/to-the-unknown para averiguar cómo contactar con el equipo.'
   - ''
   - Y ahora, ¡comencemos la partida!
   - [Pagebreak]
@@ -208,7 +208,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     Si tienes una casilla para "Comprar" y 5 toneladas en el almacén, un control deslizante posicionado en 9 toneladas significará que comprarás 4 toneladas más como máximo.'
   - Las ventas funcionan de forma parecida. Una casilla de "Venta" con 18 toneladas en almacén y el control deslizante posicionado en 13 significa que venderás 5 toneladas más.
   - Sin embargo, si el Comerciante Libre solo quiere comprar o vender menos de lo que tu configuración le dejaría, tendrás que vivir con esa pena y esperar a que vuelva.
-  - 'Unknown Horizons calcula los precios automáticamente, así que el valor de una unidad puede variar.
+  - 'To The Unknown calcula los precios automáticamente, así que el valor de una unidad puede variar.
 
     ¡NO es posible cambiar los precios manualmente!'
   - Puedes ver el saldo de comercio en la pestaña "Cuenta" comparando los valores de "Ventas" y "Compras".
@@ -376,11 +376,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
   - [Image, content/gui/images/background/hr.png]
   - Has completado satisfactoriamente todos los objetivos que te hemos propuesto. ¡Ahora tienes el mundo a tu disposición, esperando tus libres aspiraciones y desafiantes exploraciones!
   - 'Si tienes alguna sugerencia sobre algo que podríamos o deberíamos mejorar, añadir o quitar:'
-  - www.unknown-horizons.org
-  - '#unknown-horizons @ irc.freenode.net'
-  - team@unknown-horizons.org
-  - ¡También tienes a tu disposición nuestros foros!
-  - Los mejores resultados hasta ahora se han conseguido uniéndose a nuestro canal IRC, así que puedes probar eso primero (-;
+  - github.com/anaisoob/to-the-unknown
   - [Pagebreak]
   - [Headline, ¡Gracias!]
   - [Image, content/gui/images/background/hr.png]

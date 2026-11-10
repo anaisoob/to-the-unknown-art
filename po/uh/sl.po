@@ -19,12 +19,12 @@ msgstr ""
 "X-Generator: Weblate 2.8-dev\n"
 
 #: run_uh.py:132
-msgid "Thank you for using Unknown Horizons!"
-msgstr "Bedankt voor het spelen van Unknown Horizons!"
+msgid "Thank you for using To The Unknown!"
+msgstr "Hvala, ker igrate To The Unknown!"
 
 #: run_uh.py:188
-msgid "Unknown Horizons has crashed."
-msgstr "Unknown Horizons se je sesul."
+msgid "To The Unknown has crashed."
+msgstr "To The Unknown se je sesul."
 
 #: run_uh.py:189
 msgid "We are very sorry for this and want to fix the underlying error."
@@ -1958,11 +1958,9 @@ msgid ""
 "If this error happens again, please contact the development team: {website}"
 msgstr ""
 
-# geen hoofdletters bij u tenzij u god aanspreekt.
 #: horizons/gui/gui.py:86
-#, fuzzy
-msgid "Are you sure you want to quit Unknown Horizons?"
-msgstr "Weet u zeker dat u Unknown Horizons wilt verlaten?"
+msgid "Are you sure you want to quit To The Unknown?"
+msgstr "Ali res želite zapreti To The Unknown?"
 
 #: horizons/gui/gui.py:87
 #, fuzzy
@@ -2495,12 +2493,12 @@ msgid "Restart required"
 msgstr "Herstart vereist"
 
 #: horizons/gui/modules/settings.py:132
-#, fuzzy
 msgid ""
-"Some of your changes require a restart of Unknown Horizons. Do you want to "
-"restart Unknown Horizons now?"
+"Some of your changes require a restart of To The Unknown. Do you want to "
+"restart To The Unknown now?"
 msgstr ""
-"Enkele van uw veranderingen vereisen een herstart van Unknown Horizons."
+"Nekatere spremembe zahtevajo ponovni zagon igre To The Unknown. Ali želite "
+"zdaj znova zagnati To The Unknown?"
 
 #: horizons/gui/modules/settings.py:137
 #, fuzzy
@@ -4132,18 +4130,17 @@ msgid "Your game has not been saved."
 msgstr "Vaša igra je bila samodejno shranjena."
 
 #: horizons/util/checkupdates.py:89
-#, fuzzy
-msgid "New version of Unknown Horizons"
-msgstr "Začenjanje igre Unknown Horizons"
+msgid "New version of To The Unknown"
+msgstr "Nova različica igre To The Unknown"
 
 #: horizons/util/checkupdates.py:90
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ""
-"There is a more recent release of Unknown Horizons ({new_version}) than the "
+"There is a more recent release of To The Unknown ({new_version}) than the "
 "one you are currently using ({old_version})."
 msgstr ""
-"Det finns en nyare version av Unknown Horizons ({new_version}) än den du "
-"använder ({old_version})."
+"Na voljo je novejša različica igre To The Unknown ({new_version}) od tiste, "
+"ki jo uporabljate ({old_version})."
 
 #: horizons/util/checkupdates.py:100
 #, fuzzy

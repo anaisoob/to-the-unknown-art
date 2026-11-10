@@ -75,7 +75,7 @@ def is_version_newer(original, candidate):
 
 def check_for_updates():
 	"""
-	Check if there's a new version, returns the data from the server, otherwise None.
+	Check if there's a new release, returns {'version', 'download_url'}, otherwise None.
 	"""
 	# do not check on development builds
 	if VERSION.IS_DEV_VERSION:
@@ -86,11 +86,15 @@ def check_for_updates():
 		return
 
 	try:
-		with urllib.request.urlopen(NETWORK.UPDATE_FILE_URL, timeout=TIMEOUT) as f:
-			data = json.loads(f.read().decode('ascii'))
-			if is_version_newer(VERSION.RELEASE_VERSION, data['version']):
-				return data
-	except (urllib.error.URLError, ValueError, KeyError):
+		# the latest release on GitHub, tagged v<version>
+		request = urllib.request.Request(NETWORK.UPDATE_FILE_URL,
+		                                 headers={'Accept': 'application/vnd.github+json'})
+		with urllib.request.urlopen(request, timeout=TIMEOUT) as f:
+			data = json.loads(f.read().decode('utf-8'))
+			version = data['tag_name'].removeprefix('v')
+			if is_version_newer(VERSION.RELEASE_VERSION, version):
+				return {'version': version, 'download_url': data['html_url']}
+	except (urllib.error.URLError, ValueError, KeyError, TypeError, AttributeError):
 		pass
 
 
@@ -98,8 +102,8 @@ class VersionHint(Popup):
 	def __init__(self, windows, data):
 		self.data = data
 
-		title = T("New version of Unknown Horizons")
-		text = T("There is a more recent release of Unknown Horizons ({new_version}) "
+		title = T("New version of To The Unknown")
+		text = T("There is a more recent release of To The Unknown ({new_version}) "
 				 "than the one you are currently using ({old_version}).").format(
 				new_version=data['version'],
 				old_version=VERSION.RELEASE_VERSION)
@@ -123,7 +127,7 @@ class VersionHint(Popup):
 
 def setup_async_update_check():
 	"""
-	Requests information about the newest release from our website inside a thread, so the
+	Requests information about the newest release from GitHub inside a thread, so the
 	user interface isn't blocked.
 	"""
 

@@ -18,7 +18,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
   - - Gallery
     - [content/gfx/uh.png]
   - [Pagebreak]
-  - [Headline, Tervetuloa Unknown Horizonsiin!]
+  - [Headline, Tervetuloa To The Unknowniin!]
   - [Image, content/gui/images/background/hr.png]
   - '
 
@@ -39,7 +39,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     Kerro meille, jos sinulla on ehdotuksia tämän oppaan parantamiseksi tai jos ilmenee virheitä.'
   - '
 
-    Kehitysryhmämme yhteystiedot löytyvät verkkosivuiltamme osoitteesta www.unknown-horizons.org.'
+    Kehitysryhmämme yhteystiedot löytyvät verkkosivuiltamme osoitteesta github.com/anaisoob/to-the-unknown.'
   - ''
   - Ja nyt viimeinkin, aloitetaan itse peli!
   - [Pagebreak]
@@ -208,7 +208,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     Tavararuutu on asetettu Osta-asentoon. Sinulla on 5 tonnia lautoja varastossa, ja olet asettanut liukusäätimen yhdeksään tonniin. Tällöin hankit korkeintaan 4 tonnia lautoja lisää.'
   - Myyminen toimii samalla tavalla. Kun Myy-asennossa oleva tavararuudun liukusäädin on 13 tonnissa ja varastossa on tavaraa 18 tonnia, tavaraa myydään korkeintaan 5 tonnia.
   - Jos vapaakauppias ei kuitenkaan ole valmis myymään/ostamaan toivomaasi määrää, et voi sille mitään, vaan joudut odottamaan kauppiaan seuraavaa käyntiä.
-  - 'Unknown Horisonzsissa on älykäs hinnoittelujärjestelmä, joten hinnat voivat olla muuttuneet kauppiaan seuraavalla käyntikerralla.
+  - 'To The Unknownissa on älykäs hinnoittelujärjestelmä, joten hinnat voivat olla muuttuneet kauppiaan seuraavalla käyntikerralla.
 
     Hintoihin EI voi vaikuttaa itse!'
   - Budjetti-välilehdellä näet kaupankäynnin tasapainon kohdista Ostot ja Myynti.
@@ -372,11 +372,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
   - [Image, content/gui/images/background/hr.png]
   - Kaikki tämän harjoituspelin tehtävät on nyt suoritettu. Nyt siirtokunta jatkaa taivaltaan sinun tahtosi mukaan odottaen suuria tekoja ja mahtavia tutkimusmatkoja!
   - 'Jos sinulle jäi tästä harjoituspelistä jotain sanottavaa, kuten parannettavaa, moitittavaa tai kehuttavaa, kerro se meille:'
-  - www.unknown-horizons.org
-  - '#unknown-horizons @ irc.freenode.net'
-  - team@unknown-horizons.org
-  - Tervetuloa tutustumaan myös keskustelupalstoillemme!
-  - Parhaat tulokset ovat tulleet IRC-kanaviltamme, joten kokeile niitä ensimmäisenä ;-)
+  - github.com/anaisoob/to-the-unknown
   - [Pagebreak]
   - [Headline, Suuret kiitokset!]
   - [Image, content/gui/images/background/hr.png]

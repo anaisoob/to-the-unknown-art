@@ -18,7 +18,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
   - - Gallery
     - [content/gfx/uh.png]
   - [Pagebreak]
-  - [Headline, Welkom bij Unknown Horizons!]
+  - [Headline, Welkom bij To The Unknown!]
   - [Image, content/gui/images/background/hr.png]
   - '
 
@@ -39,7 +39,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     Mocht je suggesties ter verbetering van deze oefening hebben, of fouten zijn tegengekomen, laat het ons dan weten.'
   - '
 
-    Op www.unknown-horizons.org staat hoe je contact met het team op kunt nemen.'
+    Op github.com/anaisoob/to-the-unknown staat hoe je contact met het team op kunt nemen.'
   - ''
   - En nu - spelen maar!
   - [Pagebreak]
@@ -208,7 +208,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     Als bij ''Koop'' de schuif op 9 ton staat en er 5 ton op voorraad is zal er hoogstens 4 ton worden bijgekocht.'
   - Verkoop werkt net zo.  Heeft een handelsvak voor 'Verkoop' 18 ton op voorraad en de schuif ingesteld op 13 ton, dan zal er tot 5 ton worden verkocht.
   - Mocht de Vrije Handelaar echter minder willen (ver)kopen dan jij hebt ingesteld, dan heb je pech en moet je wachten tot zijn volgende bezoek.
-  - 'Prijzen zijn in Unknown Horizons marktafhankelijk, en fluctueren.
+  - 'Prijzen zijn in To The Unknown marktafhankelijk, en fluctueren.
 
     Ze zijn dan ook NIET handmatig aan te passen!'
   - U kunt uw handelsbalans opmaken door in het tabblad 'Financiën' de waarden van 'Verkocht' en 'Gekocht' te vergelijken.
@@ -376,11 +376,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
   - [Image, content/gui/images/background/hr.png]
   - U hebt met succes alle opdrachten voltooid die we u hebben voorgeschoteld. De wereld ligt nu aan je voeten, wachtend op uw goeie bedoelingen!
   - 'Als je suggesties hebt wat we kunnen verbeteren, toevoegen of verwijderen:'
-  - www.unknown-horizons.org
-  - '#unknown-horizons @ irc.freenode.net'
-  - team@unknown-horizons.org
-  - Ook u bent welkom op ons forum!
-  - De beste resultaten tot nu toe werden bereikt door deelname aan ons IRC-kanaal, dus je zou dit als eerste kunnen proberen (-;
+  - github.com/anaisoob/to-the-unknown
   - [Pagebreak]
   - [Headline, Dank u wel!]
   - [Image, content/gui/images/background/hr.png]

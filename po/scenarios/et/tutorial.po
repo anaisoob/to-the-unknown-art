@@ -37,9 +37,10 @@ msgstr ""
 "Ehita rannikule ladu nii, et võimaldada kaubalaevadele oma koloonia "
 "külastamist."
 
-#. This is a logbook page heading. Space is VERY short, please only translate to strings that fit (roughly 30 characters max).
-msgid "Welcome to Unknown Horizons!"
-msgstr "Tere tulemast mängima Unknown Horizons!"
+#. This is a logbook page heading. Space is VERY short, please only translate
+#. to strings that fit (roughly 30 characters max).
+msgid "Welcome to To The Unknown!"
+msgstr "Tere tulemast mängima To The Unknown!"
 
 #. This is the text body of a logbook page.
 msgid ""
@@ -90,10 +91,10 @@ msgstr ""
 #. This is the text body of a logbook page.
 msgid ""
 "\n"
-"Visit www.unknown-horizons.org to find out how to contact the team."
+"Visit github.com/anaisoob/to-the-unknown to find out how to contact the team."
 msgstr ""
 "\n"
-"Tiimiga ühenduse võtmiseks külasta saiti www.unknown-horizons.org."
+"Tiimiga ühenduse võtmiseks külasta saiti github.com/anaisoob/to-the-unknown."
 
 #. This is the text body of a logbook page.
 msgid "And now, let's start the game!"
@@ -730,11 +731,10 @@ msgstr ""
 
 #. This is the text body of a logbook page.
 msgid ""
-"Unknown Horizons features smart pricing, so the value of one unit can vary.\n"
+"To The Unknown features smart pricing, so the value of one unit can vary.\n"
 "It is NOT possible to change prices manually!"
 msgstr ""
-"Unknown Horizons kasutab tarka hindamist, mistõttu kaubaühiku hind on "
-"muutuv.\n"
+"To The Unknown kasutab tarka hindamist, mistõttu kaubaühiku hind on muutuv.\n"
 "Hinna määramine käsitsi EI OLE võimalik!"
 
 #. This is the text body of a logbook page.
@@ -1324,8 +1324,8 @@ msgstr ""
 "siis anna sellest meile teada:"
 
 #. This is the text body of a logbook page.
-msgid "www.unknown-horizons.org"
-msgstr "www.unknown-horizons.org"
+msgid "github.com/anaisoob/to-the-unknown"
+msgstr "github.com/anaisoob/to-the-unknown"
 
 #. This is the text body of a logbook page.
 msgid "#unknown-horizons @ irc.freenode.net"

@@ -9,7 +9,7 @@
 		<Setting name="InitialVolume" type="float"> 5.0 </Setting>
 		<Setting name="SDLRemoveFakeAlpha" type="bool"> True </Setting>
 		<Setting name="GLCompressImages" type="bool"> False </Setting>
-		<Setting name="WindowTitle" type="str">Unknown Horizons</Setting>
+		<Setting name="WindowTitle" type="str">To The Unknown</Setting>
 		<Setting name="WindowIcon" type="str">content/gui/images/logos/uh_32.png</Setting>
 		<Setting name="Font" type="str"> content/fonts/LinLibertine.ttf </Setting>
 		<Setting name="FontPaths" type="list"> content/fonts </Setting>

@@ -49,7 +49,7 @@ FUN_QUOTES = {
 		"The pessimist complains about the wind; \nthe optimist expects it to change; \nthe realist adjusts the sails.",
 		"Travel beyond the horizon and discover unknown worlds!",
 		"War… war never changes.",
-		"Support Unknown Horizons with Cookies!",
+		"Support To The Unknown with Cookies!",
 		"Wow, looks nearly completed. \n(Neomex)",
 		"Anchor is missing ...",
 		"Campfire is lighted.",

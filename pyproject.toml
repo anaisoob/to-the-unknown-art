@@ -6,7 +6,7 @@
 [project]
 name = "UnknownHorizons"
 dynamic = ["version"]  # git-describe, supplied by setup.py
-description = "Realtime Economy Simulation and Strategy Game"
+description = "Realtime Economy Simulation and Strategy Game (a fork of Unknown Horizons)"
 readme = "README.md"
 requires-python = ">=3.13"
 license = "GPL-2.0-or-later"
@@ -37,9 +37,10 @@ dependencies = [
 #unknown-horizons = "run_uh:main"
 
 [project.urls]
-Homepage = "https://www.unknown-horizons.org"
-Repository = "https://github.com/unknown-horizons/unknown-horizons"
-Tracker = "https://github.com/unknown-horizons/unknown-horizons/issues"
+Homepage = "https://github.com/anaisoob/to-the-unknown"
+Repository = "https://github.com/anaisoob/to-the-unknown"
+Tracker = "https://github.com/anaisoob/to-the-unknown/issues"
+Original = "https://github.com/unknown-horizons/unknown-horizons"
 
 [build-system]
 requires = [

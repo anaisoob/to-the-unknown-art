@@ -190,7 +190,7 @@ class MainMenu(Window):
 
 	def on_escape(self):
 		"""Shows the quit dialog. Closes the game unless the dialog is cancelled."""
-		message = T("Are you sure you want to quit Unknown Horizons?")
+		message = T("Are you sure you want to quit To The Unknown?")
 		if self._windows.open_popup(T("Quit Game"), message, show_cancel_button=True):
 			import horizons.main
 			horizons.main.quit()

@@ -42,9 +42,10 @@ msgstr ""
 "Construïu un magatzem a la costa, de manera que sigui fàcilment accessible "
 "per altres vaixells com ara el comerciant lliure."
 
-#. This is a logbook page heading. Space is VERY short, please only translate to strings that fit (roughly 30 characters max).
-msgid "Welcome to Unknown Horizons!"
-msgstr "Benvingut a l'Unknown Horizons!"
+#. This is a logbook page heading. Space is VERY short, please only translate
+#. to strings that fit (roughly 30 characters max).
+msgid "Welcome to To The Unknown!"
+msgstr "Benvingut a To The Unknown!"
 
 #. This is the text body of a logbook page.
 msgid ""
@@ -92,11 +93,10 @@ msgstr ""
 #| "Visit www.unknown-horizons.org for help on how to contact the team!"
 msgid ""
 "\n"
-"Visit www.unknown-horizons.org to find out how to contact the team."
+"Visit github.com/anaisoob/to-the-unknown to find out how to contact the team."
 msgstr ""
 "\n"
-"Aneu a www.unknown-horizons.org si necessiteu ajuda o voleu posar-vos en "
-"contacte amb l'equip!"
+"Aneu a github.com/anaisoob/to-the-unknown si necessiteu ajuda o voleu posar-vos en contacte amb l'equip!"
 
 #. This is the text body of a logbook page.
 #, fuzzy
@@ -835,11 +835,10 @@ msgstr ""
 
 #. This is the text body of a logbook page.
 msgid ""
-"Unknown Horizons features smart pricing, so the value of one unit can vary.\n"
+"To The Unknown features smart pricing, so the value of one unit can vary.\n"
 "It is NOT possible to change prices manually!"
 msgstr ""
-"L'Unknown Horizons disposa d'un càlcul de preus intel·ligent, de manera que "
-"el valor d'una unitat pot variar.\n"
+"To The Unknown disposa d'un càlcul de preus intel·ligent, de manera que el valor d'una unitat pot variar.\n"
 "No podeu canviar els preus manualment!"
 
 #. This is the text body of a logbook page.
@@ -1589,8 +1588,8 @@ msgid ""
 msgstr "Si teniu suggeriments sobre coses que podem millorar, afegir o treure:"
 
 #. This is the text body of a logbook page.
-msgid "www.unknown-horizons.org"
-msgstr "www.unknown-horizons.org"
+msgid "github.com/anaisoob/to-the-unknown"
+msgstr "github.com/anaisoob/to-the-unknown"
 
 #. This is the text body of a logbook page.
 msgid "#unknown-horizons @ irc.freenode.net"

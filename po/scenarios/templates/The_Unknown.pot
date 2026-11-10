@@ -149,6 +149,5 @@ msgstr ""
 #. This is the text body of a logbook page.
 msgid ""
 "Task:\n"
-"Contact the Unknown Horizons Team (www.unknown-horizons.org) and find out how "
-"you can contribute to making this scenario longer and better!"
+"Contact the To The Unknown Team (github.com/anaisoob/to-the-unknown) and find out how you can contribute to making this scenario longer and better!"
 msgstr ""

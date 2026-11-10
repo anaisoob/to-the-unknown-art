@@ -3,7 +3,7 @@
   <id>unknown-horizons.desktop</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>APL-1.0 AND CC-BY-SA-3.0 AND GPL-2.0-with-font-exception AND MIT AND OFL-1.1</project_license>
-  <name>Unknown Horizons</name>
+  <name>To The Unknown</name>
   <summary>Open Source Real-Time Economy Simulation Game</summary>
   <description>
     <p>
@@ -15,7 +15,7 @@
       <image>https://unknown-horizons.org/static/screenshots/2019-01-11.23-36-47.502394.png</image>
     </screenshot>
   </screenshots>
-  <url type="homepage">http://unknown-horizons.org/</url>
+  <url type="homepage">https://github.com/anaisoob/to-the-unknown</url>
   <update_contact>http://unknown-horizons.org/support/</update_contact>
   <content_rating type="oars-1.0">
     <content_attribute id="violence-cartoon">none</content_attribute>

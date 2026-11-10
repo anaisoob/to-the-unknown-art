@@ -1,3 +1,19 @@
+TO THE UNKNOWN
+--------------
+
+To The Unknown (https://github.com/anaisoob/to-the-unknown) is a fork of
+Unknown Horizons (https://github.com/unknown-horizons/unknown-horizons), changed
+since November 2026; the git history records every change. It is published
+under the same terms as Unknown Horizons, stated below.
+
+The logo content/gfx/uh.png and the icons made from it
+(content/gui/images/logos/uh_32.png, content/packages/uh.ico,
+content/packages/unknown-horizons.xpm) are the Unknown Horizons logo with the
+name on the banner replaced (development/make_logo.py), published under the
+terms of the Creative Commons Attribution Sharealike 3.0 Unported License
+(see CC-BY-SA), like the original.
+
+
 UNKNOWN HORIZONS
 ----------------
 

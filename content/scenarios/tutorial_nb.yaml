@@ -20,7 +20,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     - - content/gfx/uh.png
   - - Pagebreak
   - - Headline
-    - Velkommen til Unknown Horizons!
+    - Velkommen til To The Unknown!
   - - Image
     - content/gui/images/background/hr.png
   - '
@@ -42,7 +42,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     Hvis du har forslag til hvordan introduksjonen kan forbedres, eller du møter på en feil, ta kontakt.'
   - '
 
-    Besøk www.unknown-horizons.org for å finne ut hvordan du kontakter oss som står bak.'
+    Besøk github.com/anaisoob/to-the-unknown for å finne ut hvordan du kontakter oss som står bak.'
   - ''
   - Nå er det på tide å gå i gang med spillet!
   - - Pagebreak
@@ -243,7 +243,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     Med et «Kjøp»-felt og 5 tonn på lager, vil et skyvefelt plassert på 9 tonn føre til at du ikke kjøper mer enn 4 ekstra tonn.'
   - Salg virker tilsvarende. Et «Selg»-felt med 18 tonn på lager og glideren plassert på 13 vil selge inntil 5 tonn.
   - Hvis derimot den frie handelsmann kun ønsker å kjøpe eller selge mindre enn dine innstillinger lar ham, så må du leve med det og vente til han kommer tilbake.
-  - 'Unknown Horizons har smart prissetting, slik at verdien av en enhet kan variere.
+  - 'To The Unknown har smart prissetting, slik at verdien av en enhet kan variere.
 
     Det er IKKE mulig å endre prisene manuelt!'
   - Du kan se handelsbalansen din i «Regnskap»-fanen ved å sammenligne «Salg»- og «Kjøp»-verdiene der.
@@ -444,11 +444,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     - content/gui/images/background/hr.png
   - Du har lykkes med å fullføre alle oppgaver du har fått utlevert. Verden er nå under ditt styre, og venter på dine frie planer og modige ekspedisjoner!
   - 'Hvis du har noen forslag om hva vi kan eller bør forbedre, legge til eller ta bort:'
-  - www.unknown-horizons.org
-  - '#unknown-horizons @ irc.freenode.net'
-  - team@unknown-horizons.org
-  - Forumene våre er også åpne for deg!
-  - De beste resultatene er hittil oppnådd ved å bli med på IRC-kanalen vår, så du kan forsøke det først. (-;
+  - github.com/anaisoob/to-the-unknown
   - - Pagebreak
   - - Headline
     - Tusen takk!

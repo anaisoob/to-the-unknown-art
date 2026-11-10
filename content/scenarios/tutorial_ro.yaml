@@ -20,7 +20,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     - - content/gfx/uh.png
   - - Pagebreak
   - - Headline
-    - Bine ai venit în Unknown Horizons!
+    - Bine ai venit în To The Unknown!
   - - Image
     - content/gui/images/background/hr.png
   - '
@@ -42,7 +42,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     Dacă ai orice sugestie despre cum acest tutorial poate fi îmbunătățit, sau dacă ai întâmpinat orice eroare, te rugăm să ne spui.'
   - '
 
-    Vizitează www.unknown-horizons.org pentru a afla cum poți contacta echipa.'
+    Vizitează github.com/anaisoob/to-the-unknown pentru a afla cum poți contacta echipa.'
   - ''
   - Și acum, hai să începem jocul!
   - - Pagebreak
@@ -244,7 +244,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     Având un slot ''Cumpără'' și 5 tone pe stoc, un slider poziționat la 9 tone va face ca tu să cumperi cel mult 4 tone adiționale.'
   - Vânzarea funcționează similar. Un slot 'Vânzare' cu 18 tone pe stoc și un slider poziționat la 13 va vinde până la 5 tone.
   - Dacă Comerciantul Independent dorește doar să cumpere sau să vândă mai puțin decât îi permiți , va trebui să trăiești cu asta și să îl aștepți să revină.
-  - 'Unknown Horizons oferă prețuri inteligent, deci valoarea unei unități poate varia.
+  - 'To The Unknown oferă prețuri inteligent, deci valoarea unei unități poate varia.
 
     NU este posibil să schimbăm prețurile manual!'
   - Îți poți vedea balansul comercial în tabul 'Cont' acolo comparând valorile de la 'Vanzare' și 'Cumpărare'.
@@ -441,11 +441,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     - content/gui/images/background/hr.png
   - You have successfully completed all tasks that were handed to you. The world is now at your command, waiting for your free aspirations and brave explorations!
   - 'If you have any suggestions on what we could or should improve, add or leave out:'
-  - www.unknown-horizons.org
-  - '#unknown-horizons @ irc.freenode.net'
-  - team@unknown-horizons.org
-  - Our forums are open to you as well!
-  - The best results until now were achieved by joining our IRC channel, so you could try that out first (-;
+  - github.com/anaisoob/to-the-unknown
   - - Pagebreak
   - - Headline
     - Thanks!

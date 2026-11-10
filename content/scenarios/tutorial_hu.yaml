@@ -18,7 +18,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
   - - Gallery
     - [content/gfx/uh.png]
   - [Pagebreak]
-  - [Headline, Üdvözöl az Unknown Horizons!]
+  - [Headline, Üdvözöl a To The Unknown!]
   - [Image, content/gui/images/background/hr.png]
   - '
 
@@ -39,7 +39,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     Ha bármilyen javaslatod van, miként lehetne javítani ezt az oktató játékot, vagy bármilyen hibába futottál, kérünk, jelezd felénk.'
   - '
 
-    Látogasd meg a www.unknown-horizons.org oldalt, hogy kapcsolatba lépj a csapattal.'
+    Látogasd meg a github.com/anaisoob/to-the-unknown oldalt, hogy kapcsolatba lépj a csapattal.'
   - ''
   - És most kezdődjön a játék!
   - [Pagebreak]
@@ -208,7 +208,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     Van egy ''Vásárlás'' helyed és 5 tonna a raktárban, a csúszka 9 tonnára van állítva, ez azt eredményezi, hogy 4 tonnát fogsz vásárolni.'
   - Az eladás hasonlóan működik. Az "Eladás", amennyiben 18 tonna van raktáron és a csúszka 13-ra van állítva, azt eredményezi, hogy 5 tonnát fogsz eladni a raktárból.
   - Viszont, ha a Szabad Kereskedő kevesebbet akar vásárolni vagy eladni, mint amennyit Te engedélyeztél, várnod kell, amíg újra vissza nem tér.
-  - 'Az Unknown Horizonsban okos árazó rendszer működik, egyes típusok árai eltérhetnek.
+  - 'A To The Unknown játékban okos árazó rendszer működik, egyes típusok árai eltérhetnek.
 
     Manuálisan NEM lehetséges ezeket az árakat módosítani!'
   - A kereskedelmi egyenleged megtekintheted a 'Kimutatás' fül alatt, összehasonlítva az 'Eladás' és 'Vásárlás' értékeket.
@@ -376,11 +376,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
   - [Image, content/gui/images/background/hr.png]
   - Sikeresen elvégeztél minden rád háruló feladatot. A világ a rendelkezésedre áll, valósítsd meg ötleteidet, fedezz fel bátran mindent!
   - 'Ha bármilyen javaslatod lenne, min kellene változtatnunk vagy javítanunk, hozzáadnunk vagy kivennünk a játékból:'
-  - www.unknown-horizons.org
-  - '#unknown-horizons @ irc.freenode.net'
-  - team@unknown-horizons.org
-  - A játék fóruma is nyitva áll előtted!
-  - Az eddigi tapasztalataink alapján a legtöbb eredményt az IRC csatornánknak köszönhetjük, próbálkozz először ott. (-;
+  - github.com/anaisoob/to-the-unknown
   - [Pagebreak]
   - [Headline, Köszönjük!]
   - [Image, content/gui/images/background/hr.png]

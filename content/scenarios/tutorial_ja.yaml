@@ -20,7 +20,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
   - - Gallery
     - [content/gfx/uh.png]
   - [Pagebreak]
-  - [Headline, Unknown Horizonsにようこそ！]
+  - [Headline, To The Unknownにようこそ！]
   - [Image, content/gui/images/background/hr.png]
   - '
 
@@ -42,7 +42,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     より良い言い回しの提案や、説明を追加すべきトピックの提案がある場合、またはバグとも言える叙述を見出された場合には、私達にお知らせ下さい。チュートリアルの改善に努めます！'
   - '
 
-    開発チームへの連絡方法については、www.unkown-horizons.orgをご覧ください！'
+    開発チームへの連絡方法については、github.com/anaisoob/to-the-unknownをご覧ください！'
   - それでは、実際にゲームを始めましょう。
   - [Pagebreak]
   - [Headline, 新しい任務：島に入植せよ]
@@ -217,7 +217,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     「買い」スロットに５トンの在庫があり、９トンのところにスライダーを置いている場合には、最大で４トンを追加で買うことになります。'
   - 売りも同様です。「売り」スロットに１８トンの在庫があり、１３トンのところにスライダーをおいている場合には、５トンまで売ることになります。
   - しかしながら、自由交易船が、あなたが容認している量よりも少ない量しか売買したくない場合には、その量で我慢して、次回の取引を待たなくてはなりません。
-  - 'Unknown Horizonsは自動価格設定を導入していますので、１単位の価値は変動します。
+  - 'To The Unknownは自動価格設定を導入していますので、１単位の価値は変動します。
 
     価格を手動で変更することは「できません」！'
   - 貿易収支は、「会計」タブ中の「売上」と「買入」の値を比較することで読み取ることができます。
@@ -385,11 +385,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
   - [Image, content/gui/images/background/hr.png]
   - 貴殿は、与えられた任務の全てを成功裡に遂行されました。世界はあなたのものとなり、貴殿の自由な創造性と勇敢なる冒険心を渇望しています！
   - 改善すべき点や改善した方が良い点があれば、下記にご連絡ください。
-  - www.unknown-horizons.org
-  - '#unknown-horizons @ irc.freenode.net'
-  - team@unknown-horizons.org
-  - また、あなたも我々のフォーラムに参加することができます！
-  - これまでの経験に照らすと、私達のIRCチャンネルに参加するのが最も良い結果をもたらすようですので、まずはそこから試してください (-;
+  - github.com/anaisoob/to-the-unknown
   - [Pagebreak]
   - [Headline, ありがとう！]
   - [Image, content/gui/images/background/hr.png]

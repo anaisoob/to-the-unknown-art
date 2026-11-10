@@ -46,14 +46,20 @@ def test_check_for_updates(mocker):
 	(b'', None),
 	(b'{x', None),
 	(b'{}', None),
-	(b'{"version": "2014.1"}', None),
-	(b'{"version": "2017.2"}', {'version': '2017.2'})])
+	(b'[]', None),
+	(b'{"tag_name": null, "html_url": "x"}', None),
+	(b'{"tag_name": "v0.1.0", "html_url": "https://example.org/r"}', None),
+	(b'{"tag_name": "v0.2.0"}', None),
+	(b'{"tag_name": "v0.2.0", "html_url": "https://example.org/r"}',
+		{'version': '0.2.0', 'download_url': 'https://example.org/r'}),
+	(b'{"tag_name": "0.2.0", "html_url": "https://example.org/r"}',
+		{'version': '0.2.0', 'download_url': 'https://example.org/r'})])
 def test_check_for_updates_json_data(json_data, result, mocker):
 	"""
-	Test various cases for the JSON data.
+	Test various cases for the JSON data of the latest GitHub release.
 	"""
 	mocker.patch('horizons.constants.VERSION.RELEASE_VERSION',
-			new_callable=mock.PropertyMock, return_value='2017.1')
+			new_callable=mock.PropertyMock, return_value='0.1.0')
 	# Development builds short-circuit the check before any request is made;
 	# this test exercises the JSON parsing, so pretend we are a release build.
 	mocker.patch('horizons.constants.VERSION.IS_DEV_VERSION', False)

@@ -20,7 +20,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     - - content/gfx/uh.png
   - - Pagebreak
   - - Headline
-    - Bienvenue dans Unknown Horizons !
+    - Bienvenue dans To The Unknown !
   - - Image
     - content/gui/images/background/hr.png
   - '
@@ -42,7 +42,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     Si vous avez des suggestions sur l''amélioration de ce didacticiel, ou bien si des erreurs se produisent, s''il vous plaît, dîtes-le nous.'
   - '
 
-    Visitez www.unknown-horizons.org pour trouver comment contacter l''équipe.'
+    Visitez github.com/anaisoob/to-the-unknown pour trouver comment contacter l''équipe.'
   - ''
   - Et maintenant, commençons à jouer !
   - - Pagebreak
@@ -243,7 +243,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     Un emplacement « achat » avec 5 tonnes en stock et un curseur à 9 provoquera l''achat de 4 tonnes supplémentaires.'
   - Un emplacement « vente » avec 18 tonnes en stock et un curseur à 13 vendra jusqu'à 5 tonnes.
   - Cependant, si le bateau-marchand veut juste acheter ou vendre moins que ce que vos réglages permettent, vous devrez être patient et attendre son retour.
-  - 'Unknown Horizons offre un système de prix dynamique, la valeur d''une unité peut donc varier.
+  - 'To The Unknown offre un système de prix dynamique, la valeur d''une unité peut donc varier.
 
     Il n''est PAS possible de changer les prix manuellement !'
   - Vous pouvez voir votre bilan commercial dans l'onglet « Finances » mettant en relief « Vente » et « Achat ».
@@ -440,10 +440,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     - content/gui/images/background/hr.png
   - Vous avez terminé toutes les tâches qui vous ont été assigné. Le monde est maintenant à vos ordres, dans l'attente de vos aspirations et de vos courageuses explorations !
   - 'Si vous avez des suggestions au sujet de ce que nous pourrions ou devrions améliorer, contactez-nous :'
-  - www.unknown-horizons.org
-  - '#unknown-horizons @ irc.freenode.net'
-  - team@unknown-horizons.org
-  - Nos forums vous sont également ouvert !
+  - github.com/anaisoob/to-the-unknown
   - Les meilleurs résultats ont jusqu’à présent été obtenus en joignant notre canal IRC, essayez-le en premier (-;
   - - Pagebreak
   - - Headline

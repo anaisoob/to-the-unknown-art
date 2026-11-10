@@ -17,12 +17,12 @@ msgstr ""
 "X-Generator: Weblate 3.6-dev\n"
 
 #: run_uh.py:132
-msgid "Thank you for using Unknown Horizons!"
-msgstr "Grazas por xogar a Unknown Horizons!"
+msgid "Thank you for using To The Unknown!"
+msgstr "Grazas por xogar a To The Unknown!"
 
 #: run_uh.py:188
-msgid "Unknown Horizons has crashed."
-msgstr "“Horizontes por explorar” quebrou."
+msgid "To The Unknown has crashed."
+msgstr "To The Unknown quebrou."
 
 #: run_uh.py:189
 msgid "We are very sorry for this and want to fix the underlying error."
@@ -1745,8 +1745,8 @@ msgstr ""
 "{website}"
 
 #: horizons/gui/gui.py:86
-msgid "Are you sure you want to quit Unknown Horizons?"
-msgstr "Estás seguro de que queres saír de Unknown Horizons?"
+msgid "Are you sure you want to quit To The Unknown?"
+msgstr "Estás seguro de que queres saír de To The Unknown?"
 
 #: horizons/gui/gui.py:87
 msgid "Quit Game"
@@ -2268,10 +2268,10 @@ msgstr "Debes reiniciar."
 #, fuzzy
 #| msgid "Some of your changes require a restart of Unknown Horizons."
 msgid ""
-"Some of your changes require a restart of Unknown Horizons. Do you want to "
-"restart Unknown Horizons now?"
+"Some of your changes require a restart of To The Unknown. Do you want to "
+"restart To The Unknown now?"
 msgstr ""
-"Para que xurdan efecto todos os cambios, debes reiniciar Unknown Horizons."
+"Para que xurdan efecto todos os cambios, debes reiniciar To The Unknown."
 
 #: horizons/gui/modules/settings.py:137
 msgid "Restore default settings"
@@ -3731,17 +3731,17 @@ msgid "Your game has not been saved."
 msgstr "Non se gardou a partida."
 
 #: horizons/util/checkupdates.py:89
-msgid "New version of Unknown Horizons"
-msgstr "Nova versión de Unknown Horizons"
+msgid "New version of To The Unknown"
+msgstr "Nova versión de To The Unknown"
 
 #: horizons/util/checkupdates.py:90
 #, python-brace-format
 msgid ""
-"There is a more recent release of Unknown Horizons ({new_version}) than the "
+"There is a more recent release of To The Unknown ({new_version}) than the "
 "one you are currently using ({old_version})."
 msgstr ""
-"Hai dispoñíbel unha versión de Unknown Horizons, a {new_version}, posterior "
-"á versión que tes instalada, a {old_version}."
+"Hai dispoñíbel unha versión de To The Unknown, a {new_version}, posterior á "
+"versión que tes instalada, a {old_version}."
 
 #: horizons/util/checkupdates.py:100
 msgid "Click to download"

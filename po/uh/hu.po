@@ -18,12 +18,12 @@ msgstr ""
 "X-Generator: Weblate 2.16-dev\n"
 
 #: run_uh.py:132
-msgid "Thank you for using Unknown Horizons!"
-msgstr "Köszönjük, hogy az Unknown Horizons-szal játszol!"
+msgid "Thank you for using To The Unknown!"
+msgstr "Köszönjük, hogy a To The Unknown játékkal játszol!"
 
 #: run_uh.py:188
-msgid "Unknown Horizons has crashed."
-msgstr "Az Unknown Horizons összeomlott."
+msgid "To The Unknown has crashed."
+msgstr "A To The Unknown összeomlott."
 
 #: run_uh.py:189
 msgid "We are very sorry for this and want to fix the underlying error."
@@ -1719,8 +1719,8 @@ msgstr ""
 "csapattal: {website}"
 
 #: horizons/gui/gui.py:86
-msgid "Are you sure you want to quit Unknown Horizons?"
-msgstr "Biztosan ki szeretnél lépni az Unknown Horizonsból?"
+msgid "Are you sure you want to quit To The Unknown?"
+msgstr "Biztosan ki szeretnél lépni a To The Unknown játékból?"
 
 #: horizons/gui/gui.py:87
 msgid "Quit Game"
@@ -2231,10 +2231,10 @@ msgstr "Újraindítás szükséges"
 
 #: horizons/gui/modules/settings.py:132
 msgid ""
-"Some of your changes require a restart of Unknown Horizons. Do you want to "
-"restart Unknown Horizons now?"
+"Some of your changes require a restart of To The Unknown. Do you want to "
+"restart To The Unknown now?"
 msgstr ""
-"Néhány módosítás érvénybe lépéséhez indítsd újra az Unknown Horizonst. "
+"Néhány módosítás érvénybe lépéséhez indítsd újra a To The Unknown játékot. "
 "Szeretnéd újraindítani most?"
 
 #: horizons/gui/modules/settings.py:137
@@ -3665,16 +3665,16 @@ msgid "Your game has not been saved."
 msgstr "A játék nem lett elmentve."
 
 #: horizons/util/checkupdates.py:89
-msgid "New version of Unknown Horizons"
-msgstr "Új verzió az Unknown Horizonsból"
+msgid "New version of To The Unknown"
+msgstr "A To The Unknown új verziója"
 
 #: horizons/util/checkupdates.py:90
 #, python-brace-format
 msgid ""
-"There is a more recent release of Unknown Horizons ({new_version}) than the "
+"There is a more recent release of To The Unknown ({new_version}) than the "
 "one you are currently using ({old_version})."
 msgstr ""
-"Már újabb verzió is elérhető az Unknown Horizonsból ({new_version}), Te "
+"Már újabb verzió is elérhető a To The Unknown játékból ({new_version}), Te "
 "jelenleg a {old_version} verziót használod."
 
 #: horizons/util/checkupdates.py:100

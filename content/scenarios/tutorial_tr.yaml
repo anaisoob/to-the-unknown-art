@@ -18,7 +18,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
   - - Gallery
     - [content/gfx/uh.png]
   - [Pagebreak]
-  - [Headline, Unknown Horizons'a hoş geldiniz!]
+  - [Headline, To The Unknown'a hoş geldiniz!]
   - [Image, content/gui/images/background/hr.png]
   - '
 
@@ -39,7 +39,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     Eğer bu yazının geliştirilebilir hakkında herhangi bir öneriniz varsa veya herhangi bir hata ile karşılaşırsanız, lütfen bize bildirin.'
   - '
 
-    Oyun ekibiyle nasıl iletişime geçileceğini öğrenmek için www.unknown-horizons.org adresine uğrayın.'
+    Oyun ekibiyle nasıl iletişime geçileceğini öğrenmek için github.com/anaisoob/to-the-unknown adresine uğrayın.'
   - ''
   - Ve şimdi, oyun başlasın!
   - [Pagebreak]
@@ -208,7 +208,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     ''Alma'' alanına ve stokta 5 tona sahip olup, 9 tona konumlandırılmış bir kaydırıcı, en fazla 4 ton ek almanıza sebep olacak.'
   - Satış da benzer çalışır. Stokta 18 tondaki 'Satış' alanında 13'e konumlandırılmış kaydırıcı, en fazla 5 tona kadar satacaktır.
   - Serbest Tüccar izin verdiğiniz miktardan daha az almak veya satmak isterse, buna katlanmalı ve tekrar dönmesini beklemelisiniz.
-  - 'Unknown Horizons, akıllı fiyatlandırma sağlar. Bu yüzden bir birimin değeri değişebilir.
+  - 'To The Unknown, akıllı fiyatlandırma sağlar. Bu yüzden bir birimin değeri değişebilir.
 
     Fiyatları el ile değiştirmek mümkün DEĞİLDİR!'
   - Ticaret bakiyenizi 'Hesap' sekmesindeki 'Sat' ve 'Al' değerlerini karşılaştırarak görebilirsiniz.
@@ -376,11 +376,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
   - [Image, content/gui/images/background/hr.png]
   - Size verilen tüm görevleri başarıyla yerine getirdiniz. Artık dünya sizin özgür isteklerinizi ve cesur keşiflerinizi beklemek üzere emirlerinizi bekliyor!
   - 'Eğer yapabileceğimiz veya yapmamız gereken bir öneriniz varsa, buraya ekleyin:'
-  - www.unknown-horizons.org
-  - '#unknown-horizons @ irc.freenode.net'
-  - team@unknown-horizons.org
-  - Forumlarımız da size açık!
-  - Şimdiye kadar en başarılı sonuç IRC kanalı aracılığıyla edinildi. İlk olarak bunu deneyebilirsiniz (-;
+  - github.com/anaisoob/to-the-unknown
   - [Pagebreak]
   - [Headline, Teşekkürler!]
   - [Image, content/gui/images/background/hr.png]

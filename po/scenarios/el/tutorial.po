@@ -35,8 +35,9 @@ msgstr ""
 "Φτιάξε μια Αποθήκη στην ακτή για να επιτρέψεις στα εμπορικά πλοία να "
 "επισκεφθούν τον οικισμό σου."
 
-#. This is a logbook page heading. Space is VERY short, please only translate to strings that fit (roughly 30 characters max).
-msgid "Welcome to Unknown Horizons!"
+#. This is a logbook page heading. Space is VERY short, please only translate
+#. to strings that fit (roughly 30 characters max).
+msgid "Welcome to To The Unknown!"
 msgstr ""
 
 #. This is the text body of a logbook page.
@@ -73,11 +74,10 @@ msgstr ""
 #. This is the text body of a logbook page.
 msgid ""
 "\n"
-"Visit www.unknown-horizons.org to find out how to contact the team."
+"Visit github.com/anaisoob/to-the-unknown to find out how to contact the team."
 msgstr ""
 "\n"
-"Επισκεφτείτε το www.unknown-horizons.org για να μάθετε πώς να επικοινωνήσετε "
-"με την ομάδα."
+"Επισκεφτείτε το github.com/anaisoob/to-the-unknown για να μάθετε πώς να επικοινωνήσετε με την ομάδα."
 
 #. This is the text body of a logbook page.
 msgid "And now, let's start the game!"
@@ -582,7 +582,7 @@ msgstr ""
 
 #. This is the text body of a logbook page.
 msgid ""
-"Unknown Horizons features smart pricing, so the value of one unit can vary.\n"
+"To The Unknown features smart pricing, so the value of one unit can vary.\n"
 "It is NOT possible to change prices manually!"
 msgstr ""
 
@@ -1047,7 +1047,7 @@ msgid ""
 msgstr ""
 
 #. This is the text body of a logbook page.
-msgid "www.unknown-horizons.org"
+msgid "github.com/anaisoob/to-the-unknown"
 msgstr ""
 
 #. This is the text body of a logbook page.

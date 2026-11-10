@@ -18,7 +18,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
   - - Gallery
     - [content/gfx/uh.png]
   - [Pagebreak]
-  - [Headline, Benvingut a l'Unknown Horizons!]
+  - [Headline, Benvingut a To The Unknown!]
   - [Image, content/gui/images/background/hr.png]
   - '
 
@@ -39,7 +39,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     If you have any suggestions about how this tutorial can be improved, or if you encounter any errors, please tell us.'
   - '
 
-    Visit www.unknown-horizons.org to find out how to contact the team.'
+    Visit github.com/anaisoob/to-the-unknown to find out how to contact the team.'
   - ''
   - And now, let's start the game!
   - [Pagebreak]
@@ -206,7 +206,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     Si teniu una casella «compar» i teniu 5 tones en estoc, la barra de desplaçament posada a 9 tones farà que en compreu 4 tones més com a màxim.'
   - La venda funciona d'una forma similar. Una casella «Venda» amb 18 tones en estoc i la barra de desplaçament posada a 13 vendrà fins a 5 tones.
   - De tota manera, si el comerciant lliure només li interessa comprar o vendre una quantitat inferior de la que teniu configurada, us haureu de conformar i esperar que torni.
-  - 'L''Unknown Horizons disposa d''un càlcul de preus intel·ligent, de manera que el valor d''una unitat pot variar.
+  - 'To The Unknown disposa d''un càlcul de preus intel·ligent, de manera que el valor d''una unitat pot variar.
 
     No podeu canviar els preus manualment!'
   - Podeu veure el vostre balanç comercial a la pestanya «Finances» comparant-hi els valors de «Vendes» i «Compres».
@@ -374,11 +374,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
   - [Image, content/gui/images/background/hr.png]
   - Heu completat totes les tasques que us hem posat. Ara el món és sota el vostre comandament on us esperen les vostres aspiracions i valeroses exploracions!
   - 'Si teniu suggeriments sobre coses que podem millorar, afegir o treure:'
-  - www.unknown-horizons.org
-  - '#unknown-horizons @ irc.freenode.net'
-  - team@unknown-horizons.org
-  - Els nostres fòrums estan a vostra disposició!
-  - Els millors resultats fins ara s'han assolit unint-se al nostre canal IRC. Així que podeu començar per aquí (-;
+  - github.com/anaisoob/to-the-unknown
   - [Pagebreak]
   - [Headline, Gràcies!]
   - [Image, content/gui/images/background/hr.png]

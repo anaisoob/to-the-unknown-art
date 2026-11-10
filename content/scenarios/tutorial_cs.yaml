@@ -20,7 +20,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     - - content/gfx/uh.png
   - - Pagebreak
   - - Headline
-    - Vítej v Unknown Horizons!
+    - Vítej v To The Unknown!
   - - Image
     - content/gui/images/background/hr.png
   - '
@@ -42,7 +42,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     Jestli máte nejaké nápady o tom jak tenhle tutorial může být vylepšen, nebo jestli ste narazili na nejakú chybu, prosím řekněte nám.'
   - '
 
-    Navštivte nás na www.unknown-horizons.org pro kontaktovaní týmu.'
+    Navštivte nás na github.com/anaisoob/to-the-unknown pro kontaktovaní týmu.'
   - ''
   - A nyní, pojďme hrát!
   - - Pagebreak
@@ -243,7 +243,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     Pokud máme nastavený slot na "Nákup" a na skladě máme 5 tun daného zboží, tak nastavení posuvníku na hodnotu 9 tun způsobí nákup maximálně 4 dalších tun zboží.'
   - Prodej funguje obdobně. Slot "Prodej" s 18 tunami zboží na skladě a posuvník nastavený na hodnotu 13 tun způsobí, že bude prodáno 5 tun zboží.
   - If the Free Trader however only wants to buy or sell less than your settings would allow him, you need to live with that and wait for him to return.
-  - 'Unknown Horizons obsahuje chytré nastavení cen, to znamená, že cena za jednotku zboží se může lišit.
+  - 'To The Unknown obsahuje chytré nastavení cen, to znamená, že cena za jednotku zboží se může lišit.
 
     Není možné měnit ceny manuálně!'
   - Vaši obchodní bilanci můžete vidět v záložce \"Účet\", kde jsou srovnány "Nákup" a "Prodej".
@@ -444,11 +444,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
     - content/gui/images/background/hr.png
   - Úspěšně jsi dokončil všechny úkoly které ti byly svěřeny. Svět je teď pod tvým vedením, čekající na tvoje ambice a statečné průzkumy!
   - 'Pokud máte nějaké návrhy co bychom mohli, nebo měli vylepšit, přidat, či vynechat:'
-  - www.unknown-horizons.org
-  - '#unknown-horizons @ irc.freenode.net'
-  - team@unknown-horizons.org
-  - Naše fóra jsou vám také otevřena!
-  - Nejlepších výsledků doposud bylo dosaženo připojením k našemu IRC kanálu, takže zkuste začít tam (-;
+  - github.com/anaisoob/to-the-unknown
   - - Pagebreak
   - - Headline
     - Díky!

@@ -35,9 +35,10 @@ msgid ""
 msgstr ""
 "Bouw een pakhuis aan de kust, zodat het bereikbaar is voor handelsschepen."
 
-#. This is a logbook page heading. Space is VERY short, please only translate to strings that fit (roughly 30 characters max).
-msgid "Welcome to Unknown Horizons!"
-msgstr "Welkom bij Unknown Horizons!"
+#. This is a logbook page heading. Space is VERY short, please only translate
+#. to strings that fit (roughly 30 characters max).
+msgid "Welcome to To The Unknown!"
+msgstr "Welkom bij To The Unknown!"
 
 #. This is the text body of a logbook page.
 msgid ""
@@ -86,10 +87,10 @@ msgstr ""
 #. This is the text body of a logbook page.
 msgid ""
 "\n"
-"Visit www.unknown-horizons.org to find out how to contact the team."
+"Visit github.com/anaisoob/to-the-unknown to find out how to contact the team."
 msgstr ""
 "\n"
-"Op www.unknown-horizons.org staat hoe je contact met het team op kunt nemen."
+"Op github.com/anaisoob/to-the-unknown staat hoe je contact met het team op kunt nemen."
 
 #. This is the text body of a logbook page.
 msgid "And now, let's start the game!"
@@ -734,10 +735,10 @@ msgstr ""
 
 #. This is the text body of a logbook page.
 msgid ""
-"Unknown Horizons features smart pricing, so the value of one unit can vary.\n"
+"To The Unknown features smart pricing, so the value of one unit can vary.\n"
 "It is NOT possible to change prices manually!"
 msgstr ""
-"Prijzen zijn in Unknown Horizons marktafhankelijk, en fluctueren.\n"
+"Prijzen zijn in To The Unknown marktafhankelijk, en fluctueren.\n"
 "Ze zijn dan ook NIET handmatig aan te passen!"
 
 #. This is the text body of a logbook page.
@@ -1338,8 +1339,8 @@ msgstr ""
 "Als je suggesties hebt wat we kunnen verbeteren, toevoegen of verwijderen:"
 
 #. This is the text body of a logbook page.
-msgid "www.unknown-horizons.org"
-msgstr "www.unknown-horizons.org"
+msgid "github.com/anaisoob/to-the-unknown"
+msgstr "github.com/anaisoob/to-the-unknown"
 
 #. This is the text body of a logbook page.
 msgid "#unknown-horizons @ irc.freenode.net"
