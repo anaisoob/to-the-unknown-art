@@ -1,0 +1,73 @@
+From a7cb7002a195376fb2c9b5ce02ae17e2316e43ff Mon Sep 17 00:00:00 2001
+From: anaisoob <anaisoob@tutamail.com>
+Date: Tue, 10 Nov 2026 20:12:39 +0100
+Subject: [PATCH 6/6] feat(video): FIFE_PIXEL_DENSITY override, SDL renderer
+ name on stdout
+
+FIFE_PIXEL_DENSITY sets the pixel density used for the HiDPI render scale,
+so the scaling of HiDPI displays can be tested anywhere. The name of the
+SDL renderer the system picked is printed at startup.
+---
+ FORK.md                                 |  4 ++++
+ src/fife/video/sdl/renderbackendsdl.cpp | 11 +++++++++--
+ 2 files changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/FORK.md b/FORK.md
+index 58b1ca6f0..473724e6a 100644
+--- a/FORK.md
++++ b/FORK.md
+@@ -23,5 +23,9 @@ fifengine: LGPL-2.1-or-later (see LICENSE.md).
+   When scaled, such images are drawn one pixel larger on every side, so
+   neighbouring tiles overlap: with fractional scales (HiDPI displays) single
+   pixels on the tile edges otherwise belonged to no tile and flickered as lines.
++- 2026-11-10, `sdl/renderbackendsdl.cpp`: the environment variable
++  `FIFE_PIXEL_DENSITY` overrides the window's pixel density (to test HiDPI
++  scaling on any display), and the name of the SDL renderer is printed at
++  startup (it matters for rendering bug reports).
+ 
+ The full list is `git log 1f4f20235..HEAD`.
+diff --git a/src/fife/video/sdl/renderbackendsdl.cpp b/src/fife/video/sdl/renderbackendsdl.cpp
+index 715a80611..4ca6cf70e 100644
+--- a/src/fife/video/sdl/renderbackendsdl.cpp
++++ b/src/fife/video/sdl/renderbackendsdl.cpp
+@@ -1,6 +1,6 @@
+ // SPDX-License-Identifier: LGPL-2.1-or-later
+ // SPDX-FileCopyrightText: 2005 - 2026 Fifengine contributors
+-// Modified 2026-11-08 in the Unknown Horizons fork (see FORK.md): HiDPI render scale in startFrame()
++// Modified 2026-11-08 and 2026-11-10 in the To The Unknown fork (see FORK.md): HiDPI render scale in startFrame(), FIFE_PIXEL_DENSITY, renderer name on stdout
+ 
+ // Corresponding header include
+ #include "renderbackendsdl.h"
+@@ -9,6 +9,7 @@
+ #include <algorithm>
+ #include <cassert>
+ #include <format>
++#include <iostream>
+ #include <limits>
+ #include <string>
+ #include <utility>
+@@ -192,6 +193,8 @@ namespace FIFE
+             if (m_renderer == nullptr) {
+                 throw SDLException(SDL_GetError());
+             }
++            // also on stdout: which renderer a player's system picked matters for bug reports
++            std::cout << "SDL renderer: " << SDL_GetRendererName(m_renderer) << '\n';
+             if (!m_vSync) {
+                 SDL_SetRenderVSync(m_renderer, 0);
+             }
+@@ -225,7 +228,11 @@ namespace FIFE
+         // SDL's logical presentation instead (see setScalingMode()).
+         if (m_renderer != nullptr && m_window != nullptr && getScalingMode() != ScalingMode::Integer &&
+             SDL_GetRenderTarget(m_renderer) == nullptr) {
+-            float const density = SDL_GetWindowPixelDensity(m_window);
++            float density = SDL_GetWindowPixelDensity(m_window);
++            // for testing HiDPI scaling on displays without it (see FORK.md)
++            if (char const* const forced = SDL_getenv("FIFE_PIXEL_DENSITY")) {
++                density = static_cast<float>(SDL_atof(forced));
++            }
+             float scaleX        = 1.0F;
+             float scaleY        = 1.0F;
+             SDL_GetRenderScale(m_renderer, &scaleX, &scaleY);
+-- 
+2.47.3
+

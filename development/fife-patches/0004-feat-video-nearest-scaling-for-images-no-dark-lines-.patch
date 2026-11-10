@@ -1,7 +1,7 @@
 From 5c2f4926c73030c86bbee2ea2d89a2f60cb606e7 Mon Sep 17 00:00:00 2001
 From: anaisoob <anaisoob@tutamail.com>
 Date: Tue, 10 Nov 2026 19:36:32 +0100
-Subject: [PATCH 4/5] feat(video): nearest scaling for images, no dark lines
+Subject: [PATCH 4/6] feat(video): nearest scaling for images, no dark lines
  between ground tiles
 
 Image::setNearestScaling() makes the SDL backend scale the image without
