@@ -85,6 +85,8 @@ class AtlasEntry:
 
 class AtlasBook:
 	log = logging.getLogger("generate_atlases")
+	# Linear filtering must only sample this image's edge, never its neighbours.
+	padding = 1
 
 	def __init__(self, id, max_size):
 		self.id = id
@@ -100,19 +102,23 @@ class AtlasBook:
 
 	def add(self, w, h, path):
 		"""Return true if and only if the image was added."""
-		if self.cur_x + w <= self.max_size and self.cur_y + h <= self.max_size:
+		padded_w = w + 2 * self.padding
+		padded_h = h + 2 * self.padding
+		if self.cur_x + padded_w <= self.max_size and self.cur_y + padded_h <= self.max_size:
 			# add to the end of the current row
-			self.location[path] = AtlasEntry(self.cur_x, self.cur_y, w, h, int(os.path.getmtime(path)))
-			self.cur_x += w
-			self.cur_h = max(self.cur_h, h)
+			self.location[path] = AtlasEntry(self.cur_x + self.padding, self.cur_y + self.padding,
+			                                 w, h, int(os.path.getmtime(path)))
+			self.cur_x += padded_w
+			self.cur_h = max(self.cur_h, padded_h)
 			return True
 
-		if w <= self.max_size and self.cur_y + self.cur_h + h <= self.max_size:
+		if padded_w <= self.max_size and self.cur_y + self.cur_h + padded_h <= self.max_size:
 			# add to the beginning of the next row
-			self.cur_x = w
+			self.cur_x = padded_w
 			self.cur_y += self.cur_h
-			self.cur_h = h
-			self.location[path] = AtlasEntry(0, self.cur_y, w, h, int(os.path.getmtime(path)))
+			self.cur_h = padded_h
+			self.location[path] = AtlasEntry(self.padding, self.cur_y + self.padding,
+			                                 w, h, int(os.path.getmtime(path)))
 			return True
 
 		# unable to fit in the given space with the current algorithm
@@ -124,13 +130,30 @@ class AtlasBook:
 			# Make sure atlas directory is available
 			os.mkdir(PATHS.ATLAS_FILES_DIR)
 
-		im = Image.new('RGBA', (self.max_size, self.max_size), (255, 0, 255, 255))
+		im = Image.new('RGBA', (self.max_size, self.max_size), (0, 0, 0, 0))
 
 		# place the sub-images in the right places
 		for path, entry in self.location.items():
 			with open(path, 'rb') as png_file:
-				sub_image = Image.open(png_file)
-				im.paste(sub_image, (entry.x, entry.y))
+				sub_image = Image.open(png_file).convert('RGBA')
+				x, y, w, h = entry.x, entry.y, entry.width, entry.height
+				p = self.padding
+				im.paste(sub_image, (x, y))
+				# Extrude all four edges and corners, preserving their alpha values.
+				for source, target in (
+					((0, 0, w, 1), (x, y - p, x + w, y)),
+					((0, h - 1, w, h), (x, y + h, x + w, y + h + p)),
+					((0, 0, 1, h), (x - p, y, x, y + h)),
+					((w - 1, 0, w, h), (x + w, y, x + w + p, y + h)),
+					((0, 0, 1, 1), (x - p, y - p, x, y)),
+					((w - 1, 0, w, 1), (x + w, y - p, x + w + p, y)),
+					((0, h - 1, 1, h), (x - p, y + h, x, y + h + p)),
+					((w - 1, h - 1, w, h), (x + w, y + h, x + w + p, y + h + p)),
+				):
+					edge = sub_image.crop(source)
+					edge = edge.resize((target[2] - target[0], target[3] - target[1]),
+					                   Image.Resampling.NEAREST)
+					im.paste(edge, target)
 
 		# write the entire image to the file
 		with open(self.path, 'wb') as out_file:
@@ -187,7 +210,7 @@ class ImageSetManager:
 class AtlasGenerator:
 	log = logging.getLogger("generate_atlases")
 	# increment this when the structure of the atlases changes
-	current_version = 1
+	current_version = 2
 
 	def __init__(self, max_size):
 		self.version = self.current_version
