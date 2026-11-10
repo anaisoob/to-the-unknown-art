@@ -33,8 +33,9 @@ Linux tarball in `dist/`).
   Horizons are copied on the first start; versions from tags `vX.Y.Z`; release
   builds look for new GitHub releases; no Unknown Horizons master server
   (multiplayer default `localhost:2002`); bug reports go to the fork's issues.
-- Graphics: no dark grid lines between ground tiles when zoomed (FIFE patch:
-  ground tiles scaled without filtering); animations with ten or more frames play
+- Graphics: no dark grid lines between ground tiles when zoomed, and no thin
+  flickering lines on HiDPI displays (FIFE patches: ground tiles scaled without
+  filtering, drawn a pixel larger so neighbours overlap); animations with ten or more frames play
   in order (pigsty, signal fire, ...).
 - Tooltips: a reused tooltip (status icons on the map) gets the size of its text.
 - Packaging: `to-the-unknown-<version>-linux-x86_64.tar.gz` plus

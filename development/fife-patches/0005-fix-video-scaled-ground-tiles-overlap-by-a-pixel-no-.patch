@@ -1,0 +1,59 @@
+From 4979e33fe48cfbb0fa948e923802ea548c332107 Mon Sep 17 00:00:00 2001
+From: anaisoob <anaisoob@tutamail.com>
+Date: Tue, 10 Nov 2026 20:01:33 +0100
+Subject: [PATCH 5/5] fix(video): scaled ground tiles overlap by a pixel, no
+ flickering lines
+
+With a fractional scale (HiDPI render scale, zoom) the edges of
+neighbouring flat tiles land between pixels, and single pixels belonged
+to no tile: thin lines flickered all over the map while the camera moved.
+Images with nearest scaling are drawn one pixel larger on every side when
+scaled, so neighbours overlap.
+---
+ FORK.md                         |  3 +++
+ src/fife/video/sdl/sdlimage.cpp | 16 ++++++++++++++++
+ 2 files changed, 19 insertions(+)
+
+diff --git a/FORK.md b/FORK.md
+index 2d55f40ce..58b1ca6f0 100644
+--- a/FORK.md
++++ b/FORK.md
+@@ -20,5 +20,8 @@ fifengine: LGPL-2.1-or-later (see LICENSE.md).
+   `sdl/sdlimage.cpp`: `Image::setNearestScaling()`. The SDL backend scales such
+   images without filtering; filtering softened the diamond edges of flat ground
+   tiles when zoomed, and the background showed as dark lines between them.
++  When scaled, such images are drawn one pixel larger on every side, so
++  neighbouring tiles overlap: with fractional scales (HiDPI displays) single
++  pixels on the tile edges otherwise belonged to no tile and flickered as lines.
+ 
+ The full list is `git log 1f4f20235..HEAD`.
+diff --git a/src/fife/video/sdl/sdlimage.cpp b/src/fife/video/sdl/sdlimage.cpp
+index 2930415cd..89579eaaf 100644
+--- a/src/fife/video/sdl/sdlimage.cpp
++++ b/src/fife/video/sdl/sdlimage.cpp
+@@ -123,6 +123,22 @@ namespace FIFE
+         }
+         SDL_Renderer* renderer = backend->getRenderer();
+ 
++        if (m_nearestScaling) {
++            // Scaled (zoom or HiDPI render scale), the edges of neighbouring flat tiles
++            // land between pixels and single pixels may belong to none of them: thin
++            // lines flicker while the camera moves. Draw one pixel larger on every
++            // side so neighbours overlap.
++            float scaleX = 1.0F;
++            float scaleY = 1.0F;
++            SDL_GetRenderScale(renderer, &scaleX, &scaleY);
++            if (rect.w != tmpRect.w || rect.h != tmpRect.h || scaleX != 1.0F || scaleY != 1.0F) {
++                tarRect.x -= 1.0F;
++                tarRect.y -= 1.0F;
++                tarRect.w += 2.0F;
++                tarRect.h += 2.0F;
++            }
++        }
++
+         // create texture
+         if (m_texture == nullptr) {
+             if (m_surface == nullptr) {
+-- 
+2.47.3
+
