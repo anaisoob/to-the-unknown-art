@@ -160,6 +160,10 @@ class GroundClass(type):
 				# make the drawing origin correspond with the center of the groundpart of the image
 				# (instead of the center of the image)
 				img.setYShift(img.getWidth() // 4 - img.getHeight() // 2)
+				# when zoomed, filtering would soften the diamond edges of the flat tiles
+				# and the background would show as dark lines between them (FIFE of this fork)
+				if hasattr(img, 'setNearestScaling'):
+					img.setNearestScaling(True)
 				visual.addStaticImage(rotation, img.getHandle())
 
 			# Save the object
