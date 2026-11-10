@@ -123,6 +123,10 @@ The file content/audio/music/Peer Gynt Suite No. 1, Op. 46 - I. Morning.ogg
 composed by Edvard Grieg performed by the Czech National Symphony Orchestra
 More details can be found at http://www.musopen.org/music/piece/1568
 
+"Fox" by Quaternius (https://quaternius.com/), released under CC0 1.0, kept as
+development/models/fox.glb and rendered with development/render_unit.py into
+content/gfx/units/animals/as_fox0/ . Source: https://poly.pizza/m/Bc97C66HKi
+
 
 Published under the terms of Creative Commons Attribution 3.0 Unported License
 (see CC-BY) are:
