@@ -144,8 +144,8 @@ class Rect(Shape):
 		# calculate border for line y (y = 0 and y = radius are special cases handled above)
 		for y in range(1, radius):
 			test_val = radius_squared - y ** 2
-			# TODO: check if it's possible if x is decreased more than once here.
-			#       if not, change the while to an if
+			# x can drop by more than one per line near the top of the circle
+			# (radius 10: x goes from 6 to 4 between y = 8 and y = 9), so this is a while.
 			while (x ** 2) > test_val: # this is equivalent to  x^2 + y^2 > radius^2
 				x -= 1
 

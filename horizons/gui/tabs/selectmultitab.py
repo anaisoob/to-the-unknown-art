@@ -82,10 +82,9 @@ class SelectMultiTab(TabInterface):
 			self.column_number = 0
 			self.row_number += 1
 		if self.row_number >= 3:
-			# TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO
-			# This crashes when more than 2 rows are needed.
-			# There just aren't any hboxes in the xml.
-			# TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO TODO
+			# The xml only has hbox_0 to hbox_2, so at most 3 rows are shown and
+			# further units are left out of the overview.
+			# TODO: show more units, e.g. a scrollable area or a "+N more" label.
 			self.row_number = 2
 			return
 		self.column_number += 1
