@@ -13,12 +13,12 @@ original's own texture, so it shows no repeating pattern. The sand stays as it i
 		/tmp/water-orig/content/gfx/base/moderate content/gfx/base/moderate [style]
 """
 
+import argparse
 import glob
 import os
-import sys
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter, ImageOps
 
 SETS = ('ts_deep0', 'ts_shallow0', 'ts_shallow-deep0', 'ts_beach-shallow0')
 
@@ -84,7 +84,7 @@ def smooth(field, alpha, radius):
 	return blur(field * mask, radius) / np.maximum(blur(mask, radius), 1e-6)
 
 
-def render(src, dst, style):
+def render(src, dst, style, phase=None):
 	img = np.asarray(Image.open(src).convert('RGBA')).astype(float)
 	rgb, alpha = img[..., :3], img[..., 3]
 	# depth per pixel from the colour, smoothed only a little: the originals already
@@ -99,7 +99,43 @@ def render(src, dst, style):
 	grain = lum - smooth(lum, alpha, 2.0)
 	band = np.exp(-((t - style['foam_at']) / style['foam_width']) ** 2)
 	foam = (band * (0.55 + grain / 18.0)).clip(0, 1)[..., None] * style['foam']
-	water = water * (1 - foam) + FOAM * foam
+	static_water = water * (1 - foam) + FOAM * foam
+	if phase is None:
+		water = static_water
+	else:
+		# Move the painted water slightly along the shoreline's depth gradient.
+		# Only the narrow band of shallows moves; the sand and tile silhouette stay put.
+		gy, gx = np.gradient(t)
+		length = np.maximum(np.hypot(gx, gy), 0.02)
+		y, x = np.indices(t.shape, dtype=float)
+		displacement = 0.8 * np.sin(phase)
+		sx = (x - displacement * gx / length).clip(0, t.shape[1] - 1)
+		sy = (y - displacement * gy / length).clip(0, t.shape[0] - 1)
+		x0, y0 = sx.astype(int), sy.astype(int)
+		x1 = np.minimum(x0 + 1, t.shape[1] - 1)
+		y1 = np.minimum(y0 + 1, t.shape[0] - 1)
+		fx, fy = (sx - x0)[..., None], (sy - y0)[..., None]
+		shifted = ((water[y0, x0] * (1 - fx) + water[y0, x1] * fx) * (1 - fy)
+		           + (water[y1, x0] * (1 - fx) + water[y1, x1] * fx) * fy)
+		wet = np.exp(-((t - 1.3) / 0.23) ** 2)[..., None]
+		water += (shifted - water) * wet
+
+		# A broken, soft wave approaches the beach, then fades as it recedes.
+		crest = style['foam_at'] - 0.15 + 0.13 * np.sin(phase)
+		band = np.exp(-((t - crest) / (style['foam_width'] * 0.85)) ** 2)
+		strength = style['foam'] * (0.65 + 0.25 * np.cos(phase))
+		foam = (band * (0.55 + grain / 18.0)).clip(0, 1)[..., None] * strength
+		water = water * (1 - foam) + FOAM * foam
+
+		# Adjacent tiles can have different animation phases. Keep their shared
+		# edges identical to the static artwork to avoid visible seams.
+		mask = ImageOps.expand(Image.fromarray(alpha.astype(np.uint8)), 4, fill=0)
+		inner = np.asarray(mask.filter(ImageFilter.MinFilter(3)))[4:-4, 4:-4] == 255
+		fade = np.asarray(mask.filter(ImageFilter.MinFilter(7)).filter(
+			ImageFilter.GaussianBlur(1.5)), dtype=float)[4:-4, 4:-4] / 255
+		fade *= inner
+		fade *= (t < 1.7)
+		water = static_water + (water - static_water) * fade[..., None]
 
 	out = np.dstack([water.clip(0, 255), alpha])
 	Image.fromarray(out.astype(np.uint8), 'RGBA').save(dst)
@@ -113,5 +149,34 @@ def main(src_root, dst_root, style_name=DEFAULT_STYLE):
 			render(src, dst, style)
 
 
+def animate_coast(src_root, dst_root, style_name=DEFAULT_STYLE):
+	"""Generate a 3.84 second loop from the same originals as the static water.
+
+	Run with --animate-coast before the three positional arguments documented above.
+	Only Pillow and numpy are needed to regenerate the checked-in artwork; neither
+	this generator nor numpy is used while playing the game.
+	"""
+	style = STYLES[style_name]
+	source_set = 'ts_beach-shallow0'
+	target_set = 'ts_beach-shallow-waves0'
+	for src in sorted(glob.glob(os.path.join(src_root, source_set, '*', '*', '0.png'))):
+		relative = os.path.relpath(os.path.dirname(src), os.path.join(src_root, source_set))
+		directory = os.path.join(dst_root, target_set, relative)
+		os.makedirs(directory, exist_ok=True)
+		for frame in range(24):
+			render(src, os.path.join(directory, f'{frame}.png'), style, 2 * np.pi * frame / 24)
+		marker = os.path.join(os.path.dirname(directory), 'tm_3840')
+		os.makedirs(marker, exist_ok=True)
+		with open(os.path.join(marker, '.keepme'), 'w'):
+			pass
+
+
 if __name__ == '__main__':
-	main(*sys.argv[1:4])
+	parser = argparse.ArgumentParser(description=__doc__)
+	parser.add_argument('--animate-coast', action='store_true')
+	parser.add_argument('src_root')
+	parser.add_argument('dst_root')
+	parser.add_argument('style_name', nargs='?', default=DEFAULT_STYLE, choices=STYLES)
+	args = parser.parse_args()
+	generate = animate_coast if args.animate_coast else main
+	generate(args.src_root, args.dst_root, args.style_name)

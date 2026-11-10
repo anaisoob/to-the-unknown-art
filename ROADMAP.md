@@ -71,14 +71,16 @@ Linux tarball in `dist/`).
    - Better trade route overview.
    - Autosave: show the time of the last autosave in the pause menu.
 
-5. **Look of the game** (branch `feat/water`)
-   - Done there: clearer water, turquoise shallows, surf at the beach
-     (`development/make_water.py`, from the original tiles); deeper, darker water
-     away from the islands (`horizons/world/depthshading.py`, UH_DEPTH_SHADING=0
+5. **Look of the game**
+   - Done: clearer water, turquoise shallows and soft surf (`development/make_water.py`,
+     style 'mix', from the original tiles); animated waves and foam on the beach
+     tiles (`ts_beach-shallow-waves0`, doc/coastal-animation.md, UH_COAST_ANIMATION=0
      switches it off).
-   - Animated water: `make_water.py` can render loops, but tiles whose FIFE object
-     has an action are drawn half a cell off in some rotations (straight beach
-     tiles at 315). Find out why in FIFE before switching it on.
+   - Known: without atlases (GUI tests only) animated beach tiles are drawn half a
+     cell off in some rotations; the game uses atlases and is not affected.
+   - Branch `feat/water`: deeper, darker water away from the islands
+     (`horizons/world/depthshading.py`, drawn by the new FIFE ShadeRenderer as one
+     vertex-coloured mesh, no seams; UH_DEPTH_SHADING=0 switches it off).
 
 6. **Balance and content**
    - Prices, production rates, inhabitant needs.

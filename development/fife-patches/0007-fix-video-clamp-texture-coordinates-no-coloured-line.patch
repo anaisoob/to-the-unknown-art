@@ -1,8 +1,8 @@
 From 5c60247d907cab8ba1ef64adff4840b1e15fb5f7 Mon Sep 17 00:00:00 2001
 From: anaisoob <anaisoob@tutamail.com>
 Date: Tue, 10 Nov 2026 20:21:02 +0100
-Subject: [PATCH 7/9] fix(video): clamp texture coordinates, no coloured lines
- along sprite edges
+Subject: [PATCH 07/10] fix(video): clamp texture coordinates, no coloured
+ lines along sprite edges
 
 SDL's default texture address mode wraps when coordinates leave 0..1; with
 a fractional scale (HiDPI) some GPU drivers then drew thin coloured lines

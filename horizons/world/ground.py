@@ -29,6 +29,17 @@ from horizons.constants import GROUND, LAYERS
 from horizons.util.loaders.tilesetloader import TileSetLoader
 
 
+def _phase_animation(animation, name, offset):
+	"""Share image frames in a different order, so phase survives action restarts."""
+	shifted = horizons.globals.fife.animationmanager.create(name)
+	count = int(animation.getFrameCount())
+	for frame in range(count):
+		index = (frame + offset) % count
+		shifted.addFrame(animation.getFrame(index), animation.getFrameDuration(index))
+	shifted.setActionFrame(-1)
+	return shifted
+
+
 class SurfaceTile:
 	is_water = False
 	layer = LAYERS.GROUND
@@ -58,6 +69,11 @@ class SurfaceTile:
 		                                      fife.ExactModelCoordinate(x, y, 0),
 		                                      "")
 		fife.InstanceVisual.create(self._instance)
+		actions = self._animation_actions.get(self._tile_set_id, ())
+		if actions and os.environ.get('UH_COAST_ANIMATION', '1') != '0':
+			# Cosmetic and deterministic: do not consume the simulation's random stream.
+			phase = ((x * 73856093) ^ (y * 19349663)) % len(actions)
+			self._instance.actRepeat(actions[phase])
 
 	def __str__(self):
 		return ("SurfaceTile(id={}, shape={}, x={}, y={}, water={}, obj={})"
@@ -130,6 +146,7 @@ class GroundClass(type):
 	def _loadObject(cls, db):
 		"""Loads the ground object from the db (animations, etc)"""
 		cls._fife_objects = {}
+		cls._animation_actions = {}
 		tile_sets = TileSetLoader.get_sets()
 		model = horizons.globals.fife.engine.getModel()
 		load_image = horizons.globals.fife.animationloader.load_image
@@ -148,25 +165,37 @@ class GroundClass(type):
 
 			fife.ObjectVisual.create(fife_object)
 			visual = fife_object.get2dGfxVisual()
-			for rotation, data in tile_sets[tile_set_id][cls.shape].items():
+			rotations = tile_sets[tile_set_id][cls.shape]
+			animated = any(len(frames) > 1 for frames in rotations.values())
+			if animated:
+				fife_object.setStatic(False)
+				actions = [fife_object.createAction(f'idle_{phase}') for phase in range(4)]
+				for action in actions:
+					fife.ActionVisual.create(action)
+				cls._animation_actions[tile_set_id] = tuple(f'idle_{phase}' for phase in range(4))
+			for rotation, data in rotations.items():
 				if not data:
 					raise KeyError('No data found for tile set `{}` in rotation `{}`. '
 						'Most likely the shape `{}` is missing.'
 						.format(tile_set_id, rotation, cls.shape))
-				if len(data) > 1:
-					raise ValueError('Currently only static tiles are supported. '
-						'Found this data for tile set `{}` in rotation `{}`: '
-						'{}'.format(tile_set_id, rotation, data))
-				img = load_image(list(data.keys())[0], tile_set_id, cls.shape, str(rotation))
-				# make the drawing origin correspond with the center of the groundpart of the image
-				# (instead of the center of the image)
-				img.setYShift(img.getWidth() // 4 - img.getHeight() // 2)
-				# when zoomed, filtering would soften the diamond edges of the flat tiles
-				# and the background would show as dark lines between them (FIFE of this fork)
-				# (UH_GROUND_SMOOTH=1 switches this off, to compare rendering problems)
-				if hasattr(img, 'setNearestScaling') and not os.environ.get('UH_GROUND_SMOOTH'):
-					img.setNearestScaling(True)
-				visual.addStaticImage(rotation, img.getHandle())
+				for index, filename in enumerate(data):
+					img = load_image(filename, tile_set_id, cls.shape, str(rotation))
+					# Align every frame with the tile center and preserve the ground's
+					# nearest filtering, including when frames share an atlas texture.
+					img.setYShift(img.getWidth() // 4 - img.getHeight() // 2)
+					if hasattr(img, 'setNearestScaling') and not os.environ.get('UH_GROUND_SMOOTH'):
+						img.setNearestScaling(True)
+					if index == 0:
+						visual.addStaticImage(rotation, img.getHandle())
+				if animated:
+					anim = horizons.globals.fife.animationloader.loadResource(
+						f'{tile_set_id}+{cls.shape}+{rotation}')
+					for phase, action in enumerate(actions):
+						phased = anim if phase == 0 else _phase_animation(
+							anim, f'{tile_set_id}+{cls.shape}+{rotation}+phase_{phase}',
+							phase * int(anim.getFrameCount()) // len(actions))
+						action.get2dGfxVisual().addAnimation(int(rotation), phased)
+						action.setDuration(phased.getDuration())
 
 			# Save the object
 			cls._fife_objects[tile_set_id] = fife_object
