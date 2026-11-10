@@ -45,8 +45,8 @@ afterwards run {} to refresh this file.
 -->
 
 <Container name="credits_window" size="1000,580">
-	<Icon image="content/gui/images/background/book.png" position="100,0" />
-	<Container name="left_pickbelts" size="170,580" position="30,0" />'''.format(INPUT, INPUT, __file__)
+	<Icon image="content/gui/images/background/cards/card_book.png" position="100,0" />
+	<Container name="left_pickbelts" size="170,580" position="30,0" />'''.format(INPUT, INPUT, 'development/generate_credits.py')
 FOOTER = r'''
 <OkButton position="800,500" helptext="Exit to main menu" />
 

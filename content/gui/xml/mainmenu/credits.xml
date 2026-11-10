@@ -241,11 +241,20 @@ afterwards run development/generate_credits.py to refresh this file.
 				<Label text="Alexandre Bezerra" />
 			</VBox>
 		</VBox>
+		<VBox> <Label text="Arabic" name="headline" />
+			<VBox name="box">
+				<Label text="abidin toumi" />
+				<Label text="omar anwar aglan" />
+			</VBox>
+		</VBox>
 		<VBox> <Label text="Bulgarian" name="headline" />
 			<VBox name="box">
 				<Label text="Bojana" />
 				<Label text="Nikolai Nikolov" />
 				<Label text="Nikolay Kotrabakov (balward)" />
+				<Label text="Kornelijus Tvarijanavičius" />
+				<Label text="Miro" />
+				<Label text="Valcho Dimitrov" />
 			</VBox>
 		</VBox>
 		<VBox> <Label text="Catalan" name="headline" />
@@ -274,6 +283,9 @@ afterwards run development/generate_credits.py to refresh this file.
 				<Label text="Petr Palička (peca)" />
 				<Label text="Václav Macůrek (VMa)" />
 				<Label text="Vilem Soulak (Turmaleus)" />
+				<Label text="Jakub Janek" />
+				<Label text="Jiri Zizkin Zizka" />
+				<Label text="Lukáš Doktor" />
 			</VBox>
 		</VBox>
 		<VBox> <Label text="Danish" name="headline" />
@@ -282,6 +294,7 @@ afterwards run development/generate_credits.py to refresh this file.
 				<Label text="Jacob Hellwing (hellwing)" />
 				<Label text="Jan Arni Jacobsen" />
 				<Label text="Jens" />
+				<Label text="Joe Hansen" />
 			</VBox>
 		</VBox>
 		<VBox> <Label text="German" name="headline" />
@@ -297,6 +310,15 @@ afterwards run development/generate_credits.py to refresh this file.
 				<Label text="schnurlos" />
 				<Label text="Stefan S" />
 				<Label text="Wuzzy" />
+				<Label text="Daniel Heße" />
+				<Label text="Jana Weigel" />
+				<Label text="KaeTuuN" />
+				<Label text="Kilian Köppchen" />
+				<Label text="Max Seindl" />
+				<Label text="Pac Low" />
+				<Label text="Swann Martinet" />
+				<Label text="Thomas Kinnen" />
+				<Label text="Thomas Staudinger" />
 			</VBox>
 		</VBox>
 		<VBox> <Label text="Greek" name="headline" />
@@ -304,6 +326,15 @@ afterwards run development/generate_credits.py to refresh this file.
 				<Label text="Dimitra Karamperi (dimitrak)" />
 				<Label text="Efstathios Iosifidis" />
 				<Label text="karavolosmike" />
+				<Label text="Antonopoulos Athanasios" />
+				<Label text="Eugenia Russell" />
+				<Label text="George Photopoulos" />
+				<Label text="THANOS SIOURDAKIS" />
+			</VBox>
+		</VBox>
+		<VBox> <Label text="Esperanto" name="headline" />
+			<VBox name="box">
+				<Label text="Przemysław Wierzbowski" />
 			</VBox>
 		</VBox>
 		<VBox> <Label text="Spanish" name="headline" />
@@ -326,6 +357,10 @@ afterwards run development/generate_credits.py to refresh this file.
 				<Label text="Sergio Lorenzo (Juarrox)" />
 				<Label text="stefania_m" />
 				<Label text="William Cabrera (willicab)" />
+				<Label text="Diego Ordóñez" />
+				<Label text="Jorge Maldonado Ventura" />
+				<Label text="juan juan juan" />
+				<Label text="Rui Mendes" />
 			</VBox>
 		</VBox>
 		<VBox> <Label text="Estonian" name="headline" />
@@ -343,6 +378,10 @@ afterwards run development/generate_credits.py to refresh this file.
 				<Label text="Olli Paasonen" />
 				<Label text="Pihpe" />
 				<Label text="Pyry Karapalo" />
+				<Label text="Ammuu5" />
+				<Label text="Lari Oesch" />
+				<Label text="mrtr33" />
+				<Label text="Tuomas Lähteenmäki" />
 			</VBox>
 		</VBox>
 		<VBox> <Label text="French" name="headline" />
@@ -364,12 +403,20 @@ afterwards run development/generate_credits.py to refresh this file.
 				<Label text="tintou" />
 				<Label text="Traveler" />
 				<Label text="Vincent Herilier (LiveWire)" />
+				<Label text="juan juan juan" />
+				<Label text="Lyz Lach'lan" />
+				<Label text="Mayeul Cantan" />
+				<Label text="Nathan" />
+				<Label text="Swann Martinet" />
+				<Label text="Thibaut Cuvelier" />
+				<Label text="Éfrit" />
 			</VBox>
 		</VBox>
 		<VBox> <Label text="Galician" name="headline" />
 			<VBox name="box">
 				<Label text="Adrián Chaves Fernández (Gallaecio)" />
 				<Label text="Xosé Calvo" />
+				<Label text="Rui Mendes" />
 			</VBox>
 		</VBox>
 		<VBox> <Label text="Croatian" name="headline" />
@@ -378,6 +425,8 @@ afterwards run development/generate_credits.py to refresh this file.
 				<Label text="Daniel Tominac" />
 				<Label text="shile" />
 				<Label text="T S" />
+				<Label text="Matej Kolarević" />
+				<Label text="Milo Ivir" />
 			</VBox>
 		</VBox>
 		<VBox> <Label text="Hindi" name="headline" />
@@ -407,6 +456,10 @@ afterwards run development/generate_credits.py to refresh this file.
 				<Label text="Ichwan Elhamdani" />
 				<Label text="Samuel Christo" />
 				<Label text="Samuel D.S.P" />
+				<Label text="Adnan Habib Laode" />
+				<Label text="Dhimas Wnz" />
+				<Label text="Reza Almanda" />
+				<Label text="Zulfikar" />
 			</VBox>
 		</VBox>
 		<VBox> <Label text="Italian" name="headline" />
@@ -423,6 +476,14 @@ afterwards run development/generate_credits.py to refresh this file.
 				<Label text="sioux83" />
 				<Label text="tagarista" />
 				<Label text="Valerio Giuso" />
+				<Label text="Capsia Tech" />
+				<Label text="Hakuchi" />
+				<Label text="Idesmi" />
+				<Label text="Luca De Filippo" />
+				<Label text="mauro buscemi" />
+				<Label text="Michele Adduci" />
+				<Label text="Sinapse X" />
+				<Label text="Swann Martinet" />
 			</VBox>
 		</VBox>
 		<VBox> <Label text="Japanese" name="headline" />
@@ -430,6 +491,7 @@ afterwards run development/generate_credits.py to refresh this file.
 				<Label text="naraba" />
 				<Label text="Tatsuhiko Yamanoue" />
 				<Label text="Yuki Shira (shirayuki)" />
+				<Label text="TD" />
 			</VBox>
 		</VBox>
 		<VBox> <Label text="Korean" name="headline" />
@@ -438,6 +500,7 @@ afterwards run development/generate_credits.py to refresh this file.
 				<Label text="K Ks" />
 				<Label text="Sebastian Sohn" />
 				<Label text="Wooyoung Cho" />
+				<Label text="Cyan K" />
 			</VBox>
 		</VBox>
 		<VBox> <Label text="Latvian" name="headline" />
@@ -451,6 +514,8 @@ afterwards run development/generate_credits.py to refresh this file.
 				<Label text="Mantas Kondrotas (Anielius)" />
 				<Label text="Mantas Kriaučiūnas" />
 				<Label text="Pilypas Kriauciunas" />
+				<Label text="Ieva Urbanaviciute" />
+				<Label text="Kornelijus Tvarijanavičius" />
 			</VBox>
 		</VBox>
 		<VBox> <Label text="Malayalam" name="headline" />
@@ -469,6 +534,8 @@ afterwards run development/generate_credits.py to refresh this file.
 				<Label text="Frode Woldsund (frodus)" />
 				<Label text="Jared Isaksen (JeThro)" />
 				<Label text="Kurt Eilertsen" />
+				<Label text="Allan Nordhøy" />
+				<Label text="Petter Reinholdtsen" />
 			</VBox>
 		</VBox>
 		<VBox> <Label text="Dutch" name="headline" />
@@ -487,6 +554,9 @@ afterwards run development/generate_credits.py to refresh this file.
 				<Label text="Sietze Greydanus" />
 				<Label text="Tim F. (TiFo)" />
 				<Label text="VinWij" />
+				<Label text="Barry Voeten" />
+				<Label text="Edgar" />
+				<Label text="J. A. Durieux" />
 			</VBox>
 		</VBox>
 		<VBox> <Label text="Polish" name="headline" />
@@ -511,6 +581,13 @@ afterwards run development/generate_credits.py to refresh this file.
 				<Label text="Robert Mitwicki (mtfk)" />
 				<Label text="Stanislaw Gackowski (soeb)" />
 				<Label text="Tomasz Rydzyński" />
+				<Label text="Adrian Labuda" />
+				<Label text="Atrate" />
+				<Label text="Martoceratops" />
+				<Label text="Przemysław Szulc" />
+				<Label text="Przemysław Wierzbowski" />
+				<Label text="WaldiS" />
+				<Label text="Łukasz Ch" />
 			</VBox>
 		</VBox>
 		<VBox> <Label text="Portuguese" name="headline" />
@@ -527,6 +604,10 @@ afterwards run development/generate_credits.py to refresh this file.
 				<Label text="Pedro Henrique" />
 				<Label text="Sérgio Lopes (Knitter)" />
 				<Label text="Zoé Junior" />
+				<Label text="Manuela Silva" />
+				<Label text="Richard Luso" />
+				<Label text="Rui Mendes" />
+				<Label text="ssantos" />
 			</VBox>
 		</VBox>
 		<VBox> <Label text="Brazilian Portuguese" name="headline" />
@@ -544,6 +625,12 @@ afterwards run development/generate_credits.py to refresh this file.
 				<Label text="paulodealmeida" />
 				<Label text="Pedro Henrique" />
 				<Label text="Rilen T. L" />
+				<Label text="André Ludovico" />
+				<Label text="Kleyton Carlos" />
+				<Label text="Luiz Fernando Ranghetti" />
+				<Label text="Pablo Pereira" />
+				<Label text="Rafael Capaci Pereira" />
+				<Label text="Rui Mendes" />
 			</VBox>
 		</VBox>
 		<VBox> <Label text="Romanian" name="headline" />
@@ -553,6 +640,8 @@ afterwards run development/generate_credits.py to refresh this file.
 				<Label text="tbmale" />
 				<Label text="trendy" />
 				<Label text="Vlad Topala" />
+				<Label text="Alexandru Mituchi" />
+				<Label text="Dominik Jastrzębski" />
 			</VBox>
 		</VBox>
 		<VBox> <Label text="Russian" name="headline" />
@@ -570,6 +659,17 @@ afterwards run development/generate_credits.py to refresh this file.
 				<Label text="Torv" />
 				<Label text="Владимир Хоменко" />
 				<Label text="Вячеслав Гостюхин (scazy)" />
+				<Label text="David" />
+				<Label text="Dmitry Marakasov" />
+				<Label text="Polshakov Dmitry" />
+				<Label text="shprot" />
+				<Label text="Vyacheslav Razykov" />
+			</VBox>
+		</VBox>
+		<VBox> <Label text="Slovak" name="headline" />
+			<VBox name="box">
+				<Label text="Jakub Janek" />
+				<Label text="Pexauteau Santander" />
 			</VBox>
 		</VBox>
 		<VBox> <Label text="Serbian" name="headline" />
@@ -591,6 +691,16 @@ afterwards run development/generate_credits.py to refresh this file.
 				<Label text="knutas" />
 				<Label text="Nagrim" />
 				<Label text="pilen" />
+				<Label text="Emil Hemdal" />
+				<Label text="Mattias Münster" />
+				<Label text="Sebastian Rasmussen" />
+				<Label text="TD" />
+				<Label text="Unlucky Luke" />
+			</VBox>
+		</VBox>
+		<VBox> <Label text="Thai" name="headline" />
+			<VBox name="box">
+				<Label text="Chaowalit Phochan" />
 			</VBox>
 		</VBox>
 		<VBox> <Label text="Turkish" name="headline" />
@@ -601,6 +711,8 @@ afterwards run development/generate_credits.py to refresh this file.
 				<Label text="Ersan Doru Doru" />
 				<Label text="mezdap" />
 				<Label text="Volkan Gezer (vgezer)" />
+				<Label text="kenan akgün" />
+				<Label text="monolifed" />
 			</VBox>
 		</VBox>
 		<VBox> <Label text="Ukrainian" name="headline" />
@@ -615,6 +727,16 @@ afterwards run development/generate_credits.py to refresh this file.
 				<Label text="Marco Leong" />
 				<Label text="nifabric" />
 				<Label text="Zhang June (avalon3515)" />
+				<Label text="Arm Coon" />
+				<Label text="chenli" />
+				<Label text="Elizabeth Sherrock" />
+				<Label text="Felix" />
+				<Label text="fliar" />
+				<Label text="liu lizhi" />
+				<Label text="Liu Tao" />
+				<Label text="Ramon" />
+				<Label text="唐梓文" />
+				<Label text="朱陈锬" />
 			</VBox>
 		</VBox>
 		<VBox> <Label text="Traditional Chinese" name="headline" />
@@ -622,6 +744,8 @@ afterwards run development/generate_credits.py to refresh this file.
 				<Label text="Marco Leong" />
 				<Label text="Yes Stone" />
 				<Label text="Ezjerry Liao" />
+				<Label text="Arm Coon" />
+				<Label text="Louies" />
 			</VBox>
 		</VBox>
 	</VBox>

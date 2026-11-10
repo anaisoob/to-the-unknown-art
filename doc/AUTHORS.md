@@ -156,10 +156,17 @@
 #### Afrikaans
 * Alexandre Bezerra
 
+#### Arabic
+* abidin toumi
+* omar anwar aglan
+
 #### Bulgarian
 * Bojana
 * Nikolai Nikolov
 * Nikolay Kotrabakov (balward)
+* Kornelijus Tvarijanavičius
+* Miro
+* Valcho Dimitrov
 
 #### Catalan
 * Àngel Mompó Llovet
@@ -182,12 +189,16 @@
 * Petr Palička (peca)
 * Václav Macůrek (VMa)
 * Vilem Soulak (Turmaleus)
+* Jakub Janek
+* Jiri Zizkin Zizka
+* Lukáš Doktor
 
 #### Danish
 * aundal
 * Jacob Hellwing (hellwing)
 * Jan Arni Jacobsen
 * Jens
+* Joe Hansen
 
 #### German
 * darksider3
@@ -201,11 +212,27 @@
 * schnurlos
 * Stefan S
 * Wuzzy
+* Daniel Heße
+* Jana Weigel
+* KaeTuuN
+* Kilian Köppchen
+* Max Seindl
+* Pac Low
+* Swann Martinet
+* Thomas Kinnen
+* Thomas Staudinger
 
 #### Greek
 * Dimitra Karamperi (dimitrak)
 * Efstathios Iosifidis
 * karavolosmike
+* Antonopoulos Athanasios
+* Eugenia Russell
+* George Photopoulos
+* THANOS SIOURDAKIS
+
+#### Esperanto
+* Przemysław Wierzbowski
 
 #### Spanish
 * Álex Plaza
@@ -226,6 +253,10 @@
 * Sergio Lorenzo (Juarrox)
 * stefania_m
 * William Cabrera (willicab)
+* Diego Ordóñez
+* Jorge Maldonado Ventura
+* juan juan juan
+* Rui Mendes
 
 #### Estonian
 * Kristjan Räts
@@ -239,6 +270,10 @@
 * Olli Paasonen
 * Pihpe
 * Pyry Karapalo
+* Ammuu5
+* Lari Oesch
+* mrtr33
+* Tuomas Lähteenmäki
 
 #### French
 * Antoine Beaupré
@@ -258,16 +293,26 @@
 * tintou
 * Traveler
 * Vincent Herilier (LiveWire)
+* juan juan juan
+* Lyz Lach'lan
+* Mayeul Cantan
+* Nathan
+* Swann Martinet
+* Thibaut Cuvelier
+* Éfrit
 
 #### Galician
 * Adrián Chaves Fernández (Gallaecio)
 * Xosé Calvo
+* Rui Mendes
 
 #### Croatian
 * Adis Zukanovic
 * Daniel Tominac
 * shile
 * T S
+* Matej Kolarević
+* Milo Ivir
 
 #### Hindi
 * Kinshuk Sunil (kinshuksunil)
@@ -292,6 +337,10 @@
 * Ichwan Elhamdani
 * Samuel Christo
 * Samuel D.S.P
+* Adnan Habib Laode
+* Dhimas Wnz
+* Reza Almanda
+* Zulfikar
 
 #### Italian
 * Davide Nanni
@@ -306,17 +355,27 @@
 * sioux83
 * tagarista
 * Valerio Giuso
+* Capsia Tech
+* Hakuchi
+* Idesmi
+* Luca De Filippo
+* mauro buscemi
+* Michele Adduci
+* Sinapse X
+* Swann Martinet
 
 #### Japanese
 * naraba
 * Tatsuhiko Yamanoue
 * Yuki Shira (shirayuki)
+* TD
 
 #### Korean
 * Cho Bkwon
 * K Ks
 * Sebastian Sohn
 * Wooyoung Cho
+* Cyan K
 
 #### Latvian
 * Ronalds
@@ -326,6 +385,8 @@
 * Mantas Kondrotas (Anielius)
 * Mantas Kriaučiūnas
 * Pilypas Kriauciunas
+* Ieva Urbanaviciute
+* Kornelijus Tvarijanavičius
 
 #### Malayalam
 * Cebin Joseph Benny
@@ -338,6 +399,8 @@
 * Frode Woldsund (frodus)
 * Jared Isaksen (JeThro)
 * Kurt Eilertsen
+* Allan Nordhøy
+* Petter Reinholdtsen
 
 #### Dutch
 * Damian Bodde
@@ -354,6 +417,9 @@
 * Sietze Greydanus
 * Tim F. (TiFo)
 * VinWij
+* Barry Voeten
+* Edgar
+* J. A. Durieux
 
 #### Polish
 * Adam Jordanek
@@ -376,6 +442,13 @@
 * Robert Mitwicki (mtfk)
 * Stanislaw Gackowski (soeb)
 * Tomasz Rydzyński
+* Adrian Labuda
+* Atrate
+* Martoceratops
+* Przemysław Szulc
+* Przemysław Wierzbowski
+* WaldiS
+* Łukasz Ch
 
 #### Portuguese
 * bdias
@@ -390,6 +463,10 @@
 * Pedro Henrique
 * Sérgio Lopes (Knitter)
 * Zoé Junior
+* Manuela Silva
+* Richard Luso
+* Rui Mendes
+* ssantos
 
 #### Brazilian Portuguese
 * abner.silva
@@ -405,6 +482,12 @@
 * paulodealmeida
 * Pedro Henrique
 * Rilen T. L
+* André Ludovico
+* Kleyton Carlos
+* Luiz Fernando Ranghetti
+* Pablo Pereira
+* Rafael Capaci Pereira
+* Rui Mendes
 
 #### Romanian
 * FlowerOS
@@ -412,6 +495,8 @@
 * tbmale
 * trendy
 * Vlad Topala
+* Alexandru Mituchi
+* Dominik Jastrzębski
 
 #### Russian
 * Alexander Olkhovskiy (fcxSanya)
@@ -427,6 +512,15 @@
 * Torv
 * Владимир Хоменко
 * Вячеслав Гостюхин (scazy)
+* David
+* Dmitry Marakasov
+* Polshakov Dmitry
+* shprot
+* Vyacheslav Razykov
+
+#### Slovak
+* Jakub Janek
+* Pexauteau Santander
 
 #### Serbian
 * Slobodan Simić (Слободан Симић)
@@ -442,6 +536,14 @@
 * knutas
 * Nagrim
 * pilen
+* Emil Hemdal
+* Mattias Münster
+* Sebastian Rasmussen
+* TD
+* Unlucky Luke
+
+#### Thai
+* Chaowalit Phochan
 
 #### Turkish
 * Burak Yavuz (BouRock)
@@ -450,6 +552,8 @@
 * Ersan Doru Doru
 * mezdap
 * Volkan Gezer (vgezer)
+* kenan akgün
+* monolifed
 
 #### Ukrainian
 * Андрій Бандура (pasichna)
@@ -460,11 +564,23 @@
 * Marco Leong
 * nifabric
 * Zhang June (avalon3515)
+* Arm Coon
+* chenli
+* Elizabeth Sherrock
+* Felix
+* fliar
+* liu lizhi
+* Liu Tao
+* Ramon
+* 唐梓文
+* 朱陈锬
 
 #### Traditional Chinese
 * Marco Leong
 * Yes Stone
 * Ezjerry Liao
+* Arm Coon
+* Louies
 
 
 ## Packagers ##
