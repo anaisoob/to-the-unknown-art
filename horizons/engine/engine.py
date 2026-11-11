@@ -83,6 +83,12 @@ class Fife:
 		self.engine_settings.setDefaultFontId(self._finalSetting.get('DefaultFontId', 'LinLibertine'))
 		self.engine_settings.setDefaultFontSize(int(self._finalSetting.get('DefaultFontSize', 15) or 15))
 
+		# The window is scaled as a whole for HiDPI displays (render scale in FIFE). FIFE's own
+		# GUI scaling would enlarge only the fonts by display scale / pixel density (1.25 on a
+		# 125 % display whose window has no HiDPI pixels, e.g. XWayland), and text no longer fits
+		# the fixed-size widgets: cut headlines, labels running over lines.
+		self.engine_settings.setGUIScalingEnabled(False)
+
 		self.engine_settings.setBitsPerPixel(self._finalSetting['BitsPerPixel'])
 		self.engine_settings.setInitialVolume(self._finalSetting['InitialVolume'])
 		self.engine_settings.setSDLRemoveFakeAlpha(self._finalSetting['SDLRemoveFakeAlpha'])

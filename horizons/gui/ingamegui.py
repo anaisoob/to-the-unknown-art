@@ -25,7 +25,7 @@ import horizons.globals
 from horizons.command.game import SpeedDownCommand, SpeedUpCommand, TogglePauseCommand
 from horizons.component.ambientsoundcomponent import AmbientSoundComponent
 from horizons.component.selectablecomponent import SelectableComponent
-from horizons.constants import BUILDINGS, GAME_SPEED, HOTKEYS, LAYERS, VERSION, VIEW
+from horizons.constants import BUILDINGS, GAME_SPEED, GUI, HOTKEYS, LAYERS, VERSION, VIEW
 from horizons.entities import Entities
 from horizons.gui import mousetools
 from horizons.gui.keylisteners import IngameKeyListener, KeyConfig
@@ -122,7 +122,7 @@ class IngameGui(LivingObject):
 		# 'minimap' is the guichan gui around the actual minimap, which is saved
 		# in self.minimap
 		self.mainhud = load_uh_widget('minimap.xml')
-		self.mainhud.position_technique = "right:top"
+		self.mainhud.position_technique = "right-{}:top+{}".format(GUI.HUD_MARGIN_RIGHT, GUI.HUD_MARGIN_TOP)
 
 		icon = self.mainhud.findChild(name="minimap")
 		self.minimap = Minimap(icon,

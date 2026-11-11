@@ -30,7 +30,7 @@ import horizons.globals
 from horizons.command.building import Build
 from horizons.command.sounds import PlaySound
 from horizons.component.selectablecomponent import SelectableBuildingComponent, SelectableComponent
-from horizons.constants import BUILDINGS, GFX
+from horizons.constants import BUILDINGS, GFX, GUI
 from horizons.entities import Entities
 from horizons.extscheduler import ExtScheduler
 from horizons.gui.mousetools.navigationtool import NavigationTool
@@ -233,7 +233,8 @@ class BuildingTool(NavigationTool):
 	def load_gui(self):
 		if self.__class__.gui is None:
 			self.__class__.gui = load_uh_widget("place_building.xml")
-			self.__class__.gui.position_technique = "right-1:top+157"
+			self.__class__.gui.position_technique = "right-{}:top+{}".format(
+				1 + GUI.HUD_MARGIN_RIGHT, 157 + GUI.HUD_MARGIN_TOP)
 		self.__class__.gui.mapEvents({"rotate_left": self.rotate_left,
 		                              "rotate_right": self.rotate_right})
 		# set translated building name in gui

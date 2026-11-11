@@ -42,6 +42,11 @@ Linux tarball in `dist/`).
   neighbouring sprites (purple lines along fish and the pirate ship when zoomed or
   on HiDPI displays).
 - Tooltips: a reused tooltip (status icons on the map) gets the size of its text.
+- HiDPI text: FIFE's extra font scaling (display scale / pixel density, e.g. 1.25 on
+  a 125 % display without HiDPI window pixels) is off, text no longer outgrows the
+  fixed-size widgets (cut tab headlines, hint text over the line). The minimap and the
+  tab panel keep a margin from the window edge; the city name is placed by its real
+  width and no longer slides under the minimap.
 - Packaging: `to-the-unknown-<version>-linux-x86_64.tar.gz` plus
   `...-engine-source.tar.gz` (sources of the LGPL parts), only runtime packages.
 

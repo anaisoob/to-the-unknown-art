@@ -199,11 +199,15 @@ class CityInfo:
 		move cityinfo centered to very upper screen edge. Looks bad, works usually.
 		In this case, the resbar is redrawn to put the cityinfo "behind" it visually.
 		"""
-		width = horizons.globals.fife.engine_settings.getScreenWidth()
+		# a hidden widget has no layout size (0 on the first call), it is shown below anyway
+		self._widget.show()
+		self._widget.adaptLayout()
+		width = horizons.globals.fife.get_screen_size()[0]
 		resbar = self._ingame_gui.resource_overview.get_size()
 		is_foreign = (self._settlement.owner != self._ingame_gui.session.world.player)
-		blocked = self._widget.size[0] + int(1.5 * self._ingame_gui.minimap.get_size()[1])
-		# minimap[1] returns width! Use 1.5*width because of the GUI around it
+		# keep clear of the minimap ring (the main HUD at the right edge) with a small gap
+		hud_left = self._ingame_gui.mainhud.position[0]
+		blocked = self._widget.size[0] + (width - hud_left) + 10
 
 		if is_foreign: # other player, no resbar exists
 			self._widget.pos = ('center', 'top')

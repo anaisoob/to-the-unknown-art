@@ -506,6 +506,10 @@ class MAP:
 class GUI:
 	CITYINFO_UPDATE_DELAY = 2 # seconds
 	DEFAULT_EXCHANGE_AMOUNT = 50  # tons
+	# distance of the minimap and the tab panel below it from the right and top window
+	# edges; without it the panel's right frame was cut off by a few pixels
+	HUD_MARGIN_RIGHT = 12
+	HUD_MARGIN_TOP = 6
 
 
 # Editor

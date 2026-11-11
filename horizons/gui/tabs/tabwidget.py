@@ -25,6 +25,7 @@ import weakref
 
 from fife.extensions.pychan.widgets import Container, Icon
 
+from horizons.constants import GUI
 from horizons.gui.util import load_uh_widget
 from horizons.gui.widgets.imagebutton import ImageButton
 from horizons.util.changelistener import metaChangeListenerDecorator
@@ -52,7 +53,8 @@ class TabWidget:
 		self.current_tab = self._tabs[0] # Start with the first tab
 		self.current_tab.ensure_loaded() # loading current_tab widget
 		self.widget = load_uh_widget("tab_base.xml")
-		self.widget.position_technique = 'right-239:top+209'
+		self.widget.position_technique = 'right-{}:top+{}'.format(
+			239 + GUI.HUD_MARGIN_RIGHT, 209 + GUI.HUD_MARGIN_TOP)
 		self.content = self.widget.findChild(name='content')
 		self._init_tab_buttons()
 		# select a tab to show (first one is default)
