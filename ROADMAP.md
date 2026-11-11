@@ -88,10 +88,14 @@ Linux tarball in `dist/`).
      (`horizons/world/depthshading.py`, drawn by the new FIFE ShadeRenderer as one
      vertex-coloured mesh, no seams; UH_DEPTH_SHADING=0 switches it off).
 
-   - Trying (branch feat/fox): new animals from CC0 3D models (Quaternius), rendered
-     by `development/render_unit.py` in Blender (`development/get_blender.sh`). The fox
-     and the rabbit (Sherkiz, CC-BY 3.0) are for now extra looks of the deer (same
-     behaviour, hunted for meat).
+   - Trying (branch feat/fox): new animals from 3D models, rendered by
+     `development/render_unit.py` in Blender (`development/get_blender.sh`). Fox
+     (Quaternius, CC0) and rabbit (Sherkiz, CC-BY 3.0) are species of their own: own
+     speed, offspring of the same species, 45/40/15 % of the animals on a new map and
+     of the room on an island, extinct species come back every 2 minutes (also in
+     old saves). Hunters take rabbits (deer meat), not foxes.
+   - Next for animals: fox hunting rabbits, fur as a resource, less meat from rabbits
+     (needs a storage that does not make them starve).
 
 6. **Balance and content**
    - Prices, production rates, inhabitant needs.
