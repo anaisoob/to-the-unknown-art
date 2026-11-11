@@ -66,6 +66,8 @@ def parse_args():
 	                    help='length of the animal seen from the side, in pixels')
 	parser.add_argument('--frames', type=int, default=10, help='frames per action and rotation')
 	parser.add_argument('--samples', type=int, default=64)
+	parser.add_argument('--turn', type=float, default=0,
+	                    help='extra degrees to turn the model if it does not face rotation 0 (screen right)')
 	parser.add_argument('--rotations', default=','.join(map(str, ROTATIONS)),
 	                    help='only these rotations, for quick tries')
 	return parser.parse_args(argv)
@@ -146,15 +148,25 @@ def bounds(points):
 	return lo, hi
 
 
-def normalize(armature, meshes, model, rest_action):
+def head_position(armature):
+	"""World position of the head bone (named head, Head, ...), or None."""
+	for bone in armature.pose.bones:
+		if bone.name.lower() == 'head':
+			return armature.matrix_world @ bone.head
+	return None
+
+
+def normalize(armature, meshes, model, rest_action, extra_turn):
 	"""Scale the model to length 1, feet on z=0, centred on the origin, facing +X."""
 	set_pose(armature, rest_action, rest_action.frame_range[0])
 	lo, hi = bounds(world_points(meshes))
-	head = next((o for o in bpy.data.objects if o.name.startswith('Head')), None)
+	head = head_position(armature)
 	centre = (lo + hi) / 2
-	forward = (head.matrix_world.translation - centre) if head else Vector((1, 0, 0))
+	forward = (head - centre) if head is not None else Vector((1, 0, 0))
+	if head is None:
+		print('render_unit: no head bone, assuming the model faces +X (see --turn)', flush=True)
 	forward.z = 0
-	turn = -math.atan2(forward.y, forward.x)
+	turn = -math.atan2(forward.y, forward.x) + math.radians(extra_turn)
 	length = max(hi.x - lo.x, hi.y - lo.y)
 	model.scale = (1 / length,) * 3
 	model.rotation_euler = (0, 0, turn)
@@ -247,7 +259,7 @@ def main():
 	args = parse_args()
 	armature, meshes, pivot, model = import_model(args.model)
 	first_clip = args.action[0].split('=', 1)[1].partition(':')[0]
-	height = normalize(armature, meshes, model, find_action(first_clip))
+	height = normalize(armature, meshes, model, find_action(first_clip), args.turn)
 	setup_scene(args, height)
 	render(args, armature, pivot)
 

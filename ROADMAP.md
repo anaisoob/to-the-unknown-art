@@ -90,7 +90,8 @@ Linux tarball in `dist/`).
 
    - Trying (branch feat/fox): new animals from CC0 3D models (Quaternius), rendered
      by `development/render_unit.py` in Blender (`development/get_blender.sh`). The fox
-     is for now a third look of the deer (same behaviour, hunted for meat).
+     and the rabbit (Sherkiz, CC-BY 3.0) are for now extra looks of the deer (same
+     behaviour, hunted for meat).
 
 6. **Balance and content**
    - Prices, production rates, inhabitant needs.
