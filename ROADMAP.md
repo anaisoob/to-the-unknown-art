@@ -94,10 +94,12 @@ Linux tarball in `dist/`).
      speed, offspring of the same species, 45/40/15 % of the animals on a new map and
      of the room on an island, extinct species come back every 2 minutes (also in
      old saves). Hunters take rabbits (half the meat of a deer), not foxes.
-     A full animal no longer starves; animals die of old age (deer 30-45, fox 20-30,
-     rabbit 10-15 game minutes; savegame revision 78 stores it).
-   - Next for animals: fox hunting rabbits, fur as a resource; deer drop to 15-30
-     on a new map because rabbits get to the food first (tune if hunters starve).
+     A full animal no longer starves and keeps digesting when it can't carry more
+     meat; animals die of old age (deer 30-45, fox 25-35, rabbit 20-30 game minutes;
+     savegame revision 78 stores it). Appetite: deer 1 food per 45 s, fox per 60 s,
+     rabbit per 90 s. `tests/game/long/test_wild_animal_population.py` (--long-tests,
+     ~2 min) simulates an hour on four random maps.
+   - Next for animals: fox hunting rabbits, fur as a resource.
 
 6. **Balance and content**
    - Prices, production rates, inhabitant needs.
