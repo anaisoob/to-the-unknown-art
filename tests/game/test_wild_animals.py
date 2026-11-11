@@ -22,9 +22,9 @@
 """Deer, rabbits and foxes are species of their own."""
 
 import random
-from unittest import mock
 from collections import Counter
 from itertools import product
+from unittest import mock
 
 from horizons.command.building import Build
 from horizons.command.unit import CreateUnit
