@@ -23,6 +23,7 @@ import os
 import sys
 
 from fife import fife
+from fife.extensions.pychan.widgets import CheckBox, HBox, Label
 
 import horizons.globals
 from horizons.constants import LANGUAGENAMES, SETTINGS
@@ -62,6 +63,7 @@ class SettingsDialog(PickBeltWidget, Window):
 		('graphics_settings', LazyT('Graphics')),
 		('hotkeys_settings', LazyT('Hotkeys')),
 		('game_settings', LazyT('Game')),
+		('music_settings', LazyT('Music')),
 	)
 
 	def __init__(self, windows):
@@ -124,6 +126,7 @@ class SettingsDialog(PickBeltWidget, Window):
 		]
 
 		self._fill_widgets()
+		self._fill_music_tracks()
 
 		# key configuration
 		self.hotkey_interface = HotkeyConfiguration()
@@ -170,7 +173,8 @@ class SettingsDialog(PickBeltWidget, Window):
 		if self._windows.open_popup(title, msg, show_cancel_button=True):
 			self.hotkey_interface.reset_to_default()
 			self._settings.set_defaults()
-			self.restart_prompt()
+			horizons.globals.fife.sound.set_disabled_music(set())
+			self.restart_promt()
 			self._windows.close()
 
 	def apply_settings(self):
@@ -204,6 +208,7 @@ class SettingsDialog(PickBeltWidget, Window):
 					entry.callback(old_value, new_value)
 
 		self.hotkey_interface.save_settings()
+		self._apply_music_tracks()
 		self._settings.apply()
 		self._settings.save()
 
@@ -213,6 +218,36 @@ class SettingsDialog(PickBeltWidget, Window):
 				os.execv(sys.executable, [sys.executable] + sys.argv)
 
 		self._windows.close()
+
+	def _fill_music_tracks(self):
+		"""One row with a check box per music track; ticked tracks are played."""
+		sound = horizons.globals.fife.sound
+		track_list = self.widget.findChild(name='music_track_list')
+		track_list.removeAllChildren()
+		self._music_boxes = []
+		for name, title in sound.all_tracks():
+			row = HBox()
+			box = CheckBox(min_size=(24, 24), marked=name not in sound.disabled_music)
+			box.name = 'music_track_{:d}'.format(len(self._music_boxes))
+			label = Label(text=title, wrap_text=True, min_size=(250, 0), max_size=(250, 60))
+			row.addChildren(box, label)
+			track_list.addChild(row)
+			self._music_boxes.append((name, box))
+		track_list.adaptLayout()
+
+		keys = {action: ', '.join(k for k in horizons.globals.fife.get_keys_for_action(action) or []
+		                          if k != 'UNASSIGNED') or '-'
+		        for action in ('NEXT_TRACK', 'MUTE_TRACK')}
+		self.widget.findChild(name='music_hotkeys_hint').text = T(
+			"In the game and in the menu, {next_key} plays the next track and {mute_key} switches "
+			"off the playing track. The keys can be changed under Hotkeys.").format(
+			next_key=keys['NEXT_TRACK'], mute_key=keys['MUTE_TRACK'])
+
+	def _apply_music_tracks(self):
+		disabled = {name for name, box in self._music_boxes if not box.marked}
+		sound = horizons.globals.fife.sound
+		if disabled != sound.disabled_music:
+			sound.set_disabled_music(disabled)
 
 	def _fill_widgets(self):
 		for entry in self._options:

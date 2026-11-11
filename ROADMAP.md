@@ -78,11 +78,14 @@ Linux tarball in `dist/`).
      player limit to what the map is made for (`players_recommended`, "4-6" counts
      as 6); more players show a warning (singularity40 is a one-player map).
    - Done: all music tracks play equally loud (-14 LUFS): the game sets a gain per
-     track from `content/audio/music/loudness.yaml`, the files stay untouched. After
-     adding a track run `development/measure_music_loudness.py` (needs ffmpeg; a unit
-     test fails until then).
-   - Music: let the player switch off tracks they don't like; new calm medieval
-     tracks being chosen in `dist/music/` (credits in `dist/music/CREDITS.txt`).
+     track from `content/audio/music/tracks.yaml` (also the titles), the files stay
+     untouched. After adding a track run `development/measure_music_loudness.py`
+     (needs ffmpeg; a unit test fails until then) and check its title.
+   - Done: the player switches tracks off on the Music page of the settings, or with
+     hotkeys in the game and the menu: M plays the next track, N never plays the
+     playing one again (setting `DisabledMusic`); a message names the track.
+   - Music: new calm medieval tracks being chosen in `dist/music/` (credits in
+     `dist/music/CREDITS.txt`).
    - Wishes from the code's TODOs: logbook loses the last line of a message
      (#535), more than 12 units in the multi-selection, finished-production icon
      for every produced resource, a ship next to several warehouses uses only the

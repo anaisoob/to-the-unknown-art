@@ -4410,3 +4410,46 @@ msgstr "Aristokrat"
 #, fuzzy
 #~ msgid "Unknown Horizons"
 #~ msgstr "Unknown Horizons mengalami crash"
+
+#: horizons/gui/modules/settings.py
+msgid "Music"
+msgstr "Musik"
+
+#: content/gui/xml/mainmenu/settings.xml
+msgid "Music tracks"
+msgstr "Lagu musik"
+
+#: content/gui/xml/mainmenu/settings.xml
+msgid "Your selection"
+msgstr "Pilihan Anda"
+
+#: content/gui/xml/mainmenu/settings.xml
+msgid "Tracks without a tick are never played. Every track plays at the same loudness."
+msgstr "Lagu tanpa centang tidak pernah diputar. Semua lagu diputar dengan kekerasan yang sama."
+
+#: horizons/gui/modules/settings.py
+#, python-brace-format
+msgid "In the game and in the menu, {next_key} plays the next track and {mute_key} switches off the playing track. The keys can be changed under Hotkeys."
+msgstr "Dalam permainan dan di menu, {next_key} memutar lagu berikutnya dan {mute_key} mematikan lagu yang sedang diputar. Tombol dapat diubah di Tombol pintasan."
+
+#: content/gui/xml/mainmenu/hotkeys.xml
+msgid "Play the next music track"
+msgstr "Putar lagu musik berikutnya"
+
+#: content/gui/xml/mainmenu/hotkeys.xml
+msgid "Never play this music track again"
+msgstr "Jangan putar lagu ini lagi"
+
+#: horizons/gui/keylisteners/mainlistener.py
+#, python-brace-format
+msgid "Now playing: {title}"
+msgstr "Sedang diputar: {title}"
+
+#: horizons/gui/keylisteners/mainlistener.py
+#, python-brace-format
+msgid "\"{title}\" will not be played again. Settings, Music brings it back."
+msgstr "\"{title}\" tidak akan diputar lagi. Pengaturan, Musik mengembalikannya."
+
+#: horizons/gui/keylisteners/mainlistener.py
+msgid "All music tracks are switched off."
+msgstr "Semua lagu musik dimatikan."

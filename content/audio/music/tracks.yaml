@@ -1,0 +1,49 @@
+# Music tracks below content/audio/music: the title shown to the player and the
+# integrated loudness (EBU R 128, LUFS) the game evens out (horizons/engine/sound.py).
+# Written by development/measure_music_loudness.py, which keeps the titles; run it
+# after adding a track, then fix the title of the new track by hand if needed.
+Peer Gynt Suite No. 1, Op. 46 - I. Morning.ogg:
+  title: 'Grieg: Peer Gynt, Morning Mood'
+  loudness: -19.1
+battle.ogg:
+  title: Battle
+  loudness: -19.3
+beware_the_ships_kobold.ogg:
+  title: Beware the Ships
+  loudness: -12.2
+goldenvalley.ogg:
+  title: Golden Valley
+  loudness: -8.9
+irelands_coast.ogg:
+  title: Ireland's Coast
+  loudness: -15.5
+menu/main_theme.ogg:
+  title: Main Theme
+  loudness: -8.3
+music.ogg:
+  title: Music 1
+  loudness: -17.1
+music2.ogg:
+  title: Music 2
+  loudness: -8.4
+newfrontier.ogg:
+  title: New Frontier
+  loudness: -13.0
+nightdream.ogg:
+  title: Night Dream
+  loudness: -13.6
+seafight.ogg:
+  title: Sea Fight
+  loudness: -10.3
+uh_gameplay2.ogg:
+  title: Gameplay 2
+  loudness: -10.4
+uh_gameplay3.ogg:
+  title: Gameplay 3
+  loudness: -10.6
+uh_gameplay4.ogg:
+  title: Gameplay 4
+  loudness: -10.5
+waves.ogg:
+  title: Waves
+  loudness: -7.5

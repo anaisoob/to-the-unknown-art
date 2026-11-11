@@ -4272,3 +4272,46 @@ msgstr ""
 #. This is a database entry: the name of an inhabitant tier (level)
 msgid "Aristocrats"
 msgstr ""
+
+#: horizons/gui/modules/settings.py
+msgid "Music"
+msgstr "Muzică"
+
+#: content/gui/xml/mainmenu/settings.xml
+msgid "Music tracks"
+msgstr "Piese muzicale"
+
+#: content/gui/xml/mainmenu/settings.xml
+msgid "Your selection"
+msgstr "Selecția ta"
+
+#: content/gui/xml/mainmenu/settings.xml
+msgid "Tracks without a tick are never played. Every track plays at the same loudness."
+msgstr "Piesele nebifate nu sunt redate niciodată. Toate piesele sună la fel de tare."
+
+#: horizons/gui/modules/settings.py
+#, python-brace-format
+msgid "In the game and in the menu, {next_key} plays the next track and {mute_key} switches off the playing track. The keys can be changed under Hotkeys."
+msgstr "În joc și în meniu, {next_key} redă piesa următoare, iar {mute_key} dezactivează piesa curentă. Tastele se pot schimba la Scurtături."
+
+#: content/gui/xml/mainmenu/hotkeys.xml
+msgid "Play the next music track"
+msgstr "Redă piesa muzicală următoare"
+
+#: content/gui/xml/mainmenu/hotkeys.xml
+msgid "Never play this music track again"
+msgstr "Nu mai reda niciodată această piesă"
+
+#: horizons/gui/keylisteners/mainlistener.py
+#, python-brace-format
+msgid "Now playing: {title}"
+msgstr "Se redă: {title}"
+
+#: horizons/gui/keylisteners/mainlistener.py
+#, python-brace-format
+msgid "\"{title}\" will not be played again. Settings, Music brings it back."
+msgstr "„{title}” nu va mai fi redată. Setări, Muzică o readuce."
+
+#: horizons/gui/keylisteners/mainlistener.py
+msgid "All music tracks are switched off."
+msgstr "Toate piesele muzicale sunt dezactivate."

@@ -4247,3 +4247,46 @@ msgstr ""
 #. This is a database entry: the name of an inhabitant tier (level)
 msgid "Aristocrats"
 msgstr ""
+
+#: horizons/gui/modules/settings.py
+msgid "Music"
+msgstr "Umculo"
+
+#: content/gui/xml/mainmenu/settings.xml
+msgid "Music tracks"
+msgstr "Amathrekhi omculo"
+
+#: content/gui/xml/mainmenu/settings.xml
+msgid "Your selection"
+msgstr "Okukhethile"
+
+#: content/gui/xml/mainmenu/settings.xml
+msgid "Tracks without a tick are never played. Every track plays at the same loudness."
+msgstr "Amathrekhi angenamaki awadlalwa neze. Wonke amathrekhi adlala ngomsindo ofanayo."
+
+#: horizons/gui/modules/settings.py
+#, python-brace-format
+msgid "In the game and in the menu, {next_key} plays the next track and {mute_key} switches off the playing track. The keys can be changed under Hotkeys."
+msgstr "Emdlalweni nakumenyu, u-{next_key} udlala ithrekhi elandelayo kanti u-{mute_key} uvala ithrekhi edlalayo. Izinkinobho zingashintshwa ngaphansi kwezinqamuleli."
+
+#: content/gui/xml/mainmenu/hotkeys.xml
+msgid "Play the next music track"
+msgstr "Dlala ithrekhi yomculo elandelayo"
+
+#: content/gui/xml/mainmenu/hotkeys.xml
+msgid "Never play this music track again"
+msgstr "Ungaphinde uyidlale le threkhi"
+
+#: horizons/gui/keylisteners/mainlistener.py
+#, python-brace-format
+msgid "Now playing: {title}"
+msgstr "Kudlala manje: {title}"
+
+#: horizons/gui/keylisteners/mainlistener.py
+#, python-brace-format
+msgid "\"{title}\" will not be played again. Settings, Music brings it back."
+msgstr "\"{title}\" ngeke iphinde idlalwe. Izilungiselelo, Umculo iyabuyisa."
+
+#: horizons/gui/keylisteners/mainlistener.py
+msgid "All music tracks are switched off."
+msgstr "Wonke amathrekhi omculo avaliwe."

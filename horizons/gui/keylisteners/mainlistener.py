@@ -94,6 +94,10 @@ class MainListener(fife.IKeyListener, fife.ICommandListener, LivingObject):
 				                                      message_dict={'file': final_path})
 		elif action == _Actions.QUICKLOAD:
 			_get_horizons_main()._load_last_quicksave()
+		elif action == _Actions.NEXT_TRACK:
+			self._next_music_track()
+		elif action == _Actions.MUTE_TRACK:
+			self._mute_music_track()
 		else:
 			key_event_handled = False # nope, nothing triggered
 
@@ -102,6 +106,30 @@ class MainListener(fife.IKeyListener, fife.ICommandListener, LivingObject):
 
 	def keyReleased(self, evt):
 		pass
+
+	@staticmethod
+	def _show_music_message(text):
+		"""Show *text* in the message widget of a running game (the menu shows nothing)."""
+		session = _get_horizons_main().session
+		if session is not None and session.ingame_gui is not None:
+			session.ingame_gui.message_widget.add_custom(text, visible_for=8)
+
+	def _next_music_track(self):
+		sound = horizons.globals.fife.sound
+		track = sound.play_next_track()
+		if track is not None:
+			self._show_music_message(T("Now playing: {title}").format(title=sound.track_title(track)))
+
+	def _mute_music_track(self):
+		sound = horizons.globals.fife.sound
+		track = sound.disable_current_track()
+		if track is None:
+			return
+		text = T("\"{title}\" will not be played again. Settings, Music brings it back.").format(
+			title=sound.track_title(track))
+		if sound.current_track is None:
+			text += " " + T("All music tracks are switched off.")
+		self._show_music_message(text)
 
 	@staticmethod
 	def _may_quit():

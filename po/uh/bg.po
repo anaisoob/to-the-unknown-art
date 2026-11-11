@@ -4295,3 +4295,46 @@ msgstr ""
 #. This is a database entry: the name of an inhabitant tier (level)
 msgid "Aristocrats"
 msgstr ""
+
+#: horizons/gui/modules/settings.py
+msgid "Music"
+msgstr "Музика"
+
+#: content/gui/xml/mainmenu/settings.xml
+msgid "Music tracks"
+msgstr "Музикални парчета"
+
+#: content/gui/xml/mainmenu/settings.xml
+msgid "Your selection"
+msgstr "Вашият избор"
+
+#: content/gui/xml/mainmenu/settings.xml
+msgid "Tracks without a tick are never played. Every track plays at the same loudness."
+msgstr "Парчетата без отметка никога не се пускат. Всички парчета звучат еднакво силно."
+
+#: horizons/gui/modules/settings.py
+#, python-brace-format
+msgid "In the game and in the menu, {next_key} plays the next track and {mute_key} switches off the playing track. The keys can be changed under Hotkeys."
+msgstr "В играта и в менюто {next_key} пуска следващото парче, а {mute_key} изключва текущото. Клавишите могат да се сменят в „Клавишни комбинации“."
+
+#: content/gui/xml/mainmenu/hotkeys.xml
+msgid "Play the next music track"
+msgstr "Пусни следващото музикално парче"
+
+#: content/gui/xml/mainmenu/hotkeys.xml
+msgid "Never play this music track again"
+msgstr "Никога повече не пускай това парче"
+
+#: horizons/gui/keylisteners/mainlistener.py
+#, python-brace-format
+msgid "Now playing: {title}"
+msgstr "Сега звучи: {title}"
+
+#: horizons/gui/keylisteners/mainlistener.py
+#, python-brace-format
+msgid "\"{title}\" will not be played again. Settings, Music brings it back."
+msgstr "„{title}“ няма да се пуска повече. Настройки, Музика го връща."
+
+#: horizons/gui/keylisteners/mainlistener.py
+msgid "All music tracks are switched off."
+msgstr "Всички музикални парчета са изключени."

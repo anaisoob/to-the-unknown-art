@@ -4700,3 +4700,46 @@ msgstr "Aristokrati"
 
 #~ msgid "{P} = Pause game"
 #~ msgstr "{P} = Pauziraj igru"
+
+#: horizons/gui/modules/settings.py
+msgid "Music"
+msgstr "Glazba"
+
+#: content/gui/xml/mainmenu/settings.xml
+msgid "Music tracks"
+msgstr "Glazbene pjesme"
+
+#: content/gui/xml/mainmenu/settings.xml
+msgid "Your selection"
+msgstr "Tvoj odabir"
+
+#: content/gui/xml/mainmenu/settings.xml
+msgid "Tracks without a tick are never played. Every track plays at the same loudness."
+msgstr "Pjesme bez kvačice nikad se ne sviraju. Sve pjesme sviraju jednako glasno."
+
+#: horizons/gui/modules/settings.py
+#, python-brace-format
+msgid "In the game and in the menu, {next_key} plays the next track and {mute_key} switches off the playing track. The keys can be changed under Hotkeys."
+msgstr "U igri i u izborniku {next_key} pušta sljedeću pjesmu, a {mute_key} isključuje pjesmu koja svira. Tipke se mogu promijeniti pod Tipkovnički prečaci."
+
+#: content/gui/xml/mainmenu/hotkeys.xml
+msgid "Play the next music track"
+msgstr "Pusti sljedeću pjesmu"
+
+#: content/gui/xml/mainmenu/hotkeys.xml
+msgid "Never play this music track again"
+msgstr "Više nikad ne sviraj ovu pjesmu"
+
+#: horizons/gui/keylisteners/mainlistener.py
+#, python-brace-format
+msgid "Now playing: {title}"
+msgstr "Svira: {title}"
+
+#: horizons/gui/keylisteners/mainlistener.py
+#, python-brace-format
+msgid "\"{title}\" will not be played again. Settings, Music brings it back."
+msgstr "„{title}” se više neće svirati. Vraća se pod Postavke, Glazba."
+
+#: horizons/gui/keylisteners/mainlistener.py
+msgid "All music tracks are switched off."
+msgstr "Sve pjesme su isključene."

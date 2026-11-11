@@ -4250,3 +4250,46 @@ msgstr ""
 #. This is a database entry: the name of an inhabitant tier (level)
 msgid "Aristocrats"
 msgstr ""
+
+#: horizons/gui/modules/settings.py
+msgid "Music"
+msgstr "സംഗീതം"
+
+#: content/gui/xml/mainmenu/settings.xml
+msgid "Music tracks"
+msgstr "സംഗീത ട്രാക്കുകൾ"
+
+#: content/gui/xml/mainmenu/settings.xml
+msgid "Your selection"
+msgstr "നിങ്ങളുടെ തിരഞ്ഞെടുപ്പ്"
+
+#: content/gui/xml/mainmenu/settings.xml
+msgid "Tracks without a tick are never played. Every track plays at the same loudness."
+msgstr "ടിക്ക് ഇല്ലാത്ത ട്രാക്കുകൾ ഒരിക്കലും പ്ലേ ചെയ്യില്ല. എല്ലാ ട്രാക്കുകളും ഒരേ ശബ്ദത്തിൽ പ്ലേ ചെയ്യും."
+
+#: horizons/gui/modules/settings.py
+#, python-brace-format
+msgid "In the game and in the menu, {next_key} plays the next track and {mute_key} switches off the playing track. The keys can be changed under Hotkeys."
+msgstr "കളിയിലും മെനുവിലും {next_key} അടുത്ത ട്രാക്ക് പ്ലേ ചെയ്യുന്നു, {mute_key} പ്ലേ ചെയ്യുന്ന ട്രാക്ക് ഓഫാക്കുന്നു. കീകൾ ഹോട്ട്കീകളിൽ മാറ്റാം."
+
+#: content/gui/xml/mainmenu/hotkeys.xml
+msgid "Play the next music track"
+msgstr "അടുത്ത സംഗീത ട്രാക്ക് പ്ലേ ചെയ്യുക"
+
+#: content/gui/xml/mainmenu/hotkeys.xml
+msgid "Never play this music track again"
+msgstr "ഈ സംഗീത ട്രാക്ക് ഇനി പ്ലേ ചെയ്യരുത്"
+
+#: horizons/gui/keylisteners/mainlistener.py
+#, python-brace-format
+msgid "Now playing: {title}"
+msgstr "ഇപ്പോൾ പ്ലേ ചെയ്യുന്നത്: {title}"
+
+#: horizons/gui/keylisteners/mainlistener.py
+#, python-brace-format
+msgid "\"{title}\" will not be played again. Settings, Music brings it back."
+msgstr "\"{title}\" ഇനി പ്ലേ ചെയ്യില്ല. ക്രമീകരണങ്ങൾ, സംഗീതം വഴി തിരികെ കൊണ്ടുവരാം."
+
+#: horizons/gui/keylisteners/mainlistener.py
+msgid "All music tracks are switched off."
+msgstr "എല്ലാ സംഗീത ട്രാക്കുകളും ഓഫാണ്."

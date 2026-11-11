@@ -5237,3 +5237,46 @@ msgstr "Arisztokraták"
 #~ msgstr ""
 #~ "A hálózat nincs betöltve, valószínűleg beállítási hiba. Nézd át a "
 #~ "beállításaidat!"
+
+#: horizons/gui/modules/settings.py
+msgid "Music"
+msgstr "Zene"
+
+#: content/gui/xml/mainmenu/settings.xml
+msgid "Music tracks"
+msgstr "Zeneszámok"
+
+#: content/gui/xml/mainmenu/settings.xml
+msgid "Your selection"
+msgstr "A választásod"
+
+#: content/gui/xml/mainmenu/settings.xml
+msgid "Tracks without a tick are never played. Every track plays at the same loudness."
+msgstr "A pipa nélküli számok sosem szólnak. Minden szám azonos hangerővel szól."
+
+#: horizons/gui/modules/settings.py
+#, python-brace-format
+msgid "In the game and in the menu, {next_key} plays the next track and {mute_key} switches off the playing track. The keys can be changed under Hotkeys."
+msgstr "A játékban és a menüben a {next_key} a következő számot indítja, a {mute_key} kikapcsolja az éppen szólót. A billentyűk az Irányítás alatt módosíthatók."
+
+#: content/gui/xml/mainmenu/hotkeys.xml
+msgid "Play the next music track"
+msgstr "Következő zeneszám lejátszása"
+
+#: content/gui/xml/mainmenu/hotkeys.xml
+msgid "Never play this music track again"
+msgstr "Ezt a zeneszámot soha többé ne játssza le"
+
+#: horizons/gui/keylisteners/mainlistener.py
+#, python-brace-format
+msgid "Now playing: {title}"
+msgstr "Most szól: {title}"
+
+#: horizons/gui/keylisteners/mainlistener.py
+#, python-brace-format
+msgid "\"{title}\" will not be played again. Settings, Music brings it back."
+msgstr "A(z) „{title}” többé nem szól. Beállítások, Zene alatt visszakapcsolható."
+
+#: horizons/gui/keylisteners/mainlistener.py
+msgid "All music tracks are switched off."
+msgstr "Minden zeneszám ki van kapcsolva."

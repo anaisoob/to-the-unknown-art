@@ -31,8 +31,8 @@ from fife import fife
 from horizons.extscheduler import ExtScheduler
 
 MUSIC_DIR = 'content/audio/music'
-# measured by development/measure_music_loudness.py
-MUSIC_LOUDNESS_FILE = os.path.join(MUSIC_DIR, 'loudness.yaml')
+# titles and loudness, written by development/measure_music_loudness.py
+MUSIC_TRACKS_FILE = os.path.join(MUSIC_DIR, 'tracks.yaml')
 # every track is played at this loudness; about the middle of the shipped tracks,
 # so the overall music level stays roughly where it was
 MUSIC_TARGET_LUFS = -14.0
@@ -40,14 +40,37 @@ MUSIC_TARGET_LUFS = -14.0
 log = logging.getLogger('engine.sound')
 
 
-def load_music_loudness(path=MUSIC_LOUDNESS_FILE):
-	"""{track path relative to the music directory: loudness in LUFS}, empty if missing."""
+def load_music_tracks(path=MUSIC_TRACKS_FILE):
+	"""{track name: {'title': str, 'loudness': LUFS}}, empty if the file is missing.
+
+	A track name is its path relative to MUSIC_DIR with '/' ("menu/main_theme.ogg").
+	"""
 	try:
 		with open(path, encoding='utf-8') as f:
 			return yaml.safe_load(f) or {}
 	except OSError:
-		log.warning("No music loudness file %s, tracks play unequally loud", path)
+		log.warning("No music track file %s, tracks play unequally loud", path)
 		return {}
+
+
+def track_name(path):
+	"""Name of the track at *path* (a path below MUSIC_DIR), as used in tracks.yaml."""
+	return os.path.relpath(path, MUSIC_DIR).replace(os.sep, '/')
+
+
+def music_track_paths():
+	"""Paths of all music tracks: (in-game tracks, menu tracks)."""
+	return (sorted(glob.glob(os.path.join(MUSIC_DIR, '*.ogg'))),
+	        sorted(glob.glob(os.path.join(MUSIC_DIR, 'menu', '*.ogg'))))
+
+
+def parse_disabled_music(value):
+	"""The DisabledMusic setting ("a.ogg;menu/b.ogg") as a set of track names."""
+	return {name.strip() for name in (value or '').split(';') if name.strip()}
+
+
+def format_disabled_music(names):
+	return ';'.join(sorted(names))
 
 
 def music_gain(volume, loudness, target=MUSIC_TARGET_LUFS):
@@ -76,14 +99,16 @@ class Sound:
 		self.emitter['speech'] = None
 		self.emitter['ambient'] = []
 
-		self._music_loudness = load_music_loudness()
+		self._music_tracks = load_music_tracks()
 		self._music_volume = self.engine.get_uh_setting("VolumeMusic")
 		self._track_loudness = None # of the track playing on 'bgsound'
+		self.current_track = None # path of the track playing on 'bgsound'
+		# tracks the player switched off (settings, "never play this track again")
+		self.disabled_music = parse_disabled_music(self.engine.get_uh_setting("DisabledMusic"))
 
 		# Temporarily select a random music file to play.
 		# TODO: Replace with proper playlist.
-		self.ingame_music = glob.glob('content/audio/music/*.ogg')
-		self.menu_music = glob.glob('content/audio/music/menu/*.ogg')
+		self.ingame_music, self.menu_music = music_track_paths()
 
 		# Store the three most recently played files to avoid repetition.
 		# If we don't have three files available, reduce accordingly:
@@ -171,14 +196,70 @@ class Sound:
 		if (self.music is not None
 		    and self._new_byte_pos == self._old_byte_pos
 		    and self._new_smpl_pos == self._old_smpl_pos):
-			# choose random new track, but not one we played very recently
-			track = random.choice([m for m in self.music if m not in self.last_tracks])
-			self.play_sound('bgsound', track)
-			self._set_track_loudness(track)
-			self.last_tracks.append(track)
+			self.play_next_track()
 
 		self._old_byte_pos = self.emitter['bgsound'].getCursor(fife.SD_BYTE_POS)
 		self._old_smpl_pos = self.emitter['bgsound'].getCursor(fife.SD_SAMPLE_POS)
+
+	def _next_track(self):
+		"""A random enabled track of the playlist, not one played very recently; None if none."""
+		enabled = [m for m in (self.music or []) if track_name(m) not in self.disabled_music]
+		fresh = [m for m in enabled if m not in self.last_tracks and m != self.current_track]
+		candidates = fresh or [m for m in enabled if m != self.current_track] or enabled
+		return random.choice(candidates) if candidates else None
+
+	def play_next_track(self):
+		"""Start the next track now (also used to skip the playing one).
+
+		@return: the path of the new track, None if every track is switched off
+		"""
+		if self.emitter['bgsound'] is None:
+			return None
+		track = self._next_track()
+		if track is None:
+			self.emitter['bgsound'].reset()
+			self.current_track = None
+			return None
+		self.play_sound('bgsound', track)
+		self.current_track = track
+		self.last_tracks.append(track)
+		self._set_track_loudness(track)
+		return track
+
+	def track_title(self, track):
+		"""Title shown to the player for the track at path or name *track*."""
+		name = track_name(track) if track.startswith(MUSIC_DIR) else track
+		title = (self._music_tracks.get(name) or {}).get('title')
+		return title or os.path.splitext(os.path.basename(name))[0]
+
+	def all_tracks(self):
+		"""(name, title) of every track, in-game tracks first, each group sorted by title."""
+		ingame, menu = music_track_paths()
+		return [(track_name(path), self.track_title(path))
+		        for paths in (ingame, menu)
+		        for path in sorted(paths, key=self.track_title)]
+
+	def set_disabled_music(self, names):
+		"""Switch off the tracks *names* (and on all others), saved in the settings.
+
+		Skips the playing track if it is switched off now.
+		"""
+		self.disabled_music = set(names)
+		self.engine.set_uh_setting("DisabledMusic", format_disabled_music(self.disabled_music))
+		self.engine.save_settings()
+		if self.current_track is not None and track_name(self.current_track) in self.disabled_music:
+			self.play_next_track()
+
+	def disable_current_track(self):
+		"""Never play the playing track again and start the next one.
+
+		@return: path of the switched off track, None if nothing was playing
+		"""
+		track = self.current_track
+		if track is None:
+			return None
+		self.set_disabled_music(self.disabled_music | {track_name(track)})
+		return track
 
 	def play_sound(self, emitter, soundfile):
 		"""Plays a soundfile on the given emitter.
@@ -197,8 +278,8 @@ class Sound:
 
 	def _set_track_loudness(self, track):
 		"""Adapt the music gain to the loudness of *track* (a path below MUSIC_DIR)."""
-		name = os.path.relpath(track, MUSIC_DIR).replace(os.sep, '/')
-		self._track_loudness = self._music_loudness.get(name)
+		name = track_name(track)
+		self._track_loudness = (self._music_tracks.get(name) or {}).get('loudness')
 		if self._track_loudness is None:
 			log.warning("Loudness of %s not measured, run development/measure_music_loudness.py", name)
 		self.set_volume_emitter('bgsound', music_gain(self._music_volume, self._track_loudness))

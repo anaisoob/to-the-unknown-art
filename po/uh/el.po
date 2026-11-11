@@ -4287,3 +4287,46 @@ msgstr "Αριστοκράτες"
 
 #~ msgid "[{key}] = {text}"
 #~ msgstr "[{key}] = {text}"
+
+#: horizons/gui/modules/settings.py
+msgid "Music"
+msgstr "Μουσική"
+
+#: content/gui/xml/mainmenu/settings.xml
+msgid "Music tracks"
+msgstr "Μουσικά κομμάτια"
+
+#: content/gui/xml/mainmenu/settings.xml
+msgid "Your selection"
+msgstr "Η επιλογή σας"
+
+#: content/gui/xml/mainmenu/settings.xml
+msgid "Tracks without a tick are never played. Every track plays at the same loudness."
+msgstr "Τα κομμάτια χωρίς σημάδι δεν παίζονται ποτέ. Όλα τα κομμάτια παίζουν με την ίδια ένταση."
+
+#: horizons/gui/modules/settings.py
+#, python-brace-format
+msgid "In the game and in the menu, {next_key} plays the next track and {mute_key} switches off the playing track. The keys can be changed under Hotkeys."
+msgstr "Στο παιχνίδι και στο μενού, το {next_key} παίζει το επόμενο κομμάτι και το {mute_key} απενεργοποιεί το τρέχον. Τα πλήκτρα αλλάζουν στις Συντομεύσεις."
+
+#: content/gui/xml/mainmenu/hotkeys.xml
+msgid "Play the next music track"
+msgstr "Αναπαραγωγή του επόμενου κομματιού"
+
+#: content/gui/xml/mainmenu/hotkeys.xml
+msgid "Never play this music track again"
+msgstr "Να μην παιχτεί ξανά αυτό το κομμάτι"
+
+#: horizons/gui/keylisteners/mainlistener.py
+#, python-brace-format
+msgid "Now playing: {title}"
+msgstr "Παίζει τώρα: {title}"
+
+#: horizons/gui/keylisteners/mainlistener.py
+#, python-brace-format
+msgid "\"{title}\" will not be played again. Settings, Music brings it back."
+msgstr "Το «{title}» δεν θα παιχτεί ξανά. Επαναφέρεται από Ρυθμίσεις, Μουσική."
+
+#: horizons/gui/keylisteners/mainlistener.py
+msgid "All music tracks are switched off."
+msgstr "Όλα τα μουσικά κομμάτια είναι απενεργοποιημένα."

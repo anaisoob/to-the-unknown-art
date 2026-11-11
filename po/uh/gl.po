@@ -4790,3 +4790,46 @@ msgstr "Aristócratas"
 
 #~ msgid "FIFE was not found."
 #~ msgstr "Non se atopou FIFE."
+
+#: horizons/gui/modules/settings.py
+msgid "Music"
+msgstr "Música"
+
+#: content/gui/xml/mainmenu/settings.xml
+msgid "Music tracks"
+msgstr "Pezas de música"
+
+#: content/gui/xml/mainmenu/settings.xml
+msgid "Your selection"
+msgstr "A túa selección"
+
+#: content/gui/xml/mainmenu/settings.xml
+msgid "Tracks without a tick are never played. Every track plays at the same loudness."
+msgstr "As pezas sen marca non se reproducen nunca. Todas as pezas soan co mesmo volume."
+
+#: horizons/gui/modules/settings.py
+#, python-brace-format
+msgid "In the game and in the menu, {next_key} plays the next track and {mute_key} switches off the playing track. The keys can be changed under Hotkeys."
+msgstr "No xogo e no menú, {next_key} reproduce a peza seguinte e {mute_key} desactiva a peza actual. As teclas pódense cambiar en Atallos."
+
+#: content/gui/xml/mainmenu/hotkeys.xml
+msgid "Play the next music track"
+msgstr "Reproducir a seguinte peza de música"
+
+#: content/gui/xml/mainmenu/hotkeys.xml
+msgid "Never play this music track again"
+msgstr "Non volver reproducir esta peza"
+
+#: horizons/gui/keylisteners/mainlistener.py
+#, python-brace-format
+msgid "Now playing: {title}"
+msgstr "Soando: {title}"
+
+#: horizons/gui/keylisteners/mainlistener.py
+#, python-brace-format
+msgid "\"{title}\" will not be played again. Settings, Music brings it back."
+msgstr "«{title}» non se volverá reproducir. Configuración, Música recupéraa."
+
+#: horizons/gui/keylisteners/mainlistener.py
+msgid "All music tracks are switched off."
+msgstr "Todas as pezas de música están desactivadas."

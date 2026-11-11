@@ -11,8 +11,8 @@
 				<Label name="lbl_RIGHT" min_size="0,38" text="RIGHT" comment="noi18n_text" helptext="Scroll right" />
 				<Label name="lbl_UP" min_size="0,38" text="UP" comment="noi18n_text" helptext="Scroll up" />
 				<Label name="lbl_DOWN" min_size="0,38" text="DOWN" comment="noi18n_text" helptext="Scroll down" />
-				<Label name="lbl_ROTATE_RIGHT" min_size="0,38" text="ROTATE_RIGHT" comment="noi18n_text" helptext="Rotate building or map clockwise" />
 				<Label name="lbl_ROTATE_LEFT" min_size="0,38" text="ROTATE_LEFT" comment="noi18n_text" helptext="Rotate building or map counterclockwise" />
+				<Label name="lbl_ROTATE_RIGHT" min_size="0,38" text="ROTATE_RIGHT" comment="noi18n_text" helptext="Rotate building or map clockwise" />
 				<Label name="lbl_SPEED_UP" min_size="0,38" text="SPEED_UP" comment="noi18n_text" helptext="Increase game speed" />
 				<Label name="lbl_SPEED_DOWN" min_size="0,38" text="SPEED_DOWN" comment="noi18n_text" helptext="Decrease game speed" />
 				<Label name="lbl_PAUSE" min_size="0,38" text="PAUSE" comment="noi18n_text" helptext="Pause game" />
@@ -39,6 +39,8 @@
 				<Label name="lbl_CONSOLE" min_size="0,38" text="SHOW_FPS" comment="noi18n_text" helptext="Toggle showing FPS on/off" />
 				<Label name="lbl_GRID" min_size="0,38" text="GRID" comment="noi18n_text" helptext="Toggle grid on/off" />
 				<Label name="lbl_COORD_TOOLTIP" min_size="0,38" text="COORD_TOOLTIP" comment="noi18n_text" helptext="Show coordinate values (Debug)" />
+				<Label name="lbl_NEXT_TRACK" min_size="0,38" text="NEXT_TRACK" comment="noi18n_text" helptext="Play the next music track" />
+				<Label name="lbl_MUTE_TRACK" min_size="0,38" text="MUTE_TRACK" comment="noi18n_text" helptext="Never play this music track again" />
 			</VBox>
 
 			<VBox name="button_container" position="150, 0">

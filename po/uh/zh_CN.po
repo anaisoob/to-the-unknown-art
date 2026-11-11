@@ -4271,3 +4271,46 @@ msgstr "贵族"
 #~ "Linux users should find it using their package manager under the name "
 #~ "\"pyyaml\" or \"python-yaml\"."
 #~ msgstr "Linux用户可以用包管理器搜索“pyyaml”或“python-yaml”安装。"
+
+#: horizons/gui/modules/settings.py
+msgid "Music"
+msgstr "音乐"
+
+#: content/gui/xml/mainmenu/settings.xml
+msgid "Music tracks"
+msgstr "音乐曲目"
+
+#: content/gui/xml/mainmenu/settings.xml
+msgid "Your selection"
+msgstr "你的选择"
+
+#: content/gui/xml/mainmenu/settings.xml
+msgid "Tracks without a tick are never played. Every track plays at the same loudness."
+msgstr "未勾选的曲目不会播放。所有曲目以相同的响度播放。"
+
+#: horizons/gui/modules/settings.py
+#, python-brace-format
+msgid "In the game and in the menu, {next_key} plays the next track and {mute_key} switches off the playing track. The keys can be changed under Hotkeys."
+msgstr "在游戏和菜单中，{next_key} 播放下一首曲目，{mute_key} 关闭正在播放的曲目。按键可在热键中更改。"
+
+#: content/gui/xml/mainmenu/hotkeys.xml
+msgid "Play the next music track"
+msgstr "播放下一首音乐曲目"
+
+#: content/gui/xml/mainmenu/hotkeys.xml
+msgid "Never play this music track again"
+msgstr "不再播放这首曲目"
+
+#: horizons/gui/keylisteners/mainlistener.py
+#, python-brace-format
+msgid "Now playing: {title}"
+msgstr "正在播放：{title}"
+
+#: horizons/gui/keylisteners/mainlistener.py
+#, python-brace-format
+msgid "\"{title}\" will not be played again. Settings, Music brings it back."
+msgstr "“{title}”将不再播放。可在设定、音乐中恢复。"
+
+#: horizons/gui/keylisteners/mainlistener.py
+msgid "All music tracks are switched off."
+msgstr "所有音乐曲目都已关闭。"

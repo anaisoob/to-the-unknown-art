@@ -4338,3 +4338,46 @@ msgstr "Šľachta"
 #~ msgstr ""
 #~ "Užívatelia Linuxu by ho mali nájsť pomocou správca balíčkov pod menom "
 #~ "\"pyyaml\", alebo \"python-yaml\"."
+
+#: horizons/gui/modules/settings.py
+msgid "Music"
+msgstr "Hudba"
+
+#: content/gui/xml/mainmenu/settings.xml
+msgid "Music tracks"
+msgstr "Hudobné skladby"
+
+#: content/gui/xml/mainmenu/settings.xml
+msgid "Your selection"
+msgstr "Váš výber"
+
+#: content/gui/xml/mainmenu/settings.xml
+msgid "Tracks without a tick are never played. Every track plays at the same loudness."
+msgstr "Skladby bez začiarknutia sa nikdy neprehrávajú. Všetky skladby hrajú rovnako hlasno."
+
+#: horizons/gui/modules/settings.py
+#, python-brace-format
+msgid "In the game and in the menu, {next_key} plays the next track and {mute_key} switches off the playing track. The keys can be changed under Hotkeys."
+msgstr "V hre aj v ponuke {next_key} pustí ďalšiu skladbu a {mute_key} vypne práve hranú skladbu. Klávesy možno zmeniť v časti Klávesové skratky."
+
+#: content/gui/xml/mainmenu/hotkeys.xml
+msgid "Play the next music track"
+msgstr "Pustiť ďalšiu hudobnú skladbu"
+
+#: content/gui/xml/mainmenu/hotkeys.xml
+msgid "Never play this music track again"
+msgstr "Túto skladbu už nikdy neprehrávať"
+
+#: horizons/gui/keylisteners/mainlistener.py
+#, python-brace-format
+msgid "Now playing: {title}"
+msgstr "Práve hrá: {title}"
+
+#: horizons/gui/keylisteners/mainlistener.py
+#, python-brace-format
+msgid "\"{title}\" will not be played again. Settings, Music brings it back."
+msgstr "„{title}“ sa už nebude prehrávať. Vrátite ju v Nastavenia, Hudba."
+
+#: horizons/gui/keylisteners/mainlistener.py
+msgid "All music tracks are switched off."
+msgstr "Všetky hudobné skladby sú vypnuté."

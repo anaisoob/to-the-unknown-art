@@ -5037,3 +5037,46 @@ msgstr "Aristokrater"
 
 #~ msgid "tobacco"
 #~ msgstr "tobak"
+
+#: horizons/gui/modules/settings.py
+msgid "Music"
+msgstr "Musik"
+
+#: content/gui/xml/mainmenu/settings.xml
+msgid "Music tracks"
+msgstr "Musikspår"
+
+#: content/gui/xml/mainmenu/settings.xml
+msgid "Your selection"
+msgstr "Ditt val"
+
+#: content/gui/xml/mainmenu/settings.xml
+msgid "Tracks without a tick are never played. Every track plays at the same loudness."
+msgstr "Spår utan bock spelas aldrig. Alla spår spelas lika högt."
+
+#: horizons/gui/modules/settings.py
+#, python-brace-format
+msgid "In the game and in the menu, {next_key} plays the next track and {mute_key} switches off the playing track. The keys can be changed under Hotkeys."
+msgstr "I spelet och i menyn spelar {next_key} nästa spår och {mute_key} stänger av spåret som spelas. Tangenterna kan ändras under Kortkommandon."
+
+#: content/gui/xml/mainmenu/hotkeys.xml
+msgid "Play the next music track"
+msgstr "Spela nästa musikspår"
+
+#: content/gui/xml/mainmenu/hotkeys.xml
+msgid "Never play this music track again"
+msgstr "Spela aldrig det här musikspåret igen"
+
+#: horizons/gui/keylisteners/mainlistener.py
+#, python-brace-format
+msgid "Now playing: {title}"
+msgstr "Spelas nu: {title}"
+
+#: horizons/gui/keylisteners/mainlistener.py
+#, python-brace-format
+msgid "\"{title}\" will not be played again. Settings, Music brings it back."
+msgstr "”{title}” spelas inte igen. Inställningar, Musik tar tillbaka det."
+
+#: horizons/gui/keylisteners/mainlistener.py
+msgid "All music tracks are switched off."
+msgstr "Alla musikspår är avstängda."

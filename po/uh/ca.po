@@ -4536,3 +4536,46 @@ msgstr "Aristòcrates"
 
 #~ msgid "Default"
 #~ msgstr "Per defecte"
+
+#: horizons/gui/modules/settings.py
+msgid "Music"
+msgstr "Música"
+
+#: content/gui/xml/mainmenu/settings.xml
+msgid "Music tracks"
+msgstr "Peces de música"
+
+#: content/gui/xml/mainmenu/settings.xml
+msgid "Your selection"
+msgstr "La teva selecció"
+
+#: content/gui/xml/mainmenu/settings.xml
+msgid "Tracks without a tick are never played. Every track plays at the same loudness."
+msgstr "Les peces sense marca no es reprodueixen mai. Totes les peces sonen amb el mateix volum."
+
+#: horizons/gui/modules/settings.py
+#, python-brace-format
+msgid "In the game and in the menu, {next_key} plays the next track and {mute_key} switches off the playing track. The keys can be changed under Hotkeys."
+msgstr "Al joc i al menú, {next_key} reprodueix la peça següent i {mute_key} desactiva la peça actual. Les tecles es poden canviar a Dreceres de teclat."
+
+#: content/gui/xml/mainmenu/hotkeys.xml
+msgid "Play the next music track"
+msgstr "Reprodueix la peça de música següent"
+
+#: content/gui/xml/mainmenu/hotkeys.xml
+msgid "Never play this music track again"
+msgstr "No tornis a reproduir aquesta peça"
+
+#: horizons/gui/keylisteners/mainlistener.py
+#, python-brace-format
+msgid "Now playing: {title}"
+msgstr "Ara sona: {title}"
+
+#: horizons/gui/keylisteners/mainlistener.py
+#, python-brace-format
+msgid "\"{title}\" will not be played again. Settings, Music brings it back."
+msgstr "«{title}» no es tornarà a reproduir. Configuració, Música la recupera."
+
+#: horizons/gui/keylisteners/mainlistener.py
+msgid "All music tracks are switched off."
+msgstr "Totes les peces de música estan desactivades."

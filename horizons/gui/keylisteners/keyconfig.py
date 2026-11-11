@@ -57,7 +57,8 @@ class KeyConfig(object, metaclass=Singleton):
 	                'TRANSLUCENCY', 'TILE_OWNER_HIGHLIGHT',
 	                'HEALTH_BAR', 'SHOW_SELECTED', 'REMOVE_SELECTED',
 	                'HELP', 'SCREENSHOT',
-	                'DEBUG', 'CONSOLE', 'GRID', 'COORD_TOOLTIP')
+	                'DEBUG', 'CONSOLE', 'GRID', 'COORD_TOOLTIP',
+	                'NEXT_TRACK', 'MUTE_TRACK')
 
 	def __init__(self):
 		_Actions = self._Actions

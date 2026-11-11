@@ -5433,3 +5433,46 @@ msgstr "Aristokraatit"
 
 #~ msgid "wild animal meat"
 #~ msgstr "villieläinten lihaa"
+
+#: horizons/gui/modules/settings.py
+msgid "Music"
+msgstr "Musiikki"
+
+#: content/gui/xml/mainmenu/settings.xml
+msgid "Music tracks"
+msgstr "Musiikkikappaleet"
+
+#: content/gui/xml/mainmenu/settings.xml
+msgid "Your selection"
+msgstr "Valintasi"
+
+#: content/gui/xml/mainmenu/settings.xml
+msgid "Tracks without a tick are never played. Every track plays at the same loudness."
+msgstr "Kappaleita ilman rastia ei soiteta koskaan. Kaikki kappaleet soivat yhtä kovaa."
+
+#: horizons/gui/modules/settings.py
+#, python-brace-format
+msgid "In the game and in the menu, {next_key} plays the next track and {mute_key} switches off the playing track. The keys can be changed under Hotkeys."
+msgstr "Pelissä ja valikossa {next_key} soittaa seuraavan kappaleen ja {mute_key} poistaa soivan kappaleen käytöstä. Näppäimiä voi vaihtaa kohdassa Pikanäppäimet."
+
+#: content/gui/xml/mainmenu/hotkeys.xml
+msgid "Play the next music track"
+msgstr "Soita seuraava musiikkikappale"
+
+#: content/gui/xml/mainmenu/hotkeys.xml
+msgid "Never play this music track again"
+msgstr "Älä soita tätä kappaletta enää koskaan"
+
+#: horizons/gui/keylisteners/mainlistener.py
+#, python-brace-format
+msgid "Now playing: {title}"
+msgstr "Nyt soi: {title}"
+
+#: horizons/gui/keylisteners/mainlistener.py
+#, python-brace-format
+msgid "\"{title}\" will not be played again. Settings, Music brings it back."
+msgstr "Kappaletta ”{title}” ei soiteta enää. Asetukset, Musiikki palauttaa sen."
+
+#: horizons/gui/keylisteners/mainlistener.py
+msgid "All music tracks are switched off."
+msgstr "Kaikki musiikkikappaleet on poistettu käytöstä."

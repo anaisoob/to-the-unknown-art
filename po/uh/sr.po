@@ -4266,3 +4266,46 @@ msgstr ""
 #~ msgid "The Windows installer is available at http://pyyaml.org/wiki/PyYAML."
 #~ msgstr ""
 #~ "Instalacija za Windows moze se naći na http://pyyaml.org/wiki/PyYAML."
+
+#: horizons/gui/modules/settings.py
+msgid "Music"
+msgstr "Музика"
+
+#: content/gui/xml/mainmenu/settings.xml
+msgid "Music tracks"
+msgstr "Музичке нумере"
+
+#: content/gui/xml/mainmenu/settings.xml
+msgid "Your selection"
+msgstr "Твој избор"
+
+#: content/gui/xml/mainmenu/settings.xml
+msgid "Tracks without a tick are never played. Every track plays at the same loudness."
+msgstr "Нумере без квачице се никад не пуштају. Све нумере свирају једнако гласно."
+
+#: horizons/gui/modules/settings.py
+#, python-brace-format
+msgid "In the game and in the menu, {next_key} plays the next track and {mute_key} switches off the playing track. The keys can be changed under Hotkeys."
+msgstr "У игри и у менију {next_key} пушта следећу нумеру, а {mute_key} искључује нумеру која свира. Тастери се мењају под Пречице."
+
+#: content/gui/xml/mainmenu/hotkeys.xml
+msgid "Play the next music track"
+msgstr "Пусти следећу музичку нумеру"
+
+#: content/gui/xml/mainmenu/hotkeys.xml
+msgid "Never play this music track again"
+msgstr "Више никад не пуштај ову нумеру"
+
+#: horizons/gui/keylisteners/mainlistener.py
+#, python-brace-format
+msgid "Now playing: {title}"
+msgstr "Свира: {title}"
+
+#: horizons/gui/keylisteners/mainlistener.py
+#, python-brace-format
+msgid "\"{title}\" will not be played again. Settings, Music brings it back."
+msgstr "„{title}” се више неће пуштати. Враћа се под Подешавања, Музика."
+
+#: horizons/gui/keylisteners/mainlistener.py
+msgid "All music tracks are switched off."
+msgstr "Све музичке нумере су искључене."
