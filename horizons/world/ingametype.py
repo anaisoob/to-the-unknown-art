@@ -105,6 +105,8 @@ class IngameType(type):
 		self.radius = yaml_data['radius']
 		# ticks a unit needs to walk one tile (only some unit classes use it)
 		self.velocity = yaml_data.get('velocity')
+		# [min, max] game minutes an animal lives (only wild animals use it)
+		self.lifespan = yaml_data.get('lifespan')
 		self.component_templates = yaml_data['components']
 		self.action_sets = yaml_data['actionsets']
 		self.baseclass = yaml_data['baseclass'] # mostly only for debug

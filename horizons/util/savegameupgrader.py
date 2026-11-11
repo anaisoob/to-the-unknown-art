@@ -62,6 +62,10 @@ class SavegameUpgrader:
 		#placeholder for future upgrade methods
 		pass
 
+	def _upgrade_to_rev78(self, db):
+		# wild animals age; NULL: the game gives them a random age on load
+		db('ALTER TABLE wildanimal ADD COLUMN lifetime_left INT')
+
 	def _upgrade(self):
 		# fix import loop
 		from horizons.savegamemanager import SavegameManager
@@ -80,6 +84,8 @@ class SavegameUpgrader:
 			# placeholder for future upgrade calls
 			if rev < 77:
 				self._upgrade_to_rev77(db)
+			if rev < 78:
+				self._upgrade_to_rev78(db)
 
 			db('COMMIT')
 			db.close()

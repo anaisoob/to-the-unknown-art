@@ -4,19 +4,22 @@ name: Rabbit
 radius: 5
 # ticks per tile; the deer needs 12
 velocity: 9.0
+# game minutes an animal lives, picked at random between the two
+lifespan: [10, 15]
 components:
 - AmbientSoundComponent
 - StorageComponent:
       PositiveSizedSlotStorage:
-         limit: 8
+         limit: 4
 - ProducerComponent:
     productionlines:
       73:
         produces:
         - [RES.DEER_MEAT, 1]
+        # half as much meat as a deer from the same food
         consumes:
-        - [RES.WILDANIMALFOOD, -1]
-        time: 45
+        - [RES.WILDANIMALFOOD, -2]
+        time: 90
 
 actionsets:
  TIER.NATURE:

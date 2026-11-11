@@ -21,6 +21,7 @@
 
 import logging
 import math
+import random
 
 from horizons.command.unit import CreateUnit
 from horizons.component.storagecomponent import StorageComponent
@@ -112,9 +113,14 @@ class WildAnimal(CollectorAnimal, Collector):
 	work_duration = 96
 	pather_class = SoldierPather
 
-	def __init__(self, owner, start_hidden=False, can_reproduce=True, **kwargs):
+	def __init__(self, owner, start_hidden=False, can_reproduce=True, newborn=False, **kwargs):
+		"""
+		@param newborn: True for offspring, which lives its whole lifespan; animals
+		                placed on a map or brought back to an island are of any age
+		"""
 		super().__init__(start_hidden=start_hidden, owner=owner, **kwargs)
 		self.__init(owner, can_reproduce)
+		self._schedule_old_age(self._random_lifetime(newborn))
 		self.log.debug("Wild animal %s created at " + str(self.position) +
 		               "; can_reproduce: %s; population now: %s",
 				self.worldid, can_reproduce, len(self.home_island.wild_animals))
@@ -142,8 +148,11 @@ class WildAnimal(CollectorAnimal, Collector):
 	def save(self, db):
 		super().save(db)
 		# save members
-		db("INSERT INTO wildanimal(rowid, health, can_reproduce) VALUES(?, ?, ?)",
-			 self.worldid, self.health, int(self.can_reproduce))
+		lifetime_left = None
+		if self.__class__.lifespan:
+			lifetime_left = max(1, Scheduler().get_remaining_ticks(self, self._die_of_old_age))
+		db("INSERT INTO wildanimal(rowid, health, can_reproduce, lifetime_left) VALUES(?, ?, ?, ?)",
+			 self.worldid, self.health, int(self.can_reproduce), lifetime_left)
 		# set island as owner
 		db("UPDATE unit SET owner = ? WHERE rowid = ?", self.home_island.worldid, self.worldid)
 
@@ -158,10 +167,13 @@ class WildAnimal(CollectorAnimal, Collector):
 	def load(self, db, worldid):
 		super().load(db, worldid)
 		# get own properties
-		health, can_reproduce = db.get_wildanimal_row(worldid)
+		health, can_reproduce, lifetime_left = db.get_wildanimal_row(worldid)
 		# get home island
 		island = WorldObject.get_object_by_id(db.get_unit_owner(worldid))
 		self.__init(island, bool(can_reproduce), health)
+		if lifetime_left is None: # saved before animals aged
+			lifetime_left = self._random_lifetime(newborn=False)
+		self._schedule_old_age(lifetime_left)
 
 	def get_collectable_res(self):
 		return [self._required_resource_id]
@@ -185,11 +197,13 @@ class WildAnimal(CollectorAnimal, Collector):
 	def handle_no_possible_job(self):
 		"""Just walk to a random location nearby and search there for food, when we arrive"""
 		self.log.debug('%s: no possible job; health: %s', self, self.health)
-		# decrease health because of lack of food
-		self.health -= WILD_ANIMAL.HEALTH_DECREASE_ON_NO_JOB
-		if self.health <= 0:
-			self.die()
-			return
+		# Only a hungry animal suffers from finding no food. A full one (no room
+		# for more food) just strolls around until it has digested some.
+		if self.get_needed_resources():
+			self.health -= WILD_ANIMAL.HEALTH_DECREASE_ON_NO_JOB
+			if self.health <= 0:
+				self.die()
+				return
 
 		# if can't find a job, we walk to a random location near us and search there
 		(target, path) = self.get_random_location(self.walking_range)
@@ -258,10 +272,33 @@ class WildAnimal(CollectorAnimal, Collector):
 		self.log.debug("%s REPRODUCING", self)
 		# create offspring
 		CreateUnit(self.owner.worldid, self.id, self.position.x, self.position.y,
-		           can_reproduce=self.next_clone_can_reproduce())(issuer=None)
+		           can_reproduce=self.next_clone_can_reproduce(), newborn=True)(issuer=None)
 		# reset own resources
 		for res in self.get_consumed_resources():
 			self.get_component(StorageComponent).inventory.reset(res)
+
+	def _random_lifetime(self, newborn):
+		"""Ticks until this animal dies of old age, or None if its species does not age.
+		The lifespan in game minutes is given as [min, max] in the species' yaml file."""
+		lifespan = self.__class__.lifespan
+		if not lifespan:
+			return None
+		# Seeded by the animal, not the session's generator: the same on every
+		# client, and the rest of the game's random events stay as they were.
+		rng = random.Random(self.worldid)
+		minutes = rng.uniform(*lifespan)
+		if not newborn:
+			# somewhere in its life already, so they don't all die at the same time
+			minutes *= rng.uniform(0.1, 1.0)
+		return max(1, Scheduler().get_ticks(minutes * 60))
+
+	def _schedule_old_age(self, ticks):
+		if ticks is not None:
+			Scheduler().add_new_object(self._die_of_old_age, self, run_in=ticks)
+
+	def _die_of_old_age(self):
+		self.log.debug("%s dies of old age", self)
+		self.die()
 
 	def next_clone_can_reproduce(self):
 		"""Returns, whether the next child will be able to reproduce himself.

@@ -4,6 +4,8 @@ name: Fox
 radius: 5
 # ticks per tile; the deer needs 12
 velocity: 10.0
+# game minutes an animal lives, picked at random between the two
+lifespan: [20, 30]
 components:
 - AmbientSoundComponent
 - StorageComponent:

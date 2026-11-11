@@ -252,7 +252,7 @@ class SavegameAccessor(DbReader):
 
 	def _load_wildanimal(self):
 		self._wildanimal = {}
-		for row in self("SELECT rowid, health, can_reproduce FROM wildanimal"):
+		for row in self("SELECT rowid, health, can_reproduce, lifetime_left FROM wildanimal"):
 			self._wildanimal[int(row[0])] = row[1:]
 
 	def get_wildanimal_row(self, worldid):

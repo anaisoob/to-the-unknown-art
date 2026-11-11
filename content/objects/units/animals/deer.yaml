@@ -3,6 +3,8 @@ id: UNITS.WILD_ANIMAL
 name: Deer
 radius: 5
 velocity: 12.0
+# game minutes an animal lives, picked at random between the two
+lifespan: [30, 45]
 components:
 - AmbientSoundComponent
 - StorageComponent:

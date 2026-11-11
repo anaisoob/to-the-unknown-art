@@ -22,6 +22,7 @@
 """Deer, rabbits and foxes are species of their own."""
 
 import random
+from unittest import mock
 from collections import Counter
 from itertools import product
 
@@ -160,3 +161,67 @@ def test_each_species_has_its_share_of_room(s, p):
 	assert foxes[0]._has_room_for_offspring()
 	CreateUnit(island.worldid, UNITS.FOX, 30, 30)(None)
 	assert not foxes[0]._has_room_for_offspring()
+
+
+@game_test()
+def test_full_animal_does_not_starve(s, p):
+	"""Finding no food only hurts a hungry animal, not one that has no room for more."""
+	settlement, island = settle(s)
+	full = CreateUnit(island.worldid, UNITS.WILD_ANIMAL, 30, 30)(None)
+	hungry = CreateUnit(island.worldid, UNITS.WILD_ANIMAL, 31, 30)(None)
+	assert hungry.get_needed_resources()
+
+	# (filling its inventory directly starts its production, which eats at once)
+	with mock.patch.object(full, 'get_needed_resources', return_value=[]):
+		full.handle_no_possible_job()
+	hungry.handle_no_possible_job()
+	assert full.health == 50
+	assert hungry.health == 30
+
+
+def _old_age_ticks(animal):
+	from horizons.scheduler import Scheduler
+	return Scheduler().get_remaining_ticks(animal, animal._die_of_old_age)
+
+
+@game_test()
+def test_lifespan(s, p):
+	"""Newborns live the whole lifespan of their species, others are of any age."""
+	settlement, island = settle(s)
+	ticks = s.timer.get_ticks
+	spans = {UNITS.WILD_ANIMAL: (30, 45), UNITS.RABBIT: (10, 15), UNITS.FOX: (20, 30)}
+	for species, (low, high) in spans.items():
+		for _ in range(5):
+			newborn = CreateUnit(island.worldid, species, 30, 30, newborn=True)(None)
+			assert ticks(low * 60) - 1 <= _old_age_ticks(newborn) <= ticks(high * 60)
+			placed = CreateUnit(island.worldid, species, 30, 30)(None)
+			assert 0 < _old_age_ticks(placed) <= ticks(high * 60)
+
+
+@game_test()
+def test_dies_of_old_age(s, p):
+	settlement, island = settle(s)
+	rabbit = CreateUnit(island.worldid, UNITS.RABBIT, 30, 30, newborn=True)(None)
+	rabbit.health = 10 ** 6
+	s.run(seconds=15 * 60 + 1)
+	assert rabbit not in island.wild_animals
+
+
+@game_test(manual_session=True)
+def test_age_survives_save_load():
+	session, player = new_session()
+	settlement, island = settle(session)
+	worldid = CreateUnit(island.worldid, UNITS.FOX, 30, 30)(None).worldid
+	left = _old_age_ticks(WorldObject.get_object_by_id(worldid))
+	session = saveload(session)
+	assert abs(_old_age_ticks(WorldObject.get_object_by_id(worldid)) - left) <= 1
+	session.end()
+
+
+@game_test(use_fixture='savegame-rev-76')
+def test_animals_of_old_saves_age(s):
+	"""Saves from before animals aged give each animal a random age."""
+	animals = [a for island in s.world.islands for a in island.wild_animals]
+	assert animals
+	for animal in animals:
+		assert _old_age_ticks(animal) > 0

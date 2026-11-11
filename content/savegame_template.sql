@@ -91,7 +91,8 @@ CREATE TABLE "trader_ships" (
 
 CREATE TABLE "wildanimal" (
 	"can_reproduce" BOOL,
-	"health" INT
+	"health" INT,
+	"lifetime_left" INT
 );
 
 CREATE TABLE "message_widget_active" (
