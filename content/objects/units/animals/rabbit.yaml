@@ -1,0 +1,23 @@
+baseclass: animal.WildAnimal
+id: UNITS.RABBIT
+name: Rabbit
+radius: 5
+# ticks per tile; the deer needs 12
+velocity: 9.0
+components:
+- AmbientSoundComponent
+- StorageComponent:
+      PositiveSizedSlotStorage:
+         limit: 8
+- ProducerComponent:
+    productionlines:
+      73:
+        produces:
+        - [RES.DEER_MEAT, 1]
+        consumes:
+        - [RES.WILDANIMALFOOD, -1]
+        time: 45
+
+actionsets:
+ TIER.NATURE:
+   as_rabbit0:

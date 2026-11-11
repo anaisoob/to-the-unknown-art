@@ -20,6 +20,7 @@
 # ###################################################
 
 import logging
+import math
 
 from horizons.command.unit import CreateUnit
 from horizons.component.storagecomponent import StorageComponent
@@ -165,6 +166,17 @@ class WildAnimal(CollectorAnimal, Collector):
 	def get_collectable_res(self):
 		return [self._required_resource_id]
 
+	def get_unit_velocity(self):
+		"""Each species walks at its own speed (velocity in its yaml file, ticks per
+		tile); a diagonal step is sqrt(2) times as long."""
+		tile = self.session.world.get_tile(self.position)
+		if tile is not None and self.id in tile.velocity:
+			return tile.velocity[self.id]
+		straight = self.__class__.velocity
+		if not straight:
+			return super().get_unit_velocity()
+		return (int(round(straight)), int(round(straight * math.sqrt(2))))
+
 	def apply_state(self, state, remaining_ticks=None):
 		super().apply_state(state, remaining_ticks)
 		if self.state == self.states.no_job_waiting:
@@ -222,10 +234,21 @@ class WildAnimal(CollectorAnimal, Collector):
 		self.log.debug("%s end_job; health: %s", self, self.health)
 		self.health += WILD_ANIMAL.HEALTH_INCREASE_ON_FEEDING
 		if self.can_reproduce and self.health >= WILD_ANIMAL.HEALTH_LEVEL_TO_REPRODUCE and \
-			len(self.home_island.wild_animals) < (self.home_island.num_trees // WILD_ANIMAL.POPULATION_LIMIT):
+			self._has_room_for_offspring():
 			self.reproduce()
 			# reproduction costs health
 			self.health = WILD_ANIMAL.HEALTH_INIT_VALUE
+
+	def _has_room_for_offspring(self):
+		"""The island feeds one animal per POPULATION_LIMIT trees. Each species gets its
+		share of that (SPECIES_SHARE), so a rare one is not crowded out by the others."""
+		island = self.home_island
+		limit = island.num_trees // WILD_ANIMAL.POPULATION_LIMIT
+		shares = dict(WILD_ANIMAL.SPECIES_SHARE)
+		if self.id in shares:
+			limit = max(1, limit * shares[self.id] // sum(shares.values()))
+		same_species = sum(1 for animal in island.wild_animals if animal.id == self.id)
+		return same_species < limit
 
 	def reproduce(self):
 		"""Create another animal of our type on the place where we stand"""

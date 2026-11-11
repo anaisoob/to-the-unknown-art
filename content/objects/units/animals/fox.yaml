@@ -1,0 +1,22 @@
+baseclass: animal.WildAnimal
+id: UNITS.FOX
+name: Fox
+radius: 5
+# ticks per tile; the deer needs 12
+velocity: 10.0
+components:
+- AmbientSoundComponent
+- StorageComponent:
+      PositiveSizedSlotStorage:
+         limit: 8
+- ProducerComponent:
+    productionlines:
+      # the fox eats but gives no meat, so hunters leave it alone
+      74:
+        consumes:
+        - [RES.WILDANIMALFOOD, -1]
+        time: 45
+
+actionsets:
+ TIER.NATURE:
+   as_fox0:

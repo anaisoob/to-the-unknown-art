@@ -163,6 +163,11 @@ class UNITS:
 
 	SWORDSMAN            = 1000023
 
+	# wild animals; WILD_ANIMAL is the deer (the only one in older games)
+	RABBIT               = 1000024
+	FOX                  = 1000025
+	WILD_ANIMALS         = (WILD_ANIMAL, RABBIT, FOX)
+
 	# players will be spawned with an instance of this
 	PLAYER_SHIP          = HUKER_SHIP
 
@@ -568,6 +573,8 @@ class WILD_ANIMAL:
 	POPULATION_LIMIT = 15 # minimum number of trees per animal to allow reproducing
 	FOOD_AVAILABLE_ON_START = 0.5 # probability that a tree has wild animal food in the beginning
 	POPULATION_INIT_RATIO = 15 # every N-th tree gets an animal in the beginning
+	# share (in percent) of each species among the animals placed on a new map
+	SPECIES_SHARE = ((UNITS.WILD_ANIMAL, 45), (UNITS.RABBIT, 40), (UNITS.FOX, 15))
 
 
 class COLLECTORS:

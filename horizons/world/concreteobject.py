@@ -79,7 +79,9 @@ class ConcreteObject(WorldObject):
 		runtime, action_set_id = db.get_concrete_object_data(worldid)
 		# action_set_id should never be None in regular games,
 		# but this information was lacking in savegames before rev 59.
-		if action_set_id is None:
+		# Also when the saved look no longer belongs to this class (e.g. deer that
+		# looked like a fox or rabbit before those became species of their own).
+		if action_set_id is None or not self.__class__.has_action_set(action_set_id):
 			action_set_id = self.__class__.get_random_action_set(level=self.level if hasattr(self, "level") else 0)
 		self.__init(action_set_id)
 
@@ -141,6 +143,10 @@ class ConcreteObject(WorldObject):
 			rnd -= ACTION_SETS.DEFAULT_WEIGHT if weight is None else weight
 			if rnd < 0:
 				return action_set
+
+	@classmethod
+	def has_action_set(cls, action_set_id):
+		return any(action_set_id in sets for sets in cls.action_sets.values())
 
 	@classmethod
 	def get_random_action_set(cls, level=0, exact_level=False):

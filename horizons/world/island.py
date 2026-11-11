@@ -425,22 +425,22 @@ class Island(BuildingOwner, WorldObject):
 		return iter(self.ground_map.keys())
 
 	def check_wild_animal_population(self):
-		"""Creates a wild animal if they died out."""
+		"""Brings back each wild animal species that died out on this island.
+		Also how rabbits and foxes reach islands of games saved before they existed."""
 		self.log.debug("Checking wild animal population: %s", len(self.wild_animals))
-		if self.wild_animals:
-			# Some animals still alive, nothing to revive.
+		living = {animal.id for animal in self.wild_animals}
+		missing = [species for species in UNITS.WILD_ANIMALS if species not in living]
+		if not missing:
 			return
 
-		# Find a tree where we can place a new animal.
-		# We might not find a tree at all, but if that's the case,
-		# wild animals would die out again anyway, so we do nothing.
-		for building in self.buildings:
-			if building.id == BUILDINGS.TREE:
-				point = building.position.origin
-				entity = Entities.units[UNITS.WILD_ANIMAL]
-				animal = entity(self, x=point.x, y=point.y, session=self.session)
-				animal.initialize()
-				return
+		# Place them at a tree. Without trees they would die out again anyway.
+		tree = next((building for building in self.buildings if building.id == BUILDINGS.TREE), None)
+		if tree is None:
+			return
+		point = tree.position.origin
+		for species in missing:
+			animal = Entities.units[species](self, x=point.x, y=point.y, session=self.session)
+			animal.initialize()
 
 	def _init_cache(self):
 		""" initializes the cache that knows when the last time the buildability of a rectangle may have changed on this island """

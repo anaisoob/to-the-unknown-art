@@ -28,7 +28,7 @@ from horizons.command.building import Build
 from horizons.command.unit import CreateUnit
 from horizons.component.selectablecomponent import SelectableComponent
 from horizons.component.storagecomponent import StorageComponent
-from horizons.constants import BUILDINGS, GROUND, RES, UNITS, WILD_ANIMAL
+from horizons.constants import BUILDINGS, GROUND, RES, WILD_ANIMAL
 from horizons.entities import Entities
 from horizons.util.dbreader import DbReader
 from horizons.util.shapes import Point
@@ -264,7 +264,8 @@ def add_nature_objects(world, natural_resource_multiplier):
 					building = Build(Tree, x, y, island, 45 + world.session.random.randint(0, 3) * 90,
 									 ownerless=True)(issuer=None)
 					if world.session.random.randint(0, WILD_ANIMAL.POPULATION_INIT_RATIO) == 0: # add animal to every nth tree
-						CreateUnit(island.worldid, UNITS.WILD_ANIMAL, x, y)(issuer=None)
+						species = choose_wild_animal(world.session.random)
+						CreateUnit(island.worldid, species, x, y)(issuer=None)
 					if world.session.random.random() > WILD_ANIMAL.FOOD_AVAILABLE_ON_START:
 						building.get_component(StorageComponent).inventory.alter(RES.WILDANIMALFOOD, -1)
 				elif world.session.random.randint(0, 20) == 0 and \
@@ -287,6 +288,17 @@ def add_nature_objects(world, natural_resource_multiplier):
 
 	# TODO HACK BAD THING revert hack so trees don't start finished
 	Tree.component_templates[1]['ProducerComponent']['start_finished'] = False
+
+
+def choose_wild_animal(rng):
+	"""Pick the species of a wild animal for a new map, see WILD_ANIMAL.SPECIES_SHARE.
+	@param rng: random.Random of the session (keeps games reproducible)"""
+	roll = rng.randrange(sum(share for species, share in WILD_ANIMAL.SPECIES_SHARE))
+	for species, share in WILD_ANIMAL.SPECIES_SHARE:
+		if roll < share:
+			return species
+		roll -= share
+	raise AssertionError('unreachable')
 
 
 def has_adjacent_trees(world, x, y, tile, fish_directions):

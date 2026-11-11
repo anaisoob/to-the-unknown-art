@@ -103,6 +103,8 @@ class IngameType(type):
 		else: # assume just one string
 			self._name = self._strip_translation_marks(name_data)
 		self.radius = yaml_data['radius']
+		# ticks a unit needs to walk one tile (only some unit classes use it)
+		self.velocity = yaml_data.get('velocity')
 		self.component_templates = yaml_data['components']
 		self.action_sets = yaml_data['actionsets']
 		self.baseclass = yaml_data['baseclass'] # mostly only for debug
