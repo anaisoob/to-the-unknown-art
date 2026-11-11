@@ -5,19 +5,20 @@ radius: 5
 # ticks per tile; the deer needs 12
 velocity: 10.0
 # game minutes an animal lives, picked at random between the two
-lifespan: [20, 30]
+lifespan: [25, 35]
 components:
 - AmbientSoundComponent
 - StorageComponent:
       PositiveSizedSlotStorage:
-         limit: 8
+         limit: 4
 - ProducerComponent:
     productionlines:
-      # the fox eats but gives no meat, so hunters leave it alone
+      # the fox eats less than a deer (1 food per 60 s against 45 s) and gives
+      # no meat, so hunters leave it alone
       74:
         consumes:
         - [RES.WILDANIMALFOOD, -1]
-        time: 45
+        time: 60
 
 actionsets:
  TIER.NATURE:

@@ -5,21 +5,24 @@ radius: 5
 # ticks per tile; the deer needs 12
 velocity: 9.0
 # game minutes an animal lives, picked at random between the two
-lifespan: [10, 15]
+lifespan: [20, 30]
 components:
 - AmbientSoundComponent
 - StorageComponent:
       PositiveSizedSlotStorage:
          limit: 4
 - ProducerComponent:
+    # keeps eating when it can't carry more meat (no hunter around)
+    digest_when_full: true
     productionlines:
       73:
         produces:
         - [RES.DEER_MEAT, 1]
-        # half as much meat as a deer from the same food
+        # eats half as much as a deer (1 food per 90 s against 45 s) and gets
+        # half as much meat from it
         consumes:
         - [RES.WILDANIMALFOOD, -2]
-        time: 90
+        time: 180
 
 actionsets:
  TIER.NATURE:

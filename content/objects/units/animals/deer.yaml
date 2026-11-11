@@ -11,6 +11,8 @@ components:
       PositiveSizedSlotStorage:
          limit: 8
 - ProducerComponent:
+    # keeps eating when it can't carry more meat (no hunter around)
+    digest_when_full: true
     productionlines:
       16:
         produces:

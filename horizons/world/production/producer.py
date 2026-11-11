@@ -32,7 +32,11 @@ from horizons.scheduler import Scheduler
 from horizons.util.changelistener import metaChangeListenerDecorator
 from horizons.util.python.callback import Callback
 from horizons.util.shapes import Circle, Point
-from horizons.world.production.production import Production, SingleUseProduction
+from horizons.world.production.production import (
+	DigestingProduction,
+	Production,
+	SingleUseProduction,
+)
 from horizons.world.production.productionline import ProductionLine
 from horizons.world.production.unitproduction import UnitProduction
 from horizons.world.production.utilization import FieldUtilization, FullUtilization, Utilization
@@ -465,8 +469,15 @@ class Producer(Component):
 			# this is more of an aspect than an actual subclass, but python doesn't allow
 			# fast aspect-oriented programming
 			cls = MineProducer
+		if arguments.pop('digest_when_full', False):
+			cls = DigestingProducer
 
 		return cls(utilization_calculator=utilization, **arguments)
+
+
+class DigestingProducer(Producer):
+	"""Producer of wild animals (digest_when_full: true), see DigestingProduction."""
+	production_class = DigestingProduction
 
 
 class MineProducer(Producer):

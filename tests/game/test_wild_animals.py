@@ -189,7 +189,7 @@ def test_lifespan(s, p):
 	"""Newborns live the whole lifespan of their species, others are of any age."""
 	settlement, island = settle(s)
 	ticks = s.timer.get_ticks
-	spans = {UNITS.WILD_ANIMAL: (30, 45), UNITS.RABBIT: (10, 15), UNITS.FOX: (20, 30)}
+	spans = {UNITS.WILD_ANIMAL: (30, 45), UNITS.RABBIT: (20, 30), UNITS.FOX: (25, 35)}
 	for species, (low, high) in spans.items():
 		for _ in range(5):
 			newborn = CreateUnit(island.worldid, species, 30, 30, newborn=True)(None)
@@ -203,7 +203,7 @@ def test_dies_of_old_age(s, p):
 	settlement, island = settle(s)
 	rabbit = CreateUnit(island.worldid, UNITS.RABBIT, 30, 30, newborn=True)(None)
 	rabbit.health = 10 ** 6
-	s.run(seconds=15 * 60 + 1)
+	s.run(seconds=30 * 60 + 1)
 	assert rabbit not in island.wild_animals
 
 
@@ -225,3 +225,28 @@ def test_animals_of_old_saves_age(s):
 	assert animals
 	for animal in animals:
 		assert _old_age_ticks(animal) > 0
+
+
+@game_test()
+def test_appetite(s, p):
+	"""With food always at hand, a rabbit eats half of what a deer eats and a fox in
+	between, also when they can't carry more meat (they keep digesting)."""
+	settlement, island = settle(s)
+	eaten = {}
+	for species in UNITS.WILD_ANIMALS:
+		animal = CreateUnit(island.worldid, species, 30, 30, newborn=True)(None)
+		animal.health = 10 ** 6
+		inventory = animal.get_component(StorageComponent).inventory
+		if species != UNITS.FOX:
+			inventory.alter(RES.DEER_MEAT, inventory.get_free_space_for(RES.DEER_MEAT))
+		eaten[species] = 0
+		for _ in range(10 * 60):
+			free = inventory.get_free_space_for(RES.WILDANIMALFOOD)
+			inventory.alter(RES.WILDANIMALFOOD, free)
+			eaten[species] += free
+			s.run(seconds=1)
+		eaten[species] -= inventory[RES.WILDANIMALFOOD] # still in its belly
+	# 10 minutes: deer 1 food per 45 s, fox per 60 s, rabbit per 90 s
+	assert 12 <= eaten[UNITS.WILD_ANIMAL] <= 15
+	assert 9 <= eaten[UNITS.FOX] <= 11
+	assert 6 <= eaten[UNITS.RABBIT] <= 8

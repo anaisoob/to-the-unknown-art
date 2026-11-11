@@ -463,6 +463,19 @@ class SettlerProduction(ChangingProduction):
 		super()._give_produced_res()
 
 
+class DigestingProduction(Production):
+	"""For wild animals: they keep digesting when they can't carry more of what they
+	produce (meat, without a hunter); what does not fit is lost. Otherwise they would
+	stop eating, and with that stop growing healthy and having offspring."""
+
+	def _check_for_space_for_produced_res(self):
+		return True
+
+	def _give_produced_res(self):
+		for res, amount in self._prod_line.produced_res.items():
+			self.inventory.alter(res, min(amount, self.inventory.get_free_space_for(res)))
+
+
 class SingleUseProduction(Production):
 	"""This Production just produces one time, and then finishes.
 	Notification of the finishing is done via production_finished listeners.
