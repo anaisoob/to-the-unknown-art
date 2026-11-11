@@ -20,12 +20,46 @@
 # ###################################################
 
 import glob
+import logging
+import os
 import random
 from collections import deque
 
+import yaml
 from fife import fife
 
 from horizons.extscheduler import ExtScheduler
+
+MUSIC_DIR = 'content/audio/music'
+# measured by development/measure_music_loudness.py
+MUSIC_LOUDNESS_FILE = os.path.join(MUSIC_DIR, 'loudness.yaml')
+# every track is played at this loudness; about the middle of the shipped tracks,
+# so the overall music level stays roughly where it was
+MUSIC_TARGET_LUFS = -14.0
+
+log = logging.getLogger('engine.sound')
+
+
+def load_music_loudness(path=MUSIC_LOUDNESS_FILE):
+	"""{track path relative to the music directory: loudness in LUFS}, empty if missing."""
+	try:
+		with open(path, encoding='utf-8') as f:
+			return yaml.safe_load(f) or {}
+	except OSError:
+		log.warning("No music loudness file %s, tracks play unequally loud", path)
+		return {}
+
+
+def music_gain(volume, loudness, target=MUSIC_TARGET_LUFS):
+	"""Emitter gain that plays a track of *loudness* LUFS at *target* loudness.
+
+	*volume* is the music volume setting (0..1). A track without a measurement plays at
+	*volume*. OpenAL does not amplify beyond 1, so very quiet tracks at a high volume
+	setting stay a little quieter than the others.
+	"""
+	if loudness is None:
+		return volume
+	return min(1.0, volume * 10 ** ((target - loudness) / 20))
 
 
 class Sound:
@@ -41,6 +75,10 @@ class Sound:
 		self.emitter['effects'] = None
 		self.emitter['speech'] = None
 		self.emitter['ambient'] = []
+
+		self._music_loudness = load_music_loudness()
+		self._music_volume = self.engine.get_uh_setting("VolumeMusic")
+		self._track_loudness = None # of the track playing on 'bgsound'
 
 		# Temporarily select a random music file to play.
 		# TODO: Replace with proper playlist.
@@ -85,7 +123,7 @@ class Sound:
 
 		self.soundclipmanager = self.engine.engine.getSoundClipManager()
 		self.emitter['bgsound'] = self.soundmanager.createEmitter()
-		self.emitter['bgsound'].setGain(self.engine.get_uh_setting("VolumeMusic"))
+		self.emitter['bgsound'].setGain(music_gain(self._music_volume, self._track_loudness))
 		self.emitter['bgsound'].setLooping(False)
 		self.emitter['effects'] = self.soundmanager.createEmitter()
 		self.emitter['effects'].setGain(self.engine.get_uh_setting("VolumeEffects"))
@@ -136,6 +174,7 @@ class Sound:
 			# choose random new track, but not one we played very recently
 			track = random.choice([m for m in self.music if m not in self.last_tracks])
 			self.play_sound('bgsound', track)
+			self._set_track_loudness(track)
 			self.last_tracks.append(track)
 
 		self._old_byte_pos = self.emitter['bgsound'].getCursor(fife.SD_BYTE_POS)
@@ -156,6 +195,14 @@ class Sound:
 		emitter.setSoundClip(self.soundclipmanager.load(str(soundfile)))
 		emitter.play()
 
+	def _set_track_loudness(self, track):
+		"""Adapt the music gain to the loudness of *track* (a path below MUSIC_DIR)."""
+		name = os.path.relpath(track, MUSIC_DIR).replace(os.sep, '/')
+		self._track_loudness = self._music_loudness.get(name)
+		if self._track_loudness is None:
+			log.warning("Loudness of %s not measured, run development/measure_music_loudness.py", name)
+		self.set_volume_emitter('bgsound', music_gain(self._music_volume, self._track_loudness))
+
 	def set_volume_emitter(self, emitter, volume):
 		"""Sets the volume on the emitter specified by emitter_name.
 		@param emitter: string with the emitters name, used as key for the self.emitter dict
@@ -168,7 +215,8 @@ class Sound:
 		"""Sets the volume for the backgroundmusic.
 		@param volume: double which volume the emitter is to be set to range[0, 1]
 		"""
-		self.set_volume_emitter('bgsound', volume)
+		self._music_volume = volume
+		self.set_volume_emitter('bgsound', music_gain(volume, self._track_loudness))
 
 	def set_volume_effects(self, volume):
 		"""Sets the volume for the effects, speech and ambient sounds.
