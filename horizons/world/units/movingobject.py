@@ -156,7 +156,19 @@ class MovingObject(ComponentHolder, ConcreteObject):
 		self.log.debug("%s: movement finished. calling callbacks %s", self, self.move_callbacks)
 		self._next_target = self.position
 		self.__is_moving = False
+		self._stand_still()
 		self.move_callbacks.execute()
+
+	def _stand_still(self):
+		"""Show the unit standing where it arrived, facing the way it walked.
+		Without this the walk animation kept playing on the spot (legs moving)
+		until something else set an action. Callbacks may set another one."""
+		if self._instance is None or not self.has_action('idle'):
+			return
+		# the graphical position can lag a little behind the last step
+		pos = fife.ExactModelCoordinate(self.position.x, self.position.y, 0)
+		self._instance.getLocationRef().setExactLayerCoordinates(pos)
+		self.act('idle', self._instance.getFacingLocation(), True)
 
 	def _move_tick(self, resume=False):
 		"""Called by the scheduler, moves the unit one step for this tick.
