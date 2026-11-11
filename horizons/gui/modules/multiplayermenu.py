@@ -36,7 +36,7 @@ def _get_horizons_main():
 import horizons.globals
 from horizons.constants import MULTIPLAYER
 from horizons.extscheduler import ExtScheduler
-from horizons.gui.util import load_uh_widget
+from horizons.gui.util import load_uh_widget, show_too_many_players
 from horizons.gui.widgets.icongroup import hr as HRule
 from horizons.gui.widgets.imagebutton import CancelButton, OkButton
 from horizons.gui.widgets.minimap import Minimap
@@ -343,6 +343,9 @@ class CreateGame(Window):
 		self._gui.findChild(name="maplist").mapEvents({
 			'maplist/action': self._update_infos
 		})
+		self._gui.mapEvents({
+			'playerlimit/action': self._update_player_warning
+		})
 
 		gamenametextfield = self._gui.findChild(name='gamename')
 		def gamename_clicked():
@@ -378,7 +381,20 @@ class CreateGame(Window):
 		lbl = self._gui.findChild(name="recommended_number_of_players_lbl")
 		lbl.text = T("Recommended number of players: {number}").format(number=number_of_players)
 
+		# offer as many places as the map is made for; a larger limit shows a warning
+		max_players = SavegameManager.get_max_recommended_players(mapfile)
+		if max_players is not None:
+			limit = max(2, min(max_players, MULTIPLAYER.MAX_PLAYER_COUNT - 1))
+			self._gui.distributeData({'playerlimit': limit - 2}) # the list starts at 2
+		self._update_player_warning()
+
 		self._update_map_preview(mapfile)
+
+	def _update_player_warning(self):
+		mapfile = self._files[self._gui.collectData('maplist')]
+		max_players = SavegameManager.get_max_recommended_players(mapfile)
+		players = self._gui.collectData('playerlimit') + 2 # the list starts at 2
+		show_too_many_players(self._gui.findChild(name="too_many_players_lbl"), players, max_players)
 
 	def _update_map_preview(self, map_file):
 		if self._map_preview:

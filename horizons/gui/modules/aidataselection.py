@@ -39,6 +39,15 @@ class AIDataSelection:
 		"""Returns the number that was entered by the user"""
 		return self.gui.collectData('ai_players')
 
+	def set_ai_players(self, number):
+		"""Selects *number* AI players, within what the list offers."""
+		number = max(0, min(number, MULTIPLAYER.MAX_PLAYER_COUNT - 1))
+		self.gui.distributeData({'ai_players': number})
+
+	def set_on_change(self, callback):
+		"""Calls *callback* whenever the player picks another number (None stops it)."""
+		self.gui.mapEvents({'ai_players/action': callback})
+
 	def show(self):
 		self.gui.show()
 

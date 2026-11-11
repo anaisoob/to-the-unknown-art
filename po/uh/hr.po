@@ -2023,6 +2023,11 @@ msgstr "Upiši lozinku:"
 msgid "Recommended number of players: {number}"
 msgstr "Preporučen broj igrača: {number}"
 
+#: horizons/gui/util.py
+#, python-brace-format
+msgid "This map is too small for {players} players: there is not enough land for everyone."
+msgstr "Ova karta je premala za {players} igrača: nema dovoljno kopna za sve."
+
 #. TODO: add support for selecting difficulty levels to the GUI
 #: horizons/gui/modules/multiplayermenu.py:407
 #: horizons/network/networkinterface.py:531

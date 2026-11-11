@@ -2034,6 +2034,11 @@ msgstr "Add meg a jelszót:"
 msgid "Recommended number of players: {number}"
 msgstr "Ajánlott játékosok száma: {number}"
 
+#: horizons/gui/util.py
+#, python-brace-format
+msgid "This map is too small for {players} players: there is not enough land for everyone."
+msgstr "Ez a térkép túl kicsi {players} játékos számára: nincs elég föld mindenkinek."
+
 #. TODO: add support for selecting difficulty levels to the GUI
 #: horizons/gui/modules/multiplayermenu.py:407
 #: horizons/network/networkinterface.py:531

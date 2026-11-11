@@ -33,6 +33,7 @@
 			<ListBox name="maplist" is_focusable="0" />
 		</ScrollArea>
 		<Label name="recommended_number_of_players_lbl" />
+		<Label name="too_many_players_lbl" wrap_text="1" min_size="290,0" max_size="290,40" />
 		<Spacer fixed_size="30,0" />
 		<HBox> <!-- keep sync with equivalent entry in select_savegame.xml -->
 			<Label text="Name of the game:" name="gamename_lbl"

@@ -5,6 +5,7 @@
 		<ListBox name="maplist" is_focusable="0" />
 	</ScrollArea>
 	<Label name="recommended_number_of_players_lbl" />
+	<Label name="too_many_players_lbl" wrap_text="1" min_size="290,0" max_size="290,40" />
 	<Icon name="map_preview_minimap" fixed_size="128,128" is_focusable="0" />
 
 

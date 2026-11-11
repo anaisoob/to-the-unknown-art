@@ -2040,6 +2040,11 @@ msgstr "Ange lösenord:"
 msgid "Recommended number of players: {number}"
 msgstr "Rekommenderat antal spelare: {number}"
 
+#: horizons/gui/util.py
+#, python-brace-format
+msgid "This map is too small for {players} players: there is not enough land for everyone."
+msgstr "Den här kartan är för liten för {players} spelare: det finns inte tillräckligt med land för alla."
+
 #. TODO: add support for selecting difficulty levels to the GUI
 #: horizons/gui/modules/multiplayermenu.py:407
 #: horizons/network/networkinterface.py:531

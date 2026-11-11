@@ -69,6 +69,9 @@ Linux tarball in `dist/`).
      (select the nearest own one, cycling; or start building one), tooltip says how.
    - Done: mines off their deposit name the deposit they need; a build dropped when
      the command runs (resources used up meanwhile) tells the player why.
+   - Done: choosing a map (free play, multiplayer "create game") sets the AI players /
+     player limit to what the map is made for (`players_recommended`, "4-6" counts
+     as 6); more players show a warning (singularity40 is a one-player map).
    - Wishes from the code's TODOs: logbook loses the last line of a message
      (#535), more than 12 units in the multi-selection, finished-production icon
      for every produced resource, a ship next to several warehouses uses only the

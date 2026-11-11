@@ -41,6 +41,12 @@ def _get_horizons_main():
     return horizons.main
 
 
+def parse_max_recommended_players(value):
+	"""Returns the upper end of a players_recommended value ("1", "4-6"), None if unreadable."""
+	numbers = re.findall(r'\d+', str(value))
+	return max(int(n) for n in numbers) if numbers else None
+
+
 class SavegameManager:
 	"""Controls savegamefiles.
 
@@ -222,6 +228,14 @@ class SavegameManager:
 			return dbdata[0][0]
 		else:
 			return "undefined"
+
+	@classmethod
+	def get_max_recommended_players(cls, mapfile):
+		"""Returns the most players *mapfile* is made for, or None if it does not say.
+
+		The map property is a number ("4") or a range ("4-6"); a range gives its upper end.
+		"""
+		return parse_max_recommended_players(cls.get_recommended_number_of_players(mapfile))
 
 	@classmethod
 	def get_metadata(cls, savegamefile):

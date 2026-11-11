@@ -2217,6 +2217,11 @@ msgstr ""
 msgid "Recommended number of players: {number}"
 msgstr "Nombre recomanat de jugadors: {number}"
 
+#: horizons/gui/util.py
+#, python-brace-format
+msgid "This map is too small for {players} players: there is not enough land for everyone."
+msgstr "Este mapa és massa xicotet per a {players} jugadors: no hi ha prou terra per a tots."
+
 #. TODO: add support for selecting difficulty levels to the GUI
 #: horizons/gui/modules/multiplayermenu.py:407
 #: horizons/network/networkinterface.py:531

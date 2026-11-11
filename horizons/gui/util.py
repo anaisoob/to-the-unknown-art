@@ -220,3 +220,21 @@ def capitalize_first(text):
 	"""First letter upper case, the rest unchanged ("iron ingots" -> "Iron ingots")."""
 	text = str(text)
 	return text[:1].upper() + text[1:]
+
+
+def show_too_many_players(label, players, max_recommended):
+	"""Shows the too-many-players warning (or nothing) in *label*."""
+	label.text = too_many_players_text(players, max_recommended)
+	# the text may wrap onto a second line
+	label.parent.adaptLayout()
+
+
+def too_many_players_text(players, max_recommended):
+	"""Warning for the map selection when *players* exceed what the map is made for.
+
+	Returns "" when the map has room for everyone or does not say how many players it fits.
+	"""
+	if max_recommended is None or players <= max_recommended:
+		return ""
+	return T("This map is too small for {players} players: there is not enough land for everyone.").format(
+		players=players)

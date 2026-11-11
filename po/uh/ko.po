@@ -1996,6 +1996,11 @@ msgstr "암호 입력:"
 msgid "Recommended number of players: {number}"
 msgstr "추천하는 선수 수: {number}"
 
+#: horizons/gui/util.py
+#, python-brace-format
+msgid "This map is too small for {players} players: there is not enough land for everyone."
+msgstr "이 지도는 {players}명이 하기에는 너무 작습니다: 모두가 쓸 만큼의 땅이 없습니다."
+
 #. TODO: add support for selecting difficulty levels to the GUI
 #: horizons/gui/modules/multiplayermenu.py:407
 #: horizons/network/networkinterface.py:531

@@ -25,6 +25,7 @@ from unittest import mock
 
 import yaml
 
+import horizons.globals
 from horizons.savegamemanager import SavegameManager
 from tests.gui import gui_test
 
@@ -103,6 +104,34 @@ def test_start_map(gui):
 	assert not options.trader_enabled
 	assert options.disasters_enabled
 	assert options.ai_players == 1
+
+
+@gui_test()
+def test_map_selection_fits_the_ai_players_to_the_map(gui):
+	"""A map brings as many AI players as it is made for and warns about more."""
+	gui.trigger('menu/single_label')
+	gui.trigger('singleplayermenu/free_maps')
+	warning = gui.find('too_many_players_lbl')
+
+	gui.find('maplist').select('quattro')
+	assert gui.find('ai_players').selected == 3
+	assert warning.text == ""
+
+	# singularity has room for one settlement only
+	gui.find('maplist').select('singularity40')
+	assert gui.find('ai_players').selected == 0
+	assert warning.text == ""
+
+	gui.find('ai_players').select('2')
+	assert '3' in warning.text
+
+	shot = os.environ.get('UH_TEST_SCREENSHOT')
+	if shot:
+		gui.run(5)
+		horizons.globals.fife.engine.getRenderBackend().captureScreen(shot)
+
+	options = _start_game(gui)
+	assert options.ai_players == 2
 
 
 @gui_test()

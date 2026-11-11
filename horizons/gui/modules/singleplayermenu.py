@@ -35,7 +35,7 @@ from horizons.constants import LANGUAGENAMES, PATHS, VERSION
 from horizons.extscheduler import ExtScheduler
 from horizons.gui.modules.aidataselection import AIDataSelection
 from horizons.gui.modules.playerdataselection import PlayerDataSelection
-from horizons.gui.util import load_uh_widget
+from horizons.gui.util import load_uh_widget, show_too_many_players
 from horizons.gui.widgets.minimap import Minimap, iter_minimap_points_colors
 from horizons.gui.windows import Window
 from horizons.i18n import gettext as T
@@ -384,7 +384,7 @@ class FreeMapsWidget:
 		self._map_preview = None
 
 	def end(self):
-		pass
+		self._aidata.set_on_change(None)
 
 	def get_widget(self):
 		return self._gui
@@ -413,6 +413,7 @@ class FreeMapsWidget:
 		self._gui.mapEvents({
 			'maplist/action': self._update_map_infos,
 		})
+		self._aidata.set_on_change(self._update_player_warning)
 		if maps_display: # select first entry
 			self._gui.distributeData({'maplist': 0})
 			self._update_map_infos()
@@ -428,7 +429,19 @@ class FreeMapsWidget:
 		lbl = self._gui.findChild(name="recommended_number_of_players_lbl")
 		lbl.text = T("Recommended number of players: {number}").format(number=number_of_players)
 
+		# fill the map with as many AI players as it is made for (the human is one player);
+		# the player may still pick more, then a warning says the map is too small
+		max_players = SavegameManager.get_max_recommended_players(map_file)
+		if max_players is not None:
+			self._aidata.set_ai_players(max_players - 1)
+		self._update_player_warning()
+
 		self._update_map_preview(map_file)
+
+	def _update_player_warning(self):
+		max_players = SavegameManager.get_max_recommended_players(self._get_selected_map())
+		players = self._aidata.get_ai_players() + 1
+		show_too_many_players(self._gui.findChild(name="too_many_players_lbl"), players, max_players)
 
 	def _get_selected_map(self):
 		selection_index = self._gui.collectData('maplist')

@@ -2014,6 +2014,11 @@ msgstr "Sisesta parool:"
 msgid "Recommended number of players: {number}"
 msgstr "Soovitatav arv mängijaid: {number}"
 
+#: horizons/gui/util.py
+#, python-brace-format
+msgid "This map is too small for {players} players: there is not enough land for everyone."
+msgstr "See kaart on {players} mängija jaoks liiga väike: maad ei jätku kõigile."
+
 #. TODO: add support for selecting difficulty levels to the GUI
 #: horizons/gui/modules/multiplayermenu.py:407
 #: horizons/network/networkinterface.py:531
