@@ -93,9 +93,11 @@ Linux tarball in `dist/`).
      (Quaternius, CC0) and rabbit (Sherkiz, CC-BY 3.0) are species of their own: own
      speed, offspring of the same species, 45/40/15 % of the animals on a new map and
      of the room on an island, extinct species come back every 2 minutes (also in
-     old saves). Hunters take rabbits (deer meat), not foxes.
-   - Next for animals: fox hunting rabbits, fur as a resource, less meat from rabbits
-     (needs a storage that does not make them starve).
+     old saves). Hunters take rabbits (half the meat of a deer), not foxes.
+     A full animal no longer starves; animals die of old age (deer 30-45, fox 20-30,
+     rabbit 10-15 game minutes; savegame revision 78 stores it).
+   - Next for animals: fox hunting rabbits, fur as a resource; deer drop to 15-30
+     on a new map because rabbits get to the food first (tune if hunters starve).
 
 6. **Balance and content**
    - Prices, production rates, inhabitant needs.
