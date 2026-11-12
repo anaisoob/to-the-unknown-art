@@ -33,6 +33,7 @@ content/tilesets.json
 __pycache__/
 .pytest_cache/
 .ruff_cache/
+.mypy_cache/
 
 # Written by setup.py at build time
 content/packages/gitversion.txt
@@ -42,9 +43,19 @@ content/packages/gitversion.txt
 dist/
 *.profraw
 
-# vscode settings
+# editor and system files
 .vscode
+.idea/
+.DS_Store
+
+# virtual environments (.venv-container: uv in the development container)
 .venv
+.venv-*/
+
+# leftovers of merges and patches, Blender backups
+*.orig
+*.rej
+*.blend1
 
 # fifengine + vcpkg checkouts and builds (development/build_fife.sh)
 external/
