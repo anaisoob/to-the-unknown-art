@@ -19,7 +19,7 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
-from horizons.constants import GAME_SPEED
+from horizons.constants import GAME_SPEED, UNITS
 from horizons.scheduler import Scheduler
 from horizons.world.units.collectors.buildingcollector import BuildingCollector
 from horizons.world.units.unitexeptions import MoveNotPossible
@@ -147,6 +147,13 @@ class AnimalCollector(BuildingCollector):
 
 class HunterCollector(AnimalCollector):
 	kill_animal = True
+
+	def move_home(self, callback=None, action='move_full'):
+		"""A rabbit is carried home in the hand, a deer on the shoulders."""
+		if action == 'move_full' and self.job is not None and \
+		   getattr(self.job.object, 'id', None) == UNITS.RABBIT:
+			action = 'move_full_rabbit'
+		super().move_home(callback=callback, action=action)
 
 	def get_animals_in_range(self, res=None):
 		dist = self.home_building.position.distance

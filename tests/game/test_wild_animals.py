@@ -32,6 +32,7 @@ from horizons.component.storagecomponent import StorageComponent
 from horizons.constants import BUILDINGS, RES, UNITS
 from horizons.util.worldobject import WorldObject
 from horizons.world.production.producer import Producer
+from horizons.world.units.collectors.buildingcollector import BuildingCollector
 from horizons.world.worldutils import choose_wild_animal
 from tests.game import game_test, new_session, saveload, settle
 
@@ -250,3 +251,29 @@ def test_appetite(s, p):
 	assert 12 <= eaten[UNITS.WILD_ANIMAL] <= 15
 	assert 9 <= eaten[UNITS.FOX] <= 11
 	assert 6 <= eaten[UNITS.RABBIT] <= 8
+
+
+@game_test()
+def test_hunter_carries_what_it_hunted(s, p):
+	"""Home with a rabbit in the hand (move_full_rabbit), a deer on the shoulders."""
+	settlement, island = settle(s)
+	assert Build(BUILDINGS.HUNTER, 30, 30, island, settlement=settlement)(p)
+	for species, x_off in ((UNITS.RABBIT, -4), (UNITS.WILD_ANIMAL, 4)):
+		animal = CreateUnit(island.worldid, species, 30 + x_off, 34)(None)
+		animal.get_component(StorageComponent).inventory.alter(RES.WILDANIMALFOOD, 4)
+		animal.get_component(Producer).finish_production_now()
+		animal.health = 10 ** 6
+
+	original = BuildingCollector.move_home
+	carried = []
+
+	def move_home(collector, callback=None, action='move_full'):
+		if collector.job is not None and collector.job.object is not None:
+			carried.append((collector.job.object.id, action))
+		return original(collector, callback=callback, action=action)
+
+	with mock.patch.object(BuildingCollector, 'move_home', move_home):
+		s.run(seconds=120)
+
+	assert (UNITS.RABBIT, 'move_full_rabbit') in carried
+	assert (UNITS.WILD_ANIMAL, 'move_full') in carried

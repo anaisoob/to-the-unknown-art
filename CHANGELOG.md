@@ -24,7 +24,8 @@ and its later development. The history of Unknown Horizons itself is in
 - Fox and rabbit live on the islands next to the deer, each a species of its own
   with its own speed and offspring. Species that died out come back after a
   while, also in old savegames.
-- Hunters take rabbits (half the meat of a deer), but not foxes.
+- Hunters take rabbits (half the meat of a deer), but not foxes, and carry a
+  rabbit home in the hand instead of a deer on the shoulders.
 - Animals grow old and die of old age; a full animal no longer starves. A rabbit
   eats less than a deer, a fox in between.
 

@@ -70,6 +70,9 @@ def parse_args():
 	                    help='extra degrees to turn the model if it does not face rotation 0 (screen right)')
 	parser.add_argument('--rotations', default=','.join(map(str, ROTATIONS)),
 	                    help='only these rotations, for quick tries')
+	parser.add_argument('--hang', type=float, default=0,
+	                    help='tilt the model nose down by this many degrees, without a ground '
+	                         'shadow: game held in a hand (development/make_hunter_rabbit.py)')
 	return parser.parse_args(argv)
 
 
@@ -179,6 +182,21 @@ def normalize(armature, meshes, model, rest_action, extra_turn):
 	return hi.z - lo.z
 
 
+def hang(model, meshes, degrees):
+	"""Tilt the normalized model nose down (it faces +X) and lift it off the ground."""
+	holder = bpy.data.objects.new('hang', None)
+	bpy.context.scene.collection.objects.link(holder)
+	holder.parent = model.parent
+	model.parent = holder
+	holder.rotation_euler = (0, math.radians(degrees), 0)
+	bpy.context.view_layer.update()
+	lo, hi = bounds(world_points(meshes))
+	holder.location.z = -lo.z
+	bpy.context.view_layer.update()
+	lo, hi = bounds(world_points(meshes))
+	return hi.z - lo.z
+
+
 def setup_scene(args, height):
 	scene = bpy.context.scene
 	scene.render.engine = 'CYCLES'
@@ -214,9 +232,10 @@ def setup_scene(args, height):
 	sun.rotation_euler = SUN_DIRECTION.to_track_quat('-Z', 'Y').to_euler()
 	scene.collection.objects.link(sun)
 
-	bpy.ops.mesh.primitive_plane_add(size=6, location=(0, 0, 0))
-	ground = bpy.context.active_object
-	ground.is_shadow_catcher = True
+	if not args.hang:
+		bpy.ops.mesh.primitive_plane_add(size=6, location=(0, 0, 0))
+		ground = bpy.context.active_object
+		ground.is_shadow_catcher = True
 
 	camera = bpy.data.objects.new('camera', bpy.data.cameras.new('camera'))
 	camera.data.type = 'ORTHO'
@@ -260,6 +279,8 @@ def main():
 	armature, meshes, pivot, model = import_model(args.model)
 	first_clip = args.action[0].split('=', 1)[1].partition(':')[0]
 	height = normalize(armature, meshes, model, find_action(first_clip), args.turn)
+	if args.hang:
+		height = hang(model, meshes, args.hang)
 	setup_scene(args, height)
 	render(args, armature, pivot)
 
