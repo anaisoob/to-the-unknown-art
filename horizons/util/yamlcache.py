@@ -125,10 +125,8 @@ class YamlCache:
 				try:
 					data = convert_game_data(data)
 				except Exception as e:
-					# add info about file
-					to_add = "\nThis error happened in {0!s} .".format(filename)
-					e.args = (e.args[0] + to_add, ) + e.args[1:]
-					e.message = (e.message + to_add)
+					# keep the original error, say which file it came from
+					e.add_note(f"This error happened in {filename} .")
 					raise
 
 			with cls.lock:

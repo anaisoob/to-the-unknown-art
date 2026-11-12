@@ -44,3 +44,23 @@ def test_get_file_without_scheduler_writes_cache_and_releases_lock():
 		assert sync.called
 		assert not YamlCache.sync_scheduled
 		assert not YamlCache.lock.locked()
+
+
+def test_bad_game_data_keeps_its_error_and_names_the_file():
+	"""The original error comes through, with a note naming the file (it used
+	to be replaced by an AttributeError about e.message)."""
+	import pytest
+
+	directory = tempfile.mkdtemp()
+	yaml_file = os.path.join(directory, 'bad.yaml')
+	with open(yaml_file, 'w') as f:
+		f.write('id: UNITS.NO_SUCH_UNIT\n')
+	storage = YamlCacheStorage.open(os.path.join(directory, 'cache'))
+	with mock.patch.object(ExtScheduler, 'instance', None), \
+	     mock.patch.object(YamlCache, 'cache', storage), \
+	     mock.patch.object(YamlCache, 'sync_scheduled', False):
+		with pytest.raises(Exception) as info:
+			YamlCache.get_file(yaml_file, game_data=True)
+	assert not isinstance(info.value, AttributeError)
+	assert 'NO_SUCH_UNIT' in str(info.value)
+	assert any(yaml_file in note for note in getattr(info.value, '__notes__', []))

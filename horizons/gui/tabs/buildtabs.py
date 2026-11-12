@@ -292,9 +292,7 @@ class BuildTab(TabInterface):
 				tab = BuildTab(session, len(tabs), tabdata, build_callback, unlocking_strategy, source)
 				tabs.append(tab)
 			except Exception as e:
-				to_add = "\nThis error happened in {} of {} .".format(tab, source)
-				e.args = (e.args[0] + to_add, ) + e.args[1:]
-				e.message = (e.message + to_add)
+				e.add_note(f"This error happened in {tab} of {source} .")
 				raise
 
 		return tabs
