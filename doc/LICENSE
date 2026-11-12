@@ -138,6 +138,9 @@ http://opengameart.org/content/irelands-coast-game-edition-live-players
 "Rabbit" by Sherkiz, kept as development/models/rabbit.glb and rendered with
 development/render_unit.py into content/gfx/units/animals/as_rabbit0/ .
 Source: https://poly.pizza/m/Km89u3twcR
+It also hangs from the hand of the Unknown Horizons hunter in
+content/gfx/units/hunter/as_hunterunit0/move_full_rabbit/ and idle_full_rabbit/
+(development/make_hunter_rabbit.py).
 
 "Flying seagull" by Poly by Google, kept as development/models/seagull.glb and
 rendered with development/render_bird.py into content/gfx/units/birds/as_seagull0/ .
