@@ -22,7 +22,7 @@
 import logging
 import random
 import weakref
-from typing import TYPE_CHECKING, List
+from typing import TYPE_CHECKING
 
 from fife import fife
 
@@ -99,7 +99,7 @@ class BuildingTool(NavigationTool):
 	nearby_objects_radius = 4
 
 	# archive the last roads built, for possible user notification
-	_last_road_built = [] # type: List[int]
+	_last_road_built = [] # type: list[int]
 
 	send_hover_instances_update = False
 
@@ -233,8 +233,7 @@ class BuildingTool(NavigationTool):
 	def load_gui(self):
 		if self.__class__.gui is None:
 			self.__class__.gui = load_uh_widget("place_building.xml")
-			self.__class__.gui.position_technique = "right-{}:top+{}".format(
-				1 + GUI.HUD_MARGIN_RIGHT, 157 + GUI.HUD_MARGIN_TOP)
+			self.__class__.gui.position_technique = f"right-{1 + GUI.HUD_MARGIN_RIGHT}:top+{157 + GUI.HUD_MARGIN_TOP}"
 		self.__class__.gui.mapEvents({"rotate_left": self.rotate_left,
 		                              "rotate_right": self.rotate_right})
 		# set translated building name in gui
@@ -473,7 +472,7 @@ class BuildingTool(NavigationTool):
 				self.renderer.addColored(inst, *self.selectable_comp.selection_color)
 			self.renderer.removeOutlined(inst)
 			modified_tiles.extend(
-			  (self.session.world.get_tile(point) for point in building.position)
+			  self.session.world.get_tile(point) for point in building.position
 			)
 		self._highlighted_buildings.clear()
 		self.highlight_buildable(modified_tiles)

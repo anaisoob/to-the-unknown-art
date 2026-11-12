@@ -41,9 +41,9 @@ class FightingShip(MovingWeaponHolder, Ship):
 
 	def go(self, x, y):
 		self.get_component(CommandableComponent).go(x, y)
-		print("Ship moved to coordinates: ({}, {})".format(x, y))
+		print(f"Ship moved to coordinates: ({x}, {y})")
 		self.stop_attack()
-		print("Moving ship to ({},{}).".format(x, y))
+		print(f"Moving ship to ({x},{y}).")
 
 	def fire_all_weapons(self, dest, rotate=True):
 		"""
@@ -92,6 +92,6 @@ class FightingShip(MovingWeaponHolder, Ship):
 
 		facing_location.setMapCoordinates(facing_coords)
 		self._instance.setFacingLocation(facing_location)
-		self.act('fire_{}'.format(direction), facing_location, repeating=False)
+		self.act(f'fire_{direction}', facing_location, repeating=False)
 		self._action = 'idle'
 		print("Ship rotated and ready for combat.")

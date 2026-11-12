@@ -415,7 +415,7 @@ class BuildableLine(Buildable):
 			# build path
 			nodes = ChainMap(island.path_nodes.nodes, island.barrier_nodes.nodes)
 		else:
-			raise Exception('BuildableLine does not support building id {0}'.format(cls.id))
+			raise Exception(f'BuildableLine does not support building id {cls.id}')
 
 		path = a_star_find_path(point1.to_tuple(), point2.to_tuple(), nodes, rotation in (45, 225))
 		if path is None: # can't find a path between these points
@@ -528,7 +528,7 @@ class BuildableSingleOnOcean(BuildableSingleOnCoast):
 	@classmethod
 	def _check_island(cls, session, position, island=None):
 		# this might raise, just let it through
-		super(BuildableSingleOnOcean, cls)._check_island(session, position, island)
+		super()._check_island(session, position, island)
 		if island is None:
 			island = session.world.get_island(position.center)
 			if island is None:

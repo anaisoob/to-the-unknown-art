@@ -41,7 +41,7 @@ class _ExtCallbackObject:
 		self.loops = loops
 
 	def __str__(self):
-		return "ExtSchedCb(%s on %s)" % (self.callback, self.class_instance)
+		return f"ExtSchedCb({self.callback!s} on {self.class_instance!s})"
 
 	def __lt__(self, other):
 		# make sure that there is always some ordering
@@ -50,7 +50,7 @@ class _ExtCallbackObject:
 		return id(self) < id(other)
 
 
-class ExtScheduler(object, metaclass=ManualConstructionSingleton):
+class ExtScheduler(metaclass=ManualConstructionSingleton):
 	"""The ExtScheduler is used for time based events that are not part of the simulation(gui, menu, scrolling).
 	To start a timed callback, call add_new_object() to make the TimingThread Class create a CallbackObject for you.
 	@param pump: pump list the scheduler registers itself with.

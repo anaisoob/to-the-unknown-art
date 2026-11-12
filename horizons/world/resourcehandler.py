@@ -73,7 +73,7 @@ class ResourceHandler(ResourceTransferHandler):
 
 	## INIT/DESTRUCT
 	def __init__(self, **kwargs):
-		super(ResourceHandler, self).__init__(**kwargs)
+		super().__init__(**kwargs)
 
 	def __init(self):
 		# list of collectors that are on the way here
@@ -81,18 +81,18 @@ class ResourceHandler(ResourceTransferHandler):
 		self.provided_resources = self._load_provided_resources()
 
 	def initialize(self):
-		super(ResourceHandler, self).initialize()
+		super().initialize()
 		self.__init()
 
 	def save(self, db):
-		super(ResourceHandler, self).save(db)
+		super().save(db)
 
 	def load(self, db, worldid):
-		super(ResourceHandler, self).load(db, worldid)
+		super().load(db, worldid)
 		self.__init()
 
 	def remove(self):
-		super(ResourceHandler, self).remove()
+		super().remove()
 		while self.__incoming_collectors: # safe list remove here
 			self.__incoming_collectors[0].cancel()
 
@@ -185,11 +185,11 @@ class ResourceHandler(ResourceTransferHandler):
 		if res not in self.provided_resources:
 			return 0 # we don't provide this, and give nothing away because we need it ourselves.
 		else:
-			amount_from_collectors = sum((entry.amount
+			amount_from_collectors = sum(entry.amount
 			                              for c in self.__incoming_collectors
 			                              for entry in c.job.reslist
 			                              if c is not collector and
-			                              entry.res == res))
+			                              entry.res == res)
 			amount = self.get_component(StorageComponent).inventory[res] - amount_from_collectors
 			# the user can take away res, even if a collector registered for them
 			# if this happens, a negative number would be returned. Use 0 instead.

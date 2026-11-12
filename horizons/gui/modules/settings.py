@@ -228,7 +228,7 @@ class SettingsDialog(PickBeltWidget, Window):
 		for name, title in sound.all_tracks():
 			row = HBox()
 			box = CheckBox(min_size=(24, 24), marked=name not in sound.disabled_music)
-			box.name = 'music_track_{:d}'.format(len(self._music_boxes))
+			box.name = f'music_track_{len(self._music_boxes):d}'
 			label = Label(text=title, wrap_text=True, min_size=(250, 0), max_size=(250, 60))
 			row.addChildren(box, label)
 			track_list.addChild(row)
@@ -285,13 +285,13 @@ class SettingsDialog(PickBeltWidget, Window):
 		a '%' suffix."""
 		value_label = self.widget.findChild(name=widget.name + '_value')
 		value = {
-			'volume_music': lambda x: '{:d}%'.format(int(500 * x)),
-			'volume_effects': lambda x: '{:d}%'.format(int(200 * x)),
-			'mousesensitivity': lambda x: '{:.1f}x'.format(10 * x),
-			'autosaveinterval': lambda x: '{:.1f}'.format(x),
-			'autosavemaxcount': lambda x: '{:d}'.format(int(x)),
-			'quicksavemaxcount': lambda x: '{:d}'.format(int(x)),
-			'scrollspeed': lambda x: '{:.1f}'.format(x),
+			'volume_music': lambda x: f'{int(500 * x):d}%',
+			'volume_effects': lambda x: f'{int(200 * x):d}%',
+			'mousesensitivity': lambda x: f'{10 * x:.1f}x',
+			'autosaveinterval': lambda x: f'{x:.1f}',
+			'autosavemaxcount': lambda x: f'{int(x):d}',
+			'quicksavemaxcount': lambda x: f'{int(x):d}',
+			'scrollspeed': lambda x: f'{x:.1f}',
 		}[widget.name](widget.value)
 		value_label.text = value
 

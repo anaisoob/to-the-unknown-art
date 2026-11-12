@@ -38,7 +38,7 @@ def daemonize() -> int:
 		if pid > 0:
 			sys.exit(0)
 	except OSError as e:
-		sys.stderr.write("Unable to fork: ({:d}) {}\n".format(e.errno, e.strerror))
+		sys.stderr.write(f"Unable to fork: ({e.errno:d}) {e.strerror}\n")
 		sys.exit(1)
 
 	os.umask(0)
@@ -50,7 +50,7 @@ def daemonize() -> int:
 		if pid > 0:
 			sys.exit(0)
 	except OSError as e:
-		sys.stderr.write("Unable to fork: ({:d}) {}\n".format(e.errno, e.strerror))
+		sys.stderr.write(f"Unable to fork: ({e.errno:d}) {e.strerror}\n")
 		sys.exit(1)
 	return os.getpid()
 
@@ -80,7 +80,7 @@ def port(value: str) -> int:
 
 	if not (1 <= port < max_port):
 		raise argparse.ArgumentTypeError(
-			'{} is not between 1 and {}'.format(port, max_port))
+			f'{port} is not between 1 and {max_port}')
 	return port
 
 
@@ -107,7 +107,7 @@ def main(args=None):
 	config = parser.parse_args(args)
 
 	if config.pid_file and os.path.isfile(config.pid_file):
-		sys.stderr.write("Error: Pidfile '{}' already exists.\n".format(config.pid_file))
+		sys.stderr.write(f"Error: Pidfile '{config.pid_file}' already exists.\n")
 		sys.stderr.write("Please make sure no other server is running and remove this file\n")
 		sys.exit(1)
 
@@ -129,7 +129,7 @@ def main(args=None):
 		server = Server(config.host, config.port, config.statistic_file)
 		server.run()
 	except network.NetworkException as e:
-		sys.stderr.write("Error: {}\n".format(e))
+		sys.stderr.write(f"Error: {e}\n")
 		sys.exit(2)
 
 	if config.pid_file:

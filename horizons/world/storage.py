@@ -42,7 +42,7 @@ Combinations:
 import copy
 import sys
 from collections import defaultdict
-from typing import Iterator
+from collections.abc import Iterator
 
 from horizons.util.changelistener import ChangeListener
 

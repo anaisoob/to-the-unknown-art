@@ -75,7 +75,7 @@ class ImageFillStatusButton(Container):
 			else:
 				buyprice = value * TRADER.PRICE_MODIFIER_BUY
 				sellprice = value * TRADER.PRICE_MODIFIER_SELL
-				helptext = ('{resource_name}[br]'.format(resource_name=res_name)
+				helptext = (f'{res_name}[br]'
 				            + T('buy for {buyprice} gold').format(buyprice=buyprice)
 				            + '[br]'
 				            + T('sell for {sellprice} gold').format(sellprice=sellprice))

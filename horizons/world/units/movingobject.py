@@ -20,7 +20,7 @@
 # ###################################################
 
 import logging
-from typing import TYPE_CHECKING, Type
+from typing import TYPE_CHECKING
 
 from fife import fife
 
@@ -62,7 +62,7 @@ class MovingObject(ComponentHolder, ConcreteObject):
 	log = logging.getLogger("world.units")
 
 	# overwrite this with a descendant of AbstractPather
-	pather_class = None # type: Type[AbstractPather]
+	pather_class = None # type: type[AbstractPather]
 
 	def __init__(self, x, y, **kwargs):
 		super().__init__(x=x, y=y, **kwargs)
