@@ -1,11 +1,11 @@
 \
 '\" t
-.\"     Title: unknown-horizons
-.\"    Author: The Unknown Horizons Team <team@unknown-horizons.org>
-.\"      Date: 2017-04-27
+.\"     Title: to-the-unknown
+.\"    Author: The Unknown Horizons Team and To The Unknown
+.\"      Date: 2026-11-12
 .\"  Language: English
 .\"
-.TH "UNKNOWN\-HORIZONS" "6" "2017-04-27" "unknown-horizons" "Unknown Horizons User Commands"
+.TH "TO\-THE\-UNKNOWN" "6" "2026-11-12" "to-the-unknown" "To The Unknown User Commands"
 
 \
 ." some portability stuff
@@ -15,10 +15,10 @@
 .nh
 .ad l
 .SH "NAME"
-unknown-horizons \- real-time strategy/simulation game
+to-the-unknown \- real-time strategy/simulation game
 .SH "SYNOPSIS"
-.HP \w'\fBunknown\-horizons\fR\ 'u
-\fBunknown\-horizons\fR [{\fB\-h\fR\ |\ \fB\-\-help\fR}]
+.HP \w'\fBto\-the\-unknown\fR\ 'u
+\fBto\-the\-unknown\fR [{\fB\-h\fR\ |\ \fB\-\-help\fR}]
 .SH "DESCRIPTION"
 .PP
 Isometric 2D real-time strategy/simulation fun.
@@ -55,12 +55,12 @@ Specify the path to FIFE root directory.
 .TP
 .B
 \fB\fB\-\fR\fB\-restore\fR\fR\fB\-settings\fR
-Restores the default settings. Useful if Unknown Horizons crashes on startup due to misconfiguration.
+Restores the default settings. Useful if the game crashes on startup due to misconfiguration.
 \
 .TP
 .B
 \fB\fB\-\fR\fB\-mp\fR\fR\fB\-master\fR=<ip:port>
-Specify alternative multiplayer master server.
+Specify the multiplayer master server (default: localhost:2002, see run_server.py).
 \
 .TP
 .B
@@ -68,7 +68,7 @@ Specify alternative multiplayer master server.
 Specify network address to bind local network client to. This is useful if NAT holepunching is not working but you can forward a static port.
 
 .TP
-\fBSTARTING UNKNOWN HORIZONS\fR
+\fBSTARTING A GAME\fR
 \
 .TP
 .B
@@ -168,11 +168,6 @@ Writes log to <filename> instead of to the uh\-userdir
 \
 .TP
 .B
-\fB\fB\-\fR\fB\-profile\fR\fR
-Enable profiling (for developing only).
-\
-.TP
-.B
 \fB\fB\-\fR\fB\-max\fR\fR\fB\-ticks\fR=<max_ticks>
 Run the game for <max_ticks> ticks.
 \
@@ -223,10 +218,10 @@ Disable atlas generation.
 \
 .SH "BUGS"
 .PP
-The bugtracker can be found at \fBhttps://github.com/unknown-horizons/unknown-horizons/issues\fR\&.
+The bugtracker can be found at \fBhttps://github.com/anaisoob/to-the-unknown/issues\fR\&.
 .SH "AUTHOR"
 .PP
-\fBThe Unknown Horizons Team\fR <\&team@unknown-horizons\&.org\&>
+To The Unknown is a fork of Unknown Horizons by \fBThe Unknown Horizons Team\fR\&.
 .RS 4
 .RE
 .SH "COPYRIGHT"

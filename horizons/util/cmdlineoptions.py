@@ -156,10 +156,10 @@ class ManPageFormatter(optparse.HelpFormatter):
 .nh
 .ad l
 .SH "NAME"
-unknown-horizons \- real-time strategy/simulation game
+to-the-unknown \- real-time strategy/simulation game
 .SH "SYNOPSIS"
-.HP \w'\fBunknown\-horizons\fR\ 'u
-\fBunknown\-horizons\fR [{\fB\-h\fR\ |\ \fB\-\-help\fR}]
+.HP \w'\fBto\-the\-unknown\fR\ 'u
+\fBto\-the\-unknown\fR [{\fB\-h\fR\ |\ \fB\-\-help\fR}]
 .SH "DESCRIPTION"
 .PP
 Isometric 2D real-time strategy/simulation fun.
@@ -207,22 +207,22 @@ if __name__ == '__main__':
 	today = datetime.date.today()
 	print(r'''\
 '\" t
-.\"     Title: unknown-horizons
-.\"    Author: The Unknown Horizons Team <team@unknown-horizons.org>
+.\"     Title: to-the-unknown
+.\"    Author: The Unknown Horizons Team and To The Unknown
 .\"      Date: {0}
 .\"  Language: English
 .\"
-.TH "UNKNOWN\-HORIZONS" "6" "{0}" "unknown-horizons" "Unknown Horizons User Commands"
+.TH "TO\-THE\-UNKNOWN" "6" "{0}" "to-the-unknown" "To The Unknown User Commands"
 '''.format(datetime.date.today()))
 	p.print_help()
 
 	print(r'''\
 .SH "BUGS"
 .PP
-The bugtracker can be found at \fBhttps://github.com/unknown-horizons/unknown-horizons/issues\fR\&.
+The bugtracker can be found at \fBhttps://github.com/anaisoob/to-the-unknown/issues\fR\&.
 .SH "AUTHOR"
 .PP
-\fBThe Unknown Horizons Team\fR <\&team@unknown-horizons\&.org\&>
+To The Unknown is a fork of Unknown Horizons by \fBThe Unknown Horizons Team\fR\&.
 .RS 4
 .RE
 .SH "COPYRIGHT"

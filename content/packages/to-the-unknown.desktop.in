@@ -2,7 +2,7 @@
 Type=Application
 _Name=To The Unknown
 _Comment=A 2D real time strategy simulation with an emphasis on economy and city building
-Icon=unknown-horizons
-Exec=unknown-horizons
+Icon=to-the-unknown
+Exec=to-the-unknown
 Terminal=false
 Categories=Game;StrategyGame;Simulation;

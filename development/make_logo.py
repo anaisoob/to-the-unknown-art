@@ -9,7 +9,7 @@ parchment ribbon below.
 
 Writes content/gfx/uh.png (296x348, main menu and tutorial),
 content/gui/images/logos/uh_32.png (window icon), content/packages/uh.ico and
-content/packages/unknown-horizons.xpm (the round medallion only).
+content/packages/to-the-unknown.xpm (the round medallion only).
 """
 
 import math
@@ -101,10 +101,10 @@ def main(scene_path):
 	icon = medallion.crop((CX - edge, CY - edge, CX + edge, CY + edge))
 	icon.resize((32, 32), Image.LANCZOS).save('content/gui/images/logos/uh_32.png', optimize=True)
 	icon.save('content/packages/uh.ico', sizes=[(16, 16), (32, 32), (48, 48)])
-	write_xpm(icon.resize((64, 64), Image.LANCZOS), 'content/packages/unknown-horizons.xpm')
+	write_xpm(icon.resize((64, 64), Image.LANCZOS), 'content/packages/to-the-unknown.xpm')
 
 
-def write_xpm(img, path, name='unknown_horizons'):
+def write_xpm(img, path, name='to_the_unknown'):
 	"""Pillow reads XPM but cannot write it: a palette of up to 254 colours plus
 	'None' for transparent pixels, two characters per pixel."""
 	alpha = img.split()[3]

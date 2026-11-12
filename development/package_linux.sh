@@ -41,7 +41,9 @@ FIFE_PKG="$(find "$FIFE_OUT/install" -path '*/site-packages/fife' -type d -print
 [ -n "$FIFE_PKG" ] || { echo "No FIFE install found, run development/build_fife.sh first" >&2; exit 1; }
 
 step "Generated content (translations, atlases)"
-# always: release builds draw from the atlases, stale ones would show old graphics
+# always: release builds draw from the atlases, stale ones would show old graphics;
+# compiled translations from scratch, so no file of an old name is left in them
+rm -rf content/lang
 uv run python setup.py build_i18n
 
 # keep only the newest package in dist/ (a game unpacked there from an older

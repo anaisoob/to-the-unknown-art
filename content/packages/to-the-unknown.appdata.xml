@@ -1,22 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop">
-  <id>unknown-horizons.desktop</id>
+  <id>to-the-unknown.desktop</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>APL-1.0 AND CC-BY-SA-3.0 AND GPL-2.0-with-font-exception AND MIT AND OFL-1.1</project_license>
   <name>To The Unknown</name>
   <summary>Open Source Real-Time Economy Simulation Game</summary>
   <description>
     <p>
-      Unknown Horizons is a 2D real-time strategy simulation with an emphasis on economy and city building. Expand your small settlement to a strong and wealthy colony, collect taxes and supply your inhabitants with valuable goods. Increase your power with a well balanced economy and with strategic trade and diplomacy.
+      To The Unknown is a 2D real-time strategy simulation with an emphasis on economy and city building. Expand your small settlement to a strong and wealthy colony, collect taxes and supply your inhabitants with valuable goods. Increase your power with a well balanced economy and with strategic trade and diplomacy.
+    </p>
+    <p>
+      It is a fork of Unknown Horizons, not affiliated with the Unknown Horizons project.
     </p>
   </description>
   <screenshots>
     <screenshot>
-      <image>https://unknown-horizons.org/static/screenshots/2019-01-11.23-36-47.502394.png</image>
+      <image>https://raw.githubusercontent.com/anaisoob/to-the-unknown/master/doc/screenshots/city.jpg</image>
     </screenshot>
   </screenshots>
   <url type="homepage">https://github.com/anaisoob/to-the-unknown</url>
-  <update_contact>http://unknown-horizons.org/support/</update_contact>
+  <update_contact>https://github.com/anaisoob/to-the-unknown/issues</update_contact>
   <content_rating type="oars-1.0">
     <content_attribute id="violence-cartoon">none</content_attribute>
     <content_attribute id="violence-fantasy">none</content_attribute>
@@ -39,7 +42,4 @@
     <content_attribute id="money-purchasing">none</content_attribute>
     <content_attribute id="money-gambling">none</content_attribute>
   </content_rating>
-  <releases>
-   <release version="2019.1" date="2019-01-12"/>
-  </releases>
 </component>

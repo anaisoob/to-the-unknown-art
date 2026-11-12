@@ -4,7 +4,7 @@
 # Build and tooling configuration for Unknown Horizons (pure Python, setuptools).
 
 [project]
-name = "UnknownHorizons"
+name = "to-the-unknown"
 dynamic = ["version"]  # git-describe, supplied by setup.py
 description = "Realtime Economy Simulation and Strategy Game (a fork of Unknown Horizons)"
 readme = "README.md"
@@ -34,7 +34,7 @@ dependencies = [
 
 # TODO: declare entry points?
 #[project.scripts]
-#unknown-horizons = "run_ttu:main"
+#to-the-unknown = "run_ttu:main"
 
 [project.urls]
 Homepage = "https://github.com/anaisoob/to-the-unknown"

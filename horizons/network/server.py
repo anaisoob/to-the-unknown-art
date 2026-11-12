@@ -157,7 +157,7 @@ class Server:
 		"""
 		Load available translations for server messages.
 		"""
-		domain = 'unknown-horizons-server'
+		domain = 'to-the-unknown-server'
 		for lang, dir in find_available_languages(domain).items():
 			if len(dir) <= 0:
 				continue

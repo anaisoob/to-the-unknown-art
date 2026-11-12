@@ -49,7 +49,7 @@ def i18n(tmpdir, mocker):
 	po.metadata = {'Content-Type': 'text/plain; charset=utf-8'}
 	po.append(polib.POEntry(msgid='McAvoy or Stewart? These timelines are confusing.',
 				msgstr='McAvoy oder Stewart? Diese Zeitlinien sind verwirrend.'))
-	po.save_as_mofile(str(de_mo_dir.join('unknown-horizons.mo')))
+	po.save_as_mofile(str(de_mo_dir.join('to-the-unknown.mo')))
 
 	fr_dir = tmpdir.mkdir('fr')
 	fr_dir.mkdir('fr')
@@ -59,7 +59,7 @@ def i18n(tmpdir, mocker):
 	po.metadata = {'Content-Type': 'text/plain; charset=utf-8'}
 	po.append(polib.POEntry(msgid='McAvoy or Stewart? These timelines are confusing.',
 				msgstr='McAvoy ou Stewart? Ces délais sont confus.'))
-	po.save_as_mofile(str(fr_mo_dir.join('unknown-horizons.mo')))
+	po.save_as_mofile(str(fr_mo_dir.join('to-the-unknown.mo')))
 
 	languages = {
 		'de': str(de_dir),

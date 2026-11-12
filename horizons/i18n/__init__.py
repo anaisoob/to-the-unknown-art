@@ -95,7 +95,7 @@ def reset_language() -> None:
 	LANGCACHE = {}
 
 
-def find_available_languages(domain='unknown-horizons', update=False):
+def find_available_languages(domain='to-the-unknown', update=False):
 	"""Returns a dict( lang_key -> locale_dir )"""
 	global LANGCACHE
 	if LANGCACHE and not update:
@@ -145,7 +145,7 @@ def change_language(language=None):
 			# English is not shipped as .mo file, thus if English is
 			# selected we use NullTranslations to get English output.
 			fallback = (language == 'en')
-			trans = gettext_module.translation('unknown-horizons', find_available_languages()[language],
+			trans = gettext_module.translation('to-the-unknown', find_available_languages()[language],
 			                                   languages=[language], fallback=fallback)
 			_trans = trans
 		except (OSError, KeyError, ValueError) as err:
@@ -162,7 +162,7 @@ def change_language(language=None):
 		# default locale
 		if platform.system() == "Windows": # win doesn't set the language variable by default
 			os.environ['LANGUAGE'] = locale.getdefaultlocale()[0]
-		_trans = gettext_module.translation('unknown-horizons', 'content/lang',
+		_trans = gettext_module.translation('to-the-unknown', 'content/lang',
 		                                   fallback=True)
 
 	# update fonts

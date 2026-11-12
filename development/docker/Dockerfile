@@ -54,12 +54,12 @@ RUN python3 setup.py build_i18n && \
     adduser --disabled-password --gecos "" horizonuser
 RUN usermod -a -G video horizonuser
 USER horizonuser
-RUN mkdir -p ~/.config/unknown-horizons/ && \
-    cp content/settings-template.xml ~/.config/unknown-horizons/settings.xml
+RUN mkdir -p ~/.config/to-the-unknown/ && \
+    cp content/settings-template.xml ~/.config/to-the-unknown/settings.xml
 
 # Also create config for root user that can leverage video
 USER root
-RUN mkdir -p ~/.config/unknown-horizons/ && \
-    cp content/settings-template.xml ~/.config/unknown-horizons/settings.xml
+RUN mkdir -p ~/.config/to-the-unknown/ && \
+    cp content/settings-template.xml ~/.config/to-the-unknown/settings.xml
 
 ENTRYPOINT ["python3", "/code/run_ttu.py"]

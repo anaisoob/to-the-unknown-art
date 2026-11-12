@@ -44,7 +44,7 @@ function do_git_update
     pofile="${file##*/}"
     lang="${pofile%%.*}"
     mkdir -p "$langdir/$lang/LC_MESSAGES/"
-    msgfmt "$file" -o "$langdir/$lang/LC_MESSAGES/unknown-horizons-server.mo"
+    msgfmt "$file" -o "$langdir/$lang/LC_MESSAGES/to-the-unknown-server.mo"
     unset oldlangs[$lang]
   done
 

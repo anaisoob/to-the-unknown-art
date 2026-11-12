@@ -458,7 +458,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
 
     L’équipe d’UH'
   - - Gallery
-    - - content/packages/unknown-horizons.xpm
+    - - content/packages/to-the-unknown.xpm
       - content/gfx/misc/status_icons/as_book_flip/idle/45/003.png
 
 events:

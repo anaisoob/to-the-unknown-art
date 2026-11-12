@@ -56,14 +56,14 @@ if os.path.exists('.git'):
 		f.write(VERSION.RELEASE_VERSION)
 
 data = [
-  (executable_path, ('unknown-horizons', )),
-  ('share/pixmaps', ('content/packages/unknown-horizons.xpm', )),
-  ('share/unknown-horizons', ('content/settings-template.xml', )),
-  ('share/man/man6', ('content/packages/unknown-horizons.6', )),
+  (executable_path, ('to-the-unknown', )),
+  ('share/pixmaps', ('content/packages/to-the-unknown.xpm', )),
+  ('share/to-the-unknown', ('content/settings-template.xml', )),
+  ('share/man/man6', ('content/packages/to-the-unknown.6', )),
 ]
 
 for root, dirs, files in [x for x in os.walk('content') if len(x[2])]:
-	data.append(('share/unknown-horizons/{!s}'.format(root),
+	data.append(('share/to-the-unknown/{!s}'.format(root),
 		['{!s}/{!s}'.format(root, f) for f in files]))
 
 packages = []
@@ -147,7 +147,7 @@ class _build_i18n(Command):
 			json.dump(translation_stats, f)
 
 		self.distribution.data_files.append(
-			(os.path.join('share', 'unknown-horizons', 'content', 'lang'), [stats_filename]))
+			(os.path.join('share', 'to-the-unknown', 'content', 'lang'), [stats_filename]))
 
 		return mo_files
 
@@ -240,7 +240,7 @@ class _build_i18n(Command):
 		# imported, which happened before the atlases existed. Register them
 		# explicitly, or they are generated and then never installed.
 		# The generated files are the ones .gitignore lists.
-		share = os.path.join('share', 'unknown-horizons', 'content')
+		share = os.path.join('share', 'to-the-unknown', 'content')
 		self.distribution.data_files.append(
 			(share, [os.path.join('content', name) for name in
 			         ('atlas.sql', 'actionsets.json', 'tilesets.json')]))
