@@ -202,13 +202,16 @@ class FindPath:
 			# Profiling info: In the worst case, this for-loop takes 80% of the time.
 			# Parts of this are actually spent in evaluating the generator expressions from the if above
 
+			# the way to any neighbor is the way to here plus the cost of this node
+			dist_to_neighbors = cur_node_data[1] + path_nodes.get(cur_node_coords, 0)
+
 			for neighbor_node in neighbors:
 				if neighbor_node not in to_check:
 					# add neighbor to list of reachable nodes to check
 
 					# save previous node, calc distance to neighbor_node
 					# and estimate from neighbor_node to destination
-					dist_to_here = cur_node_data[1] + path_nodes.get(cur_node_coords, 0)
+					dist_to_here = dist_to_neighbors
 
 					total_dist_estimation = destination_to_tuple_distance_func(destination, neighbor_node) + dist_to_here
 					to_check[neighbor_node] = (cur_node_coords,
@@ -220,7 +223,7 @@ class FindPath:
 				else:
 					# neighbor has been processed,
 					# check if current node provides a better path to this neighbor
-					distance_to_neighbor = cur_node_data[1] + path_nodes.get(cur_node_coords, 0)
+					distance_to_neighbor = dist_to_neighbors
 
 					neighbor = to_check[neighbor_node]
 
@@ -244,9 +247,9 @@ class FindPath:
 				path = [cur_node_coords]
 				previous_node = cur_node_data[0]
 				while previous_node is not None:
-					path.insert(0, previous_node)
+					path.append(previous_node)
 					previous_node = checked[previous_node][0]
-
+				path.reverse()
 				return path
 
 		else:
