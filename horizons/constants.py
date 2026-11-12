@@ -102,6 +102,9 @@ def get_git_version():
 		# self-contained package (development/package_linux.sh): next to horizons/
 		os.path.join(os.path.dirname(__file__), "..", "content", "packages", "gitversion.txt"),
 		os.path.join(os.path.dirname(__file__), "..", "..", "content", "packages", "gitversion.txt"),
+		# installed by setup.py: the code is in site-packages, the content in
+		# share/to-the-unknown, which run_ttu.py made the current directory
+		os.path.join("content", "packages", "gitversion.txt"),
 		os.path.join("content", "gitversion.txt"),
 	]
 
