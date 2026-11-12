@@ -26,7 +26,6 @@ import os.path
 import platform
 import re
 import subprocess
-from pathlib import Path
 from typing import List, Optional
 
 from horizons.ext.enum import Enum
@@ -81,17 +80,14 @@ def get_git_version():
 		except (subprocess.CalledProcessError, OSError, RuntimeError):
 			pass
 
-		# Read current HEAD out of .git manually (fallback for git repos without tags)
+		# the commit, for a checkout without release tags (also a git worktree,
+		# where .git is a file, not a directory)
 		try:
-			git_head_path = Path(uh_path, '.git', 'HEAD')
-			if git_head_path.exists():
-				with git_head_path.open() as f:
-					head = f.readline().strip().partition(' ')
-				head_file = Path(uh_path, '.git', head[2]) if head[2] else git_head_path
-				if head_file.exists():
-					with head_file.open() as f:
-						return str(f.readline().strip()[0:7])
-		except (OSError, TypeError):
+			commit = subprocess.check_output([git, "rev-parse", "--short=7", "HEAD"], cwd=uh_path,
+			                                 universal_newlines=True, stderr=subprocess.DEVNULL).strip()
+			if commit:
+				return commit
+		except (subprocess.CalledProcessError, OSError):
 			pass
 
 	# Try to read version from gitversion.txt file
@@ -648,7 +644,7 @@ class PATHS:
 	ATLAS_METADATA_PATH = os.path.join(CACHE_DIR, "atlas-metadata.cache")
 
 	# paths relative to uh dir
-	DEFAULT_WINDOW_ICON_PATH = os.path.join("content", "gui", "images", "logos", "uh_32.png")
+	DEFAULT_WINDOW_ICON_PATH = os.path.join("content", "gui", "images", "logos", "ttu_32.png")
 	MAC_WINDOW_ICON_PATH = os.path.join("content", "gui", "icons", "Icon.icns")
 
 	ACTION_SETS_DIRECTORY = os.path.join("content", "gfx")

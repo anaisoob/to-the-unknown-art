@@ -48,3 +48,15 @@ def test_package_version_file_is_read(tmp_path, mocker):
 	mocker.patch('subprocess.check_output', side_effect=OSError)
 
 	assert constants.get_git_version() == '0.1.0'
+
+
+def test_version_in_a_git_worktree(tmp_path, mocker):
+	"""Without release tags the version is the commit, also in a git worktree,
+	where .git is a file (it used to fall back to the default version, which
+	made the game look like a release)."""
+	from horizons import constants
+	subprocess_run = mocker.patch.object(constants.subprocess, 'check_output')
+	subprocess_run.side_effect = [constants.subprocess.CalledProcessError(128, 'git describe'), 'abc1234\n']
+	(tmp_path / '.git').write_text('gitdir: /elsewhere\n')
+	mocker.patch('run_ttu.get_content_dir_parent_path', return_value=str(tmp_path))
+	assert constants.get_git_version() == 'abc1234'
