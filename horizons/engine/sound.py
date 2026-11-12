@@ -130,10 +130,10 @@ class Sound:
 		self.setup_sound()
 
 	def end(self):
+		for emitter in self.emitter['ambient'][:]:
+			emitter.stop()
+			self.unregister_ambient(emitter)
 		if self.engine.get_fife_setting("PlaySounds"):
-			for emitter in self.emitter['ambient'][:]:
-				emitter.stop()
-				self.unregister_ambient(emitter)
 			self.emitter['effects'].stop()
 			self.emitter['speech'].stop()
 
@@ -174,6 +174,10 @@ class Sound:
 			self.emitter['effects'].reset()
 		if self.emitter['speech'] is not None:
 			self.emitter['speech'].reset()
+		# ambient sounds of buildings: they stay registered and play again on their
+		# next turn once sound is enabled (see AmbientSoundComponent._play_again)
+		for emitter in self.emitter['ambient']:
+			emitter.stop()
 		ExtScheduler().rem_call(self, self.check_music)
 
 	def check_music(self, refresh_playlist=False, play_menu_tracks=False):

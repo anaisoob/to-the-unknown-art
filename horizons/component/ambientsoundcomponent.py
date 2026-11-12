@@ -91,7 +91,7 @@ class AmbientSoundComponent(Component):
 	def remove(self):
 		super().remove()
 		self.stop_sound()
-		if self.__emitter is not None and horizons.globals.fife.get_fife_setting("PlaySounds"):
+		if self.__emitter is not None:
 			horizons.globals.fife.sound.unregister_ambient(self.__emitter)
 		self.__emitter = None
 
@@ -126,16 +126,26 @@ class AmbientSoundComponent(Component):
 				duration = loop_interval + (float(self.__emitter.getDuration()) / 1000) # from millisec
 				ExtScheduler().add_new_object(lambda: self._play_again(soundfile), self, duration, -1)
 
-			self.__emitter.play()
-			self.__class__._last_played[str(soundfile)] = time.time()
+			# also the first play waits for its turn: many buildings start together
+			# when a game is loaded or several are built at once
+			if not self._played_recently(soundfile):
+				self.__emitter.play()
+				self.__class__._last_played[str(soundfile)] = time.time()
+
+	@classmethod
+	def _played_recently(cls, soundfile):
+		"""Whether *soundfile* played less than its min_gap ago, by any building."""
+		last = cls._last_played.get(str(soundfile))
+		return last is not None and time.time() - last < ambient_sound(soundfile).min_gap
 
 	def _play_again(self, soundfile):
-		"""Next play of a looping ambient sound, unless another building played it just now."""
-		now = time.time()
-		last = self.__class__._last_played.get(str(soundfile))
-		if last is not None and now - last < ambient_sound(soundfile).min_gap:
+		"""Next play of a looping ambient sound, unless sound is off or another
+		building played it just now."""
+		if self.__emitter is None or not horizons.globals.fife.get_fife_setting("PlaySounds"):
 			return
-		self.__class__._last_played[str(soundfile)] = now
+		if self._played_recently(soundfile):
+			return
+		self.__class__._last_played[str(soundfile)] = time.time()
 		self.__emitter.play()
 
 	def stop_sound(self):
@@ -150,8 +160,7 @@ class AmbientSoundComponent(Component):
 		unless it was played less than its min_gap ago, e.g. by a building."""
 		if not horizons.globals.fife.get_fife_setting("PlaySounds"):
 			return
-		last = cls._last_played.get(str(soundfile))
-		if last is not None and time.time() - last < ambient_sound(soundfile).min_gap:
+		if cls._played_recently(soundfile):
 			return
 		a = AmbientSoundComponent()
 		a.play_ambient(str(soundfile), position=position)

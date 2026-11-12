@@ -127,3 +127,41 @@ def test_special_sounds_keep_their_volume(fife):
 		AmbientSoundComponent.play_special('click', gain=10)
 	# played at effects volume * 10 (capped), not kept in the ambient list
 	assert fife.sound.emitter['ambient'] == []
+
+
+def test_first_calls_keep_the_gap(fife):
+	"""Buildings that start together (loading a game) do not all call at once."""
+	first, second = AmbientSoundComponent([GULLS]), AmbientSoundComponent([GULLS])
+	first.play_ambient(GULLS, loop_interval=60)
+	second.play_ambient(GULLS, loop_interval=60)
+	first_emitter, second_emitter = fife.sound.emitter['ambient']
+	assert first_emitter.play.call_count == 1
+	assert second_emitter.play.call_count == 0
+
+
+def test_switching_sound_off_silences_ambient_sounds(fife):
+	tavern = AmbientSoundComponent([TAVERN])
+	tavern.play_ambient(TAVERN, loop_interval=20)
+	emitter = fife.sound.emitter['ambient'][-1]
+	plays = emitter.play.call_count
+
+	fife.get_fife_setting.return_value = False
+	with mock.patch.object(sound_module, 'ExtScheduler'):
+		fife.sound.disable_sound()
+	assert emitter.stop.called
+	tavern._play_again(TAVERN)
+	assert emitter.play.call_count == plays
+
+	# on again: the building plays on its next turn
+	fife.get_fife_setting.return_value = True
+	tavern._play_again(TAVERN)
+	assert emitter.play.call_count == plays + 1
+
+
+def test_building_removed_while_sound_is_off_leaves_the_list(fife):
+	tavern = AmbientSoundComponent([TAVERN])
+	tavern.instance = mock.Mock()
+	tavern.play_ambient(TAVERN, loop_interval=20)
+	fife.get_fife_setting.return_value = False
+	tavern.remove()
+	assert fife.sound.emitter['ambient'] == []
