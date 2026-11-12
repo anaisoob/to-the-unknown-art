@@ -131,6 +131,8 @@ class TearingTool(NavigationTool):
 			self.coords = self.get_world_location(evt).to_tuple()
 			self._mark(self.coords)
 		else:
+			# middle button panning, side buttons rotating
+			super().mousePressed(evt)
 			return
 		self.tear_tool_active = False
 		evt.consume()

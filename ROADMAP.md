@@ -81,6 +81,9 @@ Linux tarball in `dist/`).
      track from `content/audio/music/tracks.yaml` (also the titles), the files stay
      untouched. After adding a track run `development/measure_music_loudness.py`
      (needs ffmpeg; a unit test fails until then) and check its title.
+   - Done: the rotate buttons under the minimap can be clicked again (the container of
+     the round buttons below lay over them); the side buttons of the mouse rotate the
+     map like the rotate hotkeys (back: counterclockwise, forward: clockwise).
    - Done: the player switches tracks off on the Music page of the settings, or with
      hotkeys in the game and the menu: M plays the next track, N never plays the
      playing one again (setting `DisabledMusic`); a message names the track.

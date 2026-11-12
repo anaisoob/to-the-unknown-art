@@ -28,11 +28,6 @@ In case you change the size of this Container, also adapt the ingamegui position
 	<ImageButton name="speedDown" position="20,55"
 		path="icons/widgets/minimap/speed_down" helptext="Decrease game speed ({key})" />
 
-	<ImageButton name="rotateLeft" position="61,150"
-		path="icons/widgets/minimap/rotate_left" helptext="Rotate map counterclockwise ({key})" />
-	<ImageButton name="rotateRight" position="115,150"
-		path="icons/widgets/minimap/rotate_right" helptext="Rotate map clockwise ({key})" />
-
 	<ImageButton name="zoomIn" position="120,25"
 		path="icons/widgets/minimap/zoom_in" helptext="Zoom in" />
 	<ImageButton name="zoomOut" position="152,55"
@@ -58,6 +53,14 @@ In case you change the size of this Container, also adapt the ingamegui position
 		path="icons/widgets/minimap/diplomacy" helptext="Diplomacy" />
 	<ImageButton name="gameMenuButton" position="160,0"
 		path="icons/widgets/minimap/gamemenu" helptext="Game menu ({key})" />
+
+	<!-- The rotate buttons sit at the bottom of the minimap ring, inside this container's
+	     area: as its last children they are on top and get the mouse (they used to be in
+	     the "buttons" container below this one and could not be clicked). -->
+	<ImageButton name="rotateLeft" position="53,1"
+		path="icons/widgets/minimap/rotate_left" helptext="Rotate map counterclockwise ({key})" />
+	<ImageButton name="rotateRight" position="107,1"
+		path="icons/widgets/minimap/rotate_right" helptext="Rotate map clockwise ({key})" />
 </Container>
 
 </Container>

@@ -234,6 +234,18 @@ class IngameGui(LivingObject):
 	def toggle_help(self):
 		self.windows.toggle(self.help_dialog)
 
+	def rotate(self, clockwise):
+		"""Rotate the map by 90 degrees (hotkeys, side mouse buttons).
+
+		While placing a building, the building is rotated instead.
+		"""
+		name = 'rotate_right' if clockwise else 'rotate_left'
+		if hasattr(self.cursor, name):
+			getattr(self.cursor, name)()
+		else:
+			getattr(self.session.view, name)()
+			self.minimap.update_rotation()
+
 	def minimap_to_front(self):
 		"""Make sure the full right top gui is visible and not covered by some dialog"""
 		self.mainhud.hide()
@@ -552,18 +564,9 @@ class IngameGui(LivingObject):
 			if not self.show_build_related_menu():
 				self.show_build_menu()
 		elif action == _Actions.ROTATE_RIGHT:
-			if hasattr(self.cursor, "rotate_right"):
-				# used in e.g. build preview to rotate building instead of map
-				self.cursor.rotate_right()
-			else:
-				self.session.view.rotate_right()
-				self.minimap.update_rotation()
+			self.rotate(clockwise=True)
 		elif action == _Actions.ROTATE_LEFT:
-			if hasattr(self.cursor, "rotate_left"):
-				self.cursor.rotate_left()
-			else:
-				self.session.view.rotate_left()
-				self.minimap.update_rotation()
+			self.rotate(clockwise=False)
 		elif action == _Actions.CHAT:
 			self.windows.open(self.chat_dialog)
 		elif action == _Actions.TRANSLUCENCY:

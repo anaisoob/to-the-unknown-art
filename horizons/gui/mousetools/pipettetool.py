@@ -68,7 +68,7 @@ class PipetteTool(NavigationTool):
 			self.on_escape()
 			evt.consume()
 		else:
-			super().mouseClicked(evt)
+			super().mousePressed(evt)
 
 	def _get_object(self, evt):
 		for obj in self.get_hover_instances(evt, layers=[LAYERS.FIELDS, LAYERS.OBJECTS]):

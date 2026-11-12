@@ -118,6 +118,13 @@ class NavigationTool(CursorTool):
 			if horizons.globals.fife.get_uh_setting("MiddleMousePan"):
 				self._last_mmb_scroll_point = (evt.getX(), evt.getY())
 				self.middle_scroll_active = True
+		elif evt.getButton() in (fife.MouseEvent.X1, fife.MouseEvent.X2):
+			# side buttons of the mouse ("back", "forward") rotate like the rotate hotkeys
+			# (the editor has no such rotation)
+			rotate = getattr(self.session.ingame_gui, 'rotate', None)
+			if rotate is not None:
+				rotate(clockwise=evt.getButton() == fife.MouseEvent.X2)
+				evt.consume()
 
 	def mouseReleased(self, evt):
 		if evt.getButton() == fife.MouseEvent.MIDDLE:
