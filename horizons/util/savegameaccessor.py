@@ -48,6 +48,7 @@ class SavegameAccessor(DbReader):
 
 	def __init__(self, game_identifier, is_map, options=None):
 		is_random_map = False
+		named_map = None  # name of a map that no longer exists as a file
 		if is_map:
 			self.upgrader = None
 			handle, self._temp_path = tempfile.mkstemp()
@@ -78,7 +79,11 @@ class SavegameAccessor(DbReader):
 				elif os.path.isabs(map_name):
 					self._map_path = map_name
 				else:
+					# None when the map is gone (deleted or renamed); the savegame
+					# may still carry a copy of it, see _use_embedded_map
 					self._map_path = SavegameManager.get_filename_from_map_name(map_name)
+					if self._map_path is None:
+						named_map = map_name
 
 		if is_random_map:
 			handle, self._temp_path2 = tempfile.mkstemp()
@@ -99,11 +104,12 @@ class SavegameAccessor(DbReader):
 				self("INSERT INTO map_properties VALUES(?, ?)", 'padding', options.map_padding)
 
 		self._is_random_map = is_random_map
-		named_map_path = self._map_path  # the name to keep, even if the embedded copy is used
-		if not is_random_map and not os.path.exists(self._map_path):
+		# the name to keep, even if the embedded copy is used
+		named_map_path = self._map_path if named_map is None else named_map
+		if not is_random_map and not self._map_file_exists():
 			self._use_embedded_map()
 
-		if not os.path.exists(self._map_path):
+		if not self._map_file_exists():
 			raise MapFileNotFound("Map file " + str(self._map_path) + " not found!")
 
 		self('ATTACH ? AS map_file', self._map_path)
@@ -131,6 +137,9 @@ class SavegameAccessor(DbReader):
 		self._load_health()
 		self._load_fish_data()
 		self._hash = None
+
+	def _map_file_exists(self):
+		return self._map_path is not None and os.path.exists(self._map_path)
 
 	def _use_embedded_map(self):
 		"""The map file is gone (e.g. a deleted user map, upstream #2263): use the
