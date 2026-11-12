@@ -67,11 +67,31 @@ def test_a_flock_crosses_the_sea_and_is_removed(gui):
 	assert _positions(flock) == before
 	session.speed_unpause()
 
-	# fast forward to the end of the path: the flock is removed with its instances
-	flock.travelled = flock.length + 10
+	# past the end of its path, but the player scrolled along: it flies on
+	flock.travelled = flock.length + 20
+	x, y, _heading = flock.point(flock.travelled)
+	session.view.center(int(x), int(y))
+	gui.run(2)
+	assert seagulls.flocks == [flock]
+	before = _positions(flock)
 	gui.run(5)
+	assert _positions(flock) != before
+
+	# far out of sight: the flock is removed with its instances
+	flock.travelled = flock.length + 400
+	gui.run(2)
 	assert seagulls.flocks == []
 	assert not [i for i in layer.getInstances() if i.getId().startswith('seagull_')]
+
+
+@gui_test(use_fixture='plain', timeout=120)
+def test_some_flocks_may_cross_land(gui):
+	from horizons.world import seagulls as seagulls_module
+	seagulls = gui.session.seagulls
+	# the view of this savegame shows mostly land at its centre: with the land share
+	# every path is allowed, without it only sea paths
+	seagulls_module.OVER_LAND = 1.0
+	assert seagulls._flight_path() is not None
 
 
 @gui_test(use_fixture='plain', timeout=120)

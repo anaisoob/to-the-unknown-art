@@ -50,6 +50,8 @@ FLOCK_SIZE = (2, 5)
 SPEED = 2.5 # tiles per second
 UPDATE_INTERVAL = 0.04 # seconds between two position updates
 MIN_WATER = 0.6 # share of the flight path over water
+OVER_LAND = 0.3 # share of the flocks that may also fly over land
+VIEW_MARGIN = 6 # tiles around the view where a flock is still seen (the bird is above its point)
 FLAP_MS = 640 # one flap of the fly action
 # (back, side) of the places in the flock, in tiles, relative to the leader
 FORMATION = ((0, 0), (1.3, -1.1), (1.5, 1.2), (2.8, -2.1), (3.0, 2.3))
@@ -131,8 +133,16 @@ class _Flock:
 			self.gulls.append(_Gull(layer, obj, name, back, side))
 
 	def point(self, travelled):
-		"""Position and heading of the leader after *travelled* tiles."""
-		t = travelled / self.length
+		"""Position and heading of the leader after *travelled* tiles.
+
+		After the end of the path the flock flies on straight ahead (the player may
+		have scrolled along with it).
+		"""
+		if travelled > self.length:
+			x, y, heading = self.point(self.length)
+			beyond = travelled - self.length
+			return x + math.cos(heading) * beyond, y + math.sin(heading) * beyond, heading
+		t = max(0.0, travelled) / self.length
 		perp = (-self.dir[1], self.dir[0])
 		offset = self.bend * math.sin(math.pi * t)
 		x = self.start[0] + self.dir[0] * travelled + perp[0] * offset
@@ -150,9 +160,19 @@ class _Flock:
 			y += math.cos(heading) * side
 			gull.place(layer, x, y, heading, now)
 
-	@property
-	def finished(self):
-		return self.travelled - FORMATION[-1][0] - 1 > self.length
+	def finished(self, visible, bounds):
+		"""Past the end of its path and out of sight (or far off the map).
+
+		@param visible: function (x, y) -> whether a point is in view
+		@param bounds: (min_x, min_y, max_x, max_y) of the map
+		"""
+		if self.travelled - FORMATION[-1][0] - 1 <= self.length:
+			return False
+		x, y, _heading = self.point(self.travelled - FORMATION[-1][0])
+		min_x, min_y, max_x, max_y = bounds
+		far_off = not (min_x - 30 <= x <= max_x + 30 and min_y - 30 <= y <= max_y + 30)
+		return far_off or not any(visible(*self.point(self.travelled - back)[:2])
+		                          for back, _side in FORMATION[:len(self.gulls)])
 
 	def remove(self, layer):
 		for gull in self.gulls:
@@ -206,6 +226,7 @@ class Seagulls:
 		cy = sum(p[1] for p in corners) / 4
 		radius = max(math.hypot(p[0] - cx, p[1] - cy) for p in corners) + 4
 		world = self.session.world
+		min_water = 0 if random.random() < OVER_LAND else MIN_WATER
 		for _attempt in range(12):
 			angle = random.uniform(0, 2 * math.pi)
 			# not always through the middle of the view
@@ -221,7 +242,7 @@ class Seagulls:
 				if world.min_x <= x <= world.max_x and world.min_y <= y <= world.max_y:
 					on_map += 1
 					water += world.get_island_tuple((x, y)) is None
-			if on_map >= 8 and water >= MIN_WATER * on_map:
+			if on_map >= 8 and water >= min_water * on_map:
 				return start, end
 		return None
 
@@ -231,12 +252,37 @@ class Seagulls:
 		self._last_update = now
 		if not self.flocks or self.session.speed_is_paused():
 			return
+		visible = self._visible_test()
+		world = self.session.world
+		bounds = (world.min_x, world.min_y, world.max_x, world.max_y)
 		for flock in self.flocks[:]:
 			flock.move(self.layer, SPEED * elapsed, now)
 			if not flock.called and flock.travelled > flock.length / 2:
 				flock.called = True
 				x, y, _heading = flock.point(flock.length / 2)
 				AmbientSoundComponent.play_ambient_once(CALL_SOUND, Point(int(x), int(y)))
-			if flock.finished:
+			if flock.finished(visible, bounds):
 				flock.remove(self.layer)
 				self.flocks.remove(flock)
+
+	def _visible_test(self):
+		"""Function (x, y) -> whether a map point is in view or within VIEW_MARGIN of it."""
+		corners = self.session.view.get_displayed_area()
+		cx = sum(p[0] for p in corners) / 4
+		cy = sum(p[1] for p in corners) / 4
+		# the view is a convex quadrilateral on the map; grow it around its centre
+		grown = []
+		for px, py in corners:
+			d = math.hypot(px - cx, py - cy) or 1
+			grown.append((px + (px - cx) / d * VIEW_MARGIN, py + (py - cy) / d * VIEW_MARGIN))
+
+		def visible(x, y):
+			sign = 0
+			for (ax, ay), (bx, by) in zip(grown, grown[1:] + grown[:1]):
+				cross = (bx - ax) * (y - ay) - (by - ay) * (x - ax)
+				if cross != 0:
+					if sign and (cross > 0) != (sign > 0):
+						return False
+					sign = cross
+			return True
+		return visible
