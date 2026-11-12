@@ -120,6 +120,9 @@ Linux tarball in `dist/`).
      rabbit per 90 s. `tests/game/long/test_wild_animal_population.py` (--long-tests,
      ~2 min) simulates an hour on four random maps.
    - Next for animals: fox hunting rabbits, fur as a resource.
+   - To discuss: maybe too many animals on an island now (45/40/15 % of the room;
+     the user is not sure yet). Look at a played island and the population test before
+     changing the numbers.
 
 6. **Balance and content**
    - Prices, production rates, inhabitant needs.
