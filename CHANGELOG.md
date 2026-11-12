@@ -73,6 +73,8 @@ and its later development. The history of Unknown Horizons itself is in
 - Units no longer take a detour when the pathfinder found a shorter way to a
   tile it had already seen.
 - The random map preview leaves no temporary files or processes behind.
+- Trade routes no longer create goods when a ship carries more than the route
+  asks for, and a route waiting at a warehouse goes on after loading a game.
 - Text fits the panels on scaled displays; the loading screen is centered.
 
 ### Engine and platform
