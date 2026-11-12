@@ -161,8 +161,11 @@ class FindPath:
 		while to_check:
 
 			# find next node to check, which is the one with best rating
-			(_, cur_node_coords) = heappop(heap)
-			cur_node_data = to_check[cur_node_coords]
+			(rating, cur_node_coords) = heappop(heap)
+			cur_node_data = to_check.get(cur_node_coords)
+			if cur_node_data is None or cur_node_data[2] != rating:
+				# an outdated entry: the node was reached by a better path since
+				continue
 
 			# shortcuts:
 			x = cur_node_coords[0]
@@ -222,10 +225,13 @@ class FindPath:
 					neighbor = to_check[neighbor_node]
 
 					if neighbor[1] > distance_to_neighbor:
-						# found better path to neighbor, update values
+						# found better path to neighbor, update values; its old heap
+						# entry is skipped when it comes up (see above)
 						neighbor = (cur_node_coords,
 						            distance_to_neighbor,
 						            distance_to_neighbor + (neighbor[2] - neighbor[1]))
+						to_check[neighbor_node] = neighbor
+						heappush(heap, (neighbor[2], neighbor_node))
 
 			# done processing cur_node
 			checked[cur_node_coords] = cur_node_data
