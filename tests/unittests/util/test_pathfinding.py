@@ -55,3 +55,31 @@ def test_unreachable_destination():
 	nodes, start, end = _nodes_and_ends(GRID)
 	nodes -= {(3, 0), (4, 1)}
 	assert FindPath()(Point(*start), Point(*end), nodes | {end}, diagonal=False) is None
+
+
+DETOUR_GRID = """
+#.B##.
+......
+..#...
+...##.
+.....#
+.###.A
+"""
+
+
+def test_diagonal_paths_are_shortest():
+	"""With diagonal steps the estimate counts steps; the euclidean distance
+	overestimated diagonals and the path went round the left: 6 steps instead of 5."""
+	nodes, start, end = _nodes_and_ends(DETOUR_GRID)
+	path = FindPath()(Point(*start), Point(*end), nodes, diagonal=True)
+	assert len(path) - 1 == 5
+
+
+def test_diagonal_estimate_to_a_building():
+	from horizons.util.pathfinding.pathfinding import diagonal_estimate_function
+	from horizons.util.shapes import Rect
+	rect = Rect.init_from_topleft_and_size(10, 10, 2, 2)   # tiles 10..12
+	estimate = diagonal_estimate_function(rect)
+	assert estimate(rect, (11, 11)) == 0
+	assert estimate(rect, (7, 11)) == 3
+	assert estimate(rect, (15, 4)) == 6

@@ -28,6 +28,31 @@ interface.
 """
 
 
+def _steps_to_rect(rect, coord_tuple):
+	x, y = coord_tuple
+	dx = max(rect.left - x, 0, x - rect.right)
+	dy = max(rect.top - y, 0, y - rect.bottom)
+	return max(dx, dy)
+
+
+def _steps_to_point(point, coord_tuple):
+	return max(abs(point.x - coord_tuple[0]), abs(point.y - coord_tuple[1]))
+
+
+def diagonal_estimate_function(destination):
+	"""Estimate of the remaining cost when diagonal steps cost as much as straight
+	ones: the number of steps (Chebyshev distance). The euclidean distance would
+	overestimate diagonals (3 steps estimated as 4.24) and A* would no longer find
+	the shortest path."""
+	if all(hasattr(destination, a) for a in ('left', 'right', 'top', 'bottom')):
+		return _steps_to_rect
+	if hasattr(destination, 'x') and hasattr(destination, 'y'):
+		return _steps_to_point
+	# other shapes: the euclidean distance shrunk so that it never overestimates
+	euclidean = destination.get_distance_function((0, 0))
+	return lambda dest, coord_tuple: euclidean(dest, coord_tuple) / 2 ** 0.5
+
+
 class FindPath:
 	""" Finds best path from source to destination via a*-algo
 	"best path" means path with shortest travel time, which
@@ -131,7 +156,10 @@ class FindPath:
 		checked = {}
 
 		destination = self.destination
-		destination_to_tuple_distance_func = destination.get_distance_function((0, 0))
+		if self.diagonal:
+			destination_to_tuple_distance_func = diagonal_estimate_function(destination)
+		else:
+			destination_to_tuple_distance_func = destination.get_distance_function((0, 0))
 
 		source_coords = self.source.get_coordinates()
 		for coords in source_coords:
@@ -151,7 +179,7 @@ class FindPath:
 		from heapq import heappop, heappush
 		heap = []
 		for coords, data in to_check.items():
-			heappush(heap, (data[2], coords))
+			heappush(heap, (data[2], -data[1], coords))
 
 		# pull dereferencing out of loop
 		path_nodes = self.path_nodes
@@ -160,8 +188,9 @@ class FindPath:
 		# loop until we have no more nodes to check
 		while to_check:
 
-			# find next node to check, which is the one with best rating
-			(rating, cur_node_coords) = heappop(heap)
+			# find next node to check, which is the one with best rating; among equal
+			# ratings the one furthest from the start (closest to the destination)
+			(rating, _, cur_node_coords) = heappop(heap)
 			cur_node_data = to_check.get(cur_node_coords)
 			if cur_node_data is None or cur_node_data[2] != rating:
 				# an outdated entry: the node was reached by a better path since
@@ -215,7 +244,7 @@ class FindPath:
 					                           dist_to_here,
 					                           total_dist_estimation)
 
-					heappush(heap, (total_dist_estimation, neighbor_node))
+					heappush(heap, (total_dist_estimation, -dist_to_here, neighbor_node))
 
 				else:
 					# neighbor has been processed,
@@ -231,7 +260,7 @@ class FindPath:
 						            distance_to_neighbor,
 						            distance_to_neighbor + (neighbor[2] - neighbor[1]))
 						to_check[neighbor_node] = neighbor
-						heappush(heap, (neighbor[2], neighbor_node))
+						heappush(heap, (neighbor[2], -neighbor[1], neighbor_node))
 
 			# done processing cur_node
 			checked[cur_node_coords] = cur_node_data

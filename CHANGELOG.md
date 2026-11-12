@@ -68,6 +68,11 @@ and its later development. The history of Unknown Horizons itself is in
 - A save that fails halfway keeps the previous savegame; a savegame whose map
   was deleted or renamed loads from the copy of the map it carries.
 - The tearing tool asks about buildings outside the range before tearing.
+- Switching sound off also silences the ambient sounds of buildings; the
+  seagulls of many warehouses no longer call all at once when a game is loaded.
+- Units and ships take the shortest way: a shorter way found to a tile is
+  kept, and with diagonal steps the remaining way is no longer overestimated.
+- The random map preview leaves no temporary files or processes behind.
 - Text fits the panels on scaled displays; the loading screen is centered.
 
 ### Engine and platform
