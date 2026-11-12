@@ -84,5 +84,4 @@ reach and start the game with `--mp-master <host>:2002` (the default is
 
 This game is free software under the [GNU General Public License, version 2 or
 later](doc/licenses/GPL), like Unknown Horizons. The licenses of music,
-artwork, sounds and fonts are listed in [doc/LICENSE](doc/LICENSE). The logo is
-the Unknown Horizons logo (CC-BY-SA 3.0) with the new name.
+artwork, sounds and fonts are listed in [doc/LICENSE](doc/LICENSE).

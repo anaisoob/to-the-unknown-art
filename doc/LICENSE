@@ -8,10 +8,11 @@ under the same terms as Unknown Horizons, stated below.
 
 The logo content/gfx/uh.png and the icons made from it
 (content/gui/images/logos/uh_32.png, content/packages/uh.ico,
-content/packages/unknown-horizons.xpm) are the Unknown Horizons logo with the
-name on the banner replaced (development/make_logo.py), published under the
+content/packages/unknown-horizons.xpm) are made for To The Unknown
+(development/render_logo.py, development/make_logo.py) and published under the
 terms of the Creative Commons Attribution Sharealike 3.0 Unported License
-(see CC-BY-SA), like the original.
+(see CC-BY-SA). The ship in it, development/models/sailship.glb, is
+"Sail Ship" by Quaternius (https://poly.pizza/m/cIzO4MBPqI), CC0 1.0.
 
 The water ground tiles in content/gfx/base/moderate/ts_deep0, ts_shallow0,
 ts_shallow-deep0 and ts_beach-shallow0 (and ts_beach-shallow-waves0, where it

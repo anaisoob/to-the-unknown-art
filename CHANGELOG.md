@@ -71,5 +71,6 @@ and its later development. The history of Unknown Horizons itself is in
 
 - Runs on FIFE 0.5 with SDL3 and Python 3.13, on Wayland and HiDPI displays.
 - A self-contained Linux package that brings its own Python and engine.
-- Own name, settings and savegame directories; those of Unknown Horizons are
-  copied on the first start. Release builds look for new releases on GitHub.
+- Own name and logo (a ship sailing towards the setting sun), own settings and
+  savegame directories; those of Unknown Horizons are copied on the first
+  start. Release builds look for new releases on GitHub.
