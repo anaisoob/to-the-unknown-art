@@ -32,6 +32,8 @@ from horizons.timer import Timer
 
 class EditorSession(Session):
 
+	_has_seagulls = False
+
 	def __init__(self, *args, **kwargs):
 		kwargs['ingame_gui_class'] = IngameGui
 		super().__init__(*args, **kwargs)

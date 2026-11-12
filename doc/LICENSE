@@ -139,6 +139,10 @@ http://opengameart.org/content/irelands-coast-game-edition-live-players
 development/render_unit.py into content/gfx/units/animals/as_rabbit0/ .
 Source: https://poly.pizza/m/Km89u3twcR
 
+"Flying seagull" by Poly by Google, kept as development/models/seagull.glb and
+rendered with development/render_bird.py into content/gfx/units/birds/as_seagull0/ .
+Source: https://poly.pizza/m/6Tpj_vcWP3f
+
 
 Published under the terms of Creative Commons Attribution Sharealike 3.0
 Unported License (see CC-BY-SA) are:

@@ -129,8 +129,14 @@ class Session(LivingObject):
 
 		self._old_autosave_interval = None
 
+	# decoration: seagulls flying over the sea in view (not in the editor)
+	_has_seagulls = True
+
 	def start(self):
 		"""Actually starts the game."""
+		if self._has_seagulls:
+			from horizons.world.seagulls import Seagulls  # lazy import to avoid circular import
+			self.seagulls = Seagulls(self)
 		self.timer.activate()
 		self.scenario_eventhandler.start()
 		self.reset_autosave()
@@ -179,6 +185,11 @@ class Session(LivingObject):
 		# Has to be done here, cause the manager uses Scheduler!
 		Scheduler().rem_all_classinst_calls(self)
 		ExtScheduler().rem_all_classinst_calls(self)
+
+		seagulls = getattr(self, 'seagulls', None)
+		if seagulls is not None:
+			seagulls.end()
+			self.seagulls = None
 
 		horizons.globals.fife.sound.end()
 

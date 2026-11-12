@@ -145,6 +145,19 @@ class AmbientSoundComponent(Component):
 		ExtScheduler().rem_all_classinst_calls(self)
 
 	@classmethod
+	def play_ambient_once(cls, soundfile, position=None):
+		"""Play an ambient sound file once (at the volume of its AMBIENT_SOUNDS entry),
+		unless it was played less than its min_gap ago, e.g. by a building."""
+		if not horizons.globals.fife.get_fife_setting("PlaySounds"):
+			return
+		last = cls._last_played.get(str(soundfile))
+		if last is not None and time.time() - last < ambient_sound(soundfile).min_gap:
+			return
+		a = AmbientSoundComponent()
+		a.play_ambient(str(soundfile), position=position)
+		horizons.globals.fife.sound.unregister_ambient(a.__emitter)
+
+	@classmethod
 	def play_special(cls, sound, position=None, gain=10):
 		"""Plays a special sound listed in the db table sounds_special
 		from anywhere in the code and without an instance of AmbientSound.

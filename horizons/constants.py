@@ -609,8 +609,9 @@ class LAYERS:
 	GROUND = 1
 	FIELDS = 2 # ironically doesn't apply to fields anymore...
 	OBJECTS = 3
+	SKY = 4 # decoration flying above everything (seagulls)
 
-	NUM = 4 # number of layers
+	NUM = 5 # number of layers
 
 
 class GFX:
