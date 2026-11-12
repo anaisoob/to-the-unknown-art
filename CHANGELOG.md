@@ -75,6 +75,10 @@ and its later development. The history of Unknown Horizons itself is in
 - The random map preview leaves no temporary files or processes behind.
 - Trade routes no longer create goods when a ship carries more than the route
   asks for, and a route waiting at a warehouse goes on after loading a game.
+- The tab of a resource deposit shows its ranges every time it is opened; an
+  ended game no longer leaves some of its objects in memory.
+- The scenario list works when the system has no language set; a broken game
+  data file reports its real error and the file it is in.
 - Text fits the panels on scaled displays; the loading screen is centered.
 
 ### Engine and platform
