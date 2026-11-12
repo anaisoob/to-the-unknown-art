@@ -46,6 +46,7 @@ Original = "https://github.com/unknown-horizons/unknown-horizons"
 requires = [
   "setuptools>=61",
   "distro>=1.9.0",  # setup.py imports it at build time to pick the install prefix
+  "polib>=1.2.0",   # setup.py reads the translation stats with it
 ]
 build-backend = "setuptools.build_meta"
 

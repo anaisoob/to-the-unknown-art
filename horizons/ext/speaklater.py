@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 r"""
     speaklater
     ~~~~~~~~~~
@@ -200,7 +199,7 @@ class _LazyString:
         try:
             return 'l' + repr(self.value)
         except Exception:
-            return '<%s broken>' % self.__class__.__name__
+            return f'<{self.__class__.__name__} broken>'
 
 
 if __name__ == '__main__':
