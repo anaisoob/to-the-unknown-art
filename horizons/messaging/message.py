@@ -19,7 +19,6 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
-from typing import Tuple
 
 from horizons.messaging.messagebus import MessageBus
 from horizons.messaging.queuingmessagebus import QueuingMessageBus
@@ -34,14 +33,13 @@ class Message:
 	additional expected arguments are defined on the class-level attribute `arguments`,
 	these will be stored on the instance.
 	"""
-	arguments = tuple() # type: Tuple[str, ...]
+	arguments = tuple() # type: tuple[str, ...]
 	bus = MessageBus
 
 	def __init__(self, sender, *args):
 		self.sender = sender
 		if len(self.arguments) != len(args):
-			raise Exception('Unexpected number of arguments. Expected {:d}, received {:d}'.format(
-				len(self.arguments), len(args)))
+			raise Exception(f'Unexpected number of arguments. Expected {len(self.arguments):d}, received {len(args):d}')
 
 		for arg, value in zip(self.arguments, args):
 			setattr(self, arg, value)

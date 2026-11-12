@@ -189,4 +189,4 @@ class ComponentHolder:
 				for key, value in entry.items():
 					if cls.class_mapping[key] == component or key == component:
 						return value
-		raise KeyError("This class does not contain a component with name: {0}".format(component))
+		raise KeyError(f"This class does not contain a component with name: {component}")

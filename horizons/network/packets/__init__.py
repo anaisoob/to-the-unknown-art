@@ -24,7 +24,6 @@ import inspect
 import pickle
 import sys
 from io import BytesIO
-from typing import Dict, Set
 
 from horizons.network import NetworkException, PacketTooLarge
 
@@ -35,7 +34,7 @@ PICKLE_RECIEVE_FROM = 'server'
 PICKLE_SAFE = {
 	'client': {},
 	'server': {},
-} # type: Dict[str, Dict[str, Set[str]]]
+} # type: dict[str, dict[str, set[str]]]
 
 
 class SafeUnpickler:
@@ -86,13 +85,11 @@ class SafeUnpickler:
 		global PICKLE_SAFE, PICKLE_RECIEVE_FROM
 		if module not in PICKLE_SAFE[PICKLE_RECIEVE_FROM]:
 			raise pickle.UnpicklingError(
-				'Attempting to unpickle unsafe module "{0}" (class="{1}")'.
-				format(module, name))
+				f'Attempting to unpickle unsafe module "{module}" (class="{name}")')
 		mod = importlib.import_module(module)
 		if name not in PICKLE_SAFE[PICKLE_RECIEVE_FROM][module]:
 			raise pickle.UnpicklingError(
-				'Attempting to unpickle unsafe class "{0}" (module="{1}")'.
-				format(name, module))
+				f'Attempting to unpickle unsafe class "{name}" (module="{module}")')
 		klass = getattr(mod, name)
 		return klass
 
@@ -167,7 +164,7 @@ def unserialize(data, validate=False, protocol=0):
 		if not inspect.isfunction(mypacket.validate):
 			raise NetworkException("Attempt to override packet.validate()")
 		if mypacket.__class__.maxpacketsize > 0 and len(data) > mypacket.__class__.maxpacketsize:
-			raise PacketTooLarge("packet={}, length={:d})".format(mypacket.__class__.__name__, len(data)))
+			raise PacketTooLarge(f"packet={mypacket.__class__.__name__}, length={len(data):d})")
 		mypacket.__class__.validate(mypacket, protocol)
 	return mypacket
 

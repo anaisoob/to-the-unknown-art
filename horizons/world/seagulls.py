@@ -91,11 +91,11 @@ def _fife_object():
 	obj.setStatic(False)
 	action_sets = ActionSetLoader.get_sets()
 	for action_id, rotations in action_sets[ACTION_SET].items():
-		action = obj.createAction('{}_{}'.format(action_id, ACTION_SET))
+		action = obj.createAction(f'{action_id}_{ACTION_SET}')
 		fife.ActionVisual.create(action)
 		for rotation in rotations:
 			anim = horizons.globals.fife.animationloader.loadResource(
-				'{}+{}+{}'.format(ACTION_SET, action_id, rotation))
+				f'{ACTION_SET}+{action_id}+{rotation}')
 			action.get2dGfxVisual().addAnimation(int(rotation), anim)
 			action.setDuration(anim.getDuration())
 	return obj
@@ -131,7 +131,7 @@ class _Gull:
 			else:
 				self.switch_at = now + random.randint(2, 5) * FLAP_MS / 1000
 			action = 'glide' if self.gliding else 'fly'
-			self.instance.actRepeat('{}_{}'.format(action, ACTION_SET), ahead)
+			self.instance.actRepeat(f'{action}_{ACTION_SET}', ahead)
 			self.heading = heading
 		elif self.heading is None or abs(heading - self.heading) > math.radians(10):
 			self.instance.setFacingLocation(ahead)
@@ -150,7 +150,7 @@ class _Flock:
 		self.called = False
 		self.gulls = []
 		for back, side in loose_group(number):
-			name = 'seagull_{:d}'.format(next(_names))
+			name = f'seagull_{next(_names):d}'
 			self.gulls.append(_Gull(layer, obj, name, back, side))
 		self.last_back = max(gull.back for gull in self.gulls) + DRIFT # the gull furthest behind
 

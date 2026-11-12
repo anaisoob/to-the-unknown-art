@@ -62,8 +62,7 @@ def parse_token(token, token_klass):
 		return getattr(classes[token_klass], token.split(".", 2)[1])
 	except AttributeError as e: # token not defined here
 		err = ("This means that you either have to add an entry in horizons/constants.py "
-		       "in the class {0!s} for {1!s},\nor {2!s} is actually a typo.".
-		       format(token_klass, token, token))
+		       f"in the class {token_klass!s} for {token!s},\nor {token!s} is actually a typo.")
 		raise Exception(str(e) + "\n\n" + err + "\n")
 
 
@@ -72,7 +71,7 @@ def convert_game_data(data):
 	if isinstance(data, dict):
 		return dict([convert_game_data(i) for i in data.items()])
 	elif isinstance(data, (tuple, list)):
-		return type(data)((convert_game_data(i) for i in data))
+		return type(data)(convert_game_data(i) for i in data)
 	else: # leaf
 		data = parse_token(data, "TIER")
 		data = parse_token(data, "RES")
@@ -108,7 +107,7 @@ class YamlCache:
 		@param filename: path to the file
 		@param game_data: Whether this file contains data like BUILDINGS.LUMBERJACK to resolve
 		"""
-		with open(filename, 'r', encoding="utf-8") as f:
+		with open(filename, encoding="utf-8") as f:
 			filedata = f.read()
 
 		# calc the hash

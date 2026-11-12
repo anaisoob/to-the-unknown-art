@@ -76,8 +76,8 @@ class SurfaceTile:
 			self._instance.actRepeat(actions[phase])
 
 	def __str__(self):
-		return ("SurfaceTile(id={}, shape={}, x={}, y={}, water={}, obj={})"
-		       .format(self.id, self.shape, self.x, self.y, self.is_water, self.object))
+		return (f"SurfaceTile(id={self.id}, shape={self.shape}, x={self.x}, y={self.y}, water={self.is_water}, obj={self.object})"
+		       )
 
 	def act(self, rotation):
 		self._instance.setRotation(rotation)
@@ -137,11 +137,11 @@ class GroundClass(type):
 		@param shape: ground shape (straight, curve_in, curve_out).
 		"""
 		if id == GROUND.WATER[0]:
-			return type.__new__(self, 'Ground[{:d}-{}]'.format(id, shape), (Water,), {})
+			return type.__new__(self, f'Ground[{id:d}-{shape}]', (Water,), {})
 		elif id == -1:
-			return type.__new__(self, 'Ground[{:d}-{}]'.format(id, shape), (WaterDummy,), {})
+			return type.__new__(self, f'Ground[{id:d}-{shape}]', (WaterDummy,), {})
 		else:
-			return type.__new__(self, 'Ground[{:d}-{}]'.format(id, shape), (Ground,), {})
+			return type.__new__(self, f'Ground[{id:d}-{shape}]', (Ground,), {})
 
 	def _loadObject(cls, db):
 		"""Loads the ground object from the db (animations, etc)"""
@@ -153,7 +153,7 @@ class GroundClass(type):
 		tile_set_data = db("SELECT set_id FROM tile_set WHERE ground_id=?", cls.id)
 		for tile_set_row in tile_set_data:
 			tile_set_id = str(tile_set_row[0])
-			cls_name = '{:d}-{}'.format(cls.id, cls.shape)
+			cls_name = f'{cls.id:d}-{cls.shape}'
 			cls.log.debug('Loading ground %s', cls_name)
 			fife_object = None
 			try:
@@ -175,9 +175,9 @@ class GroundClass(type):
 				cls._animation_actions[tile_set_id] = tuple(f'idle_{phase}' for phase in range(4))
 			for rotation, data in rotations.items():
 				if not data:
-					raise KeyError('No data found for tile set `{}` in rotation `{}`. '
-						'Most likely the shape `{}` is missing.'
-						.format(tile_set_id, rotation, cls.shape))
+					raise KeyError(f'No data found for tile set `{tile_set_id}` in rotation `{rotation}`. '
+						f'Most likely the shape `{cls.shape}` is missing.'
+						)
 				for index, filename in enumerate(data):
 					img = load_image(filename, tile_set_id, cls.shape, str(rotation))
 					# Align every frame with the tile center and preserve the ground's

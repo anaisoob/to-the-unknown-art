@@ -52,7 +52,7 @@ class Connection:
 				client_address = enet.Address(*client_address)
 
 			self.host = enet.Host(client_address, MAX_PEERS, 0, 0, 0)
-		except (IOError, MemoryError):
+		except (OSError, MemoryError):
 			# these exceptions do not provide any information.
 			raise network.NetworkException("Unable to create network structure."
 			                               "Maybe invalid or irresolvable client address.")
@@ -78,13 +78,13 @@ class Connection:
 		if self.is_connected:
 			raise network.AlreadyConnected("We are already connected to a server")
 
-		self.log.debug("[CONNECT] to server {}".format(self.server_address))
+		self.log.debug(f"[CONNECT] to server {self.server_address}")
 		try:
 			if self.server_address is None:
 				# can only construct address now, as it resolves the target and requires internet connection
 				self.server_address = enet.Address(*self.server_address_parameters)
 			self.server_peer = self.host.connect(self.server_address, 1, SERVER_PROTOCOL)
-		except (IOError, MemoryError):
+		except (OSError, MemoryError):
 			raise network.NetworkException(T("Unable to connect to server.") + " " +
 			                               T("Maybe invalid or irresolvable server address."))
 
@@ -123,8 +123,8 @@ class Connection:
 					if event.type == enet.EVENT_TYPE_DISCONNECT:
 						break
 					elif event.type == enet.EVENT_TYPE_NONE:
-						raise IOError("No packet from server")
-		except IOError:
+						raise OSError("No packet from server")
+		except OSError:
 			self.log.debug("[DISCONNECT] Error while disconnecting from server. Maybe server isn't answering any more")
 
 		self._reset()
@@ -207,14 +207,14 @@ class Connection:
 			elif event.type == enet.EVENT_TYPE_DISCONNECT:
 				self._reset()
 				self.log.warning("Unexpected disconnect from %s", event.peer.address)
-				raise network.CommandError("Unexpected disconnect from {}".format(event.peer.address))
+				raise network.CommandError(f"Unexpected disconnect from {event.peer.address}")
 			elif event.type == enet.EVENT_TYPE_CONNECT:
 				self._reset()
 				self.log.warning("Unexpected connection from %s", event.peer.address)
-				raise network.CommandError("Unexpected connection from {}".format(event.peer.address))
+				raise network.CommandError(f"Unexpected connection from {event.peer.address}")
 
 			return event
-		except IOError as e:
+		except OSError as e:
 			raise network.FatalError(e)
 
 	def _receive(self, timeout=SERVER_TIMEOUT):
@@ -232,8 +232,8 @@ class Connection:
 				pass
 			else:
 				self.log.error("Unknown packet from %s!", event.peer.address)
-			errstr = "Pickle/Security: {}".format(e)
-			print("[FATAL] {}".format(errstr)) # print that even when no logger is enabled!
+			errstr = f"Pickle/Security: {e}"
+			print(f"[FATAL] {errstr}") # print that even when no logger is enabled!
 			self.log.error("[FATAL] %s", errstr)
 			self.disconnect()
 			raise network.FatalError(errstr)

@@ -131,9 +131,9 @@ class ColorOverlayComponent(Component):
 				if isinstance(color, UtilColor) or isinstance(color, fife.Color):
 					fife_to = fife.Color(color.r, color.g, color.b, alpha)
 				else:
-					raise TypeError('Unknown color `{}` as attribute `{}`: '
+					raise TypeError(f'Unknown color `{color}` as attribute `{to_color}`: '
 						'Expected either fife.Color or horizons.util.Color.'
-						.format(color, to_color))
+						)
 			self.change_color(z_order, fife_from, fife_to)
 
 	def add_overlay(self, overlay_name, z_order):
@@ -159,7 +159,7 @@ class ColorOverlayComponent(Component):
 		animationmanager = horizons.globals.fife.animationmanager
 		self.current_overlays[z_order] = overlay_set
 		for rotation, frames in overlay_set.items():
-			id = '{}+{}'.format(self.identifier, rotation)
+			id = f'{self.identifier}+{rotation}'
 			if animationmanager.exists(id):
 				ov_anim = animationmanager.getPtr(id)
 			else:

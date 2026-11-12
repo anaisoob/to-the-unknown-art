@@ -20,7 +20,6 @@
 # ###################################################
 
 import collections
-from typing import Any, Dict, Sequence, Union
 
 from horizons.component.componentholder import ComponentHolder
 from horizons.session import Session
@@ -52,7 +51,7 @@ class Player(ComponentHolder, WorldObject):
 	STATS_UPDATE_INTERVAL = 3 # seconds
 
 	regular_player = True # either a human player or a normal AI player (not trader or pirate)
-	component_templates = ({'StorageComponent': {'PositiveStorage': {}}},) # type: Sequence[Union[str, Dict[str, Any]]]
+	component_templates = ({'StorageComponent': {'PositiveStorage': {}}},) # type: Sequence[Union[str, dict[str, Any]]]
 
 	def __init__(self, session, worldid, name, color, clientid=None, difficulty_level=None):
 		"""

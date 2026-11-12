@@ -56,7 +56,7 @@ def exit_with_error(title, message):
 	"""
 	Print an error (optionally showing a window using TK), and exit the game.
 	"""
-	print('Error: {}\n{}'.format(title, message))
+	print(f'Error: {title}\n{message}')
 	try:
 		import tkinter
 		import tkinter.messagebox as messagebox
@@ -70,7 +70,8 @@ def exit_with_error(title, message):
 	sys.exit(1)
 
 
-if sys.version_info[:2] < (3, 5):
+# Keep this bootstrap check so older interpreters get a useful error before game imports.
+if sys.version_info[:2] < (3, 13):  # noqa: UP036
 	exit_with_error('Unsupported Python version', 'Python 3.13 or higher is required to run To The Unknown.')
 
 

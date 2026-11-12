@@ -53,8 +53,7 @@ class TabWidget:
 		self.current_tab = self._tabs[0] # Start with the first tab
 		self.current_tab.ensure_loaded() # loading current_tab widget
 		self.widget = load_uh_widget("tab_base.xml")
-		self.widget.position_technique = 'right-{}:top+{}'.format(
-			239 + GUI.HUD_MARGIN_RIGHT, 209 + GUI.HUD_MARGIN_TOP)
+		self.widget.position_technique = f'right-{239 + GUI.HUD_MARGIN_RIGHT}:top+{209 + GUI.HUD_MARGIN_TOP}'
 		self.content = self.widget.findChild(name='content')
 		self._init_tab_buttons()
 		# select a tab to show (first one is default)
@@ -74,8 +73,8 @@ class TabWidget:
 		for index, tab in enumerate(self._tabs):
 			# don't add a reference to the
 			tab.add_remove_listener(Callback(on_tab_removal, weakref.ref(self)))
-			container = Container(name="container_{}".format(index))
-			background = Icon(name="bg_{}".format(index))
+			container = Container(name=f"container_{index}")
+			background = Icon(name=f"bg_{index}")
 			button = ImageButton(name=str(index), size=(50, 50))
 			if self.current_tab is tab:
 				background.image = tab.button_background_image_active
@@ -107,13 +106,13 @@ class TabWidget:
 		if self.current_tab.is_visible():
 			self.current_tab.hide()
 		new_tab = self._tabs[number]
-		old_bg = self.content.findChild(name="bg_{}".format(self._tabs.index(self.current_tab)))
+		old_bg = self.content.findChild(name=f"bg_{self._tabs.index(self.current_tab)}")
 		old_bg.image = self.current_tab.button_background_image
 		name = str(self._tabs.index(self.current_tab))
 		old_button = self.content.findChild(name=name)
 		old_button.path = self.current_tab.path
 
-		new_bg = self.content.findChild(name="bg_{}".format(number))
+		new_bg = self.content.findChild(name=f"bg_{number}")
 		new_bg.image = self.current_tab.button_background_image_active
 		new_button = self.content.findChild(name=str(number))
 		new_button.path = new_tab.path_active

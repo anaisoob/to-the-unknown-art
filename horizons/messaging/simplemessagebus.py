@@ -20,7 +20,6 @@
 # ###################################################
 
 from collections import defaultdict
-from typing import Callable, DefaultDict, List
 
 
 class SimpleMessageBus:
@@ -36,13 +35,13 @@ class SimpleMessageBus:
 
 	def __init__(self, message_types):
 		self._message_types = message_types
-		self._callbacks = defaultdict(list) # type: DefaultDict[str, List[Callable]]
+		self._callbacks = defaultdict(list) # type: defaultdict[str, list[Callable]]
 
 	def subscribe(self, type, callback):
 		if type not in self._message_types:
 			raise TypeError("Unsupported type")
 		if callback in self._callbacks[type]:
-			raise Exception("Callback {} already subscribed to {}".format(callback, type))
+			raise Exception(f"Callback {callback} already subscribed to {type}")
 
 		self._callbacks[type].append(callback)
 

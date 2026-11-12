@@ -75,7 +75,7 @@ class InventoryOverlayComponent(Component):
 
 		animationmanager = horizons.globals.fife.animationmanager
 		for rotation, frames in overlay_set.items():
-			id = '{}+{}'.format(self.identifier, rotation)
+			id = f'{self.identifier}+{rotation}'
 			if animationmanager.exists(id):
 				ov_anim = animationmanager.getPtr(id)
 			else:

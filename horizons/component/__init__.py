@@ -19,7 +19,6 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
-from typing import List
 
 
 class Component:
@@ -40,7 +39,7 @@ class Component:
 	NAME = None # type: str
 
 	# Store dependencies to other components here
-	DEPENDENCIES = [] # type: List[str]
+	DEPENDENCIES = [] # type: list[str]
 
 	def __init__(self):
 		"""

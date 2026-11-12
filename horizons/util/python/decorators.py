@@ -43,7 +43,7 @@ class cachedmethod:
 	"""
 	def __init__(self, func):
 		self.func = func
-		self.attribute = '_cachedmethod_{}_{}'.format(func.__name__, id(self))
+		self.attribute = f'_cachedmethod_{func.__name__}_{id(self)}'
 		functools.update_wrapper(self, func)
 
 	def _cache(self, instance):

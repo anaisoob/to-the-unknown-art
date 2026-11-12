@@ -19,10 +19,10 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+import contextlib
 import gettext
 import logging
 import uuid
-from typing import Dict, List, Optional, Text
 
 from horizons import network
 from horizons.i18n import find_available_languages
@@ -83,16 +83,16 @@ def print_statistic(players, games, output_file):
 	lines = []
 
 	games_playing = len([game for game in games if game.state is Game.State.Running])
-	lines.append("Games.Total: {}".format(len(games)))
-	lines.append("Games.Playing: {}".format(games_playing))
+	lines.append(f"Games.Total: {len(games)}")
+	lines.append(f"Games.Playing: {games_playing}")
 
 	active_players = [p for p in players if p.game is not None]
 	players_playing = len([p for p in active_players if p.game.state is Game.State.Running])
 	players_inlobby = len(active_players) - players_playing
 
-	lines.append("Players.Total: {}".format(len(players)))
-	lines.append("Players.Lobby: {}".format(players_inlobby))
-	lines.append("Players.Playing: {}".format(players_playing))
+	lines.append(f"Players.Total: {len(players)}")
+	lines.append(f"Players.Lobby: {players_inlobby}")
+	lines.append(f"Players.Playing: {players_playing}")
 
 	output_file.write('\n'.join(lines))
 
@@ -148,9 +148,9 @@ class Server:
 		for event_name, callback in callbacks.items():
 			self.events.subscribe(event_name, callback)
 
-		self.games = [] # type: List[Game]
-		self.players = {} # type: Dict[bytes, Player]
-		self.i18n = {} # type: Dict[str, gettext.GNUTranslations]
+		self.games = [] # type: list[Game]
+		self.players = {} # type: dict[bytes, Player]
+		self.i18n = {} # type: dict[str, gettext.GNUTranslations]
 		self.setup_i18n()
 
 	def setup_i18n(self):
@@ -161,10 +161,8 @@ class Server:
 		for lang, dir in find_available_languages(domain).items():
 			if len(dir) <= 0:
 				continue
-			try:
+			with contextlib.suppress(OSError):
 				self.i18n[lang] = gettext.translation(domain, dir, [lang])
-			except IOError:
-				pass
 
 	@staticmethod
 	def generate_session_id():
@@ -184,8 +182,8 @@ class Server:
 		try:
 			with open(self.statistic['file'], 'w') as f:
 				print_statistic(self.players.values(), self.games, f)
-		except IOError as e:
-			logging.error("[STATISTIC] Unable to open statistic file: {}".format(e))
+		except OSError as e:
+			logging.error(f"[STATISTIC] Unable to open statistic file: {e}")
 
 		self.statistic['timestamp'] = self.statistic['interval']
 
@@ -193,12 +191,12 @@ class Server:
 		"""
 		Main loop of the server
 		"""
-		logging.info("Starting up server on {0!s}:{1:d}".format(self.hostname, self.port))
+		logging.info(f"Starting up server on {self.hostname!s}:{self.port:d}")
 		try:
 			self.host = enet.Host(enet.Address(self.hostname, self.port), MAX_PEERS, 0, 0, 0)
-		except (IOError, MemoryError) as e:
+		except (OSError, MemoryError) as e:
 			# these exceptions do not provide any information.
-			raise network.NetworkException("Unable to create network structure: {0!s}".format((e)))
+			raise network.NetworkException(f"Unable to create network structure: {e!s}")
 
 		logging.debug("Entering the main loop...")
 		while True:
@@ -214,7 +212,7 @@ class Server:
 			elif event.type == enet.EVENT_TYPE_RECEIVE:
 				self.events.broadcast("on_receive_data", event)
 			else:
-				logging.warning("Invalid packet ({0})".format(event.type))
+				logging.warning(f"Invalid packet ({event.type})")
 
 	def send(self, peer: 'enet.Peer', packet: packets.packet):
 		"""
@@ -247,34 +245,34 @@ class Server:
 		"""
 		Disconnect a client.
 		"""
-		logging.debug("[DISCONNECT] Disconnecting client {0!s}".format(peer.address))
+		logging.debug(f"[DISCONNECT] Disconnecting client {peer.address!s}")
 		try:
 			if later:
 				peer.disconnect_later()
 			else:
 				peer.disconnect()
-		except IOError:
+		except OSError:
 			peer.reset()
 
-	def error(self, player: Player, message: Text, _type=ErrorType.NotSet):
+	def error(self, player: Player, message: str, _type=ErrorType.NotSet):
 		"""
 		Send an error message to a player.
 		"""
 		self._error(player.peer, player.gettext(message), _type)
 
-	def _error(self, peer: 'enet.Peer', message: Text, _type=ErrorType.NotSet):
+	def _error(self, peer: 'enet.Peer', message: str, _type=ErrorType.NotSet):
 		"""
 		Send an error message to a client.
 		"""
 		self.send(peer, packets.cmd_error(message, _type))
 
-	def fatal_error(self, player: Player, message: Text):
+	def fatal_error(self, player: Player, message: str):
 		"""
 		Send an error message to a player and disconnect.
 		"""
 		self._fatal_error(player.peer, player.gettext(message))
 
-	def _fatal_error(self, peer: 'enet.Peer', message: Text):
+	def _fatal_error(self, peer: 'enet.Peer', message: str):
 		"""
 		Send an error message to a client and disconnect.
 		"""
@@ -292,14 +290,14 @@ class Server:
 		"""
 		peer = event.peer
 		player = Player(event.peer, self.generate_session_id(), event.data)
-		logging.debug("[CONNECT] New Client: {}".format(player))
+		logging.debug(f"[CONNECT] New Client: {player}")
 
 		# NOTE: ALWAYS initialize peer.data
 		session_id = bytes(player.sid, 'ascii')
 		event.peer.data = session_id
 
 		if player.protocol not in PROTOCOLS:
-			logging.warning("[CONNECT] {} runs old or unsupported protocol".format(player))
+			logging.warning(f"[CONNECT] {player} runs old or unsupported protocol")
 			self.fatal_error(player, T("Old or unsupported multiplayer protocol. Please check your game version"))
 			return
 
@@ -316,7 +314,7 @@ class Server:
 		if peer.data not in self.players:
 			return
 		player = self.players.pop(peer.data)
-		logging.debug("[DISCONNECT] {} disconnected".format(player))
+		logging.debug(f"[DISCONNECT] {player} disconnected")
 		if player.game is not None:
 			self.events.broadcast("leavegame", player)
 
@@ -326,7 +324,7 @@ class Server:
 		"""
 		peer = event.peer
 		if peer.data not in self.players:
-			logging.warning("[RECEIVE] Packet from unknown player {}!".format(peer.address))
+			logging.warning(f"[RECEIVE] Packet from unknown player {peer.address}!")
 			self._fatal_error(event.peer, "I don't know you")
 			return
 
@@ -334,8 +332,7 @@ class Server:
 
 		# check packet size
 		if len(event.packet.data) > self.capabilities['maxpacketsize']:
-			logging.warning("[RECEIVE] Global packet size exceeded from {}: size={}".
-				format(peer.address, len(event.packet.data)))
+			logging.warning(f"[RECEIVE] Global packet size exceeded from {peer.address}: size={len(event.packet.data)}")
 			self.fatal_error(player, T("You've exceeded the global packet size.") + " " +
 			                         T("This should never happen. "
 			                           "Please contact us or file a bug report."))
@@ -353,30 +350,26 @@ class Server:
 			self.error(player, str(e))
 			return
 		except network.PacketTooLarge as e:
-			logging.warning("[RECEIVE] Per packet size exceeded from {}: {}".
-				format(player, e))
+			logging.warning(f"[RECEIVE] Per packet size exceeded from {player}: {e}")
 			self.fatal_error(player, T("You've exceeded the per packet size.") + " " +
 			                         T("This should never happen. "
 			                           "Please contact us or file a bug report.") +
 			                           " " + str(e))
 			return
 		except Exception as e:
-			logging.warning("[RECEIVE] Unknown or malformed packet from {}: {}".
-				format(player, e))
+			logging.warning(f"[RECEIVE] Unknown or malformed packet from {player}: {e}")
 			self.fatal_error(player, T("Unknown or malformed packet. Please check your game version"))
 			return
 
 		# session id check
 		if packet.sid != player.sid:
 			logging.warning(
-				"[RECEIVE] Invalid session id for player {} ({} vs {})!".
-				format(peer.address, packet.sid, player.sid))
+				f"[RECEIVE] Invalid session id for player {peer.address} ({packet.sid} vs {player.sid})!")
 			self.fatal_error(player, T("Invalid/Unknown session"))
 			return
 
 		if not self.events.is_message_type_known(packet.__class__):
-			logging.warning("[RECEIVE] Unhandled network packet from {} - Ignoring!".
-				format(peer.address))
+			logging.warning(f"[RECEIVE] Unhandled network packet from {peer.address} - Ignoring!")
 			return
 
 		self.events.broadcast(packet.__class__, player, packet)
@@ -385,13 +378,13 @@ class Server:
 		"""
 		We shouldn't receive any errors from client, so ignore them all.
 		"""
-		logging.debug("[ERROR] Client Message: {}".format(packet.errorstr))
+		logging.debug(f"[ERROR] Client Message: {packet.errorstr}")
 
 	def on_fatalerror(self, player: Player, packet: packets.cmd_fatalerror):
 		"""
 		We shouldn't receive any fatal errors from client, so just disconnect them.
 		"""
-		logging.debug("[FATAL] Client Message: {}".format(packet.errorstr))
+		logging.debug(f"[FATAL] Client Message: {packet.errorstr}")
 		self.disconnect(player.peer)
 
 	# Game specific event handling
@@ -401,7 +394,7 @@ class Server:
 		Client sends us specific settings / preferences for this session, for example the
 		language.
 		"""
-		logging.debug("[PROPS] {}".format(player))
+		logging.debug(f"[PROPS] {player}")
 		if hasattr(packet, 'lang'):
 			if packet.lang in self.i18n:
 				player.gettext = self.i18n[packet.lang].gettext
@@ -420,7 +413,7 @@ class Server:
 				"You can't run a game with more than {} players".
 				format(self.capabilities['maxplayers']))
 		game = Game(packet, player)
-		logging.debug("[CREATE] [{}] {} created {}".format(game.uuid, player, game))
+		logging.debug(f"[CREATE] [{game.uuid}] {player} created {game}")
 		self.games.append(game)
 		self.send(player.peer, packets.server.data_gamestate(game))
 
@@ -484,7 +477,7 @@ class Server:
 				                     "This should never occur."))
 				return
 
-		logging.debug("[JOIN] [{}] {} joined {}".format(game.uuid, player, game))
+		logging.debug(f"[JOIN] [{game.uuid}] {player} joined {game}")
 		game.add_player(player, packet)
 		self.send_to_game(game, packets.server.data_gamestate(game))
 
@@ -512,7 +505,7 @@ class Server:
 		if not game.is_open():
 			return
 
-		logging.debug("[CHAT] [{}] {}: {}".format(game.uuid, player, packet.chatmsg))
+		logging.debug(f"[CHAT] [{game.uuid}] {player}: {packet.chatmsg}")
 		self.send_to_game(game, packets.server.cmd_chatmsg(player.name, packet.chatmsg))
 
 	def on_changename(self, player: Player, packet: packets.client.cmd_changename):
@@ -542,8 +535,7 @@ class Server:
 			return
 
 		# ACK the change
-		logging.debug("[CHANGENAME] [{}] {} -> {}".
-			format(game.uuid, player.name, packet.playername))
+		logging.debug(f"[CHANGENAME] [{game.uuid}] {player.name} -> {packet.playername}")
 		player.name = packet.playername
 		self.send_to_game(game, packets.server.data_gamestate(game))
 
@@ -574,8 +566,7 @@ class Server:
 			return
 
 		# ACK the change
-		logging.debug("[CHANGECOLOR] [{}] Player:{} {} -> {}".
-			format(game.uuid, player.name, player.color, packet.playercolor))
+		logging.debug(f"[CHANGECOLOR] [{game.uuid}] Player:{player.name} {player.color} -> {packet.playercolor}")
 		player.color = packet.playercolor
 		self.send_to_game(game, packets.server.data_gamestate(game))
 
@@ -588,7 +579,7 @@ class Server:
 		if game is None:
 			return
 
-		logging.debug("[PREPARED] [{}] {}".format(game.uuid, player))
+		logging.debug(f"[PREPARED] [{game.uuid}] {player}")
 		player.prepared = True
 
 		if not all(p.prepared for p in game.players):
@@ -637,7 +628,7 @@ class Server:
 		if kickplayer is game.creator:
 			return
 
-		logging.debug("[KICK] [{}] {} got kicked".format(game.uuid, kickplayer.name))
+		logging.debug(f"[KICK] [{game.uuid}] {kickplayer.name} got kicked")
 		self.send_to_game(game, packets.server.cmd_kickplayer(kickplayer))
 		self.events.broadcast("leavegame", kickplayer)
 
@@ -661,7 +652,7 @@ class Server:
 			if _player.sid == packet.psid:
 				self.send(_player.peer, packets.server.savegame_data(packet.data, player.sid, game.mapname))
 
-	def _find_game_from_uuid(self, uuid: str, client_version: str) -> Optional[Game]:
+	def _find_game_from_uuid(self, uuid: str, client_version: str) -> Game | None:
 		"""
 		Returns a game with a given uuid.
 		"""
@@ -677,7 +668,7 @@ class Server:
 		"""
 		Remove the game from the server.
 		"""
-		logging.debug("[REMOVE] [{}] {} removed".format(game.uuid, game))
+		logging.debug(f"[REMOVE] [{game.uuid}] {game} removed")
 		game.clear()
 		self.games.remove(game)
 
@@ -691,7 +682,7 @@ class Server:
 			self.events.broadcast('terminategame', game, player)
 			return
 
-		logging.debug("[LEAVE] [{}] {} left {}".format(game.uuid, player, game))
+		logging.debug(f"[LEAVE] [{game.uuid}] {player} left {game}")
 		game.remove_player(player)
 		if game.is_empty():
 			self.events.broadcast('deletegame', game)
@@ -708,8 +699,7 @@ class Server:
 		"""
 		Forcefully end the game.
 		"""
-		logging.debug("[TERMINATE] [{}] (by {})".
-			format(game.uuid, player if player is not None else None))
+		logging.debug(f"[TERMINATE] [{game.uuid}] (by {player if player is not None else None})")
 		if game.creator.protocol >= 1 and game.is_open():
 			# NOTE: works with protocol >= 1
 			for p in game.players:
@@ -727,8 +717,7 @@ class Server:
 		"""
 		Instruct all players to start loading the game.
 		"""
-		logging.debug("[PREPARE] [{}] Players: {}".
-			format(game.uuid, [str(i) for i in game.players]))
+		logging.debug(f"[PREPARE] [{game.uuid}] Players: {[str(i) for i in game.players]}")
 		game.state = Game.State.Prepare
 		self.send_to_game(game, packets.server.cmd_preparegame())
 
@@ -736,8 +725,7 @@ class Server:
 		"""
 		Instruct all players to start the game.
 		"""
-		logging.debug("[START] [{}] Players: {}".
-			format(game.uuid, [str(i) for i in game.players]))
+		logging.debug(f"[START] [{game.uuid}] Players: {[str(i) for i in game.players]}")
 		game.state = Game.State.Running
 		self.send_to_game(game, packets.server.cmd_startgame())
 
