@@ -10,7 +10,7 @@
 		<Setting name="SDLRemoveFakeAlpha" type="bool"> True </Setting>
 		<Setting name="GLCompressImages" type="bool"> False </Setting>
 		<Setting name="WindowTitle" type="str">To The Unknown</Setting>
-		<Setting name="WindowIcon" type="str">content/gui/images/logos/uh_32.png</Setting>
+		<Setting name="WindowIcon" type="str">content/gui/images/logos/ttu_32.png</Setting>
 		<Setting name="Font" type="str"> content/fonts/LinLibertine.ttf </Setting>
 		<Setting name="FontPaths" type="list"> content/fonts </Setting>
 		<Setting name="DefaultFontId" type="str"> LinLibertine </Setting>

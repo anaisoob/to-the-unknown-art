@@ -35,6 +35,14 @@ from horizons.util.loaders.sqliteatlasloader import SQLiteAtlasLoader
 from horizons.util.systemlocale import get_system_locale
 
 
+def window_icon(configured):
+	"""The window icon of the settings, or ours if that file does not exist
+	(settings of older versions and of Unknown Horizons name uh_32.png)."""
+	if configured and os.path.exists(configured):
+		return configured
+	return PATHS.DEFAULT_WINDOW_ICON_PATH
+
+
 class Fife:
 	"""
 	Basic initiation of engine. Followed later by init().
@@ -135,7 +143,7 @@ class Fife:
 			# the name of the game, not the setting: settings taken over from
 			# Unknown Horizons still carry its name
 			self.engine_settings.setWindowTitle(GAME_NAME)
-			self.engine_settings.setWindowIcon(self._finalSetting['WindowIcon'])
+			self.engine_settings.setWindowIcon(window_icon(self._finalSetting.get('WindowIcon')))
 		except:
 			pass
 

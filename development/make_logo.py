@@ -7,8 +7,8 @@ parchment ribbon below.
 		--python development/render_logo.py -- --out /tmp/logo-scene.png
 	development/make_logo.py /tmp/logo-scene.png
 
-Writes content/gfx/uh.png (296x348, main menu and tutorial),
-content/gui/images/logos/uh_32.png (window icon), content/packages/uh.ico and
+Writes content/gfx/ttu.png (296x348, main menu and tutorial),
+content/gui/images/logos/ttu_32.png (window icon), content/packages/to-the-unknown.ico and
 content/packages/to-the-unknown.xpm (the round medallion only).
 """
 
@@ -95,12 +95,12 @@ def main(scene_path):
 	logo = medallion.copy()
 	ribbon(logo)
 	logo = with_shadow(logo)
-	logo.resize((W // 2, H // 2), Image.LANCZOS).save('content/gfx/uh.png', optimize=True)
+	logo.resize((W // 2, H // 2), Image.LANCZOS).save('content/gfx/ttu.png', optimize=True)
 
 	edge = R + FRAME + 4
 	icon = medallion.crop((CX - edge, CY - edge, CX + edge, CY + edge))
-	icon.resize((32, 32), Image.LANCZOS).save('content/gui/images/logos/uh_32.png', optimize=True)
-	icon.save('content/packages/uh.ico', sizes=[(16, 16), (32, 32), (48, 48)])
+	icon.resize((32, 32), Image.LANCZOS).save('content/gui/images/logos/ttu_32.png', optimize=True)
+	icon.save('content/packages/to-the-unknown.ico', sizes=[(16, 16), (32, 32), (48, 48)])
 	write_xpm(icon.resize((64, 64), Image.LANCZOS), 'content/packages/to-the-unknown.xpm')
 
 

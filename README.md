@@ -1,4 +1,4 @@
-[![To The Unknown](/content/gfx/uh.png)](https://github.com/anaisoob/to-the-unknown)
+[![To The Unknown](/content/gfx/ttu.png)](https://github.com/anaisoob/to-the-unknown)
 ============================================================
 
 _To The Unknown_ is a 2D real time strategy simulation with an emphasis on

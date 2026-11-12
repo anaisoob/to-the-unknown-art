@@ -5,7 +5,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
 - &WELCOME
   - [Message, "Build a Warehouse on the coast to allow trade ships to visit your settlement."]
   - "\n\n\n"
-  - [Gallery, ["content/gfx/uh.png"]]
+  - [Gallery, ["content/gfx/ttu.png"]]
   - [Pagebreak]
   - [Headline, "Welcome to To The Unknown!"]
   - [Image, "content/gui/images/background/hr.png"]

@@ -16,7 +16,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
 
     '
   - - Gallery
-    - [content/gfx/uh.png]
+    - [content/gfx/ttu.png]
   - [Pagebreak]
   - [Headline, Welcome to To The Unknown!]
   - [Image, content/gui/images/background/hr.png]

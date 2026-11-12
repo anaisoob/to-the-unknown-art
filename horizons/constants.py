@@ -673,7 +673,7 @@ class PATHS:
 
 	#voice paths
 	VOICE_DIR = os.path.join("content", "audio", "voice")
-	UH_LOGO_FILE = os.path.join("content", "gfx", "uh.png")
+	UH_LOGO_FILE = os.path.join("content", "gfx", "ttu.png")
 
 
 _old_user_dir = get_old_user_game_directory()

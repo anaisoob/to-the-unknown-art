@@ -3,7 +3,7 @@
      positions depend on the window and are set in horizons/gui/gui.py (MainMenu). -->
 <Container name="menu" background_color="0,0,0,0">
 	<Icon name="menu_panel" image="content/gui/images/background/mainmenu/menu_panel.png" scale="1" />
-	<Icon name="menu_logo" image="content/gfx/uh.png" scale="1" />
+	<Icon name="menu_logo" image="content/gfx/ttu.png" scale="1" />
 
 	<Label name="continue_label" text="Continue" font="mainmenu_entry"
 		comment="Loads the most recently saved game (regular, auto- or quicksave)" />
