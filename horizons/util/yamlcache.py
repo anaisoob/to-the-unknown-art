@@ -131,26 +131,28 @@ class YamlCache:
 					e.message = (e.message + to_add)
 					raise
 
-			cls.lock.acquire()
-			cls.cache[filename] = (h, data)
-			if not cls.sync_scheduled:
-				cls.sync_scheduled = True
-				from horizons.extscheduler import ExtScheduler
-				ExtScheduler().add_new_object(cls._do_sync, cls, run_in=1)
-			cls.lock.release()
+			with cls.lock:
+				cls.cache[filename] = (h, data)
+				if not cls.sync_scheduled:
+					from horizons.extscheduler import ExtScheduler
+					scheduler = ExtScheduler()
+					if scheduler is None:
+						# no scheduler yet (e.g. tools, some tests): write it now
+						cls.cache.sync()
+					else:
+						scheduler.add_new_object(cls._do_sync, cls, run_in=1)
+						cls.sync_scheduled = True
 
 		return cls.cache[filename][1] # returns an object from the YAML
 
 	@classmethod
 	def _open_cache(cls):
-		cls.lock.acquire()
-		cls.cache = YamlCacheStorage.open(cls.cache_filename)
-		cls.lock.release()
+		with cls.lock:
+			cls.cache = YamlCacheStorage.open(cls.cache_filename)
 
 	@classmethod
 	def _do_sync(cls):
 		"""Only write to disc once in a while, it's too slow when done every time"""
-		cls.lock.acquire()
-		cls.sync_scheduled = False
-		cls.cache.sync()
-		cls.lock.release()
+		with cls.lock:
+			cls.sync_scheduled = False
+			cls.cache.sync()
