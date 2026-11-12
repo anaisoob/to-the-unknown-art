@@ -201,13 +201,27 @@ class RandomMapWidget:
 		self._last_map_parameters = None
 		self._preview_process = None
 		self._preview_output = None
+		self._preview_stdout = None
 		self._map_preview = None
 
 	def end(self):
-		if self._preview_process:
-			self._preview_process.kill()
-			self._preview_process = None
+		self._discard_preview_process()
 		ExtScheduler().rem_all_classinst_calls(self)
+
+	def _discard_preview_process(self):
+		"""Stop the preview process if it still runs, reap it, and remove its output file."""
+		if self._preview_process:
+			if self._preview_process.poll() is None:
+				self._preview_process.kill()
+			self._preview_process.wait()
+			self._preview_process = None
+		if self._preview_stdout:
+			self._preview_stdout.close()
+			self._preview_stdout = None
+		if self._preview_output:
+			if os.path.exists(self._preview_output):
+				os.unlink(self._preview_output)
+			self._preview_output = None
 
 	def get_widget(self):
 		return self._gui
@@ -294,8 +308,9 @@ class RandomMapWidget:
 
 		self._last_map_parameters = current_parameters
 
-		if self._preview_process:
-			self._preview_process.kill() # process exists, therefore up is scheduled already
+		# a preview still being made is not needed anymore (its poll callback stays
+		# scheduled and goes on with the new process)
+		self._discard_preview_process()
 
 		# launch process in background to calculate minimap data
 		minimap_icon = self._gui.findChild(name='map_preview_minimap')
@@ -308,9 +323,11 @@ class RandomMapWidget:
 
 		handle, self._preview_output = tempfile.mkstemp()
 		os.close(handle)
-		self._preview_process = subprocess.Popen(args=args, stdout=open(self._preview_output, "w"))
+		self._preview_stdout = open(self._preview_output, "w")
+		self._preview_process = subprocess.Popen(args=args, stdout=self._preview_stdout)
 		self._set_map_preview_status("Generating preview…")
 
+		ExtScheduler().rem_call(self, self._poll_preview_process)
 		ExtScheduler().add_new_object(self._poll_preview_process, self, 0.5)
 
 	def _poll_preview_process(self):
@@ -328,20 +345,24 @@ class RandomMapWidget:
 			ExtScheduler().add_new_object(self._poll_preview_process, self, 0.1)
 			return
 		elif self._preview_process.returncode != 0:
-			self._preview_process = None
+			self._discard_preview_process()
 			self._set_map_preview_status("An unknown error occurred while generating the map preview")
 			return
 
-		with open(self._preview_output, 'r') as f:
-			data = f.read()
-			# Sometimes the subprocess outputs more then the minimap data, e.g. debug
-			# information. Since we just read from its stdout, parse out the data that
-			# is relevant to us.
-			data = re.findall(r'^DATA (\[\[.*\]\]) ENDDATA$', data, re.MULTILINE)[0]
-			data = json.loads(data)
-
-		os.unlink(self._preview_output)
-		self._preview_process = None
+		self._preview_stdout.close()
+		try:
+			with open(self._preview_output, 'r') as f:
+				data = f.read()
+		finally:
+			self._discard_preview_process()
+		# Sometimes the subprocess outputs more then the minimap data, e.g. debug
+		# information. Since we just read from its stdout, parse out the data that
+		# is relevant to us.
+		data = re.findall(r'^DATA (\[\[.*\]\]) ENDDATA$', data, re.MULTILINE)
+		if not data:
+			self._set_map_preview_status("An unknown error occurred while generating the map preview")
+			return
+		data = json.loads(data[0])
 
 		if self._map_preview:
 			self._map_preview.end()
