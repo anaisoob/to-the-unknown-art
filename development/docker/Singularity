@@ -60,4 +60,4 @@ su horizonuser -c "mkdir -p /home/horizonuser/.config/unknown-horizons/"
 su horizonuser -c "cp /code/content/settings-template.xml /home/horizonuser/.config/unknown-horizons/settings.xml"
 
 %runscript
-exec /usr/bin/python3 /code/run_uh.py "$@"
+exec /usr/bin/python3 /code/run_ttu.py "$@"

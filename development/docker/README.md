@@ -48,7 +48,7 @@ $ ls *.sif
 unknown-horizons_dev.sif
 ```
 
-Finally, you can run it! Just run the container. The entrypoint is the run_uh.py script.
+Finally, you can run it! Just run the container. The entrypoint is the run_ttu.py script.
 
 ```bash
 $ singularity run unknown-horizons_dev.sif

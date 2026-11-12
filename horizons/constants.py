@@ -62,13 +62,13 @@ def get_git_version():
 	or DEFAULT_VERSION as final fallback for Windows installer distributions.
 	"""
 	try:
-		from run_uh import get_content_dir_parent_path
+		from run_ttu import get_content_dir_parent_path
 		uh_path = get_content_dir_parent_path()
 	except ImportError:
-		# An installed game does not ship run_uh as an importable module.
+		# An installed game does not ship run_ttu as an importable module.
 		uh_path = None
 
-	# Try git describe (only in git repos, requires run_uh importable)
+	# Try git describe (only in git repos, requires run_ttu importable)
 	if uh_path is not None:
 		try:
 			git = "git" if platform.system() != "Windows" else "git.exe"

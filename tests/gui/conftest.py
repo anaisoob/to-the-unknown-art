@@ -69,7 +69,7 @@ def pytest_pyfunc_call(pyfuncitem):
 	else:
 		executable = [sys.executable]
 
-	args = executable + ['run_uh.py', '--sp-seed', str(RANDOM_SEED), '--gui-test', test_name]
+	args = executable + ['run_ttu.py', '--sp-seed', str(RANDOM_SEED), '--gui-test', test_name]
 
 	if use_fixture:
 		path = os.path.join(TEST_FIXTURES_DIR, use_fixture + '.sqlite')

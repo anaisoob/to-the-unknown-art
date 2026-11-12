@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build fifengine (with Python bindings) under external/, mirroring
 # .github/workflows/uh-tests.yml. Afterwards `source development/fife_env.sh`
-# makes `from fife import fife` work for run_uh.py and pytest.
+# makes `from fife import fife` work for run_ttu.py and pytest.
 #
 # Layout (inside the UH checkout, ignored by git):
 #   external/fifengine   fifengine source (cloned if missing), build in out/

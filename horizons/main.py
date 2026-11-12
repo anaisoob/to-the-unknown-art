@@ -82,7 +82,7 @@ preloader = None # type: PreloadingThread
 
 def start(_command_line_arguments):
 	"""Starts the horizons. Will drop you to the main menu.
-	@param _command_line_arguments: options object from optparse.OptionParser. see run_uh.py.
+	@param _command_line_arguments: options object from optparse.OptionParser. see run_ttu.py.
 	"""
 	global debug, preloader, command_line_arguments, gui, session
 	command_line_arguments = _command_line_arguments
@@ -609,7 +609,7 @@ def set_debug_log(enabled, startup=False):
 				debug_log_only = True
 				logfile = None
 				debug_module = []
-			# use setup call reference, see run_uh.py
+			# use setup call reference, see run_ttu.py
 			options.setup_debugging(Data)
 			options.debug = True
 

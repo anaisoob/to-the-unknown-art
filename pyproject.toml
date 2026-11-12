@@ -34,7 +34,7 @@ dependencies = [
 
 # TODO: declare entry points?
 #[project.scripts]
-#unknown-horizons = "run_uh:main"
+#unknown-horizons = "run_ttu:main"
 
 [project.urls]
 Homepage = "https://github.com/anaisoob/to-the-unknown"
@@ -64,7 +64,7 @@ test = [
 ]
 
 [tool.uv]
-# UH runs from source (run_uh.py); building the package needs FIFE for the
+# UH runs from source (run_ttu.py); building the package needs FIFE for the
 # atlases, so `uv sync` / `uv run` only install the dependencies.
 package = false
 default-groups = ["dev", "test"]
@@ -123,7 +123,7 @@ check_untyped_defs = false # Enable after fixing existing errors
 branch = true
 parallel = true  # On CI the GUI and non-GUI runs are combined into one report
 source = ["horizons"]
-include = ["horizons/*", "run_uh.py", "run_server.py"]
+include = ["horizons/*", "run_ttu.py", "run_server.py"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

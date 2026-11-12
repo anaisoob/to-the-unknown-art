@@ -44,7 +44,7 @@ def test_package_version_file_is_read(tmp_path, mocker):
 	(tmp_path / 'content' / 'packages').mkdir(parents=True)
 	(tmp_path / 'content' / 'packages' / 'gitversion.txt').write_text('0.1.0\n')
 	mocker.patch.object(constants, '__file__', str(tmp_path / 'horizons' / 'constants.py'))
-	mocker.patch('run_uh.get_content_dir_parent_path', return_value=str(tmp_path))
+	mocker.patch('run_ttu.get_content_dir_parent_path', return_value=str(tmp_path))
 	mocker.patch('subprocess.check_output', side_effect=OSError)
 
 	assert constants.get_git_version() == '0.1.0'

@@ -66,7 +66,7 @@ or via [webchat](http://www.unknown-horizons.org/support/irc/).
 In-code tutorial
 ----------------
 We wrote an **in-code tutorial** to give you a code architecture overview before you start coding on Unknown Horizons.
-You find the first tutorial in [`run_uh.py`](run_uh.py).
+You find the first tutorial in [`run_ttu.py`](run_ttu.py).
 Starting there, just follow the instruction comments (and ask us if something is unclear or outdated!).
 
 Epydoc

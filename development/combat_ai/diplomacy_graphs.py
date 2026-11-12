@@ -39,13 +39,13 @@ sys.path.append("./horizons")
 sys.path.append("./horizons/util")
 
 try:
-	import run_uh
+	import run_ttu
 except ImportError as e:
 	print(e.message)
 	print("Please run from Unknown Horizons root dir")
 	sys.exit(1)
 
-from run_uh import init_environment
+from run_ttu import init_environment
 
 init_environment(False)
 

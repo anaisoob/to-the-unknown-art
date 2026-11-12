@@ -63,7 +63,7 @@ ALSA/PulseAudio/PipeWire).
 ```bash
 development/build_fife.sh            # FIFE with our patches, under external/
 source development/fife_env.sh
-uv run python run_uh.py              # run from the source tree
+uv run python run_ttu.py              # run from the source tree
 development/package_linux.sh         # self-contained tarball in dist/
 ```
 

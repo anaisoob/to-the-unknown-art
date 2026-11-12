@@ -1,4 +1,4 @@
 include unknown-horizons
-include run_uh.py
+include run_ttu.py
 recursive-include content *
 recursive-include po/uh *.po *.pot

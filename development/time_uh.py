@@ -70,7 +70,7 @@ class GameTimer:
 
 	def run(self):
 		start = time.time()
-		args = ' '.join([sys.executable, 'run_uh.py'] + self.args)
+		args = ' '.join([sys.executable, 'run_ttu.py'] + self.args)
 		proc = subprocess.Popen(args, executable=sys.executable, stdin=dev_null, stdout=dev_null, stderr=dev_null)
 		proc.wait()
 		self.returncode = proc.returncode

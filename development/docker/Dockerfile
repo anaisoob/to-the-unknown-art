@@ -62,4 +62,4 @@ USER root
 RUN mkdir -p ~/.config/unknown-horizons/ && \
     cp content/settings-template.xml ~/.config/unknown-horizons/settings.xml
 
-ENTRYPOINT ["python3", "/code/run_uh.py"]
+ENTRYPOINT ["python3", "/code/run_ttu.py"]

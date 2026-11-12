@@ -225,7 +225,7 @@ jobs:
         uses: astral-sh/setup-uv@v10.3.3 # https://github.com/astral-sh/setup-uv
 
       # Install UH dependencies (runtime + dev/test groups) WITHOUT building or
-      # installing the project itself (it is run from source via run_uh.py).
+      # installing the project itself (it is run from source via run_ttu.py).
       - name: "🥍 Install UH dependencies (uv sync)"
         run: |
           uv sync --no-install-project --all-groups
@@ -244,7 +244,7 @@ jobs:
           xvfb-run \
             --auto-servernum \
             --server-args="-screen 0 1280x1024x24 +extension GLX +render -noreset" \
-          python3 run_uh.py --gui-test tests.gui.test_example.test_example
+          python3 run_ttu.py --gui-test tests.gui.test_example.test_example
 
       # Full non-GUI pytest suite (blocking). Includes the headless tutorial
       # regression tests (tests/game/test_scenario_tutorial.py).

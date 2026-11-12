@@ -35,7 +35,7 @@ rm stage_build_mac.py
 rm *_tests*
 rm -r tests/
 rm CONTRIBUTING.md
-rm run_uh.bat
+rm run_ttu.bat
 
 # These files/directories may or may not be present
 rm -r __pycache__

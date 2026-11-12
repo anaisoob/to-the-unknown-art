@@ -69,7 +69,7 @@ plist = {"CFBundleIconFile": "content/gui/icons/Icon.icns",
 		 "CFBundleVersion": "0.0.0"
 		}
 
-APP = ['run_uh.py']
+APP = ['run_ttu.py']
 OPTIONS = {'argv_emulation': True, 'packages': packages, 'plist': plist}
 
 setup(

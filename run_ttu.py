@@ -45,10 +45,10 @@ import time
 import traceback
 
 # NOTE: do NOT import anything from horizons.* into global scope
-# this will break any run_uh imports from other locations (e.g. _get_version())
+# this will break any run_ttu imports from other locations (e.g. _get_version())
 
 
-logger = logging.getLogger("run_uh")
+logger = logging.getLogger("run_ttu")
 logfile = None
 
 
@@ -149,8 +149,8 @@ def check_requirements():
 def get_content_dir_parent_path():
 	"""
 	Return the path to the parent of the content dir.
-	This is usually just the dir the run_uh.py is in but on some Linux installation
-	scenarios the horizons dir, the content dir, and run_uh.py are all in different
+	This is usually just the dir the run_ttu.py is in but on some Linux installation
+	scenarios the horizons dir, the content dir, and run_ttu.py are all in different
 	locations.
 	"""
 
