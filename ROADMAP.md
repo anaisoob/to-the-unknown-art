@@ -120,6 +120,13 @@ Linux tarball in `dist/`).
 
 6. **Balance and content**
    - Prices, production rates, inhabitant needs.
+   - Land grab with lookouts: a lookout costs only 50 gold and 2 boards (5 gold
+     upkeep), takes one tile, is available from the first tier (sailors) and claims a
+     radius of 12 tiles. A chain of them, built in a few seconds, claims a huge part of
+     an island (also against AI players) without any use for that land. To fix: e.g.
+     a much higher price or upkeep, a cost that grows with the number of lookouts, a
+     smaller radius, needing a road connection to the settlement, or claiming only
+     land next to used land. Check how the AI uses lookouts before changing it.
    - New scenarios and maps (data only, no engine changes).
 
 ## Upstream issues
