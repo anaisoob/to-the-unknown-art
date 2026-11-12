@@ -23,104 +23,75 @@
 
 import functools
 import time
-from typing import Any, Dict, Tuple
+import types
 
-FuncArgs = Tuple[Any, ...]
-FuncKwargsTuple = Tuple[Tuple[str, Any]]
+# A function's results for the same (hashable) arguments; functools.cache.
+cachedfunction = functools.cache
 
 
-class cachedfunction:
-	"""Decorator that caches a function's return value each time it is called.
-	If called later with the same arguments, the cached value is returned, and
-	not re-evaluated.
-	"""
-	def __init__(self, func):
-		self.func = func
-		self.cache = {} # type: Dict[Tuple[FuncArgs, FuncKwargsTuple], Any]
-
-	def __call__(self, *args, **kwargs):
-		# dicts are not hashable, convert kwargs to a tuple
-		kwargs_tuple = tuple(sorted(kwargs.items()))
-
-		try:
-			return self.cache[(args, kwargs_tuple)]
-		except KeyError:
-			self.cache[(args, kwargs_tuple)] = value = self.func(*args, **kwargs)
-			return value
-		except TypeError:
-			assert False, "Supplied invalid argument to cache decorator"
+def _key(args, kwargs):
+	# dicts are not hashable, convert kwargs to a tuple
+	return args, tuple(sorted(kwargs.items()))
 
 
 class cachedmethod:
-	"""Same as cachedfunction, but works also for methods. Results are saved per instance"""
+	"""Caches a method's return values per instance and arguments.
+
+	The cache lives in the instance (a dict in its __dict__), so it goes away
+	with the instance; a cache on the class would keep every instance, and with
+	it e.g. its game session, alive for good.
+	"""
 	def __init__(self, func):
-		self.cache = {} # type: Dict[Tuple[Any, FuncArgs, FuncKwargsTuple], Any]
 		self.func = func
+		self.attribute = '_cachedmethod_{}_{}'.format(func.__name__, id(self))
+		functools.update_wrapper(self, func)
+
+	def _cache(self, instance):
+		try:
+			return instance.__dict__[self.attribute]
+		except KeyError:
+			cache = instance.__dict__[self.attribute] = {}
+			return cache
+
+	def _call(self, instance, *args, **kwargs):
+		cache = self._cache(instance)
+		key = _key(args, kwargs)
+		try:
+			return cache[key]
+		except KeyError:
+			value = cache[key] = self.func(instance, *args, **kwargs)
+			return value
 
 	def __get__(self, instance, cls=None):
-		self.instance = instance
-		return self
+		if instance is None:
+			return self
+		return types.MethodType(self._call, instance)
 
-	def __call__(self, *args, **kwargs):
-		# dicts are not hashable, convert kwargs to a tuple
-		kwargs_tuple = tuple(sorted(kwargs.items()))
 
-		instance = self.instance
+class _temporary_cachedmethod(cachedmethod):
+	"""cachedmethod whose values expire after *timeout* seconds."""
+	def __init__(self, func, timeout):
+		super().__init__(func)
+		self.timeout = timeout
 
-		try:
-			return self.cache[(instance, args, kwargs_tuple)]
-		except KeyError:
-			self.cache[(instance, args, kwargs_tuple)] = value = self.func(instance, *args, **kwargs)
-			return value
-		except TypeError:
-			assert False, "Supplied invalid argument to cache decorator"
+	def _call(self, instance, *args, **kwargs):
+		cache = self._cache(instance)
+		key = _key(args, kwargs)
+		now = time.time()
+		entry = cache.get(key)
+		if entry is not None and entry[1] + self.timeout >= now:
+			return entry[0]
+		value = self.func(instance, *args, **kwargs)
+		cache[key] = (value, now)
+		return value
 
 
 def temporary_cachedmethod(timeout):
-	"""
-	Same as cachedproperty, but cached values only remain valid for a certain duration
+	"""Same as cachedmethod, but cached values only remain valid for a certain duration
 	@param timeout: number of seconds to cache the value for
 	"""
-	class _temporary_cachedmethod(cachedmethod):
-		def __init__(self, func, timeout):
-			super().__init__(func)
-			self.timeout = timeout
-			self.cache_dates = {} # type: Dict[Tuple[Any, FuncArgs, FuncKwargsTuple], Any]
-
-		def __call__(self, *args, **kwargs):
-			key = self.instance, args, tuple(sorted(kwargs.items()))
-
-			# check for expiration
-			if key in self.cache_dates:
-				if self.cache_dates[key] + self.timeout < time.time():
-					# expired
-					del self.cache[key]
-					del self.cache_dates[key]
-					return self(*args, **kwargs)
-			else:
-				self.cache_dates[key] = time.time() # new entry
-
-			return super().__call__(*args, **kwargs)
-
 	return functools.partial(_temporary_cachedmethod, timeout=timeout)
 
-# cachedproperty taken from http://code.activestate.com/recipes/576563-cached-property/
-# Licensed under MIT
-# A cached property is a read-only property that is calculated on demand and automatically cached.
-# If the value has already been calculated, the cached value is returned.
 
-
-def cachedproperty(f):
-	"""returns a cached property that is calculated by function f"""
-	def get(self):
-		try:
-			return self._property_cache[f]
-		except AttributeError:
-			self._property_cache = {}
-			x = self._property_cache[f] = f(self)
-			return x
-		except KeyError:
-			x = self._property_cache[f] = f(self)
-			return x
-
-	return property(get)
+# A read-only property calculated on first use and then kept in the instance.
+cachedproperty = functools.cached_property

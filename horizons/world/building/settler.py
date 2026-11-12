@@ -37,6 +37,7 @@ from horizons.messaging import (
 )
 from horizons.scheduler import Scheduler
 from horizons.util.pathfinding.pather import StaticPather
+from horizons.util.python import decorators
 from horizons.util.python.callback import Callback
 from horizons.world.building.buildable import BuildableRect, BuildableSingle
 from horizons.world.building.building import BasicBuilding
@@ -431,7 +432,7 @@ class Settler(BuildableRect, BuildingResourceHandler, BasicBuilding):
 		except AttributeError: # an attribute hasn't been set up
 			return super().__str__()
 
-	#@decorators.cachedmethod TODO: replace this with a version that doesn't leak
+	@decorators.cachedmethod
 	def __get_data(self, key):
 		"""Returns constant settler-related data from the db.
 		The values are cached by python, so the underlying data must not change."""

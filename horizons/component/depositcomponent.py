@@ -42,10 +42,11 @@ class DepositComponent(Component):
 
 	@cachedmethod
 	def get_res_ranges(self):
-		"""Generator for tuples (res_id, min, max) for each resource that the deposit
-		can contain (as defined in the object file)."""
-		return ((res, data.get('min_amount', 0), data['max_amount'])
-		        for res, data in self.resources.items())
+		"""Tuples (res_id, min, max) for each resource that the deposit can contain
+		(as defined in the object file). A tuple, not a generator: the result is
+		cached, and a cached generator would be empty from the second use on."""
+		return tuple((res, data.get('min_amount', 0), data['max_amount'])
+		             for res, data in self.resources.items())
 
 	def get_random_res_amounts(self):
 		"""Generator for tuples (res_id, rand_amount) for each resource that the deposit
