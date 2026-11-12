@@ -42,6 +42,8 @@ report problems here, not to Unknown Horizons:
 Everything in detail is in [CHANGELOG.md](CHANGELOG.md), plans in
 [ROADMAP.md](ROADMAP.md).
 
+![A town of settlers by the sea](doc/screenshots/city.jpg)
+
 ![The main menu](doc/screenshots/main-menu.jpg)
 
 Settings and savegames live in their own directories (`~/.config/to-the-unknown`,
