@@ -226,19 +226,21 @@ class Background:
 	"""
 	DIM_COLOR = (0, 0, 0, 120)
 	NO_DIM_COLOR = (0, 0, 0, 0)
+	# shown on the first start, until the player changes the background
+	DEFAULT_IMAGE = 'content/gui/images/background/mainmenu/bg_2.png'
 
 	def __init__(self):
-		available_images = glob.glob('content/gui/images/background/mainmenu/bg_*.png')
+		available_images = sorted(glob.glob('content/gui/images/background/mainmenu/bg_*.png'))
 		self.bg_images = deque(available_images)
 
 		latest_bg = horizons.globals.fife.get_uh_setting("LatestBackground")
-		try:
-			# If we know the current background from an earlier session,
-			# show all other available ones before picking that one again.
+		if latest_bg not in self.bg_images:
+			latest_bg = self.DEFAULT_IMAGE
+		if latest_bg in self.bg_images:
+			# Show the background of the last session again (rotate_image picks
+			# the last entry); "Change background" then goes on with the others.
 			self.bg_images.remove(latest_bg)
 			self.bg_images.append(latest_bg)
-		except ValueError:
-			pass
 
 		self._black_box = Container()
 		self._black_box.base_color = (0, 0, 0, 255)

@@ -122,7 +122,8 @@ Linux tarball in `dist/`).
      (Quaternius, CC0) and rabbit (Sherkiz, CC-BY 3.0) are species of their own: own
      speed, offspring of the same species, 45/40/15 % of the animals on a new map and
      of the room on an island, extinct species come back every 2 minutes (also in
-     old saves). Hunters take rabbits (half the meat of a deer), not foxes.
+     old saves). Hunters take rabbits (half the meat of a deer), not foxes, and carry
+     a rabbit home in the hand (`development/make_hunter_rabbit.py`).
      A full animal no longer starves and keeps digesting when it can't carry more
      meat; animals die of old age (deer 30-45, fox 25-35, rabbit 20-30 game minutes;
      savegame revision 78 stores it). Appetite: deer 1 food per 45 s, fox per 60 s,

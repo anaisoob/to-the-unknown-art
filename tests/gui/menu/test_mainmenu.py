@@ -211,3 +211,15 @@ def test_hotkey_change_discarded_on_cancel(gui):
 	assert horizons.globals.fife.get_keys_for_action('PAUSE') == ['Q']
 	horizons.globals.fife.set_key_for_action('PAUSE', original)
 	horizons.globals.fife.save_settings()
+
+
+@gui_test(timeout=60)
+def test_first_start_shows_default_background(gui):
+	"""A new player sees the harbour painting; "Change background" goes on from there."""
+	background = horizons.main.gui._background
+	assert background.bg_images[0] == background.DEFAULT_IMAGE
+	assert horizons.globals.fife.get_uh_setting('LatestBackground') == background.DEFAULT_IMAGE
+
+	gui.trigger('menu/changeBackground')
+	assert background.bg_images[0] != background.DEFAULT_IMAGE
+	assert horizons.globals.fife.get_uh_setting('LatestBackground') == background.bg_images[0]
