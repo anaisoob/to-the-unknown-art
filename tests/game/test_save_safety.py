@@ -60,6 +60,26 @@ def test_failed_save_keeps_previous_savegame():
 	loaded.end(remove_savegame=True)
 
 
+@game_test(manual_session=True)
+def test_failed_replace_keeps_previous_savegame():
+	"""Writing worked but replacing the old file failed (e.g. locked on Windows):
+	the old savegame stays, the unfinished file is removed, the save reports failure."""
+	s, p = new_session()
+	settle(s)
+	savegame = _savegame_path()
+	assert s.save(savegamename=savegame)
+	with open(savegame, 'rb') as f:
+		before = f.read()
+
+	with mock.patch('horizons.session.os.replace', side_effect=PermissionError('locked')):
+		assert not s.save(savegamename=savegame)
+
+	with open(savegame, 'rb') as f:
+		assert f.read() == before
+	assert os.listdir(os.path.dirname(savegame)) == ['game.sqlite']
+	s.end(remove_savegame=True)
+
+
 def _savegame_of_vanished_named_map(keep_embedded):
 	map_file = create_map()
 	s, p = new_session(mapgen=lambda: map_file)
