@@ -43,8 +43,10 @@ def parse_args():
 	                    help='how far above its ground point the bird is drawn, in pixels')
 	parser.add_argument('--frames', type=int, default=8, help='frames of one flap')
 	parser.add_argument('--flap-ms', type=int, default=640, help='duration of one flap')
-	parser.add_argument('--turn', type=float, default=180,
-	                    help='degrees to turn the model so that it flies along +X (the gull looks along -X)')
+	parser.add_argument('--turn', type=float, default=0,
+	                    help='degrees to turn the model so that it flies along +X (the gull already does)')
+	parser.add_argument('--neck', type=float, default=1.0,
+	                    help='scale of the part in front of the wings (neck and head) along the body')
 	parser.add_argument('--samples', type=int, default=64)
 	parser.add_argument('--rotations', default=','.join(map(str, ROTATIONS)),
 	                    help='only these rotations, for quick tries')
@@ -64,6 +66,14 @@ def strip_png_text(path):
 		pos = end
 	with open(path, 'wb') as f:
 		f.write(b''.join(out))
+
+
+def shorten_neck(mesh, factor):
+	"""Scale what is in front of the wings' leading edge towards it (neck and head)."""
+	wing_front = max(v.co.x for v in mesh.vertices if abs(v.co.y) > 0.15)
+	for v in mesh.vertices:
+		if v.co.x > wing_front:
+			v.co.x = wing_front + (v.co.x - wing_front) * factor
 
 
 def import_bird(path, turn):
@@ -195,6 +205,7 @@ def render(args, bird):
 def main():
 	args = parse_args()
 	bird = import_bird(args.model, args.turn)
+	shorten_neck(bird.data, args.neck)
 	# a vertical distance h shows as h * cos(elevation) on the screen
 	altitude = args.altitude_px / (args.wingspan_px * math.cos(math.radians(CAMERA_ELEVATION)))
 	setup_scene(args, altitude)
