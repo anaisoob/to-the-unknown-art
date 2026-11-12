@@ -250,8 +250,9 @@ class View(ChangeListener):
 		Returns the coords (clockwise, beginning in the top-left corner) of what is
 		displayed on the screen.
 		"""
-		screen_width = horizons.globals.fife.engine_settings.getScreenWidth()
-		screen_height = horizons.globals.fife.engine_settings.getScreenHeight()
+		# the real window, which can differ from the ScreenResolution setting
+		# (a maximized window on Wayland is larger)
+		screen_width, screen_height = horizons.globals.fife.get_screen_size()
 
 		points = []
 		for screen_x, screen_y in [
