@@ -1,0 +1,68 @@
+From 95b4454f3364f7591ce4a7e893a0fa0ac83c5e69 Mon Sep 17 00:00:00 2001
+From: anaisoob <anaisoob@tutamail.com>
+Date: Thu, 12 Nov 2026 19:52:57 +0100
+Subject: [PATCH] fix(pychan): drop late events whose callback was removed
+
+Redirected events are delivered one engine cycle later. When the callback
+was removed in between (e.g. the widget of a tooltip went away), the
+lookup raised KeyError: 'mouseEntered' and ended the game.
+---
+ FORK.md                                     |  4 ++++
+ src/python/fife/extensions/pychan/events.py | 21 +++++++++++++++------
+ 2 files changed, 19 insertions(+), 6 deletions(-)
+
+diff --git a/FORK.md b/FORK.md
+index f02bf5631..bef5374c6 100644
+--- a/FORK.md
++++ b/FORK.md
+@@ -32,5 +32,9 @@ fifengine: LGPL-2.1-or-later (see LICENSE.md).
+   an alpha value at every cell corner, drawn as one vertex-coloured mesh (SDL
+   backend). Neighbouring cells share their vertices, so there are no seams at any
+   zoom or display scale; the game uses it for deeper water away from the islands.
++- 2026-11-12, `python/fife/extensions/pychan/events.py`: a redirected event (delivered
++  one engine cycle late) whose callback was removed in between is dropped instead of
++  raising a KeyError ('mouseEntered' when a widget with a tooltip went away), which
++  ended the game.
+ 
+ The full list is `git log 1f4f20235..HEAD`.
+diff --git a/src/python/fife/extensions/pychan/events.py b/src/python/fife/extensions/pychan/events.py
+index bfd8ea815..ec4dbf2a1 100644
+--- a/src/python/fife/extensions/pychan/events.py
++++ b/src/python/fife/extensions/pychan/events.py
+@@ -1,5 +1,6 @@
+ # SPDX-License-Identifier: LGPL-2.1-or-later
+ # SPDX-FileCopyrightText: 2005 - 2026 Fifengine contributors
++# Modified 2026-11-12 in the To The Unknown fork (see FORK.md): events whose callback was removed meanwhile are dropped
+ 
+ """
+ PyChan event handling (internal).
+@@ -480,12 +481,20 @@ class EventMapper:
+         self.callbacks[group_name][event_name] = callback
+ 
+         def captured_f(event):
+-            if self_ref() is not None:
+-                tools.applyOnlySuitable(
+-                    self_ref().callbacks[group_name][event_name],
+-                    event=event,
+-                    widget=self_ref().widget_ref(),
+-                )
++            mapper = self_ref()
++            if mapper is None:
++                return
++            # Events can be delivered one engine cycle late (redirected events); the
++            # callback may have been removed in between (e.g. a tooltip widget that
++            # was hidden), which raised a KeyError and ended the game.
++            callback = mapper.callbacks.get(group_name, {}).get(event_name)
++            if callback is None:
++                return
++            tools.applyOnlySuitable(
++                callback,
++                event=event,
++                widget=mapper.widget_ref(),
++            )
+ 
+         listener = self.getListener(event_name)
+ 
+-- 
+2.47.3
+
