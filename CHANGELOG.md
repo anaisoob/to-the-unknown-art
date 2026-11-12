@@ -70,8 +70,8 @@ and its later development. The history of Unknown Horizons itself is in
 - The tearing tool asks about buildings outside the range before tearing.
 - Switching sound off also silences the ambient sounds of buildings; the
   seagulls of many warehouses no longer call all at once when a game is loaded.
-- Units and ships take the shortest way: a shorter way found to a tile is
-  kept, and with diagonal steps the remaining way is no longer overestimated.
+- Units no longer take a detour when the pathfinder found a shorter way to a
+  tile it had already seen.
 - The random map preview leaves no temporary files or processes behind.
 - Text fits the panels on scaled displays; the loading screen is centered.
 

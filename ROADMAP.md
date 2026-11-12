@@ -156,6 +156,21 @@ Not reproducible here: #2741, #2859, #2909 (X11; Wayland touchpad unchecked),
 releases), #1687 (multiplayer saving is disabled).
 To check by hand: #641, #1548; art/design: #645, #816, #1258, #993; multiplayer: #1638, #1639.
 
+## Performance
+
+- Long ship paths make the game stutter: one search over the whole sea (about
+  19 000 tiles) takes 18-30 ms, more than a frame at 60 FPS. It happens every few
+  minutes when the trader sends a ship to a random warehouse
+  (`trader.py:send_ship_random_warehouse`) and when the AI looks for a place for a
+  new settlement (`foundsettlement.py`). Measured on 2026-11-12 in AI games (seed 6,
+  45 minutes). Ideas: remember ship paths between warehouses, compute a long path
+  over several ticks, or search coarse blocks of sea first.
+- Known and accepted: with diagonal steps the pathfinder estimates the remaining
+  way with the euclidean distance, which overestimates diagonals, so a path is
+  not always the shortest (in about 0.3 % of small test grids, one step longer).
+  The exact estimate (steps, Chebyshev distance) made the slow ship searches twice
+  as slow for 0.2 % shorter paths, so it was dropped.
+
 ## Maintenance
 
 - Merge upstream changes of UH and fifengine from time to time.
