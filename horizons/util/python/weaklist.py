@@ -129,9 +129,9 @@ class WeakList(list, metaclass=_CopyDocFromParentClass):
 	def pop(self, index=-1):
 		return list.pop(self, index)()
 
-	def sort(self, cmp=None, key=None, reverse=False):
+	def sort(self, *, key=None, reverse=False):
 		sortable = list(self)
-		sortable.sort(cmp, key, reverse)
+		sortable.sort(key=key, reverse=reverse)
 		del self[:]
 		self.extend(sortable)
 
@@ -141,6 +141,8 @@ class WeakList(list, metaclass=_CopyDocFromParentClass):
 	## Emulating container types
 
 	def __getitem__(self, index):
+		if isinstance(index, slice):
+			return WeakList(list(self)[index])
 		return list.__getitem__(self, index)()
 
 	def __setitem__(self, index, value):
@@ -155,12 +157,6 @@ class WeakList(list, metaclass=_CopyDocFromParentClass):
 
 	def __contains__(self, item):
 		return list.__contains__(self, weakref.ref(item))
-
-	def __getslice__(self, i, j):
-		return WeakList(list(self)[i:j])
-
-	def __setslice__(self, i, j, iterable):
-		list.__setslice__(self, i, j, self.__iter_over_weakref(iterable))
 
 	def __reversed__(self):
 		return iter([i() for i in list.__reversed__(self)])
