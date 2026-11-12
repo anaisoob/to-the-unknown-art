@@ -33,7 +33,6 @@ We will need to make gettext recognize namespaces some time, but hardcoded
 import gettext as gettext_module
 import glob
 import json
-import locale
 import logging
 import os
 import platform
@@ -43,6 +42,7 @@ import horizons.globals
 from horizons.constants import FONTDEFS, LANGUAGENAMES
 from horizons.ext.speaklater import make_lazy_gettext
 from horizons.messaging import LanguageChanged
+from horizons.util.systemlocale import get_system_locale
 
 log = logging.getLogger("i18n")
 
@@ -161,7 +161,9 @@ def change_language(language=None):
 	else:
 		# default locale
 		if platform.system() == "Windows": # win doesn't set the language variable by default
-			os.environ['LANGUAGE'] = locale.getdefaultlocale()[0]
+			system_locale = get_system_locale()
+			if system_locale:
+				os.environ['LANGUAGE'] = system_locale
 		_trans = gettext_module.translation('to-the-unknown', 'content/lang',
 		                                   fallback=True)
 

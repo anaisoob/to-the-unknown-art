@@ -21,7 +21,6 @@
 
 
 import json
-import locale
 import logging
 import os
 import re
@@ -45,6 +44,7 @@ from horizons.util.python.callback import Callback
 from horizons.util.random_map import generate_random_map, generate_random_seed
 from horizons.util.shapes import Rect
 from horizons.util.startgameoptions import StartGameOptions
+from horizons.util.systemlocale import get_system_locale
 from horizons.world import load_raw_world  # FIXME placing this import at the end results in a cycle
 
 
@@ -607,10 +607,8 @@ class ScenarioMapWidget:
 		 2. Try to find a file for the system locale
 		 3. Fall back to English
 		"""
-		try:
-			default_locale, default_encoding = locale.getdefaultlocale()
-		except ValueError: # OS X sometimes returns 'UTF-8' as locale, which is a ValueError
-			default_locale = 'en'
+		# None when the system has no language set: English
+		default_locale = get_system_locale() or 'en'
 
 		possibilities = [
 			default_locale,

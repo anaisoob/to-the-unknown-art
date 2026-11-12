@@ -20,7 +20,6 @@
 # ###################################################
 
 
-import locale
 import logging
 import os
 
@@ -33,6 +32,7 @@ from horizons.engine.settings import Settings
 from horizons.engine.sound import Sound
 from horizons.util.loaders.sqliteanimationloader import SQLiteAnimationLoader
 from horizons.util.loaders.sqliteatlasloader import SQLiteAtlasLoader
+from horizons.util.systemlocale import get_system_locale
 
 
 class Fife:
@@ -548,17 +548,9 @@ class Fife:
 		locale_code = LANGUAGENAMES.get_by_value(langname)
 		if not langname == 'System default':
 				return locale_code
-		try:
-			default_locale, default_encoding = locale.getdefaultlocale()
-			if default_locale in ('C', 'POSIX'):
-				# no language configured (e.g. LANG unset): English, not the unifont fallback
-				return "en"
-			return default_locale.split('_')[0]
-		except (ValueError, AttributeError):
-			# OS X sometimes returns 'UTF-8' as locale, which is a ValueError.
-			# If no locale is set at all, the split will fail, which is an AttributeError.
-			# Use 'EN' as fallback in both cases since we cannot reasonably detect the locale.
-			return "en"
+		# no language configured (e.g. LANG unset): English, not the unifont fallback
+		system_locale = get_system_locale()
+		return system_locale.split('_')[0].split('@')[0] if system_locale else "en"
 
 	def run(self):
 		assert self._got_inited
