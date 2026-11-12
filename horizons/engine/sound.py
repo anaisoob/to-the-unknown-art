@@ -98,6 +98,9 @@ class Sound:
 		self.emitter['effects'] = None
 		self.emitter['speech'] = None
 		self.emitter['ambient'] = []
+		# gain of an ambient emitter = effects volume * its multiplier (see register_ambient)
+		self._effects_volume = self.engine.get_uh_setting("VolumeEffects")
+		self._ambient_multiplier = {} # id(emitter): multiplier
 
 		self._music_tracks = load_music_tracks()
 		self._music_volume = self.engine.get_uh_setting("VolumeMusic")
@@ -130,7 +133,7 @@ class Sound:
 		if self.engine.get_fife_setting("PlaySounds"):
 			for emitter in self.emitter['ambient'][:]:
 				emitter.stop()
-				self.emitter['ambient'].remove(emitter)
+				self.unregister_ambient(emitter)
 			self.emitter['effects'].stop()
 			self.emitter['speech'].stop()
 
@@ -303,7 +306,23 @@ class Sound:
 		"""Sets the volume for the effects, speech and ambient sounds.
 		@param volume: double which volume the emitter is to be set to range[0, 1]
 		"""
+		self._effects_volume = volume
 		self.set_volume_emitter('effects', volume)
 		self.set_volume_emitter('speech', volume)
 		for emitter in self.emitter['ambient']:
-			emitter.setGain(volume * 2)
+			emitter.setGain(self.ambient_gain(self._ambient_multiplier.get(id(emitter), 2)))
+
+	def ambient_gain(self, multiplier):
+		"""Emitter gain for an ambient sound: effects volume * *multiplier*, at most 1."""
+		return min(1.0, self._effects_volume * multiplier)
+
+	def register_ambient(self, emitter, multiplier):
+		"""Let *emitter* follow the effects volume, scaled by *multiplier*."""
+		self.emitter['ambient'].append(emitter)
+		self._ambient_multiplier[id(emitter)] = multiplier
+		emitter.setGain(self.ambient_gain(multiplier))
+
+	def unregister_ambient(self, emitter):
+		if emitter in self.emitter['ambient']:
+			self.emitter['ambient'].remove(emitter)
+		self._ambient_multiplier.pop(id(emitter), None)

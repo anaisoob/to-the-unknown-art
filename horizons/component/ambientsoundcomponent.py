@@ -20,6 +20,8 @@
 # ###################################################
 
 import random
+import time
+from collections import namedtuple
 
 from fife.fife import AudioSpaceCoordinate
 
@@ -27,12 +29,28 @@ import horizons.globals
 from horizons.component import Component
 from horizons.extscheduler import ExtScheduler
 
+# How an ambient sound file is played:
+# gain: factor on the effects volume (1 = as loud as the effects slider says)
+# interval: (min, max) seconds of silence between two plays of one building
+# min_gap: seconds in which the file plays only once, whichever building plays it
+#          (many warehouses would otherwise fill the air with seagulls)
+AmbientSound = namedtuple('AmbientSound', 'gain interval min_gap')
+DEFAULT_AMBIENT_SOUND = AmbientSound(gain=1.0, interval=(20, 35), min_gap=0)
+AMBIENT_SOUNDS = {
+	# seagulls at the warehouse and the fisherman: were loud and very frequent
+	'content/audio/sounds/warehouse.ogg': AmbientSound(gain=0.35, interval=(60, 120), min_gap=45),
+}
+
+
+def ambient_sound(soundfile):
+	return AMBIENT_SOUNDS.get(str(soundfile).replace('\\', '/'), DEFAULT_AMBIENT_SOUND)
+
 
 class AmbientSoundComponent(Component):
 	"""Support for playing ambient sounds, such as animal noise or collector sounds.
 	"""
-	AMBIENT_SOUND_INTERVAL = 20 # interval between two plays
-	AMBIENT_SOUND_INTERVAL_VARIANCE = [0, 15] # a number of this interval is added to the one above
+	# when an ambient sound file was last played, by any building: {soundfile: time.time()}
+	_last_played = {}
 
 	NAME = "ambientsound"
 
@@ -50,15 +68,14 @@ class AmbientSoundComponent(Component):
 	def __create_emitter(self, gain):
 		if horizons.globals.fife.get_fife_setting("PlaySounds"):
 			self.__emitter = horizons.globals.fife.sound.soundmanager.createEmitter()
-			self.__emitter.setGain(horizons.globals.fife.get_uh_setting("VolumeEffects") * gain)
-			horizons.globals.fife.sound.emitter['ambient'].append(self.__emitter)
+			# the gain follows the effects volume, also when the player changes it later
+			horizons.globals.fife.sound.register_ambient(self.__emitter, gain)
 
 	def _init_playing(self):
 		if hasattr(self.instance.owner, "is_local_player") and self.instance.owner.is_local_player:
 			# don't use session random, this is player dependent
-			play_every = self.__class__.AMBIENT_SOUND_INTERVAL + \
-												random.randint(* self.__class__.AMBIENT_SOUND_INTERVAL_VARIANCE)
 			for soundfile in self.soundfiles:
+				play_every = random.randint(*ambient_sound(soundfile).interval)
 				self.play_ambient(str(soundfile), loop_interval=play_every,
 				                  position=self.instance.position.center)
 
@@ -67,25 +84,30 @@ class AmbientSoundComponent(Component):
 		self.__init()
 		# don't start playing all at once
 
-		interval = (0, self.__class__.AMBIENT_SOUND_INTERVAL +
-		            self.__class__.AMBIENT_SOUND_INTERVAL_VARIANCE[1])
-		run_in = random.randint(*interval)
+		longest = max([ambient_sound(f).interval[1] for f in self.soundfiles] or [0])
+		run_in = random.randint(0, longest)
 		ExtScheduler().add_new_object(self._init_playing, self, run_in=run_in)
 
 	def remove(self):
 		super().remove()
 		self.stop_sound()
+		if self.__emitter is not None and horizons.globals.fife.get_fife_setting("PlaySounds"):
+			horizons.globals.fife.sound.unregister_ambient(self.__emitter)
 		self.__emitter = None
 
-	def play_ambient(self, soundfile, loop_interval=None, position=None, gain=10):
+	def play_ambient(self, soundfile, loop_interval=None, position=None, gain=None):
 		"""Starts playing an ambient sound. On looping, it will also play right now.
 		Default: play sound once
 		@param soundfile: path to audio file
 		@param loop_interval: delay between two plays, None means no looping, 0 is no pause between looping
 		@param position: Point
-		@param gain: float, volume of the sound, default is 10
+		@param gain: float, emitter gain = effects volume * gain (at most 1); None: the gain of
+		             the file in AMBIENT_SOUNDS, relative to the effects slider (which shows
+		             a volume of 0.5 as 100 %)
 		"""
 		if horizons.globals.fife.get_fife_setting("PlaySounds"):
+			if gain is None:
+				gain = 2 * ambient_sound(soundfile).gain
 			if self.__emitter is None:
 				self.__create_emitter(gain)
 
@@ -102,9 +124,19 @@ class AmbientSoundComponent(Component):
 				self.__emitter.setLooping(True)
 			elif loop_interval is not None:
 				duration = loop_interval + (float(self.__emitter.getDuration()) / 1000) # from millisec
-				ExtScheduler().add_new_object(self.__emitter.play, self, duration, -1)
+				ExtScheduler().add_new_object(lambda: self._play_again(soundfile), self, duration, -1)
 
 			self.__emitter.play()
+			self.__class__._last_played[str(soundfile)] = time.time()
+
+	def _play_again(self, soundfile):
+		"""Next play of a looping ambient sound, unless another building played it just now."""
+		now = time.time()
+		last = self.__class__._last_played.get(str(soundfile))
+		if last is not None and now - last < ambient_sound(soundfile).min_gap:
+			return
+		self.__class__._last_played[str(soundfile)] = now
+		self.__emitter.play()
 
 	def stop_sound(self):
 		"""Stops playing an ambient sound"""
@@ -124,4 +156,4 @@ class AmbientSoundComponent(Component):
 			a = AmbientSoundComponent()
 			soundfile = horizons.globals.db.get_sound_file(str(sound))
 			a.play_ambient(soundfile, position=position, gain=gain)
-			horizons.globals.fife.sound.emitter['ambient'].remove(a.__emitter)
+			horizons.globals.fife.sound.unregister_ambient(a.__emitter)

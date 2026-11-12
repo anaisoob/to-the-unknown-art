@@ -81,6 +81,10 @@ Linux tarball in `dist/`).
      track from `content/audio/music/tracks.yaml` (also the titles), the files stay
      untouched. After adding a track run `development/measure_music_loudness.py`
      (needs ffmpeg; a unit test fails until then) and check its title.
+   - Done: ambient sounds of buildings follow the effects volume (they started at full
+     gain whatever the slider said); the seagulls of warehouses and fishermen
+     (`warehouse.ogg`) play at 35 %, every 60-120 s, and once per 45 s at most over all
+     buildings (`AMBIENT_SOUNDS` in `horizons/component/ambientsoundcomponent.py`).
    - Done: the rotate buttons under the minimap can be clicked again (the container of
      the round buttons below lay over them); the side buttons of the mouse rotate the
      map like the rotate hotkeys (back: counterclockwise, forward: clockwise).

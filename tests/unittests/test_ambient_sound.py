@@ -1,0 +1,129 @@
+# ###################################################
+# Copyright (C) 2008-2017 The Unknown Horizons Team
+# team@unknown-horizons.org
+# This file is part of Unknown Horizons.
+#
+# Unknown Horizons is free software; you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation; either version 2 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program; if not, write to the
+# Free Software Foundation, Inc.,
+# 51 Franklin St, Fifth Floor, Boston, MA 02110-1301 USA
+# ###################################################
+
+
+"""Ambient sounds of buildings follow the effects volume; seagulls are quieter and rarer."""
+
+from unittest import mock
+
+import pytest
+
+import horizons.globals
+from horizons.component import ambientsoundcomponent as asc
+from horizons.component.ambientsoundcomponent import AmbientSoundComponent, ambient_sound
+from horizons.engine import sound as sound_module
+
+GULLS = 'content/audio/sounds/warehouse.ogg'
+TAVERN = 'content/audio/sounds/tavern.ogg'
+
+
+@pytest.fixture
+def fife():
+	"""horizons.globals.fife with a real Sound on a mock engine; effects volume 0.5."""
+	settings = {'VolumeMusic': 0.2, 'VolumeEffects': 0.5, 'DisabledMusic': ''}
+	engine = mock.Mock()
+	engine.get_fife_setting.return_value = True # PlaySounds
+	engine.get_uh_setting.side_effect = settings.get
+
+	def new_emitter():
+		emitter = mock.Mock()
+		emitter.getCursor.return_value = 0.0
+		emitter.getDuration.return_value = 1000
+		return emitter
+	engine.engine.getSoundManager.return_value.createEmitter.side_effect = new_emitter
+	with mock.patch.object(sound_module, 'ExtScheduler'):
+		snd = sound_module.Sound(engine)
+	fife = mock.Mock()
+	fife.get_fife_setting.return_value = True
+	fife.get_uh_setting.side_effect = settings.get
+	fife.sound = snd
+	with mock.patch.object(horizons.globals, 'fife', fife), \
+	     mock.patch.object(asc, 'ExtScheduler') as scheduler, \
+	     mock.patch.dict(AmbientSoundComponent._last_played, clear=True):
+		fife.scheduler = scheduler
+		yield fife
+
+
+def _gain(emitter):
+	return emitter.setGain.call_args[0][0]
+
+
+def test_ambient_gain_follows_the_effects_volume(fife):
+	tavern = AmbientSoundComponent([TAVERN])
+	tavern.play_ambient(TAVERN, loop_interval=20)
+	emitter = fife.sound.emitter['ambient'][-1]
+	# 0.5 is shown as 100 % on the slider: full gain, as before
+	assert _gain(emitter) == pytest.approx(1.0)
+	fife.sound.set_volume_effects(0.25)
+	assert _gain(emitter) == pytest.approx(0.5)
+
+
+def test_seagulls_are_quieter_and_rarer(fife):
+	assert ambient_sound(GULLS).interval[0] >= 60
+	gulls = AmbientSoundComponent([GULLS])
+	gulls.play_ambient(GULLS, loop_interval=60)
+	emitter = fife.sound.emitter['ambient'][-1]
+	assert _gain(emitter) == pytest.approx(0.35)
+	fife.sound.set_volume_effects(0.25)
+	assert _gain(emitter) == pytest.approx(0.175)
+
+
+def test_one_seagull_call_at_a_time(fife):
+	"""Two warehouses: the second one stays quiet while the first one called recently."""
+	first, second = AmbientSoundComponent([GULLS]), AmbientSoundComponent([GULLS])
+	first.play_ambient(GULLS, loop_interval=60)
+	second.play_ambient(GULLS, loop_interval=60)
+	emitter = fife.sound.emitter['ambient'][-1]
+	plays = emitter.play.call_count
+	with mock.patch.object(asc.time, 'time', return_value=asc.time.time() + 10):
+		second._play_again(GULLS)
+	assert emitter.play.call_count == plays
+	with mock.patch.object(asc.time, 'time', return_value=asc.time.time() + 50):
+		second._play_again(GULLS)
+	assert emitter.play.call_count == plays + 1
+
+
+def test_other_sounds_have_no_gap(fife):
+	first, second = AmbientSoundComponent([TAVERN]), AmbientSoundComponent([TAVERN])
+	first.play_ambient(TAVERN, loop_interval=20)
+	second.play_ambient(TAVERN, loop_interval=20)
+	emitter = fife.sound.emitter['ambient'][-1]
+	plays = emitter.play.call_count
+	second._play_again(TAVERN)
+	assert emitter.play.call_count == plays + 1
+
+
+def test_removed_building_leaves_the_volume_list(fife):
+	tavern = AmbientSoundComponent([TAVERN])
+	tavern.instance = mock.Mock()
+	tavern.play_ambient(TAVERN, loop_interval=20)
+	assert len(fife.sound.emitter['ambient']) == 1
+	tavern.remove()
+	assert fife.sound.emitter['ambient'] == []
+
+
+def test_special_sounds_keep_their_volume(fife):
+	db = mock.Mock()
+	db.get_sound_file.return_value = 'content/audio/sounds/click.ogg'
+	with mock.patch.object(horizons.globals, 'db', db, create=True):
+		AmbientSoundComponent.play_special('click', gain=10)
+	# played at effects volume * 10 (capped), not kept in the ambient list
+	assert fife.sound.emitter['ambient'] == []
