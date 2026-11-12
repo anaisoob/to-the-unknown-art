@@ -81,10 +81,11 @@ Linux tarball in `dist/`).
      track from `content/audio/music/tracks.yaml` (also the titles), the files stay
      untouched. After adding a track run `development/measure_music_loudness.py`
      (needs ffmpeg; a unit test fails until then) and check its title.
-   - Done (branch seagulls): now and then a flock of 2-5 seagulls flies over the sea in
-     view, flapping and gliding, with shadows on the water, calling once on the way;
-     decoration only (not saved, own random, pauses with the game). Graphics from
-     development/render_bird.py (wings flapped in Blender, static CC-BY model).
+   - Done: now and then seagulls fly over the sea in view (sometimes over land): 1-7
+     in a loose group, flapping and gliding, with shadows on the water, calling once
+     on the way; decoration only (not saved, own random, pauses with the game, flies
+     on until out of sight). Graphics from development/render_bird.py (wings flapped in
+     Blender, static CC-BY model).
    - Done: ambient sounds of buildings follow the effects volume (they started at full
      gain whatever the slider said); the seagulls of warehouses and fishermen
      (`warehouse.ogg`) play at 35 %, every 60-120 s, and once per 45 s at most over all
