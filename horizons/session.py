@@ -419,12 +419,16 @@ class Session(LivingObject):
 		                    False instead of asking the player for another name"""
 		assert os.path.isabs(savegame)
 		self.log.debug("Session: Saving to %s", savegame)
+		# Write to a file next to the savegame and replace the old savegame only
+		# when everything has been written: a failed save keeps the old one.
+		# Same name plus a suffix, so an invalid name still fails right here.
+		partial_savegame = savegame + '.part'
 		try:
-			if os.path.exists(savegame):
-				os.unlink(savegame)
+			if os.path.exists(partial_savegame):
+				os.unlink(partial_savegame)
 			self.savecounter += 1
 
-			db = DbReader(savegame)
+			db = DbReader(partial_savegame)
 		except (OSError, sqlite3.OperationalError) as e:
 			if not interactive:
 				self.log.error("Could not create savegame file %s: %s", savegame, e)
@@ -459,13 +463,16 @@ class Session(LivingObject):
 			# Make sure everything gets written now
 			db("COMMIT")
 			db.close()
+			os.replace(partial_savegame, savegame)
 			return True
 		except Exception:
 			self.log.error("Save Exception:")
 			traceback.print_exc()
-			# remove invalid savegamefile (but close db connection before deleting)
+			# remove the unfinished file (but close db connection before deleting),
+			# the previous savegame stays untouched
 			db.close()
-			os.unlink(savegame)
+			if os.path.exists(partial_savegame):
+				os.unlink(partial_savegame)
 			return False
 
 	def SetLogBook(self, logbook):

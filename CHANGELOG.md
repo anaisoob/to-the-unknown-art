@@ -64,6 +64,8 @@ and its later development. The history of Unknown Horizons itself is in
 - Animations with ten or more frames play in the right order; units show their
   idle animation after arriving.
 - Autosave never opens the save dialog and reports a failure only once.
+- A save that fails halfway keeps the previous savegame; a savegame whose map
+  was deleted or renamed loads from the copy of the map it carries.
 - The tearing tool asks about buildings outside the range before tearing.
 - Text fits the panels on scaled displays; the loading screen is centered.
 
