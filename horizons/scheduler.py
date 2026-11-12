@@ -129,10 +129,12 @@ class Scheduler(LivingObject, metaclass=ManualConstructionSingleton):
 		self._run_additional_jobs()
 
 	def _run_additional_jobs(self):
-		for callback in self.additional_cur_tick_schedule:
+		# one at a time from the front: a job may add more jobs for this tick, or
+		# remove later ones (rem_call), while the list is worked off
+		while self.additional_cur_tick_schedule:
+			callback = self.additional_cur_tick_schedule.pop(0)
 			assert callback.loops == 0 # can't loop with no delay
 			callback.callback()
-		self.additional_cur_tick_schedule = []
 
 	def add_object(self, callback_obj, readd=False):
 		"""Adds a new CallbackObject instance to the callbacks list for the first time
@@ -233,7 +235,7 @@ class Scheduler(LivingObject, metaclass=ManualConstructionSingleton):
 		for i in range(len(self.additional_cur_tick_schedule) - 1, -1, -1):
 			if self.additional_cur_tick_schedule[i].class_instance is instance and \
 				self.additional_cur_tick_schedule[i].callback == callback:
-					del callback_objects[i]
+					del self.additional_cur_tick_schedule[i]
 					removed_calls += 1
 
 		return removed_calls

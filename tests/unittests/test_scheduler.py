@@ -467,3 +467,33 @@ class TestScheduler:
             )
             == 1
         )
+
+    def test_rem_call_cancels_a_job_of_the_current_tick(self):
+        """Removing a run_in=0 job must remove that one (it used to delete from the
+        wrong list, or fail when nothing else was scheduled)."""
+        instance = object()
+        self.scheduler.add_new_object(self.callback, instance, run_in=0)
+        assert self.scheduler.rem_call(instance, self.callback) == 1
+        self.scheduler.before_ticking()
+        self.callback.assert_not_called()
+
+    def test_rem_call_keeps_other_jobs(self):
+        instance = object()
+        other = Mock()
+        self.scheduler.add_new_object(other, instance, run_in=5)
+        self.scheduler.add_new_object(self.callback, instance, run_in=0)
+        assert self.scheduler.rem_call(instance, self.callback) == 1
+        assert list(self.scheduler.get_classinst_calls(instance)) != []
+        self.scheduler.before_ticking()
+        self.callback.assert_not_called()
+
+    def test_job_cancelling_a_later_job_of_the_same_tick(self):
+        """A job removes the next one: the one after that still runs."""
+        instance = object()
+        second, third = Mock(), Mock()
+        self.callback.side_effect = lambda: self.scheduler.rem_call(instance, second)
+        for callback in (self.callback, second, third):
+            self.scheduler.add_new_object(callback, instance, run_in=0)
+        self.scheduler.before_ticking()
+        second.assert_not_called()
+        third.assert_called_once_with()
