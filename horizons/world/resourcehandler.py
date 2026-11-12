@@ -38,6 +38,10 @@ class ResourceTransferHandler:
 		@return: amount that was actually transferred (NOTE: this is different from the
 						 return value of inventory.alter, since here are 2 storages involved)
 		"""
+		if amount <= 0:
+			# a negative amount would move resources the other way and create them
+			# on this side; transfer_to.transfer_to_storageholder is the way back
+			return 0
 		try:
 			transfer_to = WorldObject.get_object_by_id(int(transfer_to))
 		except TypeError: # transfer_to not an int, assume already obj

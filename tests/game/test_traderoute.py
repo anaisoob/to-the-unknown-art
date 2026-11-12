@@ -25,9 +25,11 @@ import tempfile
 from horizons.command.unit import CreateRoute, CreateUnit
 from horizons.component.storagecomponent import StorageComponent
 from horizons.constants import GROUND, RES, UNITS
+from horizons.scheduler import Scheduler
 from horizons.util.dbreader import DbReader
 from horizons.util.shapes import Point, Rect
-from tests.game import game_test, new_settlement
+from horizons.util.worldobject import WorldObject
+from tests.game import game_test, new_session, new_settlement, saveload
 
 
 def _create_two_island_map():
@@ -104,3 +106,53 @@ def test_traderoute_basic(s, p):
 	wood_inv.alter(RES.FOOD, -10)
 	assert _run_until(s, swapped, 1200), "the route stopped after the first round trip"
 	assert route.enabled
+
+
+def _route_between_two_settlements(s, p):
+	first, _ = new_settlement(s, Point(30, 20))
+	second, _ = new_settlement(s, Point(70, 20))
+	ship = CreateUnit(p.worldid, UNITS.PLAYER_SHIP, 50, 15)(p)
+	CreateRoute(ship)(p)
+	route = ship.route
+	route.append(first.warehouse.worldid)
+	route.append(second.warehouse.worldid)
+	return first, second, ship, route
+
+
+@game_test(mapgen=_create_two_island_map)
+def test_ship_with_more_than_the_route_asks_for_gives_nothing_away(s, p):
+	"""Loading when the ship already carries more than the target: nothing moves
+	(a negative amount used to put goods into the warehouse without taking them
+	from the ship)."""
+	first, _, ship, route = _route_between_two_settlements(s, p)
+	ship_inv = ship.get_component(StorageComponent).inventory
+	warehouse_inv = first.get_component(StorageComponent).inventory
+	ship_inv.alter(RES.FOOD, 20 - ship_inv[RES.FOOD])
+	warehouse_inv.alter(RES.FOOD, 25 - warehouse_inv[RES.FOOD])
+	route.add_to_resource_list(0, RES.FOOD, 10)
+	route.current_waypoint = 0
+
+	route._transfer_resources(first, {RES.FOOD: 10})
+	assert ship_inv[RES.FOOD] == 20
+	assert warehouse_inv[RES.FOOD] == 25
+
+
+@game_test(mapgen=_create_two_island_map, manual_session=True)
+def test_route_waiting_at_a_warehouse_goes_on_after_loading():
+	"""Saved while waiting for goods: after loading the route is enabled and tries
+	the transfer again once (not once per resource)."""
+	s, p = new_session(mapgen=_create_two_island_map)
+	first, second, ship, route = _route_between_two_settlements(s, p)
+	route.add_to_resource_list(0, RES.FOOD, 10)
+	route.add_to_resource_list(0, RES.BOARDS, 10)
+	route.enabled = True
+	route.current_waypoint = 0
+	route.current_transfer = {RES.FOOD: 10, RES.BOARDS: 10}
+
+	ship_id = ship.worldid
+	s = saveload(s)
+	route = WorldObject.get_object_by_id(ship_id).route
+	assert route.enabled
+	assert route.current_transfer == {RES.FOOD: 10, RES.BOARDS: 10}
+	assert len(Scheduler().get_classinst_calls(route, route.on_route_warehouse_reached)) == 1
+	s.end()

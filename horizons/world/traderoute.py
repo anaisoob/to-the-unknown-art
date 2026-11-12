@@ -177,7 +177,9 @@ class TradeRoute(ChangeListener):
 					# still left on the ship, don't overload: The ship only picks up enough
 					# to reach the amount defined in the route config in that case.
 					if ship_inv[res] + amount > self.get_location()['resource_list'][res]:
-						amount = self.get_location()['resource_list'][res] - ship_inv[res]
+						# never below 0: a ship already carrying more than the route
+						# asks for loads nothing (and does not give anything back)
+						amount = max(0, self.get_location()['resource_list'][res] - ship_inv[res])
 					# The check if our ship has enough space is handled implicitly below.
 					amount_transferred = settlement.transfer_to_storageholder(amount, res, self.ship)
 				else:
@@ -305,9 +307,13 @@ class TradeRoute(ChangeListener):
 		for res, amount in db("SELECT res, amount FROM ship_route_current_transfer WHERE ship_id = ?", self.ship.worldid):
 			waiting = True
 			self.current_transfer[res] = amount
-			Scheduler().add_new_object(self.on_route_warehouse_reached, self, GAME_SPEED.TICKS_PER_SECOND)
 
-		if enabled and not waiting:
+		if waiting:
+			# the ship waits at a warehouse: try the transfer again (once for the
+			# route, not once per resource), the route stays enabled
+			self.enabled = bool(enabled)
+			Scheduler().add_new_object(self.on_route_warehouse_reached, self, GAME_SPEED.TICKS_PER_SECOND)
+		elif enabled:
 			self.current_waypoint -= 1
 			self.enable()
 
