@@ -1,0 +1,75 @@
+Changelog
+=========
+
+What changed in To The Unknown compared to
+[Unknown Horizons](https://github.com/unknown-horizons/unknown-horizons) 2019.1
+and its later development. The history of Unknown Horizons itself is in
+[doc/CHANGELOG.md](doc/CHANGELOG.md).
+
+## Unreleased (first release: 0.1.0)
+
+### Sea and coast
+
+- Clearer water with turquoise shallows near the islands and darker, deeper water
+  further out. The depth shading is drawn as one smooth surface, without seams
+  between the map cells (`UH_DEPTH_SHADING=0` switches it off).
+- Animated waves and foam rolling onto the beaches (`UH_COAST_ANIMATION=0`
+  switches it off).
+- Now and then seagulls fly over the sea in loose groups of one to seven,
+  flapping and gliding, with shadows on the water and a call on the way. Some
+  flocks cross the land.
+
+### Animals
+
+- Fox and rabbit live on the islands next to the deer, each a species of its own
+  with its own speed and offspring. Species that died out come back after a
+  while, also in old savegames.
+- Hunters take rabbits (half the meat of a deer), but not foxes.
+- Animals grow old and die of old age; a full animal no longer starves. A rabbit
+  eats less than a deer, a fox in between.
+
+### Sound and music
+
+- All music tracks play equally loud; the files themselves stay untouched.
+- Tracks can be switched off on the Music page of the settings, or with hotkeys in
+  the game and in the menu: `M` plays the next track, `N` never plays the current
+  one again.
+- Ambient sounds of buildings follow the effects volume; the seagulls at
+  warehouses and fishermen are quieter and rarer.
+
+### Interface
+
+- A modern main menu; "Continue" loads the newest savegame. Dialogs, tooltips
+  and messages are flat cards sized to their text.
+- The game asks to save before leaving a singleplayer game.
+- Clicking an input resource in a production overview leads to the buildings
+  producing it, or starts building one.
+- A mine off its deposit names the deposit it needs; a build that could not be
+  finished tells why.
+- Choosing a map sets the number of AI players to what the map is made for.
+- The rotate buttons under the minimap work again; the side buttons of the mouse
+  rotate the map.
+- Free play no longer lists the development and test maps; the multiplayer entry
+  is hidden unless the game runs with `INCLUDE_MULTIPLAYER=true`.
+
+### Fixes
+
+- Open Unknown Horizons issues: unhappy settlers no longer collect upgrade
+  material (#997), normal cursor over the interface while a tool is active
+  (#1291), building ranges stay highlighted while selected (#1627), savegames get
+  new production lines (#1987), savegames carry their map (#2263), cancelling the
+  settings undoes hotkey changes (#2306).
+- No dark or flickering lines between ground tiles and along moving sprites when
+  zoomed, on HiDPI displays or with Intel graphics.
+- Animations with ten or more frames play in the right order; units show their
+  idle animation after arriving.
+- Autosave never opens the save dialog and reports a failure only once.
+- The tearing tool asks about buildings outside the range before tearing.
+- Text fits the panels on scaled displays; the loading screen is centered.
+
+### Engine and platform
+
+- Runs on FIFE 0.5 with SDL3 and Python 3.13, on Wayland and HiDPI displays.
+- A self-contained Linux package that brings its own Python and engine.
+- Own name, settings and savegame directories; those of Unknown Horizons are
+  copied on the first start. Release builds look for new releases on GitHub.

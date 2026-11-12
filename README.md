@@ -11,8 +11,8 @@ It is a fork of [Unknown Horizons](https://github.com/unknown-horizons/unknown-h
 the open source economy and city building game, running on the latest
 [FIFE engine](https://github.com/fifengine/fifengine) (0.5, SDL3).
 
-This is a vibe-coding project: the changes are written with AI assistance
-(Claude) and directed and play-tested by me. My goal is simply to give this
+To The Unknown is mostly vibe-coded: the changes are written with AI
+assistance, while I decide what to change and play-test the result. My goal is simply to give this
 game a successful continuation. All credit for the original game, its art and
 its music goes to the Unknown Horizons team (see Credits in the game and
 [AUTHORS.md](doc/AUTHORS.md)).
@@ -21,17 +21,28 @@ To The Unknown is not affiliated with the Unknown Horizons project. Please
 report problems here, not to Unknown Horizons:
 <https://github.com/anaisoob/to-the-unknown/issues>.
 
+![The coast: shallow and deep water, waves on the beach, seagulls](doc/screenshots/coast.jpg)
+
 ## What is different from Unknown Horizons
 
-- Runs on FIFE 0.5 with SDL3, Python 3.13, Wayland and HiDPI displays.
-- A modern main menu, dialogs, tooltips and messages; "Continue" loads the last
-  savegame; the game asks to save before leaving.
-- Many fixes, among them open Unknown Horizons issues (#997, #1291, #1627,
+- **Sea and coast:** turquoise shallows near the islands and darker, deeper
+  water further out; waves and foam rolling onto the beaches; now and then a
+  flock of seagulls flies over the sea.
+- **Animals:** fox and rabbit live on the islands next to the deer, with their
+  own offspring; animals grow old, and hunters bring in rabbits too.
+- **Sound:** all music tracks play equally loud, and tracks you don't like can
+  be switched off; ambient sounds follow the effects volume.
+- **Interface:** a modern main menu with "Continue", new dialogs, tooltips and
+  messages; the game asks to save before leaving; an input resource in a
+  production overview leads to the buildings producing it.
+- **Fixes:** many, among them open Unknown Horizons issues (#997, #1291, #1627,
   #1987, #2263, #2306); savegames carry their map.
-- Clicking an input resource in a production overview leads to the buildings
-  producing it.
+- **Platform:** FIFE 0.5 with SDL3, Python 3.13, Wayland and HiDPI displays.
 
-The full list is in the git history and in [ROADMAP.md](ROADMAP.md).
+Everything in detail is in [CHANGELOG.md](CHANGELOG.md), plans in
+[ROADMAP.md](ROADMAP.md).
+
+![The main menu](doc/screenshots/main-menu.jpg)
 
 Settings and savegames live in their own directories (`~/.config/to-the-unknown`,
 `~/.local/share/to-the-unknown`). On the first start, those of Unknown Horizons
@@ -60,8 +71,10 @@ the patches in that directory; the result is also published as
 
 ## Multiplayer
 
-There is no public multiplayer server for To The Unknown, and it does not use
-the one of Unknown Horizons. Run `run_server.py` on a machine all players can
+Multiplayer is not ready yet: its menu entry is hidden unless the game runs
+with `INCLUDE_MULTIPLAYER=true`, and the Linux package lacks its network
+library. There is no public multiplayer server for To The Unknown, and it does
+not use the one of Unknown Horizons. Run `run_server.py` on a machine all players can
 reach and start the game with `--mp-master <host>:2002` (the default is
 `localhost:2002`).
 

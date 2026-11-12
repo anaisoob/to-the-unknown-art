@@ -133,7 +133,7 @@ EOF
 
 step "Game files"
 # tracked files of the game itself plus the generated content .gitignore hides
-git ls-files -z -- horizons content run_uh.py README.md doc | tar --null -T - -cf - | tar -xf - -C "$STAGE"
+git ls-files -z -- horizons content run_uh.py README.md CHANGELOG.md doc | tar --null -T - -cf - | tar -xf - -C "$STAGE"
 tar -cf - content/lang content/atlas.sql content/actionsets.json content/tilesets.json content/gfx/atlas \
 	| tar -xf - -C "$STAGE"
 echo "$VERSION" > "$STAGE/content/packages/gitversion.txt"
