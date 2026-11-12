@@ -165,6 +165,14 @@ To check by hand: #641, #1548; art/design: #645, #816, #1258, #993; multiplayer:
   new settlement (`foundsettlement.py`). Measured on 2026-11-12 in AI games (seed 6,
   45 minutes). Ideas: remember ship paths between warehouses, compute a long path
   over several ticks, or search coarse blocks of sea first.
+- Failed path searches on land (measured 2026-11-12, two AI games of 45 minutes):
+  about a third of the land searches find no path, but with diagonal moves more
+  than 99 % are refused before searching (cheap, 0.25 s in total). Searches along
+  roads that exhaust the road network cost 1.77 s in total, nearly all from
+  warehouse carriers choosing a job (`collector.py:get_best_possible_job`), which
+  search again and again for buildings without a road connection. Possible saving:
+  remember unreachable targets until the roads change. Low priority, no stutter.
+  The measuring tool is kept in `dist/tools/pathfinding-profile/` (not in git).
 - Known and accepted: with diagonal steps the pathfinder estimates the remaining
   way with the euclidean distance, which overestimates diagonals, so a path is
   not always the shortest (in about 0.3 % of small test grids, one step longer).
