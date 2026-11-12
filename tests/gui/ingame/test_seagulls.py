@@ -50,7 +50,7 @@ def test_a_flock_crosses_the_sea_and_is_removed(gui):
 	seagulls.spawn_flock(path)
 	assert len(seagulls.flocks) == 1
 	flock = seagulls.flocks[0]
-	assert 2 <= len(flock.gulls) <= 5
+	assert 1 <= len(flock.gulls) <= 7
 	assert all(g.instance.getLocation().getLayer().getId() == layer.getId() for g in flock.gulls)
 
 	gui.run(20)

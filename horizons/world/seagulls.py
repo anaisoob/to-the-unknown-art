@@ -46,15 +46,35 @@ CALL_SOUND = 'content/audio/sounds/warehouse.ogg' # the seagull calls
 
 FIRST_FLOCK_AFTER = (15, 40) # seconds after the game starts
 FLOCK_INTERVAL = (40, 100) # seconds between two flocks
-FLOCK_SIZE = (2, 5)
+# how many gulls fly together and how often: mostly one to three, now and then more
+FLOCK_SIZES = (1, 2, 3, 4, 5, 6, 7)
+FLOCK_WEIGHTS = (25, 25, 20, 13, 9, 5, 3)
 SPEED = 2.5 # tiles per second
 UPDATE_INTERVAL = 0.04 # seconds between two position updates
 MIN_WATER = 0.6 # share of the flight path over water
 OVER_LAND = 0.3 # share of the flocks that may also fly over land
 VIEW_MARGIN = 6 # tiles around the view where a flock is still seen (the bird is above its point)
 FLAP_MS = 640 # one flap of the fly action
-# (back, side) of the places in the flock, in tiles, relative to the leader
-FORMATION = ((0, 0), (1.3, -1.1), (1.5, 1.2), (2.8, -2.1), (3.0, 2.3))
+MIN_SPACING = 1.0 # tiles between two gulls of a flock
+DRIFT = 0.7 # tiles a gull falls behind and catches up again
+
+
+def loose_group(number):
+	"""(back, side) places of *number* gulls in a loose, irregular group, in tiles.
+
+	Gulls do not fly in a V like geese: a random cluster, a bit longer than wide,
+	no two gulls closer than MIN_SPACING.
+	"""
+	places = [(0.0, 0.0)]
+	depth = 0.8 + 0.9 * number # the group gets longer with more gulls
+	width = 1.0 + 0.5 * number
+	while len(places) < number:
+		for _attempt in range(50):
+			place = (random.uniform(0, depth), random.uniform(-width / 2, width / 2))
+			if all(math.hypot(place[0] - b, place[1] - s) >= MIN_SPACING for b, s in places):
+				break
+		places.append(place)
+	return places
 
 log = logging.getLogger('world.seagulls')
 _names = itertools.count()
@@ -87,6 +107,9 @@ class _Gull:
 	def __init__(self, layer, obj, name, back, side):
 		self.back, self.side = back, side
 		self.sway = random.uniform(0, 2 * math.pi) # phase of a small sideways drift
+		# each gull falls behind and catches up in its own rhythm
+		self.drift_phase = random.uniform(0, 2 * math.pi)
+		self.drift_speed = random.uniform(0.25, 0.6)
 		self.instance = layer.createInstance(obj, fife.ModelCoordinate(0, 0, 0), name)
 		fife.InstanceVisual.create(self.instance)
 		self.gliding = random.random() < 0.5
@@ -126,11 +149,10 @@ class _Flock:
 		self.travelled = 0.0
 		self.called = False
 		self.gulls = []
-		for back, side in FORMATION[:number]:
-			back += random.uniform(-0.3, 0.3)
-			side += random.uniform(-0.3, 0.3)
+		for back, side in loose_group(number):
 			name = 'seagull_{:d}'.format(next(_names))
 			self.gulls.append(_Gull(layer, obj, name, back, side))
+		self.last_back = max(gull.back for gull in self.gulls) + DRIFT # the gull furthest behind
 
 	def point(self, travelled):
 		"""Position and heading of the leader after *travelled* tiles.
@@ -154,7 +176,8 @@ class _Flock:
 	def move(self, layer, distance, now):
 		self.travelled += distance
 		for gull in self.gulls:
-			x, y, heading = self.point(max(0.0, self.travelled - gull.back))
+			back = gull.back + DRIFT * math.sin(now * gull.drift_speed + gull.drift_phase)
+			x, y, heading = self.point(max(0.0, self.travelled - back))
 			side = gull.side + 0.3 * math.sin(now * 0.8 + gull.sway)
 			x += -math.sin(heading) * side
 			y += math.cos(heading) * side
@@ -166,13 +189,14 @@ class _Flock:
 		@param visible: function (x, y) -> whether a point is in view
 		@param bounds: (min_x, min_y, max_x, max_y) of the map
 		"""
-		if self.travelled - FORMATION[-1][0] - 1 <= self.length:
+		if self.travelled - self.last_back - 1 <= self.length:
 			return False
-		x, y, _heading = self.point(self.travelled - FORMATION[-1][0])
+		x, y, _heading = self.point(self.travelled - self.last_back)
 		min_x, min_y, max_x, max_y = bounds
 		far_off = not (min_x - 30 <= x <= max_x + 30 and min_y - 30 <= y <= max_y + 30)
-		return far_off or not any(visible(*self.point(self.travelled - back)[:2])
-		                          for back, _side in FORMATION[:len(self.gulls)])
+		# the drift moves a gull at most DRIFT behind its place: check that end of the group
+		return far_off or not any(visible(*self.point(self.travelled - gull.back - DRIFT)[:2])
+		                          for gull in self.gulls)
 
 	def remove(self, layer):
 		for gull in self.gulls:
@@ -216,7 +240,7 @@ class Seagulls:
 		"""Send a flock along *path* (start, end) in map coordinates."""
 		if self._object is None:
 			self._object = _fife_object()
-		number = random.randint(*FLOCK_SIZE)
+		number = random.choices(FLOCK_SIZES, FLOCK_WEIGHTS)[0]
 		self.flocks.append(_Flock(self.layer, self._object, path[0], path[1], number))
 
 	def _flight_path(self):
