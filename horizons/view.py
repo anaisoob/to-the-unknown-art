@@ -23,7 +23,7 @@ import math
 import time
 
 from fife import fife
-from fife.fife import AudioSpaceCoordinate, Point3D
+from fife.fife import Point3D
 
 import horizons.globals
 from horizons.constants import GAME_SPEED, LAYERS, VIEW
@@ -113,6 +113,7 @@ class View(ChangeListener):
 		pos.y = y
 		self.cam.setLocation(loc)
 		self.cam.refresh()
+		self._update_listener()
 		self._changed()
 
 	def autoscroll(self, x, y):
@@ -166,13 +167,13 @@ class View(ChangeListener):
 			pos.y = self.world.min_y
 
 		self.cam.setLocation(loc)
-		for i in ['speech', 'effects']:
-			emitter = horizons.globals.fife.sound.emitter[i]
-			if emitter is not None:
-				emitter.setPosition(AudioSpaceCoordinate(pos.x, pos.y, 1))
-		if horizons.globals.fife.get_fife_setting("PlaySounds"):
-			horizons.globals.fife.sound.soundmanager.setListenerPosition(AudioSpaceCoordinate(pos.x, pos.y, 1))
+		self._update_listener()
 		self._changed()
+
+	def _update_listener(self):
+		"""Hear the map from the screen centre (also after jumps and rotations)."""
+		pos = self.cam.getLocation().getExactLayerCoordinates()
+		horizons.globals.fife.sound.set_listener(pos.x, pos.y, self.cam.getRotation())
 
 	def _prepare_zoom_to_cursor(self, zoom):
 		"""Change the camera's position to accommodation zooming to the specified setting."""
@@ -237,12 +238,15 @@ class View(ChangeListener):
 
 	def rotate_right(self):
 		self.cam.setRotation((self.cam.getRotation() - 90) % 360)
+		self._update_listener()
 
 	def rotate_left(self):
 		self.cam.setRotation((self.cam.getRotation() + 90) % 360)
+		self._update_listener()
 
 	def set_rotation(self, rotation):
 		self.cam.setRotation(rotation)
+		self._update_listener()
 		self._changed()
 
 	def get_displayed_area(self):

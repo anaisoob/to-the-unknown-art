@@ -22,7 +22,9 @@
 
 """Ambient sounds of buildings follow the effects volume; seagulls are quieter and rarer."""
 
+import collections
 import glob
+import math
 import re
 from unittest import mock
 
@@ -170,14 +172,43 @@ def test_building_removed_while_sound_is_off_leaves_the_list(fife):
 
 
 def test_sounds_on_the_map_fade_out_before_fife_cuts_them(fife):
-	"""Linear fade to silence at AUDIBLE_MAX, inside FIFE's hard cut-off (50 tiles)."""
+	"""Linear fade to silence at AUDIBLE_MAX tiles, well inside FIFE's hard cut-off at 50
+	(measured from the listener, which hovers above the map)."""
 	fife.sound.soundmanager.setDistanceModel.assert_called_with(sound_module.fife.SD_DISTANCE_LINEAR_CLAMPED)
 	tavern = AmbientSoundComponent([TAVERN])
 	tavern.play_ambient(TAVERN, loop_interval=20, position=mock.Mock(x=10, y=10))
 	emitter = fife.sound.emitter['ambient'][-1]
-	emitter.setReferenceDistance.assert_called_with(asc.AUDIBLE_FULL)
-	emitter.setMaxDistance.assert_called_with(asc.AUDIBLE_MAX)
-	assert asc.AUDIBLE_FULL < asc.AUDIBLE_MAX < 50
+	height = sound_module.LISTENER_HEIGHT
+	emitter.setReferenceDistance.assert_called_with(pytest.approx(math.hypot(asc.AUDIBLE_FULL, height)))
+	emitter.setMaxDistance.assert_called_with(pytest.approx(math.hypot(asc.AUDIBLE_MAX, height)))
+	emitter.setRelativePositioning.assert_called_with(False)
+	assert asc.AUDIBLE_FULL < asc.AUDIBLE_MAX
+	assert math.hypot(asc.AUDIBLE_MAX, height) < 0.8 * 50
+
+
+def test_sounds_off_the_map_play_at_the_listener(fife):
+	sounds = [AmbientSoundComponent()]
+	sounds[0].play_ambient(TAVERN)
+	emitter = sounds[0]._AmbientSoundComponent__emitter
+	emitter.setRelativePositioning.assert_called_with(True)
+	emitter.setRolloff.assert_called_with(0)
+
+
+def test_listener_has_a_usable_orientation(fife):
+	"""FIFE starts with a zero facing vector, with which OpenAL neither pans nor fades."""
+	sm = fife.sound.soundmanager
+	coordinate = collections.namedtuple('AudioSpaceCoordinate', 'x y z')
+	for rotation in (0, 45, 135, 225, 315):
+		with mock.patch.object(sound_module, 'AudioSpaceCoordinate', coordinate):
+			fife.sound.set_listener(30, 40, rotation)
+		pos = sm.setListenerPosition.call_args[0][0]
+		at = sm.setListenerOrientation.call_args[0][0]
+		assert (pos.x, pos.y, pos.z) == (30, 40, sound_module.LISTENER_HEIGHT)
+		assert math.hypot(at.x, at.y) == pytest.approx(1)
+		assert at.z == 0
+		# right ear (at x up, up = +z) points to the screen's right on the map, see View.scroll
+		angle = math.radians(rotation)
+		assert (at.y, -at.x) == (pytest.approx(math.cos(angle)), pytest.approx(math.sin(angle)))
 
 
 def test_ambient_sound_files_are_mono():

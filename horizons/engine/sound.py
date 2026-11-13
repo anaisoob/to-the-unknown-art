@@ -21,14 +21,20 @@
 
 import glob
 import logging
+import math
 import os
 import random
 from collections import deque
 
 import yaml
 from fife import fife
+from fife.fife import AudioSpaceCoordinate
 
 from horizons.extscheduler import ExtScheduler
+
+# Height (in tiles) of the listener above the screen centre. Sounds on the map lie below
+# it, so one beside the screen centre is panned only partly to that side, not into one ear.
+LISTENER_HEIGHT = 20
 
 MUSIC_DIR = 'content/audio/music'
 # titles and loudness, written by development/measure_music_loudness.py
@@ -162,12 +168,31 @@ class Sound:
 		self.emitter['speech'] = self.soundmanager.createEmitter()
 		self.emitter['speech'].setGain(self.engine.get_uh_setting("VolumeEffects"))
 		self.emitter['speech'].setLooping(False)
+		# interface sounds and messages play at the listener, wherever the camera is
+		for name in ('effects', 'speech'):
+			self.emitter[name].setRelativePositioning(True)
 
 		# Start background music:
 		self._old_byte_pos = 0.0
 		self._old_smpl_pos = 0.0
 		self.check_music(refresh_playlist=True, play_menu_tracks=True)
 		ExtScheduler().add_new_object(self.check_music, self, loops=-1)
+
+	def set_listener(self, x, y, rotation):
+		"""Hear the map from above the map point (x, y) at the screen centre.
+
+		@param rotation: camera rotation in degrees, so that a sound right of the screen
+		                 centre is heard on the right
+		"""
+		if not self.engine.get_fife_setting("PlaySounds"):
+			return
+		self.soundmanager.setListenerPosition(AudioSpaceCoordinate(x, y, LISTENER_HEIGHT))
+		# FIFE fixes the listener's up vector to +z and initialises its facing direction
+		# to (0, 0, 0), which OpenAL cannot use: sounds were then neither panned nor faded.
+		# The facing direction is chosen so that the listener's right (facing x up) is the
+		# screen's right on the map, (cos, sin) of the rotation as in View.scroll.
+		angle = math.radians(rotation)
+		self.soundmanager.setListenerOrientation(AudioSpaceCoordinate(-math.sin(angle), math.cos(angle), 0))
 
 	def disable_sound(self):
 		"""Disable all sound outputs."""
