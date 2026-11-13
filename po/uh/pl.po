@@ -5764,10 +5764,6 @@ msgstr "Utwory muzyczne"
 msgid "Your selection"
 msgstr "Twój wybór"
 
-#: content/gui/xml/mainmenu/settings.xml
-msgid "Tracks without a tick are never played. Every track plays at the same loudness."
-msgstr "Utwory bez zaznaczenia nigdy nie są odtwarzane. Wszystkie utwory grają równie głośno."
-
 #: horizons/gui/modules/settings.py
 #, python-brace-format
 msgid "In the game and in the menu, {next_key} plays the next track and {mute_key} switches off the playing track. The keys can be changed under Hotkeys."

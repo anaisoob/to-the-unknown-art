@@ -4300,10 +4300,6 @@ msgstr "Μουσικά κομμάτια"
 msgid "Your selection"
 msgstr "Η επιλογή σας"
 
-#: content/gui/xml/mainmenu/settings.xml
-msgid "Tracks without a tick are never played. Every track plays at the same loudness."
-msgstr "Τα κομμάτια χωρίς σημάδι δεν παίζονται ποτέ. Όλα τα κομμάτια παίζουν με την ίδια ένταση."
-
 #: horizons/gui/modules/settings.py
 #, python-brace-format
 msgid "In the game and in the menu, {next_key} plays the next track and {mute_key} switches off the playing track. The keys can be changed under Hotkeys."

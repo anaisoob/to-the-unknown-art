@@ -4262,10 +4262,6 @@ msgstr "Rianta ceoil"
 msgid "Your selection"
 msgstr "Do rogha"
 
-#: content/gui/xml/mainmenu/settings.xml
-msgid "Tracks without a tick are never played. Every track plays at the same loudness."
-msgstr "Ní sheinntear riamh rianta gan tic. Seinntear gach rian ag an airde chéanna."
-
 #: horizons/gui/modules/settings.py
 #, python-brace-format
 msgid "In the game and in the menu, {next_key} plays the next track and {mute_key} switches off the playing track. The keys can be changed under Hotkeys."

@@ -4284,10 +4284,6 @@ msgstr "音乐曲目"
 msgid "Your selection"
 msgstr "你的选择"
 
-#: content/gui/xml/mainmenu/settings.xml
-msgid "Tracks without a tick are never played. Every track plays at the same loudness."
-msgstr "未勾选的曲目不会播放。所有曲目以相同的响度播放。"
-
 #: horizons/gui/modules/settings.py
 #, python-brace-format
 msgid "In the game and in the menu, {next_key} plays the next track and {mute_key} switches off the playing track. The keys can be changed under Hotkeys."
