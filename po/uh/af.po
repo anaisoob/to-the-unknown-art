@@ -4281,10 +4281,6 @@ msgstr "Musiekstukke"
 msgid "Your selection"
 msgstr "Jou keuse"
 
-#: content/gui/xml/mainmenu/settings.xml
-msgid "Tracks without a tick are never played. Every track plays at the same loudness."
-msgstr "Stukke sonder 'n regmerkie word nooit gespeel nie. Elke stuk speel ewe hard."
-
 #: horizons/gui/modules/settings.py
 #, python-brace-format
 msgid "In the game and in the menu, {next_key} plays the next track and {mute_key} switches off the playing track. The keys can be changed under Hotkeys."

@@ -235,9 +235,6 @@
 		<VBox name="music_right" max_size="320,500" min_size="320,0">
 			<Label name="headline_music_hint" text="Your selection" font="headline" position_technique="center:center" />
 			<hr />
-			<Label name="music_hint" wrap_text="1" min_size="300,0" max_size="300,300"
-			       text="Tracks without a tick are never played. Every track plays at the same loudness." />
-			<Spacer fixed_size="0,10" />
 			<Label name="music_hotkeys_hint" wrap_text="1" min_size="300,0" max_size="300,300" />
 		</VBox>
 	</HBox>

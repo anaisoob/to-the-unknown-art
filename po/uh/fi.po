@@ -5446,10 +5446,6 @@ msgstr "Musiikkikappaleet"
 msgid "Your selection"
 msgstr "Valintasi"
 
-#: content/gui/xml/mainmenu/settings.xml
-msgid "Tracks without a tick are never played. Every track plays at the same loudness."
-msgstr "Kappaleita ilman rastia ei soiteta koskaan. Kaikki kappaleet soivat yhtä kovaa."
-
 #: horizons/gui/modules/settings.py
 #, python-brace-format
 msgid "In the game and in the menu, {next_key} plays the next track and {mute_key} switches off the playing track. The keys can be changed under Hotkeys."

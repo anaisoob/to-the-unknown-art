@@ -651,7 +651,6 @@ def set_translations():
 		('headline_sound'               , 'text'    ): T("Sound"),
 		('middle_mouse_pan_lbl'         , 'text'    ): T("Middle mouse button pan:"),
 		('mouse_sensitivity_label'      , 'text'    ): T("Mouse sensitivity:"),
-		('music_hint'                   , 'text'    ): T("Tracks without a tick are never played. Every track plays at the same loudness."),
 		('music_volume_label'           , 'text'    ): T("Music volume:"),
 		('network_port_lbl'             , 'text'    ): T("Network port:"),
 		('number_of_autosaves_label'    , 'text'    ): T("Number of autosaves:"),
