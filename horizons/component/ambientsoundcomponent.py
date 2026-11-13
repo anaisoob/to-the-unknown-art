@@ -42,6 +42,15 @@ AMBIENT_SOUNDS = {
 }
 
 
+# How a sound placed on the map fades with the distance (in tiles) from the screen centre:
+# full volume up to AUDIBLE_FULL, then linearly quieter until silence at AUDIBLE_MAX.
+# FIFE stops an emitter abruptly once the listener is further than its listener max
+# distance (50 tiles); AUDIBLE_MAX must stay below that, so the cut is never heard.
+# Positioned sounds must be mono files: OpenAL does not fade stereo sources with distance.
+AUDIBLE_FULL = 4
+AUDIBLE_MAX = 25
+
+
 def ambient_sound(soundfile):
 	return AMBIENT_SOUNDS.get(str(soundfile).replace('\\', '/'), DEFAULT_AMBIENT_SOUND)
 
@@ -112,7 +121,9 @@ class AmbientSoundComponent(Component):
 				self.__create_emitter(gain)
 
 			if position is not None:
-				self.__emitter.setRolloff(1.9)
+				self.__emitter.setRolloff(1)
+				self.__emitter.setReferenceDistance(AUDIBLE_FULL)
+				self.__emitter.setMaxDistance(AUDIBLE_MAX)
 				# set to current position
 				self.__emitter.setPosition(AudioSpaceCoordinate(position.x, position.y, 1))
 			else:

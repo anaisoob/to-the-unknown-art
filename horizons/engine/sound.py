@@ -148,6 +148,9 @@ class Sound:
 		# Set up sound if it is enabled
 		self.soundmanager = self.engine.engine.getSoundManager()
 		self.soundmanager.init()
+		# sounds on the map fade out linearly and are silent at their max distance
+		# (see AmbientSoundComponent), before FIFE cuts them off further away
+		self.soundmanager.setDistanceModel(fife.SD_DISTANCE_LINEAR_CLAMPED)
 
 		self.soundclipmanager = self.engine.engine.getSoundClipManager()
 		self.emitter['bgsound'] = self.soundmanager.createEmitter()

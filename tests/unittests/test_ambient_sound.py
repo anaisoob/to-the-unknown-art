@@ -22,6 +22,8 @@
 
 """Ambient sounds of buildings follow the effects volume; seagulls are quieter and rarer."""
 
+import glob
+import re
 from unittest import mock
 
 import pytest
@@ -165,3 +167,34 @@ def test_building_removed_while_sound_is_off_leaves_the_list(fife):
 	fife.get_fife_setting.return_value = False
 	tavern.remove()
 	assert fife.sound.emitter['ambient'] == []
+
+
+def test_sounds_on_the_map_fade_out_before_fife_cuts_them(fife):
+	"""Linear fade to silence at AUDIBLE_MAX, inside FIFE's hard cut-off (50 tiles)."""
+	fife.sound.soundmanager.setDistanceModel.assert_called_with(sound_module.fife.SD_DISTANCE_LINEAR_CLAMPED)
+	tavern = AmbientSoundComponent([TAVERN])
+	tavern.play_ambient(TAVERN, loop_interval=20, position=mock.Mock(x=10, y=10))
+	emitter = fife.sound.emitter['ambient'][-1]
+	emitter.setReferenceDistance.assert_called_with(asc.AUDIBLE_FULL)
+	emitter.setMaxDistance.assert_called_with(asc.AUDIBLE_MAX)
+	assert asc.AUDIBLE_FULL < asc.AUDIBLE_MAX < 50
+
+
+def test_ambient_sound_files_are_mono():
+	"""OpenAL only fades mono sources with distance; a stereo file plays at full volume
+	anywhere and is then cut off."""
+	files = set()
+	for path in glob.glob('content/objects/**/*.yaml', recursive=True):
+		with open(path) as f:
+			text = f.read()
+		for line in text.splitlines():
+			if not line.lstrip().startswith('#'):
+				files.update(re.findall(r'content/audio/sounds/[\w/]+\.ogg', line))
+	files.add('content/audio/sounds/warehouse.ogg') # seagulls
+	assert files
+	for name in sorted(files):
+		with open(name, 'rb') as f:
+			header = f.read(64)
+		# Vorbis identification header: "\x01vorbis", version (4 bytes), channels (1 byte)
+		start = header.index(b'\x01vorbis') + 7 + 4
+		assert header[start] == 1, f"{name} is not mono"
