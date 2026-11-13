@@ -19,6 +19,7 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+import math
 import random
 import time
 from collections import namedtuple
@@ -27,6 +28,7 @@ from fife.fife import AudioSpaceCoordinate
 
 import horizons.globals
 from horizons.component import Component
+from horizons.engine.sound import LISTENER_HEIGHT
 from horizons.extscheduler import ExtScheduler
 
 # How an ambient sound file is played:
@@ -40,6 +42,17 @@ AMBIENT_SOUNDS = {
 	# seagulls at the warehouse and the fisherman: were loud and very frequent
 	'content/audio/sounds/warehouse.ogg': AmbientSound(gain=0.35, interval=(60, 120), min_gap=45),
 }
+
+
+# How a sound placed on the map fades with its distance (in tiles) from the screen centre:
+# full volume up to AUDIBLE_FULL, then linearly quieter until silence at AUDIBLE_MAX.
+# The listener hovers LISTENER_HEIGHT above the map, so OpenAL measures the distance
+# diagonally; the emitter distances below are converted to that.
+# FIFE stops an emitter abruptly once it is further than 50 from the listener (its
+# listener max distance); AUDIBLE_MAX must stay well below that, so the cut is never heard.
+# Positioned sounds must be mono files: OpenAL does not fade stereo sources with distance.
+AUDIBLE_FULL = 4
+AUDIBLE_MAX = 25
 
 
 def ambient_sound(soundfile):
@@ -112,11 +125,16 @@ class AmbientSoundComponent(Component):
 				self.__create_emitter(gain)
 
 			if position is not None:
-				self.__emitter.setRolloff(1.9)
-				# set to current position
-				self.__emitter.setPosition(AudioSpaceCoordinate(position.x, position.y, 1))
+				self.__emitter.setRelativePositioning(False)
+				self.__emitter.setRolloff(1)
+				self.__emitter.setReferenceDistance(math.hypot(AUDIBLE_FULL, LISTENER_HEIGHT))
+				self.__emitter.setMaxDistance(math.hypot(AUDIBLE_MAX, LISTENER_HEIGHT))
+				self.__emitter.setPosition(AudioSpaceCoordinate(position.x, position.y, 0))
 			else:
-				self.__emitter.setRolloff(0) # reset to default
+				# not on the map: played at the listener, at full volume
+				self.__emitter.setRelativePositioning(True)
+				self.__emitter.setRolloff(0)
+				self.__emitter.setPosition(AudioSpaceCoordinate(0, 0, 0))
 
 			self.__emitter.setSoundClip(horizons.globals.fife.sound.soundclipmanager.load(str(soundfile)))
 
