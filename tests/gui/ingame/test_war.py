@@ -196,3 +196,28 @@ def test_a_destroyed_ship_sinks(gui):
 	gui.run(6)
 	assert not effects.effects
 	assert not _effects(session)
+
+
+@gui_test(use_fixture='plain', timeout=60)
+def test_sinking_outlives_ship_owned_graphics(gui):
+	"""An overlay gives a ship a private FIFE Object, destroyed with its instance.
+
+	The wreck must use the model's shared Object, otherwise the next layer update
+	can dereference freed memory in Object::isMultiObject / CellCacheChangeListener.
+	"""
+	session = gui.session
+	player = session.world.player
+	x, y = _open_water(session)
+	ship = CreateUnit(player.worldid, UNITS.FRIGATE, x, y)(player)
+	gui.run(0.2) # finish the ship's deferred stance initialization before destroying it
+	shared = ship.__class__._fife_object
+	ship._instance.convertToOverlays(f'idle_{ship._action_set_id}', False)
+	assert int(ship._instance.getObject().this) != int(shared.this)
+
+	health = ship.get_component(HealthComponent)
+	health.deal_damage(WEAPONS.CANNON, health.health)
+	wrecks = [i for i in _effects(session) if i.getName().startswith('combatfx_wreck_')]
+	assert len(wrecks) == 1
+	assert int(wrecks[0].getObject().this) == int(shared.this)
+	gui.run(6)
+	assert not session.combat_effects.effects
