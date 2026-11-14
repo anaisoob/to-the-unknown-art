@@ -427,7 +427,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
   - - Image
     - content/gui/images/background/hr.png
   - Proovi majutada oma linnas vähemalt 50 elanikku ehitades rohkem elamuid.
-  - Kui su majandus töötab piisavalt, et rahuldada sellist elanike arvu, siis oled sa valmis avastama mängu "Unknown Horizons"!
+  - Kui su majandus töötab piisavalt, et rahuldada sellist elanike arvu, siis oled sa valmis purjetama edasi tundmatusse!
   - Sul on vaja piisavalt raha, et hoida majandus toimimas, seega on positiivne bilanss vajalik (kontrolli lao kaarti "Konto").
   - ''
   - - BoldLabel
@@ -456,10 +456,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
 
 
 
-    Täname, et mängisid õpetust!
-
-
-    Tervitavad Unknown Horizonsi loojad'
+    Täname, et mängisid õpetust!'
   - - Gallery
     - - content/packages/to-the-unknown.xpm
       - content/gfx/misc/status_icons/as_book_flip/idle/45/003.png

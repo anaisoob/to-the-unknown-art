@@ -391,10 +391,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
 
 
 
-    Grazas por xogar a aprendizaxe!
-
-
-    Equipo de desenvolvemento de Unknown Horizons'
+    Grazas por xogar a aprendizaxe!'
   - - Gallery
     - [content/packages/to-the-unknown.xpm, content/gfx/misc/status_icons/as_book_flip/idle/45/003.png]
 

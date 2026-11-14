@@ -363,7 +363,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
   - [Headline, 'NEUE AUFGABE: ABSCHLUSS']
   - [Image, content/gui/images/background/hr.png]
   - Beherbergt mehr als 50 Einwohner, um die Einführung zu beenden. Errichtet hierzu weitere Wohngebäude und erweitert die Produktionslinien, falls nötig.
-  - 'Sobald die Wirtschaft floriert und diese Anzahl an Einwohnern versorgen kann, seid Ihr bereit für Eure nächsten Aufgaben: Segelt zu neuen Ufern und erforscht „Unknown Horizons“!'
+  - 'Sobald die Wirtschaft floriert und diese Anzahl an Einwohnern versorgen kann, seid Ihr bereit für Eure nächsten Aufgaben: Segelt zu neuen Ufern, hinein ins Unbekannte!'
   - Ihr benötigt außerdem eine positive Bilanz. Diese könnt ihr im Kontor (Schaltfläche „Finanzen“) überprüfen.
   - ''
   - [BoldLabel, 'Aufgabe: Erreicht insgesamt 50 Einwohner und eine positive Bilanz, um diese Einführung abzuschließen.']
@@ -386,10 +386,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
 
 
 
-    Danke, dass Ihr Euch Zeit genommen habt, diese Einführung zu spielen!
-
-
-    Das UH-Team'
+    Danke, dass Ihr Euch Zeit genommen habt, diese Einführung zu spielen!'
   - - Gallery
     - [content/packages/to-the-unknown.xpm, content/gfx/misc/status_icons/as_book_flip/idle/45/003.png]
 

@@ -363,7 +363,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
   - [Headline, 'YENİ GÖREV: ÖĞRETİCİYİ TAMAMLA']
   - [Image, content/gui/images/background/hr.png]
   - Daha fazla yerleşim binası sağlayarak şehrinizde 50 veya daha fazla nüfus elde edin.
-  - Ekonomiyi tüketicilerin miktarını karşılayacak şekilde dengelediğinizde, Unknown Horizons'u keşfetmeye hazırsınız demektir!
+  - Ekonomiyi tüketicilerin miktarını karşılayacak şekilde dengelediğinizde, bilinmeyene doğru yelken açmaya hazırsınız demektir!
   - Ayrıca bu ekonomiyi dengede tutmak için paraya ihtiyacınız olacak. Bunun için de bir pozitif bakiye (Ambar 'Hesap' sekmesine bakın) gerekli.
   - ''
   - [BoldLabel, 'Görev: Bu öğreticiyi tamamlayabilmek için 50 nüfusa ve pozitif bakiyeye ulaşın.']
@@ -386,10 +386,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
 
 
 
-    Öğreticiyi oynadığınız için teşekkürler!
-
-
-    UH-Takımınız'
+    Öğreticiyi oynadığınız için teşekkürler!'
   - - Gallery
     - [content/packages/to-the-unknown.xpm, content/gfx/misc/status_icons/as_book_flip/idle/45/003.png]
 

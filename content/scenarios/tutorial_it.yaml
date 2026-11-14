@@ -448,10 +448,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
 
 
 
-    Grazie per aver giocato il tutorial!
-
-
-    Il team di UH'
+    Grazie per aver giocato il tutorial!'
   - - Gallery
     - - content/packages/to-the-unknown.xpm
       - content/gfx/misc/status_icons/as_book_flip/idle/45/003.png

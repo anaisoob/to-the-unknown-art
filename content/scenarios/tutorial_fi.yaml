@@ -381,12 +381,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
 
 
 
-    Kiitos, että pelasit tätä harjoituspeliä!
-
-
-    Terveisin,
-
-    Unknown Horizonsin kehittäjät'
+    Kiitos, että pelasit tätä harjoituspeliä!'
   - - Gallery
     - [content/packages/to-the-unknown.xpm, content/gfx/misc/status_icons/as_book_flip/idle/45/003.png]
 

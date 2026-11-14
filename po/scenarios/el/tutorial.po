@@ -1008,7 +1008,7 @@ msgstr ""
 #. This is the text body of a logbook page.
 msgid ""
 "Once you are able to keep an economy running which can satisfy this amount "
-"of consumers, you are ready to discover new Unknown Horizons!"
+"of consumers, you are ready to sail on into the unknown!"
 msgstr ""
 
 #. This is the text body of a logbook page.
@@ -1079,7 +1079,5 @@ msgid ""
 "\n"
 "\n"
 "\n"
-"Thanks for playing the tutorial!\n"
-"\n"
-"Your UH-Team"
+"Thanks for playing the tutorial!"
 msgstr ""

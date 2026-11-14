@@ -372,7 +372,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
   - [Headline, 新しい任務：教習課程を完了せよ]
   - [Image, content/gui/images/background/hr.png]
   - 住宅をもっと提供して、あなたの街に50人以上の住民を住まわせましょう。
-  - この規模の消費者を満足させるように経済を動かすことができるようになれば、あなたはUnknown Horizonsをマスターしたと言えるでしょう！
+  - この規模の消費者を満足させるように経済を動かすことができるようになれば、未知の世界へ漕ぎ出す準備は万端です！
   - この経済を動かし続けるためには十分なお金が必要です。そのため、収支は黒字でなくてはなりません（倉庫の「会計」タブで確認できます）。
   - ''
   - [BoldLabel, 'Task: Reach a total number of 50 inhabitants and a positive balance to complete this tutorial.']
@@ -395,10 +395,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
 
 
 
-    教習課程をプレイしてくれてありがとうございました！
-
-
-    あなたのＵＨチーム'
+    教習課程をプレイしてくれてありがとうございました！'
   - - Gallery
     - [content/packages/to-the-unknown.xpm, content/gfx/misc/status_icons/as_book_flip/idle/45/003.png]
 

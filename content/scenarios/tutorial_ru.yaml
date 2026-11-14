@@ -386,10 +386,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
 
 
 
-    Спасибо, что прошли наше обучение!
-
-
-    UH-Team'
+    Спасибо, что прошли наше обучение!'
   - - Gallery
     - [content/packages/to-the-unknown.xpm, content/gfx/misc/status_icons/as_book_flip/idle/45/003.png]
 
