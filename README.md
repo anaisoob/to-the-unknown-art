@@ -26,8 +26,15 @@ report problems here, not to Unknown Horizons:
 ## What is different from Unknown Horizons
 
 - **Sea and coast:** turquoise shallows near the islands and darker, deeper
-  water further out; waves and foam rolling onto the beaches; now and then a
-  flock of seagulls flies over the sea.
+  water further out; waves and foam rolling onto the beaches; sailing ships
+  push foam at the bow and leave a short wake; now and then a flock of seagulls
+  flies over the sea.
+- **Sea combat:** powder smoke at the cannons, flashes and splinters where a
+  ball hits, columns of water and ripples where it misses, with sounds and a
+  horn call when you order an attack; a sinking ship heels over and goes under
+  a rippling waterline, leaving rings of foam. Damaged ships sail slower and are
+  repaired at their own warehouses, pirate ships mend at sea; fights last longer,
+  so there is time to react.
 - **Animals:** fox and rabbit live on the islands next to the deer, with their
   own offspring; animals grow old, and hunters bring in rabbits too.
 - **Sound:** all music tracks play equally loud, and tracks you don't like can
