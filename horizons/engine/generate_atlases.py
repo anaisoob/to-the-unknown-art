@@ -409,6 +409,16 @@ class AtlasGenerator:
 			if data.max_size != max_size:
 				cls.log.info('The desired max_size has changed from %d to %d', data.max_size, max_size)
 				return None
+			# the cache is per user, the atlas files per checkout: a cache written for
+			# another checkout (or another version) must not be used to update these files,
+			# an update keeps the old atlas.sql and only rewrites the action sets
+			db = DbReader(':memory:')
+			with open(PATHS.ATLAS_DB_PATH) as f:
+				db.execute_script(f.read())
+			atlases = {row[0] for row in db("SELECT atlas_path FROM atlas")}
+			if atlases != {book.path for book in data.books}:
+				cls.log.info('The metadata cache belongs to other atlas files')
+				return None
 
 			cls.log.info('Successfully loaded the metadata cache')
 			return data
