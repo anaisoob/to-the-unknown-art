@@ -4814,3 +4814,11 @@ msgstr "Domaćin još nije pokrenuo igru. Pokušaj ponovno za trenutak."
 #: horizons/gui/tabs/boatbuildertabs.py
 msgid "Next in line:"
 msgstr "Sljedeći na redu:"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 1: Basics"
+msgstr "Vodič 1: Osnove"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 2: At sea"
+msgstr "Vodič 2: Na moru"

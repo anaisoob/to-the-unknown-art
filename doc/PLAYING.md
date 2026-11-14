@@ -5,9 +5,9 @@ inhabitants want goods and services; when they get them they are happy, pay
 more taxes and move up to the next tier, which wants more. Trade, pirates and
 other players make it harder.
 
-If this is your first game, play the **tutorial** first (main menu →
-Singleplayer → Scenario → tutorial). It walks you through founding your first
-settlement. The second tutorial, **tutorial_at_sea** (in English for now), is
+If this is your first game, play the tutorials first (main menu →
+Singleplayer → Scenario). **Tutorial 1: Basics** walks you through
+founding your first settlement. **Tutorial 2: At sea** (in English for now) is
 about ships: a boat builder, a second island, a trade route and the pirate.
 
 ## Starting a game

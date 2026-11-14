@@ -5163,3 +5163,11 @@ msgstr "Verten har ikke startet et spill ennå. Prøv igjen om et øyeblikk."
 #: horizons/gui/tabs/boatbuildertabs.py
 msgid "Next in line:"
 msgstr "Neste i køen:"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 1: Basics"
+msgstr "Opplæring 1: Grunnlag"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 2: At sea"
+msgstr "Opplæring 2: På havet"

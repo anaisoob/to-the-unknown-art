@@ -5811,3 +5811,11 @@ msgstr "De host heeft nog geen spel gestart. Probeer het zo meteen opnieuw."
 #: horizons/gui/tabs/boatbuildertabs.py
 msgid "Next in line:"
 msgstr "Volgende in de rij:"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 1: Basics"
+msgstr "Handleiding 1: Basis"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 2: At sea"
+msgstr "Handleiding 2: Op zee"

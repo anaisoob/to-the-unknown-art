@@ -4361,3 +4361,11 @@ msgstr "Umsingathi akakawuqali umdlalo. Zama futhi emzuzwini."
 #: horizons/gui/tabs/boatbuildertabs.py
 msgid "Next in line:"
 msgstr "Okulandelayo:"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 1: Basics"
+msgstr "Isifundo 1: Izisekelo"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 2: At sea"
+msgstr "Isifundo 2: Olwandle"

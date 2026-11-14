@@ -59,9 +59,11 @@ and its later development. The history of Unknown Horizons itself is in
 
 ### Tutorials
 
-- A second tutorial, "tutorial_at_sea" (English for now): build ships at a boat
+- A second tutorial, "Tutorial 2: At sea" (English for now): build ships at a boat
   builder, settle a second island, connect both with a trade route, build a
   frigate and sink the pirate.
+- The scenario list shows names ("Tutorial 1: Basics",
+  "Tutorial 2: At sea", "The Unknown") instead of file names.
 - `--start-scenario` finds scenarios with an underscore in their name (such as
   The_Unknown) and no longer refuses a name that starts another one.
 

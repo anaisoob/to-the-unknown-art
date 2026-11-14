@@ -4524,3 +4524,11 @@ msgstr "Tuan rumah belum memulai permainan. Coba lagi sebentar lagi."
 #: horizons/gui/tabs/boatbuildertabs.py
 msgid "Next in line:"
 msgstr "Berikutnya dalam antrean:"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 1: Basics"
+msgstr "Tutorial 1: Dasar"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 2: At sea"
+msgstr "Tutorial 2: Di laut"

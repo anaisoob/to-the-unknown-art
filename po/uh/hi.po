@@ -4507,3 +4507,11 @@ msgstr "होस्ट ने अभी तक खेल शुरू नही
 #: horizons/gui/tabs/boatbuildertabs.py
 msgid "Next in line:"
 msgstr "कतार में अगला:"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 1: Basics"
+msgstr "ट्यूटोरियल 1: मूल बातें"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 2: At sea"
+msgstr "ट्यूटोरियल 2: समुद्र पर"

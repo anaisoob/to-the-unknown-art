@@ -5865,3 +5865,11 @@ msgstr "Gospodarz jeszcze nie rozpoczął gry. Spróbuj ponownie za chwilę."
 #: horizons/gui/tabs/boatbuildertabs.py
 msgid "Next in line:"
 msgstr "Następny w kolejce:"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 1: Basics"
+msgstr "Samouczek 1: Podstawy"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 2: At sea"
+msgstr "Samouczek 2: Na morzu"

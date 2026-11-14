@@ -6234,3 +6234,11 @@ msgstr "Der Gastgeber hat noch kein Spiel gestartet. Versucht es gleich noch ein
 #: horizons/gui/tabs/boatbuildertabs.py
 msgid "Next in line:"
 msgstr "Als Nächstes:"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 1: Basics"
+msgstr "Lektion 1: Grundlagen"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 2: At sea"
+msgstr "Lektion 2: Auf See"

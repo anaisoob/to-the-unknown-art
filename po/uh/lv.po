@@ -4419,3 +4419,11 @@ msgstr "Mitinātājs vēl nav sācis spēli. Mēģiniet vēlreiz pēc brīža."
 #: horizons/gui/tabs/boatbuildertabs.py
 msgid "Next in line:"
 msgstr "Nākamais rindā:"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 1: Basics"
+msgstr "Apmācība 1: Pamati"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 2: At sea"
+msgstr "Apmācība 2: Jūrā"

@@ -6457,3 +6457,11 @@ msgstr "Gostitelj še ni začel igre. Poskusite znova čez trenutek."
 #: horizons/gui/tabs/boatbuildertabs.py
 msgid "Next in line:"
 msgstr "Naslednji v vrsti:"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 1: Basics"
+msgstr "Vadnica 1: Osnove"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 2: At sea"
+msgstr "Vadnica 2: Na morju"

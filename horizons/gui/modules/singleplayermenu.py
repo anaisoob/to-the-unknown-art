@@ -533,13 +533,24 @@ class ScenarioMapWidget:
 		prefer_tutorial = lambda x: ('tutorial' not in x, x)
 		self.maps_display.sort(key=prefer_tutorial)
 
-		self._gui.distributeInitialData({'maplist': self.maps_display})
+		# names for players, not file names; the scenarios are still found by the latter
+		names = [self.display_name(scenario) for scenario in self.maps_display]
+		self._gui.distributeInitialData({'maplist': names})
 		self._gui.distributeData({'maplist': 0})
 		self._gui.mapEvents({
 			'maplist/action': self._on_map_change,
 			'uni_langlist/action': self._update_infos,
 		})
 		self._on_map_change()
+
+	@staticmethod
+	def display_name(scenario):
+		"""The name a player sees for a scenario (its file name without the language)."""
+		names = {
+			'tutorial': T("Tutorial 1: Basics"),
+			'tutorial_at_sea': T("Tutorial 2: At sea"),
+		}
+		return names.get(scenario, scenario.replace('_', ' '))
 
 	def _show_invalid_scenario_file_popup(self, exception):
 		"""Shows a popup complaining about invalid scenario file.
@@ -574,8 +585,7 @@ class ScenarioMapWidget:
 		Check if selected language is available or pick a fallback language. Fill in infos
 		of selected scenario.
 		"""
-		scenario_idx = self._gui.findChild(name="maplist").selected_item
-		scenario = self._scenarios[scenario_idx]
+		scenario = self._scenarios[self.maps_display[self._gui.collectData('maplist')]]
 
 		lang_list = self._gui.findChild(name="uni_langlist")
 		selected_language = selected_language if selected_language is not None else lang_list.selected_item

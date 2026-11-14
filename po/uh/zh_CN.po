@@ -4385,3 +4385,11 @@ msgstr "主持者还没有开始游戏。请稍后再试。"
 #: horizons/gui/tabs/boatbuildertabs.py
 msgid "Next in line:"
 msgstr "下一个："
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 1: Basics"
+msgstr "教程 1：基础"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 2: At sea"
+msgstr "教程 2：出海"

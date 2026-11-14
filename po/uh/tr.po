@@ -4670,3 +4670,11 @@ msgstr "Ev sahibi henüz bir oyun başlatmadı. Birazdan tekrar deneyin."
 #: horizons/gui/tabs/boatbuildertabs.py
 msgid "Next in line:"
 msgstr "Sıradaki:"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 1: Basics"
+msgstr "Eğitim 1: Temeller"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 2: At sea"
+msgstr "Eğitim 2: Denizde"

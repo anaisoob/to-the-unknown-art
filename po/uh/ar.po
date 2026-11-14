@@ -4420,3 +4420,11 @@ msgstr "لم يبدأ المضيف لعبة بعد. حاول مجددًا بعد
 #: horizons/gui/tabs/boatbuildertabs.py
 msgid "Next in line:"
 msgstr "التالي في الدور:"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 1: Basics"
+msgstr "الدرس 1: الأساسيات"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 2: At sea"
+msgstr "الدرس 2: في البحر"

@@ -5817,3 +5817,11 @@ msgstr "El anfitrión aún no ha iniciado ninguna partida. Vuelve a intentarlo e
 #: horizons/gui/tabs/boatbuildertabs.py
 msgid "Next in line:"
 msgstr "Siguiente en la cola:"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 1: Basics"
+msgstr "Tutorial 1: Lo básico"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 2: At sea"
+msgstr "Tutorial 2: En el mar"

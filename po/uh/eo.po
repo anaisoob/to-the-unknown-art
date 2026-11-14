@@ -4362,3 +4362,11 @@ msgstr "La gastiganto ankoraŭ ne komencis ludon. Reprovu post momento."
 #: horizons/gui/tabs/boatbuildertabs.py
 msgid "Next in line:"
 msgstr "Sekva en la vico:"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 1: Basics"
+msgstr "Lernilo 1: Bazoj"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 2: At sea"
+msgstr "Lernilo 2: Sur la maro"

@@ -4606,3 +4606,11 @@ msgstr "ホストはまだゲームを開始していません。少し待って
 #: horizons/gui/tabs/boatbuildertabs.py
 msgid "Next in line:"
 msgstr "次に建造:"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 1: Basics"
+msgstr "チュートリアル 1: 基本"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 2: At sea"
+msgstr "チュートリアル 2: 海へ"

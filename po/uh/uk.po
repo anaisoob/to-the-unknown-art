@@ -4800,3 +4800,11 @@ msgstr "Господар ще не почав гру. Спробуйте ще р
 #: horizons/gui/tabs/boatbuildertabs.py
 msgid "Next in line:"
 msgstr "Далі в черзі:"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 1: Basics"
+msgstr "Навчання 1: Основи"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 2: At sea"
+msgstr "Навчання 2: У морі"

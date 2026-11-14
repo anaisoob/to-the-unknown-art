@@ -5351,3 +5351,11 @@ msgstr "A házigazda még nem indított játékot. Próbáld újra egy kicsit k�
 #: horizons/gui/tabs/boatbuildertabs.py
 msgid "Next in line:"
 msgstr "Következő a sorban:"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 1: Basics"
+msgstr "Oktatás 1: Alapok"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 2: At sea"
+msgstr "Oktatás 2: A tengeren"

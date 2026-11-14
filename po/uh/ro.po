@@ -4386,3 +4386,11 @@ msgstr "Gazda nu a pornit încă un joc. Încearcă din nou peste câteva moment
 #: horizons/gui/tabs/boatbuildertabs.py
 msgid "Next in line:"
 msgstr "Următorul la rând:"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 1: Basics"
+msgstr "Tutorial 1: Bazele"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 2: At sea"
+msgstr "Tutorial 2: Pe mare"

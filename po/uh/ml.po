@@ -4364,3 +4364,11 @@ msgstr "ഹോസ്റ്റ് ഇതുവരെ കളി ആരംഭിച
 #: horizons/gui/tabs/boatbuildertabs.py
 msgid "Next in line:"
 msgstr "അടുത്തത്:"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 1: Basics"
+msgstr "ട്യൂട്ടോറിയൽ 1: അടിസ്ഥാനം"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 2: At sea"
+msgstr "ട്യൂട്ടോറിയൽ 2: കടലിൽ"

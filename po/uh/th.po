@@ -4447,3 +4447,11 @@ msgstr "โฮสต์ยังไม่ได้เริ่มเกม ล�
 #: horizons/gui/tabs/boatbuildertabs.py
 msgid "Next in line:"
 msgstr "คิวถัดไป:"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 1: Basics"
+msgstr "บทช่วยสอน 1: พื้นฐาน"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 2: At sea"
+msgstr "บทช่วยสอน 2: กลางทะเล"

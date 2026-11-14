@@ -52,12 +52,28 @@ def test_start_scenario(gui):
 	gui.trigger('singleplayermenu/scenario')
 
 	# trigger update of scenario infos
-	gui.find('maplist').select('tutorial')
+	gui.find('maplist').select('Tutorial 1: Basics')
 	gui.find('uni_langlist').select('English')
 
 	options = _start_game(gui)
 	assert options.is_scenario
 	assert options.game_identifier.endswith('tutorial_en.yaml')
+
+
+@gui_test()
+def test_scenario_names(gui):
+	"""Players see names, not file names; the tutorials come first, in order."""
+	gui.trigger('menu/single_label')
+	gui.trigger('singleplayermenu/scenario')
+	names = list(gui.find('maplist').items)
+	assert names[:2] == ['Tutorial 1: Basics', 'Tutorial 2: At sea']
+	assert 'The Unknown' in names
+	assert not any('_' in name for name in names)
+
+	gui.find('maplist').select('Tutorial 2: At sea')
+	gui.find('uni_langlist').select('English')
+	options = _start_game(gui)
+	assert options.game_identifier.endswith('tutorial_at_sea_en.yaml')
 
 
 @gui_test()

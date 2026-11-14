@@ -5665,3 +5665,11 @@ msgstr "L’host non ha ancora avviato una partita. Riprova tra un momento."
 #: horizons/gui/tabs/boatbuildertabs.py
 msgid "Next in line:"
 msgstr "Successivo in coda:"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 1: Basics"
+msgstr "Tutorial 1: Basi"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 2: At sea"
+msgstr "Tutorial 2: In mare"

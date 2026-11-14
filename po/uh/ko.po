@@ -4455,3 +4455,11 @@ msgstr "호스트가 아직 게임을 시작하지 않았습니다. 잠시 후 �
 #: horizons/gui/tabs/boatbuildertabs.py
 msgid "Next in line:"
 msgstr "다음 순서:"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 1: Basics"
+msgstr "튜토리얼 1: 기초"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 2: At sea"
+msgstr "튜토리얼 2: 바다에서"

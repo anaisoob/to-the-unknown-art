@@ -4401,3 +4401,11 @@ msgstr "Ο οικοδεσπότης δεν έχει ξεκινήσει ακόμ�
 #: horizons/gui/tabs/boatbuildertabs.py
 msgid "Next in line:"
 msgstr "Επόμενο στη σειρά:"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 1: Basics"
+msgstr "Εκμάθηση 1: Βασικά"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 2: At sea"
+msgstr "Εκμάθηση 2: Στη θάλασσα"

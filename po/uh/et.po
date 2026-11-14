@@ -5404,3 +5404,11 @@ msgstr "Majutaja pole veel mängu alustanud. Proovi hetke pärast uuesti."
 #: horizons/gui/tabs/boatbuildertabs.py
 msgid "Next in line:"
 msgstr "Järjekorras järgmine:"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 1: Basics"
+msgstr "Õpetus 1: Alused"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 2: At sea"
+msgstr "Õpetus 2: Merel"

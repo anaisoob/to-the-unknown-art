@@ -6126,3 +6126,11 @@ msgstr "L’hôte n’a pas encore lancé de partie. Réessayez dans un instant.
 #: horizons/gui/tabs/boatbuildertabs.py
 msgid "Next in line:"
 msgstr "Suivant dans la file :"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 1: Basics"
+msgstr "Didacticiel 1 : Bases"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 2: At sea"
+msgstr "Didacticiel 2 : En mer"

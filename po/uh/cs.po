@@ -5337,3 +5337,11 @@ msgstr "Hostitel ještě nezaložil hru. Zkuste to za chvíli znovu."
 #: horizons/gui/tabs/boatbuildertabs.py
 msgid "Next in line:"
 msgstr "Další na řadě:"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 1: Basics"
+msgstr "Výuka 1: Základy"
+
+#: horizons/gui/modules/singleplayermenu.py
+msgid "Tutorial 2: At sea"
+msgstr "Výuka 2: Na moři"
