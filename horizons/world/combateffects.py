@@ -44,7 +44,7 @@ from horizons.util.loaders.actionsetloader import ActionSetLoader
 
 ACTION_SET = 'as_combatfx0'
 # seconds of game time an effect is shown (its animation, see development/make_combat_fx.py)
-DURATIONS = {'smoke': 1.6, 'splash': 0.9, 'hit': 0.9}
+DURATIONS = {'smoke': 1.6, 'splash': 1.2, 'hit': 0.9}
 SOUNDS = {
 	'hit': 'content/audio/sounds/cannon_hit.ogg', # development/make_impact_sounds.sh
 	'splash': 'content/audio/sounds/cannon_splash.ogg',
@@ -181,8 +181,10 @@ class CombatEffects:
 		from horizons.world.units import UnitClass
 		UnitClass.ensure_action_loaded(action_set, 'sink')
 		layer = location.getLayer()
-		# a copy of the ship that only sinks: the ship itself is gone from the game
-		wreck = layer.createInstance(instance.getObject(), pos, f'combatfx_wreck_{next(_names):d}')
+		# The source instance can own a private Object (e.g. after an overlay). It
+		# dies with the ship, so borrowing instance.getObject() leaves the wreck with
+		# a dangling C++ pointer. Use the model-owned prototype, as a new ship does.
+		wreck = layer.createInstance(ship.__class__._fife_object, pos, f'combatfx_wreck_{next(_names):d}')
 		fife.InstanceVisual.create(wreck)
 		wreck.setLocation(location)
 		wreck.actOnce(f'sink_{action_set}', instance.getFacingLocation())

@@ -76,10 +76,14 @@ Linux tarball in `dist/`).
      sank in ~9 s under one frigate, now ~32 s); a horn call when an attack is
      ordered (CC0 "War Horns" by Eldritch Grim); powder smoke at the side of a ship
      without fire animation (the pirate), a flash with splinters where a ball hits,
-     a column of water where it falls into the sea, with hit and splash sounds
-     (horizons/world/combateffects.py, development/make_combat_fx.py); a destroyed
-     ship heels over and goes under in 4 s with splashes and the sound of breaking
-     wood ('sink' action of every ship, development/make_sink_frames.py); fishing
+     a column of water where it falls into the sea that leaves ripples (1.2 s), with
+     hit and splash sounds (horizons/world/combateffects.py,
+     development/make_combat_fx.py); a destroyed ship heels over and goes under in
+     4 s behind a soft, rippling waterline with broken foam, rings linger on the
+     water after the masts are gone, with splashes and the sound of breaking wood
+     ('sink' action of every ship, development/make_sink_frames.py, 48 frames); the
+     wreck uses the ship class's FIFE object (the ship's own one dies with it);
+     fishing boats stay off the minimap, as before; fishing
      boats do not sail through other ships either (no gap kept) and cross the beach
      edge only where they must; a ship that finds its way taken three times in a row
      (and no way around, e.g. in a bay one tile wide) passes through.

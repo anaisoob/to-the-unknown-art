@@ -18,6 +18,25 @@ and its later development. The history of Unknown Horizons itself is in
 - Now and then seagulls fly over the sea in loose groups of one to seven,
   flapping and gliding, with shadows on the water and a call on the way. Some
   flocks cross the land.
+- Sailing ships push foam crests at the bow and leave a short trail of foam
+  that fades behind them.
+
+### Sea combat
+
+- A flash with splinters where a ball hits, a column of water where it falls into the sea, rising early and
+  leaving ripples, with hit and splash sounds; powder smoke at the side of the
+  pirate ship when it fires (it has no firing animation); a horn call when you
+  order an attack.
+- A destroyed ship heels over and goes under behind a soft, rippling waterline
+  with broken foam; rings linger on the water after the masts are gone, with
+  splashes and the sound of breaking wood.
+- A damaged ship sails slower (down to half speed) and is repaired at a
+  warehouse of its owner, but not right after a hit. Pirate ships mend at sea
+  while they don't fight.
+- Cannons do less damage, so fights last long enough to react; only the ship
+  hit takes the full damage, ships next to it a part.
+- A chasing ship follows a target that sails off; fishing boats keep off other
+  ships and the beach.
 
 ### Animals
 
@@ -40,6 +59,8 @@ and its later development. The history of Unknown Horizons itself is in
 
 ### Interface
 
+- Text fields show a blinking caret, also at the start of an empty field, where
+  it used to sit on the border (fifechan patch, FIFE patch 0013).
 - A modern main menu; "Continue" loads the newest savegame. Dialogs, tooltips
   and messages are flat cards sized to their text.
 - The game asks to save before leaving a singleplayer game.
@@ -61,6 +82,8 @@ and its later development. The history of Unknown Horizons itself is in
 
 ### Fixes
 
+- A screenshot (S) is no longer sometimes an empty image: it is taken from the
+  finished frame (FIFE patch 0012).
 - Open Unknown Horizons issues: unhappy settlers no longer collect upgrade
   material (#997), normal cursor over the interface while a tool is active
   (#1291), building ranges stay highlighted while selected (#1627), savegames get

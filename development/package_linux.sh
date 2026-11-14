@@ -129,8 +129,11 @@ $FIFE_FORK_URL, branch local/main). You may replace
 \`lib/libfifengine.so*\` with your own build of it.
 
 **fifechan** (LGPL-2.1-or-later, \`fifechan/LICENSE.md\`), the GUI library in
-\`lib/libfifechan*.so*\`, unmodified: https://github.com/fifengine/fifechan at
-commit $FIFECHAN_COMMIT.
+\`lib/libfifechan*.so*\`, modified: https://github.com/fifengine/fifechan at
+commit $FIFECHAN_COMMIT plus \`fifengine/patches/0013-*\` (the fifechan patch in
+it is \`CMake/patches/fifechan-textfield-caret.patch\` of the fifengine fork:
+a visible, blinking text field caret). Its patched source is in the engine
+source archive.
 
 **Libraries linked into fifengine** (SDL3, SDL3_image, SDL3_ttf, OpenAL Soft,
 FreeType, libpng, zlib, Ogg/Vorbis, GLEW, TinyXML-2, spdlog, ...): their
@@ -200,7 +203,8 @@ $REPO_URL.
 
 - \`fifengine/\`: fifengine as built (upstream commit $FIFE_BASE plus our
   patches, commit $FIFE_COMMIT; the patches alone are in \`fifengine-patches/\`).
-- \`fifechan/\`: fifechan, unmodified, commit $FIFECHAN_COMMIT.
+- \`fifechan/\`: fifechan at commit $FIFECHAN_COMMIT with the text field caret patch
+  applied (\`fifengine/CMake/patches/fifechan-textfield-caret.patch\`).
 - \`kcat-openal-soft-*.tar.gz\`, \`alsa-project-alsa-lib-*.tar.gz\`: OpenAL Soft and
   alsa-lib as downloaded by vcpkg; \`vcpkg-ports/\` holds the patches and build
   recipes vcpkg applied (vcpkg baseline in \`fifengine/vcpkg.json\`).
