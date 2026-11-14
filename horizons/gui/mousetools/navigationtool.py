@@ -261,6 +261,8 @@ class NavigationTool(CursorTool):
 			# actual game representation class is created (network play)
 			if id == '':
 				continue
+			if not id.isdigit():
+				continue # decoration, not a game object (e.g. a sinking ship)
 			try:
 				instance = WorldObject.get_object_by_id(int(id))
 			except WorldObjectNotFound:

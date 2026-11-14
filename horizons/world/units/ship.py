@@ -127,6 +127,12 @@ class Ship(Unit):
 		self.get_component(ShipNameComponent).set_name(name)
 
 	def remove(self):
+		health = self.get_component(HealthComponent)
+		if health is not None and health.health <= 0:
+			# destroyed: seen going under, not just vanishing
+			effects = getattr(self.session, 'combat_effects', None)
+			if effects is not None:
+				effects.sink(self)
 		self.session.world.ships.remove(self)
 		self.session.view.discard_change_listener(self.draw_health)
 		if self.in_ship_map:

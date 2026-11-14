@@ -171,3 +171,28 @@ def test_shots_show_smoke_hits_and_splashes(gui):
 	gui.run(3)
 	assert not effects.effects
 	assert not _effects(session)
+
+
+@gui_test(use_fixture='plain', timeout=60)
+def test_a_destroyed_ship_sinks(gui):
+	session = gui.session
+	effects = session.combat_effects
+	pirate = session.world.pirate
+	x, y = _open_water(session)
+	enemy = CreateUnit(pirate.worldid, UNITS.PIRATE_SHIP, x, y)(pirate)
+	gui.run()
+	pirate.ships[enemy] = pirate.shipStates.idle # as if the pirate had built it
+
+	health = enemy.get_component(HealthComponent)
+	with mock.patch.object(AmbientSoundComponent, 'play_ambient_once') as play:
+		health.deal_damage(WEAPONS.CANNON, health.health)
+	assert enemy not in session.world.ships
+	assert mock.call('content/audio/sounds/ship_sinking.ogg', mock.ANY) in play.call_args_list
+	wrecks = [i for i in _effects(session) if i.getName().startswith('combatfx_wreck_')]
+	assert len(wrecks) == 1
+	# the wreck is no game object: hovering it must not fail
+	assert wrecks[0].getName() not in [str(s.worldid) for s in session.world.ships]
+
+	gui.run(6)
+	assert not effects.effects
+	assert not _effects(session)

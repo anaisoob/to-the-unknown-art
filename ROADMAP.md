@@ -77,7 +77,9 @@ Linux tarball in `dist/`).
      ordered (CC0 "War Horns" by Eldritch Grim); powder smoke at the side of a ship
      without fire animation (the pirate), a flash with splinters where a ball hits,
      a column of water where it falls into the sea, with hit and splash sounds
-     (horizons/world/combateffects.py, development/make_combat_fx.py).
+     (horizons/world/combateffects.py, development/make_combat_fx.py); a destroyed
+     ship heels over and goes under in 4 s with splashes and the sound of breaking
+     wood ('sink' action of every ship, development/make_sink_frames.py).
    - Sea combat (asked for 2026-11-14):
      - smarter defence: a ship under fire fires back if it is a warship, other
        ships flee;
@@ -85,9 +87,6 @@ Linux tarball in `dist/`).
        fisherman when attacked;
      - smoke over a badly damaged ship while it is being fought, not later when it
        only lies there with little health in peace time;
-     - a ship that is destroyed sinks for a few seconds instead of vanishing (the CC0
-       pack of the cannon shot also has ship_destroyed, cannon_hit and cannon_miss:
-       https://opengameart.org/content/battle-at-sea);
      - ships can attack buildings (on the coast, in cannon range), which lose health
        much slower than ships;
      - a damaged ship hits less hard: the more damaged, the less damage its cannons do.

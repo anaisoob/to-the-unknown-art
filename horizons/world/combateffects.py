@@ -47,7 +47,11 @@ DURATIONS = {'smoke': 1.6, 'splash': 0.9, 'hit': 0.9}
 SOUNDS = {
 	'hit': 'content/audio/sounds/cannon_hit.ogg', # development/make_impact_sounds.sh
 	'splash': 'content/audio/sounds/cannon_splash.ogg',
+	'sink': 'content/audio/sounds/ship_sinking.ogg',
 }
+# seconds of game time a destroyed ship takes to sink: the 'sink' action of the ship
+# graphics, made by development/make_sink_frames.py
+SINK_DURATION = 4.0
 UPDATE_INTERVAL = 0.05 # seconds between two updates
 MAX_EFFECTS = 150
 HIT_DISTANCE = 1.0 # tiles: a ball arriving further from the ship it damaged is shown as a splash
@@ -152,6 +156,35 @@ class CombatEffects:
 			y = position.y + math.sin(angle) * spread
 		self.show(kind, x, y)
 		AmbientSoundComponent.play_ambient_once(SOUNDS[kind], position)
+
+	def sink(self, ship):
+		"""*ship* was destroyed (and is removed right after this): let it go under where
+		it was, with splashes around it."""
+		if not self.active:
+			return
+		instance = getattr(ship, '_instance', None)
+		action_set = getattr(ship, '_action_set_id', None)
+		if instance is None or 'sink' not in (ActionSetLoader.get_set(action_set) or {}):
+			return
+		location = instance.getLocation()
+		pos = location.getExactLayerCoordinates()
+		if not self.near_view(pos.x, pos.y):
+			return
+		from horizons.component.ambientsoundcomponent import AmbientSoundComponent
+		from horizons.world.units import UnitClass
+		UnitClass.ensure_action_loaded(action_set, 'sink')
+		layer = location.getLayer()
+		# a copy of the ship that only sinks: the ship itself is gone from the game
+		wreck = layer.createInstance(instance.getObject(), pos, f'combatfx_wreck_{next(_names):d}')
+		fife.InstanceVisual.create(wreck)
+		wreck.setLocation(location)
+		wreck.actOnce(f'sink_{action_set}', instance.getFacingLocation())
+		self.effects.append([wreck, 0.0, SINK_DURATION, layer])
+		for _ in range(4):
+			angle = random.uniform(0, 2 * math.pi)
+			spread = random.uniform(0.4, 1.4)
+			self.show('splash', pos.x + math.cos(angle) * spread, pos.y + math.sin(angle) * spread)
+		AmbientSoundComponent.play_ambient_once(SOUNDS['sink'], ship.position.center)
 
 	def show(self, action, x, y):
 		"""Play the effect *action* once at map position (x, y)."""
