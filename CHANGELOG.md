@@ -23,10 +23,10 @@ and its later development. The history of Unknown Horizons itself is in
 
 ### Sea combat
 
-- Powder smoke at the side of a firing ship, a flash with splinters where a
-  ball hits, a column of water where it falls into the sea, rising early and
-  leaving ripples, with hit and splash sounds; a horn call when you order an
-  attack.
+- A flash with splinters where a ball hits, a column of water where it falls into the sea, rising early and
+  leaving ripples, with hit and splash sounds; powder smoke at the side of the
+  pirate ship when it fires (it has no firing animation); a horn call when you
+  order an attack.
 - A destroyed ship heels over and goes under behind a soft, rippling waterline
   with broken foam; rings linger on the water after the masts are gone, with
   splashes and the sound of breaking wood.
@@ -36,7 +36,7 @@ and its later development. The history of Unknown Horizons itself is in
 - Cannons do less damage, so fights last long enough to react; only the ship
   hit takes the full damage, ships next to it a part.
 - A chasing ship follows a target that sails off; fishing boats keep off other
-  ships and the beach, and no longer show on the minimap.
+  ships and the beach.
 
 ### Animals
 
@@ -74,8 +74,8 @@ and its later development. The history of Unknown Horizons itself is in
 
 ### Fixes
 
-- A screenshot (S) shows the frame as drawn, with the interface, not the frame
-  before (FIFE patch 0012).
+- A screenshot (S) is no longer sometimes an empty image: it is taken from the
+  finished frame (FIFE patch 0012).
 - Open Unknown Horizons issues: unhappy settlers no longer collect upgrade
   material (#997), normal cursor over the interface while a tool is active
   (#1291), building ranges stay highlighted while selected (#1627), savegames get

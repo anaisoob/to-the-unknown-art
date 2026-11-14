@@ -83,7 +83,7 @@ Linux tarball in `dist/`).
      water after the masts are gone, with splashes and the sound of breaking wood
      ('sink' action of every ship, development/make_sink_frames.py, 48 frames); the
      wreck uses the ship class's FIFE object (the ship's own one dies with it);
-     fishing boats are left out of the minimap; fishing
+     fishing boats stay off the minimap, as before; fishing
      boats do not sail through other ships either (no gap kept) and cross the beach
      edge only where they must; a ship that finds its way taken three times in a row
      (and no way around, e.g. in a bay one tile wide) passes through.
