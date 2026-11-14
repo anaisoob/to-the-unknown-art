@@ -18,6 +18,23 @@ and its later development. The history of Unknown Horizons itself is in
 - Now and then seagulls fly over the sea in loose groups of one to seven,
   flapping and gliding, with shadows on the water and a call on the way. Some
   flocks cross the land.
+- Sailing ships push foam crests at the bow and leave a short trail of foam
+  that fades behind them.
+
+### Sea combat
+
+- Powder smoke at the side of a firing ship, a flash with splinters where a
+  ball hits, a column of water where it falls into the sea, with hit and splash
+  sounds; a horn call when you order an attack.
+- A destroyed ship heels over and goes under, with splashes and the sound of
+  breaking wood.
+- A damaged ship sails slower (down to half speed) and is repaired at a
+  warehouse of its owner, but not right after a hit. Pirate ships mend at sea
+  while they don't fight.
+- Cannons do less damage, so fights last long enough to react; only the ship
+  hit takes the full damage, ships next to it a part.
+- A chasing ship follows a target that sails off; fishing boats keep off other
+  ships and the beach.
 
 ### Animals
 
