@@ -1,95 +1,109 @@
 #!/usr/bin/env python3
-"""Generate the foam patches that moving ships leave in the water
-(content/gfx/units/water/as_foam0, used by horizons/world/wakes.py).
+"""Generate looping foam attached to the bow and a dissolving stern trail.
 
-A patch is a round splash of foam lying flat on the water (drawn isometric, twice
-as wide as high) that spreads out, breaks up into lace and fades away. The two
-actions are the same patch in two sizes: 'foam' for ships, 'foam_small' for the
-fishing boats. The eight "rotations" of an action are eight differently broken up
-patches: the game picks one at random by the facing of the patch.
-
-	uv run --no-project --with numpy --with pillow python development/make_foam.py
+Run with Python and Pillow: python development/make_foam.py
+The eight rotations are screen headings, as for ship graphics. FIFE chooses the
+heading from the patch facing and camera rotation. All animation frames sample
+the same noise field: the bow ripples locally and the stern foam dissolves.
 """
 
 import math
-import os
-import shutil
+import random
+from pathlib import Path
 
-import numpy as np
 from PIL import Image
 
-OUT = os.path.join(os.path.dirname(__file__), '..', 'content', 'gfx', 'units', 'water', 'as_foam0')
-
+OUT = Path(__file__).resolve().parents[1] / 'content/gfx/units/water/as_foam0'
 FRAMES = 14
-DURATION_MS = 2100 # keep in sync with LIFETIME in horizons/world/wakes.py
-TILE_PX = 64 / math.sqrt(2) # screen pixels of one tile along a map axis (zoom 1)
-FOAM = (238, 242, 240)
+DURATION_MS = 1200 # keep in sync with LIFETIME in horizons/world/wakes.py
+TILE_PX = 64 / math.sqrt(2)
+FOAM = (222, 238, 234)
 
-# action: (radius in tiles at the start, at the end, image width)
+# action: (half length, initial half width, final half width, image width)
 SIZES = {
-	'foam': (0.32, 0.8, 80),
-	'foam_small': (0.14, 0.36, 40),
+	'foam': (0.38, 0.065, 0.085, 80),
+	'foam_small': (0.20, 0.035, 0.05, 40),
+	'trail': (0.36, 0.13, 0.13, 80),
+	'trail_small': (0.18, 0.06, 0.06, 40),
 }
 
 
-def noise(rng, size, scales):
-	"""Smooth random field in [0, 1]: a sum of upscaled random grids."""
-	field = np.zeros((size, size))
-	for cells, weight in scales:
-		grid = rng.random((cells, cells))
-		img = Image.fromarray((grid * 255).astype(np.uint8)).resize((size, size), Image.BICUBIC)
-		field += weight * np.asarray(img, float) / 255
-	field -= field.min()
-	return field / field.max()
+def noise(size, seed):
+	"""A reproducible mix of broad gaps and small bubbles, without extra dependencies."""
+	rng = random.Random(seed)
+	field = [0.0] * (size * size)
+	for cells, weight in ((6, 0.35), (16, 0.4), (36, 0.25)):
+		grid = Image.new('L', (cells, cells))
+		grid.putdata([rng.randrange(256) for _ in range(cells * cells)])
+		for i, value in enumerate(grid.resize((size, size), Image.Resampling.BICUBIC).tobytes()):
+			field[i] += weight * value / 255
+	return field
 
 
-def patch(width, r0, r1, seed):
-	"""The frames of one foam patch, RGBA images of width x width/2."""
+def patch(width, length, w0, w1, rotation, trail=False):
+	"""A local bow ripple or a fixed stern texture fading uniformly in place."""
 	height = width // 2
-	rng = np.random.default_rng(seed)
-	grid = 96 # resolution of the noise on the ground, covering 2 x r1 tiles
-	bubbles = noise(rng, grid, ((5, 0.45), (12, 0.35), (26, 0.3), (48, 0.2)))
-	# screen pixel -> ground coordinates (tiles, relative to the centre of the patch)
-	sy, sx = np.mgrid[0:height, 0:width]
-	u = (sx + 0.5 - width / 2) / TILE_PX
-	v = (sy + 0.5 - height / 2) / (TILE_PX / 2)
-	gx, gy = (u + v) / math.sqrt(2), (v - u) / math.sqrt(2)
-	dist = np.hypot(gx, gy)
-	# the noise lies on the water: sample it at the ground point of each pixel
-	ix = np.clip(((gx / (2 * r1) + 0.5) * (grid - 1)).astype(int), 0, grid - 1)
-	iy = np.clip(((gy / (2 * r1) + 0.5) * (grid - 1)).astype(int), 0, grid - 1)
-	texture = bubbles[iy, ix]
+	texture = noise(width, seed=17)
+	angle = math.radians(rotation)
+	hx, hy = math.cos(angle), math.sin(angle)
+	points = []
+	for y in range(height):
+		for x in range(width):
+			# Undo the isometric flattening, then resolve along/across the crest.
+			u = (x + 0.5 - width / 2) / TILE_PX
+			v = -(y + 0.5 - height / 2) / (TILE_PX / 2)
+			along, across = u * hx + v * hy, -u * hy + v * hx
+			# Sample in crest coordinates: all headings depict the same texture.
+			ix = max(0, min(width - 1, int((along / 1.8 + 0.5) * width)))
+			iy = max(0, min(width - 1, int((across / 1.8 + 0.5) * width)))
+			points.append((along, across, texture[iy * width + ix]))
 	frames = []
-	for f in range(FRAMES):
-		t = (f + 0.5) / FRAMES
-		radius = r0 + (r1 - r0) * (1 - (1 - t) ** 2) # spreads quickly, then slower
-		# soft disc; a little denser towards its rim as the foam is pushed outwards
-		edge = np.exp(-(dist / radius) ** 4)
-		rim = 0.6 + 0.4 * np.clip(dist / radius, 0, 1)
-		# the foam breaks up into lace: ever less of the texture stays above the threshold
-		threshold = 0.32 + 0.38 * t
-		lace = np.clip((texture - threshold) / 0.12, 0, 1)
-		fade = min(1.0, t / 0.12) * (1 - t) ** 1.2
-		alpha = 0.95 * fade * edge * rim * lace
-		rgba = np.zeros((height, width, 4), np.uint8)
-		rgba[..., :3] = FOAM
-		rgba[..., 3] = np.clip(alpha * 255, 0, 255).astype(np.uint8)
-		frames.append(Image.fromarray(rgba, 'RGBA'))
-	frames[-1] = Image.new('RGBA', (width, height)) # nothing left when the patch is removed
+	for frame in range(FRAMES):
+		t = frame / (FRAMES - 1)
+		beam = w0
+		fade = (1 - t) ** 1.6
+		threshold = 0.25
+		bend_phase = 0.5
+		if not trail:
+			# Attached bow foam ripples locally; it never grows into a departing wave.
+			phase = 2 * math.pi * t
+			beam = (w0 + w1) / 2 + (w1 - w0) / 2 * math.sin(phase)
+			fade = 0.72 + 0.14 * math.cos(phase)
+			threshold = 0.25 + 0.03 * math.sin(phase)
+			bend_phase = 0.5 + 0.1 * math.sin(phase)
+		pixels = []
+		for along, across, grain in points:
+			# A fine crest, with gently irregular edges instead of a round splash.
+			bend = 0.025 * math.sin(along * 12) * bend_phase
+			edge = math.exp(-((along / length) ** 4) - ((across + bend) / beam) ** 2)
+			lace = max(0.0, min(1.0, (grain - threshold) / 0.24))
+			alpha = (0.48 if trail else 0.68) * fade * edge * lace
+			pixels.append((*FOAM, round(255 * alpha)))
+		image = Image.new('RGBA', (width, height))
+		image.putdata(pixels)
+		frames.append(image)
+	if not trail:
+		frames[-1] = frames[0].copy()
 	return frames
 
 
 def main():
-	if os.path.isdir(OUT):
-		shutil.rmtree(OUT)
-	for n, (action, (r0, r1, width)) in enumerate(SIZES.items()):
-		os.makedirs(os.path.join(OUT, action, f'tm_{DURATION_MS}'))
-		open(os.path.join(OUT, action, f'tm_{DURATION_MS}', '.keepme'), 'w').close()
-		for variant, rotation in enumerate(range(0, 360, 45)):
-			folder = os.path.join(OUT, action, str(rotation))
-			os.makedirs(folder)
-			for i, frame in enumerate(patch(width, r0, r1, seed=100 * n + variant)):
-				frame.save(os.path.join(folder, f'{i}.png'), optimize=True)
+	for action, (length, w0, w1, width) in SIZES.items():
+		duration = DURATION_MS
+		# Replace only this generated action's previous timing marker.
+		for previous in (OUT / action).glob('tm_*'):
+			if previous.name != f'tm_{duration}':
+				(previous / '.keepme').unlink()
+				previous.rmdir()
+		timing = OUT / action / f'tm_{duration}'
+		timing.mkdir(parents=True, exist_ok=True)
+		(timing / '.keepme').touch()
+		for rotation in range(0, 360, 45):
+			folder = OUT / action / str(rotation)
+			folder.mkdir(parents=True, exist_ok=True)
+			for i, image in enumerate(patch(width, length, w0, w1, rotation,
+			                                trail=action.startswith('trail'))):
+				image.save(folder / f'{i}.png', optimize=True)
 
 
 if __name__ == '__main__':

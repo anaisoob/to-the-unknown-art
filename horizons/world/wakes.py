@@ -21,9 +21,9 @@
 
 """Wakes: ships in view push foam aside at the bow and leave a trail behind them.
 
-The foam is made of small patches (as_foam0) that spread and fade on their own.
-A moving ship drops a pair of them at its bow, which drift outwards and backwards
-(the V of the bow wave), and one at its stern, which stays where it fell (the trail).
+A pair of small looping crests (as_foam0) stays attached to the moving bow.
+They disappear when the ship stops; no detached waves travel across the sea.
+Only the stern leaves a short, stationary trail that fades in place.
 They lie on the WAKE layer, above the open water and below the coast and the ships,
 so the hull covers the foam under it and the land the foam that reaches the shore.
 
@@ -35,6 +35,7 @@ The foam follows the game speed and stands still while the game is paused.
 import itertools
 import logging
 import math
+import os
 import random
 import time
 
@@ -46,27 +47,25 @@ from horizons.extscheduler import ExtScheduler
 from horizons.util.loaders.actionsetloader import ActionSetLoader
 
 ACTION_SET = 'as_foam0'
-LIFETIME = 2.1 # seconds of game time a patch lives (its animation, see development/make_foam.py)
+LIFETIME = 1.2 # seconds of game time a patch lives (see development/make_foam.py)
 UPDATE_INTERVAL = 0.04 # seconds between two updates
-MAX_PATCHES = 400 # no new foam above this (a big fleet in view)
+MAX_PATCHES = 600 # no new foam above this (a big fleet in view)
 VIEW_MARGIN = 4 # tiles around the view in which ships still leave foam
 
 # How the foam of a ship looks, by action set of the ship.
 # length: tiles from the ship's centre to its bow (and stern)
 # beam: tiles from the keel to the side, where the bow wave starts
 # spacing: tiles a ship sails between two drops of foam
-# spread: tiles per second the bow wave drifts outwards
 # action: size of the patches
 HULLS = {
-	'as_fisher0': (0.45, 0.12, 0.3, 0.25, 'foam_small'),
-	'as_huker0': (1.2, 0.3, 0.45, 0.5, 'foam'),
-	'as_frigate0': (1.45, 0.35, 0.45, 0.55, 'foam'),
-	'as_trader0': (1.65, 0.4, 0.45, 0.55, 'foam'),
-	'as_pirate0': (1.3, 0.3, 0.45, 0.5, 'foam'),
-	'as_pirate1': (1.3, 0.3, 0.45, 0.5, 'foam'),
+	'as_fisher0': (0.45, 0.12, 0.12, 'foam_small'),
+	'as_huker0': (1.2, 0.3, 0.16, 'foam'),
+	'as_frigate0': (1.45, 0.35, 0.16, 'foam'),
+	'as_trader0': (1.65, 0.4, 0.16, 'foam'),
+	'as_pirate0': (1.3, 0.3, 0.16, 'foam'),
+	'as_pirate1': (1.3, 0.3, 0.16, 'foam'),
 }
-DEFAULT_HULL = (1.2, 0.3, 0.45, 0.5, 'foam')
-BACKWARD = 0.35 # share of the spread with which the bow wave also falls behind
+DEFAULT_HULL = (1.2, 0.3, 0.16, 'foam')
 MAX_STEP = 2.0 # tiles: a ship that jumped further was put there, it did not sail
 
 log = logging.getLogger('world.wakes')
@@ -90,36 +89,47 @@ def _fife_object():
 				f'{ACTION_SET}+{action_id}+{rotation}')
 			action.get2dGfxVisual().addAnimation(int(rotation), anim)
 			action.setDuration(anim.getDuration())
+	# Once actOnce finishes, FIFE otherwise renders the object's default action
+	# until Python removes the patch. That default is the bright bow loop, which
+	# caused a short flash at the old stern position when cleanup ran late.
+	# A transparent static image takes precedence over the default action.
+	fife.ObjectVisual.create(obj)
+	for rotation in ActionSetLoader.get_sets()[ACTION_SET]['trail']:
+		trail = horizons.globals.fife.animationloader.loadResource(
+			f'{ACTION_SET}+trail+{rotation}')
+		last_frame = trail.getFrame(int(trail.getFrameCount()) - 1)
+		obj.get2dGfxVisual().addStaticImage(int(rotation), last_frame.getHandle())
 	return obj
 
 
 class _Patch:
-	"""One patch of foam: its FIFE instance, age and drift (tiles per second)."""
-	__slots__ = ('instance', 'x', 'y', 'vx', 'vy', 'age')
+	"""A stationary stern patch or a crest explicitly placed against a ship hull."""
+	__slots__ = ('instance', 'x', 'y', 'age')
 
-	def __init__(self, layer, obj, action, x, y, vx, vy):
-		self.x, self.y, self.vx, self.vy, self.age = x, y, vx, vy, 0.0
+	def __init__(self, layer, obj, action, x, y, hx, hy, strength, repeat=False):
+		self.x, self.y, self.age = x, y, 0.0
 		location = self._location(layer)
 		self.instance = layer.createInstance(obj, location.getExactLayerCoordinates(),
 		                                     f'foam_{next(_names):d}')
 		fife.InstanceVisual.create(self.instance)
-		self.instance.setLocation(location)
-		# the rotations of the action are differently broken up patches: pick one at random
-		angle = random.uniform(0, 2 * math.pi)
-		facing = fife.Location(layer)
-		facing.setExactLayerCoordinates(fife.ExactModelCoordinate(
-			x + math.cos(angle), y + math.sin(angle), 0))
-		self.instance.actOnce(f'{action}_{ACTION_SET}', facing)
+		self.place(layer, x, y, hx, hy, strength)
+		if repeat:
+			self.instance.actRepeat(f'{action}_{ACTION_SET}')
+		else:
+			self.instance.actOnce(f'{action}_{ACTION_SET}')
 
 	def _location(self, layer):
 		location = fife.Location(layer)
 		location.setExactLayerCoordinates(fife.ExactModelCoordinate(self.x, self.y, 0))
 		return location
 
-	def drift(self, layer, elapsed):
-		self.x += self.vx * elapsed
-		self.y += self.vy * elapsed
+	def place(self, layer, x, y, hx, hy, strength):
+		self.x, self.y = x, y
 		self.instance.setLocation(self._location(layer))
+		self.instance.get2dGfxVisual().setTransparency(round(255 * (1 - strength)))
+		facing = fife.Location(layer)
+		facing.setExactLayerCoordinates(fife.ExactModelCoordinate(x + hx, y + hy, 0))
+		self.instance.setFacingLocation(facing)
 
 
 class _Track:
@@ -136,9 +146,13 @@ class Wakes:
 	def __init__(self, session):
 		self.session = session
 		self.patches = []
+		self._bows = {} # {ship worldid: pair of attached bow crests}
 		self._tracks = {} # {ship worldid: _Track}
 		self._object = None
 		self._last_update = None
+		# Compare the same scene without wakes when diagnosing rendering artifacts.
+		if os.environ.get('UH_SHIP_FOAM', '1') == '0':
+			return
 		if ACTION_SET not in ActionSetLoader.get_sets():
 			log.warning('No %s graphics, no foam around ships', ACTION_SET)
 			return
@@ -153,6 +167,7 @@ class Wakes:
 		for patch in self.patches:
 			self.layer.deleteInstance(patch.instance)
 		self.patches = []
+		self._discard_bows(set())
 		self._tracks = {}
 
 	def _update(self):
@@ -164,7 +179,7 @@ class Wakes:
 		if elapsed <= 0:
 			return
 		self._age(elapsed)
-		self._follow_ships()
+		self._follow_ships(elapsed)
 
 	def _age(self, elapsed):
 		layer = self.layer
@@ -174,15 +189,14 @@ class Wakes:
 			if patch.age >= LIFETIME:
 				layer.deleteInstance(patch.instance)
 				continue
-			if patch.vx or patch.vy:
-				patch.drift(layer, elapsed)
 			alive.append(patch)
 		self.patches = alive
 
-	def _follow_ships(self):
+	def _follow_ships(self, elapsed):
 		world = self.session.world
 		visible = self.session.view.visible_test(VIEW_MARGIN)
 		tracks = {}
+		active_bows = set()
 		for ship in world.ships:
 			instance = getattr(ship, '_instance', None)
 			if instance is None or not ship.is_moving():
@@ -203,32 +217,55 @@ class Wakes:
 			if step < 1e-4:
 				continue
 			hull = HULLS.get(getattr(ship, '_action_set_id', None), DEFAULT_HULL)
+			self._place_bow(ship.worldid, x, y, dx / step, dy / step, hull, step / elapsed)
+			active_bows.add(ship.worldid)
 			spacing = hull[2]
 			while new.sailed >= spacing:
 				new.sailed -= spacing
 				# where the ship was when it sailed that far
 				back = new.sailed / step
-				self.drop(x - dx * back, y - dy * back, dx / step, dy / step, hull)
+				self.drop(x - dx * back, y - dy * back, dx / step, dy / step, hull, step / elapsed)
 		self._tracks = tracks
+		self._discard_bows(active_bows)
 
-	def drop(self, x, y, hx, hy, hull):
-		"""Foam of a ship at (x, y) heading (hx, hy) (a unit vector)."""
-		if len(self.patches) >= MAX_PATCHES:
+	def _discard_bows(self, active):
+		for ship_id in self._bows.keys() - active:
+			for crest in self._bows.pop(ship_id):
+				self.layer.deleteInstance(crest.instance)
+
+	def _place_bow(self, ship_id, x, y, hx, hy, hull, speed):
+		"""Keep two crests at the hull, without releasing waves into the world."""
+		crests = self._bows.get(ship_id)
+		if crests is None and len(self.patches) + 2 * len(self._bows) + 2 > MAX_PATCHES:
 			return
 		if self._object is None:
 			self._object = _fife_object()
-		length, beam, _spacing, spread, action = hull
-		layer = self.layer
-		# the bow wave: one patch on each side, drifting outwards and a little backwards
-		bx, by = x + hx * length, y + hy * length
-		for side in (-1, 1):
-			px, py = -hy * side, hx * side # unit vector to this side
-			self.patches.append(_Patch(
-				layer, self._object, action,
-				bx + px * beam, by + py * beam,
-				(px - hx * BACKWARD) * spread, (py - hy * BACKWARD) * spread))
-		# the trail: a patch behind the stern, staying where it fell
+		length, beam, _spacing, action = hull
+		strength = min(1.0, max(0.0, speed / 1.2))
+		bx, by = x + hx * length * 0.85, y + hy * length * 0.85
+		placed = []
+		for index, side in enumerate((-1, 1)):
+			px, py = -hy * side, hx * side
+			args = (self.layer, bx + px * beam, by + py * beam,
+			        -hx + px * 0.45, -hy + py * 0.45, strength)
+			if crests is None:
+				crest = _Patch(args[0], self._object, action, *args[1:], repeat=True)
+			else:
+				crest = crests[index]
+				crest.place(*args)
+			placed.append(crest)
+		self._bows[ship_id] = tuple(placed)
+
+	def drop(self, x, y, hx, hy, hull, speed=1.0):
+		"""Leave only soft, stationary foam behind the stern."""
+		if len(self.patches) + 2 * len(self._bows) >= MAX_PATCHES:
+			return
+		if self._object is None:
+			self._object = _fife_object()
+		length, beam, _spacing, action = hull
+		strength = min(1.0, max(0.0, speed / 1.2))
 		sx, sy = x - hx * length, y - hy * length
 		jitter = random.uniform(-0.5, 0.5) * beam
-		self.patches.append(_Patch(layer, self._object, action,
-		                           sx - hy * jitter, sy + hx * jitter, 0.0, 0.0))
+		trail_action = 'trail_small' if action == 'foam_small' else 'trail'
+		self.patches.append(_Patch(self.layer, self._object, trail_action,
+		                           sx - hy * jitter, sy + hx * jitter, hx, hy, strength * 0.65))

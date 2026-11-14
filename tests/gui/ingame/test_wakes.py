@@ -26,7 +26,7 @@ import os
 
 import horizons.globals
 from horizons.command.unit import CreateUnit
-from horizons.constants import LAYERS, UNITS
+from horizons.constants import GAME_SPEED, LAYERS, UNITS
 from horizons.util.shapes import Point
 from horizons.world import wakes
 from tests.gui import gui_test
@@ -36,8 +36,11 @@ def _open_water(session, length):
 	"""(start, end) of a straight course over open water in view, *length* tiles long."""
 	world = session.world
 	visible = session.view.visible_test(-3)
-	ship_ok = lambda x, y: all((x + dx, y + dy) in world.water and world.get_island_tuple((x + dx, y + dy)) is None
-	                           for dx in range(-2, 3) for dy in range(-2, 3))
+	def ship_ok(x, y):
+		return all((x + dx, y + dy) in world.water
+		           and world.get_island_tuple((x + dx, y + dy)) is None
+		           for dx in range(-2, 3) for dy in range(-2, 3))
+
 	for (x, y) in sorted(world.water):
 		if visible(x, y) and ship_ok(x, y):
 			for dx, dy in ((1, 0), (0, 1), (1, 1), (-1, 1)):
@@ -54,6 +57,8 @@ def _patches(layer):
 @gui_test(use_fixture='plain', timeout=120)
 def test_a_sailing_ship_leaves_foam(gui):
 	session = gui.session
+	# Exercise rendering and the real-time emitter at normal playing speed.
+	session.speed_set(GAME_SPEED.TICKS_PER_SECOND)
 	layer = session.view.layers[LAYERS.WAKE]
 	player = session.world.player
 	course = _open_water(session, 8)
@@ -68,11 +73,22 @@ def test_a_sailing_ship_leaves_foam(gui):
 	assert ship.is_moving()
 	foam = session.wakes.patches
 	assert len(foam) >= 6
-	assert len(_patches(layer)) == len(foam)
-	# the bow wave drifts away from the course, the trail stays on it
+	assert len(_patches(layer)) == len(foam) + 2 * len(session.wakes._bows)
+	# Stern patches stay on the course; bow crests stay against the current hull.
 	(sx, sy), (hx, hy) = course[0], (end[0] - x, end[1] - y)
 	off_course = [abs((p.x - sx) * hy - (p.y - sy) * hx) / math.hypot(hx, hy) for p in foam]
-	assert max(off_course) > 0.5
+	beam = wakes.HULLS[ship._action_set_id][1]
+	assert max(off_course) < beam / 2 + 0.05
+	crests = session.wakes._bows[ship.worldid]
+	coords = ship._instance.getLocationRef().getExactLayerCoordinates()
+	length = wakes.HULLS[ship._action_set_id][0]
+	distance = math.hypot(hx, hy)
+	for crest in crests:
+		forward = ((crest.x - coords.x) * hx + (crest.y - coords.y) * hy) / distance
+		assert abs(forward - length * 0.85) < 0.2
+		across = abs((crest.x - coords.x) * hy - (crest.y - coords.y) * hx) / distance
+		assert abs(across - beam) < 0.05
+	assert all(p.age < wakes.LIFETIME for p in foam)
 	assert min(off_course) < 0.3
 
 	shot = os.environ.get('UH_TEST_SCREENSHOT')
@@ -96,16 +112,24 @@ def test_a_sailing_ship_leaves_foam(gui):
 			break
 		gui.run(1)
 	assert not ship.is_moving()
+	gui.run(0.1)
+	assert ship.worldid not in session.wakes._bows
 	# other ships of the savegame may sail in view too
 	ours = {p.instance.getName() for p in session.wakes.patches}
 	gui.run(wakes.LIFETIME + 0.5)
 	assert not ours & {p.instance.getName() for p in session.wakes.patches}
 	assert not ours & {i.getName() for i in _patches(layer)}
+	if shot:
+		session.view.center(*ship.position.to_tuple())
+		gui.run(0.1)
+		root, ext = os.path.splitext(shot)
+		horizons.globals.fife.engine.getRenderBackend().captureScreen(root + '-stopped' + ext)
 
 
 @gui_test(use_fixture='plain', timeout=60)
 def test_foam_is_removed_with_the_session(gui):
 	session = gui.session
+	session.speed_set(GAME_SPEED.TICKS_PER_SECOND)
 	course = _open_water(session, 6)
 	(x, y), end = course
 	player = session.world.player
@@ -118,3 +142,41 @@ def test_foam_is_removed_with_the_session(gui):
 	wakes_.end()
 	assert not _patches(layer)
 	assert wakes_.patches == []
+
+
+@gui_test(use_fixture='plain', timeout=60)
+def test_finished_stern_foam_does_not_flash_before_cleanup(gui):
+	"""Let the engine finish a patch while Python cleanup deliberately runs late."""
+	import tempfile
+	from pathlib import Path
+
+	from PIL import Image
+
+	session = gui.session
+	session.speed_set(GAME_SPEED.TICKS_PER_SECOND)
+	manager = session.wakes
+	manager.end() # stop the regular cleanup, so the engine must keep ended foam invisible
+	start, _end = _open_water(session, 6)
+	manager.drop(*start, 1, 0, wakes.DEFAULT_HULL)
+	patch = manager.patches[0]
+	session.view.center(patch.x, patch.y)
+	backend = horizons.globals.fife.engine.getRenderBackend()
+	width, height = horizons.globals.fife.get_screen_size()
+	box = (width // 2 - 40, height // 2 - 20, width // 2 + 40, height // 2 + 20)
+	with tempfile.TemporaryDirectory(prefix='uh-foam-finish-') as temp:
+		def pixels(name):
+			for _ in range(3):
+				gui.run()
+			path = str(Path(temp) / name)
+			backend.captureScreen(path)
+			with Image.open(path) as image:
+				return image.convert('RGB').crop(box).tobytes()
+
+		patch.instance.get2dGfxVisual().setVisible(False)
+		gui.run(0.1)
+		water = pixels('water.png')
+		patch.instance.get2dGfxVisual().setVisible(True)
+		gui.run(wakes.LIFETIME + 0.2)
+		assert patch.instance.getCurrentAction() is None
+		assert pixels('finished.png') == water, 'ended foam reappeared before its instance was removed'
+	manager.end()
