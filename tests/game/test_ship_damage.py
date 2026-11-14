@@ -100,3 +100,27 @@ def test_repairs_do_not_count_as_damage():
 	assert health.health == 60
 	damage.assert_not_called()
 	changed.assert_called_once()
+
+
+@game_test(manual_session=True)
+def test_after_loading_a_damaged_ship_waits_before_repairs():
+	"""The time of the last hit is not saved: after loading, a damaged ship counts as
+	just hit, so it is not mended at once (it may have been under fire)."""
+	from horizons.util.worldobject import WorldObject
+	from tests.game import new_session, saveload
+
+	session, player = new_session()
+	settle(session) # warehouse at (30, 20)
+	ship = CreateUnit(player.worldid, UNITS.PLAYER_SHIP, 30, 17)(issuer=player)
+	ship.get_component(HealthComponent).deal_damage(WEAPONS.CANNON, 50)
+	worldid = ship.worldid
+	session.run(seconds=1)
+
+	session = saveload(session)
+	health = WorldObject.get_object_by_id(worldid).get_component(HealthComponent)
+	assert health.health == health.max_health - 50
+	session.run(seconds=ship_module.REPAIR_AFTER - 2)
+	assert health.health == health.max_health - 50
+	session.run(seconds=10)
+	assert health.health > health.max_health - 50
+	session.end()
