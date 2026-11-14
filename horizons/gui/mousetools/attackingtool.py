@@ -39,6 +39,12 @@ class AttackingTool(SelectionTool):
 	def __init__(self, session):
 		super().__init__(session)
 
+	def remove(self):
+		# e.g. a click selected a building while the sword was shown over an enemy:
+		# the next tool would keep the sword until the mouse is moved over something
+		horizons.globals.fife.set_cursor_image("default")
+		super().remove()
+
 	def mousePressed(self, evt):
 		if evt.getButton() == fife.MouseEvent.RIGHT and not evt.isConsumedByWidgets():
 			target_mapcoord = self.session.view.cam.toMapCoordinates(

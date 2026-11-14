@@ -14,5 +14,6 @@
 		<hr position="20,30" />
 
 		<Label name="name" position="25,43" /> <!-- set to instance name-->
+		<HealthWidget name="health" position="25,70" /> <!-- hidden for units without health -->
 	</Container>
 </Container>

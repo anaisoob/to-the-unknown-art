@@ -41,6 +41,9 @@ DEFAULT_AMBIENT_SOUND = AmbientSound(gain=1.0, interval=(20, 35), min_gap=0)
 AMBIENT_SOUNDS = {
 	# seagulls at the warehouse and the fisherman: were loud and very frequent
 	'content/audio/sounds/warehouse.ogg': AmbientSound(gain=0.35, interval=(60, 120), min_gap=45),
+	# cannon shots (horizons/world/units/weapon.py): a volley must not pile up into one blast
+	**{f'content/audio/sounds/cannon{i}.ogg': AmbientSound(gain=0.5, interval=(0, 0), min_gap=0.25)
+	   for i in range(3)},
 }
 
 

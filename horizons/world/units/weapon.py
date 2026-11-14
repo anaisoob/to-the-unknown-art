@@ -20,13 +20,18 @@
 # ###################################################
 
 import logging
+import math
+import random
 
 from horizons.component.healthcomponent import HealthComponent
-from horizons.constants import GAME_SPEED
+from horizons.constants import GAME_SPEED, WEAPONS
 from horizons.scheduler import Scheduler
 from horizons.util.changelistener import metaChangeListenerDecorator
 from horizons.util.python.callback import Callback
 from horizons.util.shapes import Point
+
+# the shots of cannons (development/make_cannon_sound.py), heard when fired in view
+CANNON_SOUNDS = tuple(f'content/audio/sounds/cannon{i}.ogg' for i in range(3))
 
 
 @metaChangeListenerDecorator("attack_ready")
@@ -129,6 +134,23 @@ class Weapon:
 
 		self.attack_ready = False
 		self.on_weapon_fired()
+		if self.weapon_id == WEAPONS.CANNON:
+			self._play_shot(position)
+
+	def _play_shot(self, position):
+		"""The sound of a cannon shot fired in view. Only for the local player's ears:
+		python random, nothing of the game depends on it."""
+		from horizons.component.ambientsoundcomponent import AUDIBLE_MAX, AmbientSoundComponent
+		from horizons.view import View
+		view = getattr(self.session, 'view', None)
+		if not isinstance(view, View): # e.g. the game tests, without graphics
+			return
+		# the sound fades with the distance from the middle of the screen; out of earshot
+		# (a little beyond the edge of the view) it is not played at all
+		centre = view.cam.getLocation().getExactLayerCoordinates()
+		if math.hypot(position.x - centre.x, position.y - centre.y) >= AUDIBLE_MAX:
+			return
+		AmbientSoundComponent.play_ambient_once(random.choice(CANNON_SOUNDS), position)
 
 	def check_target_in_range(self, distance):
 		"""
