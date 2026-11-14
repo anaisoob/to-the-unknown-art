@@ -59,6 +59,8 @@ and its later development. The history of Unknown Horizons itself is in
 
 ### Interface
 
+- Text fields show a blinking caret, also at the start of an empty field, where
+  it used to sit on the border (fifechan patch, FIFE patch 0013).
 - A modern main menu; "Continue" loads the newest savegame. Dialogs, tooltips
   and messages are flat cards sized to their text.
 - The game asks to save before leaving a singleplayer game.

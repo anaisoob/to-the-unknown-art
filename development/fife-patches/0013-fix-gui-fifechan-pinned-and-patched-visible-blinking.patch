@@ -1,0 +1,183 @@
+From 72fdc7d760b387f835c4842ccc70cb556645822f Mon Sep 17 00:00:00 2001
+From: anaisoob <anaisoob@tutamail.com>
+Date: Sat, 14 Nov 2026 23:48:20 +0100
+Subject: [PATCH] fix(gui): fifechan pinned and patched: visible, blinking text
+ field caret
+
+Pin fifechan to ad88467d and apply CMake/patches/fifechan-textfield-caret.patch:
+the text field leaves three pixels before the text, so the caret at the start of
+an empty field is not drawn on the border; the caret is two pixels wide and
+blinks, lit again right after typing or clicking.
+---
+ CMake/get-fifechan.cmake                     |   9 +-
+ CMake/patches/fifechan-textfield-caret.patch | 108 +++++++++++++++++++
+ FORK.md                                      |   6 ++
+ 3 files changed, 122 insertions(+), 1 deletion(-)
+ create mode 100644 CMake/patches/fifechan-textfield-caret.patch
+
+diff --git a/CMake/get-fifechan.cmake b/CMake/get-fifechan.cmake
+index 304747d70..bb9146d0a 100644
+--- a/CMake/get-fifechan.cmake
++++ b/CMake/get-fifechan.cmake
+@@ -6,7 +6,8 @@
+ include(ExternalProject)
+ 
+ # For development use "origin/main" to always get the latest code.
+-set(FIFECHAN_VERSION "origin/main" CACHE STRING "The FifeChan version (can be: tag, branch, commit hash) to fetch")
++# pinned (To The Unknown): the patch below is made for this commit
++set(FIFECHAN_VERSION "ad88467db9f8428de2fa70ed69eacd93df0a9bdc" CACHE STRING "The FifeChan version (can be: tag, branch, commit hash) to fetch")
+ 
+ # For release use the specific tag, e.g. "v0.2.0".
+ #set(FIFECHAN_VERSION "v0.2.0" CACHE STRING "The FifeChan version (can be: tag, branch, commit hash) to fetch")
+@@ -78,6 +79,8 @@ list(APPEND FIFECHAN_CMAKE_ARGS
+   ${_FIFECHAN_PREFIX_ARGS}
+ )
+ 
++find_package(Git REQUIRED) # for the patch step below
++
+ if(NOT TARGET fifechan)
+   ExternalProject_Add(
+     fifechan
+@@ -86,6 +89,10 @@ if(NOT TARGET fifechan)
+     GIT_REPOSITORY ${FIFECHAN_GIT_REPO}
+     GIT_TAG ${FIFECHAN_VERSION}  # can be: tag, branch, commit hash
+     GIT_PROGRESS FALSE
++    # To The Unknown: text field caret (visible at the start of an empty field, two
++    # pixels wide, blinking); reset first so that the patch applies on every update
++    PATCH_COMMAND ${GIT_EXECUTABLE} reset --hard --quiet
++          COMMAND ${GIT_EXECUTABLE} apply ${CMAKE_CURRENT_LIST_DIR}/patches/fifechan-textfield-caret.patch
+     INSTALL_DIR ${DEPENDENCY_INSTALL_DIR}
+     CMAKE_ARGS ${FIFECHAN_CMAKE_ARGS}
+   )
+diff --git a/CMake/patches/fifechan-textfield-caret.patch b/CMake/patches/fifechan-textfield-caret.patch
+new file mode 100644
+index 000000000..d9268609f
+--- /dev/null
++++ b/CMake/patches/fifechan-textfield-caret.patch
+@@ -0,0 +1,108 @@
++diff --git a/src/widgets/textfield.cpp b/src/widgets/textfield.cpp
++index 212e1f6b..c3875dfc 100644
++--- a/src/widgets/textfield.cpp
+++++ b/src/widgets/textfield.cpp
++@@ -7,6 +7,7 @@
++ 
++ // Standard library includes
++ #include <algorithm>
+++#include <chrono>
++ #include <string>
++ 
++ // Project headers (subdirs before local)
++@@ -18,6 +19,29 @@
++ #include "fifechan/text.hpp"
++ #include "fifechan/utf8stringeditor.hpp"
++ 
+++namespace
+++{
+++    // Space between the left border and the text, so that the caret at the start of
+++    // an empty field is not drawn on the border (To The Unknown).
+++    constexpr int TEXT_PADDING = 3;
+++    // The caret blinks; it is lit again right after typing or clicking.
+++    constexpr long long CARET_BLINK_MS = 530;
+++    std::chrono::steady_clock::time_point lastCaretMove = std::chrono::steady_clock::now();
+++
+++    void caretMoved()
+++    {
+++        lastCaretMove = std::chrono::steady_clock::now();
+++    }
+++
+++    bool caretLit()
+++    {
+++        auto const ms = std::chrono::duration_cast<std::chrono::milliseconds>(
+++                            std::chrono::steady_clock::now() - lastCaretMove)
+++                            .count();
+++        return (ms / CARET_BLINK_MS) % 2 == 0;
+++    }
+++} // namespace
+++
++ namespace fcn
++ {
++     TextField::TextField() : mText(new Text()), mStringEditor(new UTF8StringEditor)
++@@ -83,8 +107,8 @@ namespace fcn
++             graphics->drawRectangle(1, 1, getWidth() - 4, getHeight() - 4);
++         }
++ 
++-        if (isFocused() && isEditable()) {
++-            drawCaret(graphics, mText->getCaretX(getFont()) - mXScroll);
+++        if (isFocused() && isEditable() && caretLit()) {
+++            drawCaret(graphics, mText->getCaretX(getFont()) - mXScroll + TEXT_PADDING - 1);
++         }
++ 
++         graphics->setColor(getForegroundColor());
++@@ -92,7 +116,7 @@ namespace fcn
++ 
++         Rectangle const & dim = mText->getCaretDimension(getFont());
++         if (mText->getNumberOfRows() != 0) {
++-            graphics->drawText(mText->getRow(0), 1 - mXScroll, 1);
+++            graphics->drawText(mText->getRow(0), TEXT_PADDING - mXScroll, 1);
++         }
++ 
++         graphics->popClipArea();
++@@ -108,14 +132,17 @@ namespace fcn
++         ClipRectangle const & clipArea = graphics->getCurrentClipArea();
++ 
++         graphics->setColor(getForegroundColor());
+++        // two pixels wide, so it is seen next to the text
++         graphics->drawLine(x, clipArea.height - 2, x, 1);
+++        graphics->drawLine(x + 1, clipArea.height - 2, x + 1, 1);
++     }
++ 
++     void TextField::mousePressed(MouseEvent& mouseEvent)
++     {
++         if (mouseEvent.getButton() == MouseEvent::Button::Left) {
++-            mText->setCaretPosition(mouseEvent.getX() + mXScroll, mouseEvent.getY(), getFont());
+++            mText->setCaretPosition(mouseEvent.getX() + mXScroll - TEXT_PADDING, mouseEvent.getY(), getFont());
++             fixScroll();
+++            caretMoved();
++         }
++     }
++ 
++@@ -156,6 +183,7 @@ namespace fcn
++         }
++ 
++         fixScroll();
+++        caretMoved();
++     }
++ 
++     void TextField::textInput(TextInputEvent& event)
++@@ -166,6 +194,7 @@ namespace fcn
++             row.insert(getCaretPosition(), text);
++             setCaretPosition(getCaretPosition() + text.size());
++             fixScroll();
+++            caretMoved();
++         }
++     }
++ 
++@@ -199,8 +228,8 @@ namespace fcn
++         if (isFocused()) {
++             int const caretX = mText->getCaretDimension(getFont()).x;
++ 
++-            if (caretX - mXScroll >= getWidth() - 4) {
++-                mXScroll = caretX - getWidth() + 4;
+++            if (caretX - mXScroll >= getWidth() - 4 - TEXT_PADDING) {
+++                mXScroll = caretX - getWidth() + 4 + TEXT_PADDING;
++             } else if (caretX - mXScroll <= 0) {
++                 mXScroll = caretX - (getWidth() / 2);
++ 
+diff --git a/FORK.md b/FORK.md
+index e2d007bb1..bd8c30b9e 100644
+--- a/FORK.md
++++ b/FORK.md
+@@ -42,4 +42,10 @@ fifengine: LGPL-2.1-or-later (see LICENSE.md).
+   the completed frame before presentation. Reading the backbuffer directly in
+   a key event could save an entirely black image.
+ 
++- 2026-11-14, `CMake/get-fifechan.cmake`, `CMake/patches/fifechan-textfield-caret.patch`:
++  fifechan is pinned to commit ad88467d and patched: the text field leaves three
++  pixels before the text, so the caret at the start of an empty field is not
++  drawn on the border; the caret is two pixels wide and blinks, lit again after
++  typing or clicking (`src/widgets/textfield.cpp`).
++
+ The full list is `git log 1f4f20235..HEAD` (plus the shipped patches).
+-- 
+2.47.3
+
