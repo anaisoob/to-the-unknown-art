@@ -4326,3 +4326,54 @@ msgstr "Το «{title}» δεν θα παιχτεί ξανά. Επαναφέρε
 #: horizons/gui/keylisteners/mainlistener.py
 msgid "All music tracks are switched off."
 msgstr "Όλα τα μουσικά κομμάτια είναι απενεργοποιημένα."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "For now, multiplayer works only within your own network: one player hosts the game on their computer, the others join with its address. There are no public servers; they may come if there is enough interest."
+msgstr "Προς το παρόν, το πολυπαικτικό παιχνίδι λειτουργεί μόνο μέσα στο δικό σας δίκτυο: ένας παίκτης φιλοξενεί το παιχνίδι στον υπολογιστή του και οι άλλοι συνδέονται με τη διεύθυνσή του. Δεν υπάρχουν δημόσιοι διακομιστές· ίσως έρθουν αν υπάρξει αρκετό ενδιαφέρον."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Multiplayer games can't be saved yet, and the game ends for everyone when one player leaves."
+msgstr "Τα πολυπαικτικά παιχνίδια δεν μπορούν ακόμη να αποθηκευτούν, και το παιχνίδι τελειώνει για όλους όταν ένας παίκτης αποχωρήσει."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Server address:"
+msgstr "Διεύθυνση διακομιστή:"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host on this computer"
+msgstr "Φιλοξενία σε αυτόν τον υπολογιστή"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Enter the address of the computer that hosts the game, for example 192.168.1.20."
+msgstr "Εισαγάγετε τη διεύθυνση του υπολογιστή που φιλοξενεί το παιχνίδι, για παράδειγμα 192.168.1.20."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Could not start the server"
+msgstr "Δεν ήταν δυνατή η εκκίνηση του διακομιστή"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The multiplayer server could not be started on this computer."
+msgstr "Ο διακομιστής πολυπαικτικού παιχνιδιού δεν μπόρεσε να ξεκινήσει σε αυτόν τον υπολογιστή."
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Other players in your network join with this address: {address}"
+msgstr "Οι άλλοι παίκτες στο δίκτυό σας συνδέονται με αυτή τη διεύθυνση: {address}"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Other players in your network join with the address of this computer."
+msgstr "Οι άλλοι παίκτες στο δίκτυό σας συνδέονται με τη διεύθυνση αυτού του υπολογιστή."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Your server is running"
+msgstr "Ο διακομιστής σας λειτουργεί"
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Could not connect to the server at {address}."
+msgstr "Δεν ήταν δυνατή η σύνδεση με τον διακομιστή στο {address}."
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Check the address, and that the hosting player has chosen 'Host on this computer'. A firewall on that computer must let UDP port {port} through."
+msgstr "Ελέγξτε τη διεύθυνση και ότι ο παίκτης που φιλοξενεί έχει επιλέξει «Φιλοξενία σε αυτόν τον υπολογιστή». Το τείχος προστασίας εκείνου του υπολογιστή πρέπει να επιτρέπει τη θύρα UDP {port}."

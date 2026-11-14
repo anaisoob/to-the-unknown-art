@@ -7,7 +7,7 @@
 #   dist/run_ttu                 one build: start it; several: ask which branch
 #   dist/run_ttu water           start the build of branch folder "water"
 #   dist/run_ttu -- --debug      arguments after -- go to the game
-#   INCLUDE_MULTIPLAYER=true dist/run_ttu   environment variables reach the game
+#   UH_DEPTH_SHADING=0 dist/run_ttu   environment variables reach the game
 #
 # With several builds in one branch folder the newest one is used.
 

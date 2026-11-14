@@ -4531,3 +4531,54 @@ msgstr "「{title}」は今後再生されません。設定の音楽で元に�
 #: horizons/gui/keylisteners/mainlistener.py
 msgid "All music tracks are switched off."
 msgstr "すべての音楽トラックがオフです。"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "For now, multiplayer works only within your own network: one player hosts the game on their computer, the others join with its address. There are no public servers; they may come if there is enough interest."
+msgstr "現在、マルチプレイは自分のネットワーク内でのみ動作します。1人のプレイヤーが自分のコンピューターでゲームをホストし、他のプレイヤーはそのアドレスで参加します。公開サーバーはありません。十分な関心があれば、将来用意されるかもしれません。"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Multiplayer games can't be saved yet, and the game ends for everyone when one player leaves."
+msgstr "マルチプレイのゲームはまだ保存できません。また、1人のプレイヤーが退出すると全員のゲームが終了します。"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Server address:"
+msgstr "サーバーのアドレス:"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host on this computer"
+msgstr "このコンピューターでホストする"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Enter the address of the computer that hosts the game, for example 192.168.1.20."
+msgstr "ゲームをホストしているコンピューターのアドレスを入力してください（例: 192.168.1.20）。"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Could not start the server"
+msgstr "サーバーを起動できませんでした"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The multiplayer server could not be started on this computer."
+msgstr "このコンピューターでマルチプレイ用サーバーを起動できませんでした。"
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Other players in your network join with this address: {address}"
+msgstr "ネットワーク内の他のプレイヤーは次のアドレスで参加します: {address}"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Other players in your network join with the address of this computer."
+msgstr "ネットワーク内の他のプレイヤーはこのコンピューターのアドレスで参加します。"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Your server is running"
+msgstr "サーバーが動作しています"
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Could not connect to the server at {address}."
+msgstr "{address} のサーバーに接続できませんでした。"
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Check the address, and that the hosting player has chosen 'Host on this computer'. A firewall on that computer must let UDP port {port} through."
+msgstr "アドレスを確認し、ホストするプレイヤーが「このコンピューターでホストする」を選んだか確認してください。そのコンピューターのファイアウォールは UDP ポート {port} を通す必要があります。"

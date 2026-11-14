@@ -4307,3 +4307,54 @@ msgstr "\"{title}\" sal nie weer gespeel word nie. Instellings, Musiek bring dit
 #: horizons/gui/keylisteners/mainlistener.py
 msgid "All music tracks are switched off."
 msgstr "Alle musiekstukke is afgeskakel."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "For now, multiplayer works only within your own network: one player hosts the game on their computer, the others join with its address. There are no public servers; they may come if there is enough interest."
+msgstr "Meerspeler werk vir eers net binne jou eie netwerk: een speler bied die spel op sy rekenaar aan, die ander sluit aan met sy adres. Daar is geen openbare bedieners nie; hulle kom dalk as daar genoeg belangstelling is."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Multiplayer games can't be saved yet, and the game ends for everyone when one player leaves."
+msgstr "Meerspelerspeletjies kan nog nie gestoor word nie, en die spel eindig vir almal wanneer een speler uitgaan."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Server address:"
+msgstr "Bedieneradres:"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host on this computer"
+msgstr "Bied aan op hierdie rekenaar"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Enter the address of the computer that hosts the game, for example 192.168.1.20."
+msgstr "Voer die adres in van die rekenaar wat die spel aanbied, byvoorbeeld 192.168.1.20."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Could not start the server"
+msgstr "Kon nie die bediener begin nie"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The multiplayer server could not be started on this computer."
+msgstr "Die meerspelerbediener kon nie op hierdie rekenaar begin word nie."
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Other players in your network join with this address: {address}"
+msgstr "Ander spelers in jou netwerk sluit aan met hierdie adres: {address}"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Other players in your network join with the address of this computer."
+msgstr "Ander spelers in jou netwerk sluit aan met die adres van hierdie rekenaar."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Your server is running"
+msgstr "Jou bediener loop"
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Could not connect to the server at {address}."
+msgstr "Kon nie aan die bediener by {address} koppel nie."
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Check the address, and that the hosting player has chosen 'Host on this computer'. A firewall on that computer must let UDP port {port} through."
+msgstr "Kontroleer die adres, en dat die aanbiedende speler 'Bied aan op hierdie rekenaar' gekies het. 'n Brandmuur op daardie rekenaar moet UDP-poort {port} deurlaat."

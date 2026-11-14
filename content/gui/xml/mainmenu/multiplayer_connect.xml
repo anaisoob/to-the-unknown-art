@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!-- Opened by the main menu's Multiplayer entry: host a game on this computer or join one.
+     The texts are set in horizons/gui/modules/multiplayermenu.py (MultiplayerConnect). -->
+<Container name="multiplayer_connect_window" size="569,350" position_technique="center:center"
+	background_image="content/gui/images/background/cards/card_350.png">
+
+<VBox position="30,0" name="message_box" padding="10,0">
+	<Label name="headline" />
+	<hr />
+	<Label name="notice" wrap_text="1" fixed_size="500,100" />
+	<Label name="limits" wrap_text="1" fixed_size="500,45" />
+	<HBox padding="10">
+		<Label name="address_label" />
+		<TextField name="server_address" fixed_size="250,20" />
+	</HBox>
+	<Button name="host" font="headline" border_size="2" />
+</VBox>
+
+<CancelButton position="25,280" />
+<OkButton position="500,280" is_focusable="1" />
+
+</Container>

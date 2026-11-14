@@ -73,12 +73,17 @@ the patches in that directory; the result is also published as
 
 ## Multiplayer
 
-Multiplayer is not ready yet: its menu entry is hidden unless the game runs
-with `INCLUDE_MULTIPLAYER=true`, and the Linux package lacks its network
-library. There is no public multiplayer server for To The Unknown, and it does
-not use the one of Unknown Horizons. Run `run_server.py` on a machine all players can
-reach and start the game with `--mp-master <host>:2002` (the default is
-`localhost:2002`).
+Multiplayer works within your own network for now. One player chooses
+Multiplayer → "Host on this computer"; the game starts its own server and shows
+the address the others join with. A firewall on that computer has to let UDP
+port 2002 through. There are no public servers; they may come if there is enough
+interest. Multiplayer games can't be saved yet, and the game ends for everyone
+when one player leaves.
+
+A server can also run on its own: `python run_server.py -p 2002 0.0.0.0`.
+When running from source, build the network library first with
+`development/build_pyenet.sh` and install it with
+`uv pip install external/pyenet/dist/enet-*.whl`.
 
 ## License
 

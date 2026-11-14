@@ -45,15 +45,23 @@ def master_server():
 	process.terminate()
 
 
-# the multiplayer entry of the main menu is hidden unless INCLUDE_MULTIPLAYER is set
-mpmenu_test = functools.partial(gui_test, additional_cmdline=["--mp-master", "localhost:2002"],
-                                env={'INCLUDE_MULTIPLAYER': 'true'})
+mpmenu_test = functools.partial(gui_test, additional_cmdline=["--mp-master", "localhost:2002"])
+
+
+def open_multiplayer_menu(gui, address='localhost'):
+	"""Main menu -> Multiplayer, join the server at *address*."""
+	def connect():
+		gui.find('multiplayer_connect_window/server_address').write(address)
+		gui.trigger('multiplayer_connect_window/okButton')
+
+	with gui.handler(connect):
+		gui.trigger('menu/multi_label')
 
 
 @mpmenu_test()
 def test_show_menu(gui):
 	"""Test that the multiplayer page shows up and closes correctly."""
-	gui.trigger('menu/multi_label')
+	open_multiplayer_menu(gui)
 	gui.trigger('multiplayermenu/cancel')
 
 
@@ -62,7 +70,7 @@ def test_games_list(gui):
 	"""Test refreshing of active games list."""
 	# TODO add some games so this test does something more useful
 
-	gui.trigger('menu/multi_label')
+	open_multiplayer_menu(gui)
 
 	gui.trigger('multiplayermenu/refresh')
 
@@ -70,7 +78,7 @@ def test_games_list(gui):
 @mpmenu_test()
 def test_create_game(gui):
 	"""Create a game, join the lobby, change player details, send chat message."""
-	gui.trigger('menu/multi_label')
+	open_multiplayer_menu(gui)
 
 	games = NetworkInterface().get_active_games()
 	assert len(games) == 0

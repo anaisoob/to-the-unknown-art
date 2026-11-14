@@ -5472,3 +5472,54 @@ msgstr "Kappaletta ”{title}” ei soiteta enää. Asetukset, Musiikki palautta
 #: horizons/gui/keylisteners/mainlistener.py
 msgid "All music tracks are switched off."
 msgstr "Kaikki musiikkikappaleet on poistettu käytöstä."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "For now, multiplayer works only within your own network: one player hosts the game on their computer, the others join with its address. There are no public servers; they may come if there is enough interest."
+msgstr "Moninpeli toimii toistaiseksi vain omassa verkossasi: yksi pelaaja isännöi peliä tietokoneellaan, ja muut liittyvät sen osoitteella. Julkisia palvelimia ei ole; niitä saattaa tulla, jos kiinnostusta on tarpeeksi."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Multiplayer games can't be saved yet, and the game ends for everyone when one player leaves."
+msgstr "Moninpelejä ei voi vielä tallentaa, ja peli päättyy kaikilta, kun yksi pelaaja poistuu."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Server address:"
+msgstr "Palvelimen osoite:"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host on this computer"
+msgstr "Isännöi tällä tietokoneella"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Enter the address of the computer that hosts the game, for example 192.168.1.20."
+msgstr "Anna peliä isännöivän tietokoneen osoite, esimerkiksi 192.168.1.20."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Could not start the server"
+msgstr "Palvelinta ei voitu käynnistää"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The multiplayer server could not be started on this computer."
+msgstr "Moninpelipalvelinta ei voitu käynnistää tällä tietokoneella."
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Other players in your network join with this address: {address}"
+msgstr "Muut verkkosi pelaajat liittyvät tällä osoitteella: {address}"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Other players in your network join with the address of this computer."
+msgstr "Muut verkkosi pelaajat liittyvät tämän tietokoneen osoitteella."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Your server is running"
+msgstr "Palvelimesi on käynnissä"
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Could not connect to the server at {address}."
+msgstr "Yhteyttä palvelimeen osoitteessa {address} ei saatu."
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Check the address, and that the hosting player has chosen 'Host on this computer'. A firewall on that computer must let UDP port {port} through."
+msgstr "Tarkista osoite ja että isännöivä pelaaja on valinnut ”Isännöi tällä tietokoneella”. Sen tietokoneen palomuurin on päästettävä UDP-portti {port} läpi."

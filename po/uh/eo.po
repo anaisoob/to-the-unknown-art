@@ -4287,3 +4287,54 @@ msgstr "\"{title}\" ne plu ludiĝos. Agordoj, Muziko redonas ĝin."
 #: horizons/gui/keylisteners/mainlistener.py
 msgid "All music tracks are switched off."
 msgstr "Ĉiuj muzikaĵoj estas malŝaltitaj."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "For now, multiplayer works only within your own network: one player hosts the game on their computer, the others join with its address. There are no public servers; they may come if there is enough interest."
+msgstr "Nuntempe plurludanta reĝimo funkcias nur ene de via propra reto: unu ludanto gastigas la ludon ĉe sia komputilo, la aliaj aliĝas per ĝia adreso. Ne estas publikaj serviloj; eble ili venos, se estos sufiĉa intereso."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Multiplayer games can't be saved yet, and the game ends for everyone when one player leaves."
+msgstr "Plurludantaj ludoj ankoraŭ ne konserveblas, kaj la ludo finiĝas por ĉiuj, kiam unu ludanto foriras."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Server address:"
+msgstr "Adreso de servilo:"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host on this computer"
+msgstr "Gastigi ĉe ĉi tiu komputilo"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Enter the address of the computer that hosts the game, for example 192.168.1.20."
+msgstr "Entajpu la adreson de la komputilo, kiu gastigas la ludon, ekzemple 192.168.1.20."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Could not start the server"
+msgstr "Ne eblis lanĉi la servilon"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The multiplayer server could not be started on this computer."
+msgstr "La plurludanta servilo ne povis esti lanĉita ĉe ĉi tiu komputilo."
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Other players in your network join with this address: {address}"
+msgstr "Aliaj ludantoj en via reto aliĝas per ĉi tiu adreso: {address}"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Other players in your network join with the address of this computer."
+msgstr "Aliaj ludantoj en via reto aliĝas per la adreso de ĉi tiu komputilo."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Your server is running"
+msgstr "Via servilo funkcias"
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Could not connect to the server at {address}."
+msgstr "Ne eblis konektiĝi al la servilo ĉe {address}."
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Check the address, and that the hosting player has chosen 'Host on this computer'. A firewall on that computer must let UDP port {port} through."
+msgstr "Kontrolu la adreson, kaj ke la gastiganta ludanto elektis «Gastigi ĉe ĉi tiu komputilo». Fajroŝirmilo ĉe tiu komputilo devas trairigi la UDP-pordon {port}."

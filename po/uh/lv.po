@@ -4344,3 +4344,54 @@ msgstr "“{title}” vairs netiks atskaņots. Iestatījumi, Mūzika to atjauno.
 #: horizons/gui/keylisteners/mainlistener.py
 msgid "All music tracks are switched off."
 msgstr "Visi mūzikas skaņdarbi ir izslēgti."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "For now, multiplayer works only within your own network: one player hosts the game on their computer, the others join with its address. There are no public servers; they may come if there is enough interest."
+msgstr "Pagaidām vairāku spēlētāju režīms darbojas tikai jūsu pašu tīklā: viens spēlētājs savā datorā mitina spēli, pārējie pievienojas ar tā adresi. Publisku serveru nav; tie varbūt parādīsies, ja būs pietiekama interese."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Multiplayer games can't be saved yet, and the game ends for everyone when one player leaves."
+msgstr "Vairāku spēlētāju spēles vēl nevar saglabāt, un spēle beidzas visiem, kad viens spēlētājs aiziet."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Server address:"
+msgstr "Servera adrese:"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host on this computer"
+msgstr "Mitināt šajā datorā"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Enter the address of the computer that hosts the game, for example 192.168.1.20."
+msgstr "Ievadiet spēli mitinošā datora adresi, piemēram, 192.168.1.20."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Could not start the server"
+msgstr "Neizdevās palaist serveri"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The multiplayer server could not be started on this computer."
+msgstr "Šajā datorā neizdevās palaist vairāku spēlētāju serveri."
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Other players in your network join with this address: {address}"
+msgstr "Citi spēlētāji jūsu tīklā pievienojas ar šo adresi: {address}"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Other players in your network join with the address of this computer."
+msgstr "Citi spēlētāji jūsu tīklā pievienojas ar šī datora adresi."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Your server is running"
+msgstr "Jūsu serveris darbojas"
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Could not connect to the server at {address}."
+msgstr "Neizdevās savienoties ar serveri adresē {address}."
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Check the address, and that the hosting player has chosen 'Host on this computer'. A firewall on that computer must let UDP port {port} through."
+msgstr "Pārbaudiet adresi un to, vai mitinošais spēlētājs ir izvēlējies “Mitināt šajā datorā”. Tā datora ugunsmūrim jāļauj cauri UDP portam {port}."

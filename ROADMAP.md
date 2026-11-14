@@ -240,5 +240,8 @@ To check by hand: #641, #1548; art/design: #645, #816, #1258, #993; multiplayer:
 
 - Merge upstream changes of UH and fifengine from time to time.
 - Lint/type debt: full `ruff check` and `mypy` are informational only for now.
-- Multiplayer (known desync issues) is last. Its main menu entry is hidden unless
-  the game runs with `INCLUDE_MULTIPLAYER=true`; the package has no enet bindings yet.
+- Multiplayer works in the player's own network: "Host on this computer" starts the
+  game's server (`horizons/network/localserver.py`), the others join with its
+  address; the package carries pyenet (`development/build_pyenet.sh`). No public
+  server (maybe later, if there is interest). Open: saving MP games (#1687), a game
+  that survives a player leaving, a test between two real computers.
