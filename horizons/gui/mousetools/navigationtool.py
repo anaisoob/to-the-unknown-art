@@ -30,7 +30,7 @@ from horizons.i18n import gettext as T
 from horizons.messaging import HoverInstancesChanged
 from horizons.util.lastactiveplayersettlementmanager import LastActivePlayerSettlementManager
 from horizons.util.python.weaklist import WeakList
-from horizons.util.worldobject import WorldObject, WorldObjectNotFound
+from horizons.util.worldobject import WorldObject
 
 
 class NavigationTool(CursorTool):
@@ -255,16 +255,10 @@ class NavigationTool(CursorTool):
 
 		hover_instances = []
 		for i in all_instances:
-			# FIFE 0.5: Instance::getId() is the engine counter; the string id is getName()
-			id = i.getName()
-			# Check id, can be '' if instance is created and clicked on before
-			# actual game representation class is created (network play)
-			if id == '':
-				continue
-			try:
-				instance = WorldObject.get_object_by_id(int(id))
-			except WorldObjectNotFound:
-				# Object was garbage collected (weakref expired), skip it
+			# None also when created and clicked on before the game object exists
+			# (network play)
+			instance = WorldObject.of_fife_instance(i)
+			if instance is None:
 				continue
 			hover_instances.append(instance)
 		return hover_instances

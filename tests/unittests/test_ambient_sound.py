@@ -222,6 +222,11 @@ def test_ambient_sound_files_are_mono():
 			if not line.lstrip().startswith('#'):
 				files.update(re.findall(r'content/audio/sounds/[\w/]+\.ogg', line))
 	files.add('content/audio/sounds/warehouse.ogg') # seagulls
+	from horizons.world.units.weapon import CANNON_SOUNDS
+	files.update(CANNON_SOUNDS)
+	files.add('content/audio/sounds/attack_order.ogg')
+	from horizons.world.combateffects import SOUNDS
+	files.update(SOUNDS.values())
 	assert files
 	for name in sorted(files):
 		with open(name, 'rb') as f:

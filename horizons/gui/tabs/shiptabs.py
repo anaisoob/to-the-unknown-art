@@ -22,6 +22,7 @@
 import weakref
 
 from horizons.command.uioptions import EquipWeaponFromInventory, UnequipWeaponToInventory
+from horizons.component.healthcomponent import HealthComponent
 from horizons.component.selectablecomponent import SelectableComponent
 from horizons.component.storagecomponent import StorageComponent
 from horizons.constants import BUILDINGS, WEAPONS
@@ -230,3 +231,10 @@ class EnemyShipOverviewTab(OverviewTab):
 	def init_widget(self):
 		super().init_widget()
 		self.widget.findChild(name="headline").text = self.instance.owner.name
+		# how much the ship can still take, also while it is being attacked
+		health_widget = self.widget.findChild(name='health')
+		if self.instance.has_component(HealthComponent):
+			health_widget.init(self.instance)
+			self.add_remove_listener(health_widget.remove)
+		else:
+			health_widget.hide()

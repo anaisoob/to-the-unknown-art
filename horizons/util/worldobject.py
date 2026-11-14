@@ -62,6 +62,19 @@ class WorldObject(ChangeListener):
 			raise WorldObjectNotFound(e.args[0])
 
 	@classmethod
+	def of_fife_instance(cls, instance):
+		"""The world object shown by a FIFE instance, or None: also for the decoration
+		on the map (effects, a sinking ship), whose instance names are no world ids."""
+		# FIFE 0.5: Instance::getId() is the engine counter; the string id is getName()
+		name = instance.getName()
+		if not name.isdigit():
+			return None
+		try:
+			return cls.get_object_by_id(int(name))
+		except WorldObjectNotFound:
+			return None # garbage collected (weakref expired)
+
+	@classmethod
 	def reset(cls):
 		cls.__next_id = 1
 		cls.__objects.clear()

@@ -213,8 +213,8 @@ class UnitEntry:
 			if not i.has_remove_listener(Callback(self.on_instance_removed, i)):
 				i.add_remove_listener(Callback(self.on_instance_removed, i))
 			health_component = i.get_component(HealthComponent)
-			if not health_component.has_damage_dealt_listener(self.draw_health):
-				health_component.add_damage_dealt_listener(self.draw_health)
+			if not health_component.has_health_changed_listener(self.draw_health):
+				health_component.add_health_changed_listener(self.draw_health)
 		self.draw_health()
 
 	def get_unit_thumbnail(self, unit_id):
@@ -232,8 +232,8 @@ class UnitEntry:
 		self.instances.remove(instance)
 		instance.discard_remove_listener(Callback(self.on_instance_removed, instance))
 		health_component = instance.get_component(HealthComponent)
-		if health_component.has_damage_dealt_listener(self.draw_health):
-			health_component.remove_damage_dealt_listener(self.draw_health)
+		if health_component.has_health_changed_listener(self.draw_health):
+			health_component.remove_health_changed_listener(self.draw_health)
 
 		if self.instances:
 			self.widget.findChild(name="instance_number").text = str(len(self.instances))
@@ -257,5 +257,5 @@ class UnitEntry:
 		for instance in self.instances:
 			instance.discard_remove_listener(Callback(self.on_instance_removed, instance))
 			health_component = instance.get_component(HealthComponent)
-			if health_component.has_damage_dealt_listener(self.draw_health):
-				health_component.remove_damage_dealt_listener(self.draw_health)
+			if health_component.has_health_changed_listener(self.draw_health):
+				health_component.remove_health_changed_listener(self.draw_health)

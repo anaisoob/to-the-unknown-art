@@ -83,10 +83,12 @@ class HealthWidget(Container):
 		self.instance = instance
 		self.draw_health()
 		health_component = self.instance.get_component(HealthComponent)
-		if not health_component.has_damage_dealt_listener(self.draw_health):
-			health_component.add_damage_dealt_listener(self.draw_health)
+		if not health_component.has_health_changed_listener(self.draw_health):
+			health_component.add_health_changed_listener(self.draw_health)
 
 	def draw_health(self, caller=None):
+		if self.instance is None:
+			return # the unit sank or died from this damage (see HealthComponent.check_if_alive)
 		health_component = self.instance.get_component(HealthComponent)
 		max_health = int(health_component.max_health)
 		health = int(health_component.health)
@@ -94,9 +96,11 @@ class HealthWidget(Container):
 		self.findChild(name='health_bar').progress = int(health * 100. / max_health)
 
 	def remove(self, caller=None):
+		if self.instance is None:
+			return
 		health_component = self.instance.get_component(HealthComponent)
-		if health_component.has_damage_dealt_listener(self.draw_health):
-			health_component.remove_damage_dealt_listener(self.draw_health)
+		if health_component.has_health_changed_listener(self.draw_health):
+			health_component.remove_health_changed_listener(self.draw_health)
 		self.instance = None
 
 

@@ -207,7 +207,10 @@ def test_initialize_adds_listeners():
     component = HealthComponent(20)
 
     component.add_damage_dealt_listener = Mock()
+    component.add_health_changed_listener = Mock()
 
     component.initialize()
 
-    assert component.add_damage_dealt_listener.call_count == 2
+    # dying on damage; the health bar is redrawn on any change (also repairs)
+    component.add_damage_dealt_listener.assert_called_once_with(component.check_if_alive)
+    component.add_health_changed_listener.assert_called_once_with(component.redraw_health)

@@ -92,6 +92,10 @@ class ResourceDeposit(NatureBuilding):
 
 
 class Fish(BuildableSingleEverywhere, BuildingResourceHandler, BasicBuilding):
+	# the fish swim in the water: drawn below ships (on the objects layer, a fish further
+	# in front was drawn over a ship sailing across it), above the coast
+	layer = LAYERS.FIELDS
+
 	def __init__(self, *args, **kwargs):
 		super().__init__(*args, **kwargs)
 		self.last_usage_tick = -1000000 # a long time ago

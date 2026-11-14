@@ -24,8 +24,12 @@ from fife import fife
 import horizons.globals
 from horizons.command.diplomacy import AddEnemyPair
 from horizons.command.unit import Act, Attack
+from horizons.component.ambientsoundcomponent import AmbientSoundComponent
 from horizons.component.healthcomponent import HealthComponent
 from horizons.gui.mousetools.selectiontool import SelectionTool
+
+# development/make_attack_sound.sh
+ATTACK_ORDER_SOUND = 'content/audio/sounds/attack_order.ogg'
 
 
 class AttackingTool(SelectionTool):
@@ -39,6 +43,12 @@ class AttackingTool(SelectionTool):
 	def __init__(self, session):
 		super().__init__(session)
 
+	def remove(self):
+		# e.g. a click selected a building while the sword was shown over an enemy:
+		# the next tool would keep the sword until the mouse is moved over something
+		horizons.globals.fife.set_cursor_image("default")
+		super().remove()
+
 	def mousePressed(self, evt):
 		if evt.getButton() == fife.MouseEvent.RIGHT and not evt.isConsumedByWidgets():
 			target_mapcoord = self.session.view.cam.toMapCoordinates(
@@ -49,9 +59,13 @@ class AttackingTool(SelectionTool):
 			if target:
 				if not self.session.world.diplomacy.are_enemies(self.session.world.player, target.owner):
 					AddEnemyPair(self.session.world.player, target.owner).execute(self.session)
-				for i in self.session.selected_instances:
-					if hasattr(i, 'attack'):
-						Attack(i, target).execute(self.session)
+				attackers = [i for i in self.session.selected_instances if hasattr(i, 'attack')]
+				for i in attackers:
+					Attack(i, target).execute(self.session)
+				if attackers:
+					# the order is heard: a horn call (not on the map, not more often than
+					# its min_gap in AMBIENT_SOUNDS)
+					AmbientSoundComponent.play_ambient_once(ATTACK_ORDER_SOUND)
 			else:
 				for i in self.session.selected_instances:
 					if i.movable:

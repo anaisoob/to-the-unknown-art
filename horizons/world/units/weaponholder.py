@@ -448,11 +448,19 @@ class WeaponHolder:
 
 @metaChangeListenerDecorator("user_move_issued")
 class MovingWeaponHolder(WeaponHolder):
+	# While sailing towards a target out of range, look at it every PURSUIT_CHECK seconds
+	# and set a new course once it is more than PURSUIT_DRIFT tiles away from where it was
+	# when the course was set. Before, the course led to where the target had been, and
+	# only there the unit noticed that the target had sailed off, maybe the other way.
+	PURSUIT_CHECK = 2
+	PURSUIT_DRIFT = 3
+
 	def __init__(self, **kwargs):
 		super().__init__(**kwargs)
 		self.__init()
 
 	def __init(self):
+		self._chased_from = None # where the target was when the course was set
 		self.add_component(HoldGroundStance())
 		self.add_component(AggressiveStance())
 		self.add_component(NoneStance())
@@ -508,7 +516,11 @@ class MovingWeaponHolder(WeaponHolder):
 			# if target passes near self, attack!
 			in_range_callback = self.try_attack_target
 			# if executes attack action try to move in 1 second
+			self._chased_from = self._target.position.center
 			self._move_and_attack(destination, not_possible_action, in_range_callback)
+			Scheduler().rem_call(self, self._check_pursuit)
+			Scheduler().add_new_object(self._check_pursuit, self,
+			                           GAME_SPEED.TICKS_PER_SECOND * self.PURSUIT_CHECK)
 		else:
 			if self.is_moving() and self._fireable:
 				# stop to shoot
@@ -542,6 +554,18 @@ class MovingWeaponHolder(WeaponHolder):
 				self._move_and_attack(destination)
 			else:
 				Scheduler().add_new_object(self.try_attack_target, self, GAME_SPEED.TICKS_PER_SECOND)
+
+	def _check_pursuit(self):
+		"""Follow a target that sails away while we sail towards it (see PURSUIT_CHECK)."""
+		if self._target is None or self._chased_from is None or not self.is_moving():
+			return # the attack stopped, or the move ended and try_attack_target took over
+		if self.attack_in_range():
+			return # the conditional callback of _move_and_attack fires
+		if self._target.position.center.distance(self._chased_from) > self.PURSUIT_DRIFT:
+			self.try_attack_target() # a new course, and a new check
+		else:
+			Scheduler().add_new_object(self._check_pursuit, self,
+			                           GAME_SPEED.TICKS_PER_SECOND * self.PURSUIT_CHECK)
 
 	def set_stance(self, stance):
 		"""

@@ -68,6 +68,51 @@ Linux tarball in `dist/`).
    - Barracks: more than the swordsman (the scout production line is an empty
      placeholder).
    - Ground combat and its use by the AI.
+   - Done: a damaged ship sails slower (down to half speed with no health left) and is
+     repaired at a warehouse of its owner (2 % every 2 s, not within 10 s of a hit);
+     a chasing ship sets a new course when its target sails off; only the ship hit
+     takes the whole cannon damage, the ones near it 30 %; pirate ships mend at sea
+     (1 % every 2 s) while they do not fight; cannon damage 2 instead of 7 (a huker
+     sank in ~9 s under one frigate, now ~32 s); a horn call when an attack is
+     ordered (CC0 "War Horns" by Eldritch Grim); powder smoke at the side of a ship
+     without fire animation (the pirate), a flash with splinters where a ball hits,
+     a column of water where it falls into the sea, with hit and splash sounds
+     (horizons/world/combateffects.py, development/make_combat_fx.py); a destroyed
+     ship heels over and goes under in 4 s with splashes and the sound of breaking
+     wood ('sink' action of every ship, development/make_sink_frames.py); fishing
+     boats do not sail through other ships either (no gap kept) and cross the beach
+     edge only where they must; a ship that finds its way taken three times in a row
+     (and no way around, e.g. in a bay one tile wide) passes through.
+   - Sea combat (asked for 2026-11-14):
+     - smarter defence: a ship under fire fires back if it is a warship, other
+       ships flee;
+     - the small fishing boats can be targeted too, and flee home to their
+       fisherman when attacked;
+     - smoke over a badly damaged ship while it is being fought, not later when it
+       only lies there with little health in peace time;
+     - ships can attack buildings (on the coast, in cannon range), which lose health
+       much slower than ships;
+     - a damaged ship hits less hard: the more damaged, the less damage its cannons do.
+   - Sea combat, proposed 2026-11-14 (not asked for yet):
+     - the pirate ship has no fire animation (only idle and move; its powder smoke
+       comes from horizons/world/combateffects.py): render fire_left/fire_right with
+       cannons run out, maybe cannons on its deck at all;
+     - a message when an own ship is attacked out of view, with a button to look at
+       it (ships are often far away, e.g. on a trade route);
+     - shots may miss, more often at long range (session random, so multiplayer
+       stays in sync);
+     - repair at the warehouse costs boards (and tools for warships) instead of
+       being free;
+     - a sunk ship loses its cargo (floating goods to pick up?); sinking a pirate
+       brings a reward in gold;
+     - a warship can escort a trade ship (follow it, defend it); AI warships guard
+       their trade routes;
+     - tooltips that explain the stances of a warship;
+     - pirates: now there is always exactly one pirate ship, and a sunk one is
+       replaced within 2 s somewhere at random (`Pirate.ship_count`,
+       `maintain_ship_count`). Instead: a new pirate ship now and then (a few
+       minutes after the last one sank), and a few of them at the same time on
+       bigger maps or later in the game, but never too many (e.g. at most 3).
 
 4. **Quality of life**
    - Done: input resources in the production overview lead to their producers
@@ -178,6 +223,13 @@ To check by hand: #641, #1548; art/design: #645, #816, #1258, #993; multiplayer:
   search again and again for buildings without a road connection. Possible saving:
   remember unreachable targets until the roads change. Low priority, no stutter.
   The measuring tool is kept in `dist/tools/pathfinding-profile/` (not in git).
+- Ships make small detours, e.g. into a little bay and out again (seen
+  2026-11-14): the pathfinder counts a diagonal step like a straight one, but a
+  ship needs 17 ticks for a diagonal tile and 12 for a straight one, so paths
+  with needless diagonals count as "as short". Fix: cost a diagonal step about
+  1.41 and estimate with the octile distance (exact on open water, and the
+  euclidean estimate would then never overestimate); measure the long ship
+  searches before and after.
 - Known and accepted: with diagonal steps the pathfinder estimates the remaining
   way with the euclidean distance, which overestimates diagonals, so a path is
   not always the shortest (in about 0.3 % of small test grids, one step longer).

@@ -142,6 +142,9 @@ class Session(LivingObject):
 		if self._has_wakes:
 			from horizons.world.wakes import Wakes  # lazy import to avoid circular import
 			self.wakes = Wakes(self)
+		# lazy import to avoid circular import
+		from horizons.world.combateffects import CombatEffects
+		self.combat_effects = CombatEffects(self)
 		self.timer.activate()
 		self.scenario_eventhandler.start()
 		self.reset_autosave()
@@ -199,6 +202,10 @@ class Session(LivingObject):
 		if wakes is not None:
 			wakes.end()
 			self.wakes = None
+		combat_effects = getattr(self, 'combat_effects', None)
+		if combat_effects is not None:
+			combat_effects.end()
+			self.combat_effects = None
 
 		horizons.globals.fife.sound.end()
 

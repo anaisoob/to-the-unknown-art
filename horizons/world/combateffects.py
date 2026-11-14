@@ -1,0 +1,232 @@
+# ###################################################
+# Copyright (C) 2008-2017 The Unknown Horizons Team
+# team@unknown-horizons.org
+# This file is part of Unknown Horizons.
+#
+# Unknown Horizons is free software; you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation; either version 2 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program; if not, write to the
+# Free Software Foundation, Inc.,
+# 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
+# ###################################################
+
+"""What sea combat looks and sounds like near the view: powder smoke at the side of a
+ship that fires (if its graphics have no fire animation), a flash and splinters where
+a ball hits a ship, a column of water where it falls into the sea.
+
+Only decoration of the local view: the game is only looked at (the damage is dealt in
+Weapon.on_impact either way), python random, nothing saved, so a multiplayer game
+cannot desync. The effects follow the game speed and stand still while paused.
+"""
+
+import itertools
+import logging
+import math
+import random
+import time
+
+from fife import fife
+
+import horizons.globals
+from horizons.component.ambientsoundcomponent import AUDIBLE_MAX, AmbientSoundComponent
+from horizons.constants import GAME_SPEED, LAYERS
+from horizons.extscheduler import ExtScheduler
+from horizons.util.loaders.actionsetloader import ActionSetLoader
+
+ACTION_SET = 'as_combatfx0'
+# seconds of game time an effect is shown (its animation, see development/make_combat_fx.py)
+DURATIONS = {'smoke': 1.6, 'splash': 0.9, 'hit': 0.9}
+SOUNDS = {
+	'hit': 'content/audio/sounds/cannon_hit.ogg', # development/make_impact_sounds.sh
+	'splash': 'content/audio/sounds/cannon_splash.ogg',
+	'sink': 'content/audio/sounds/ship_sinking.ogg',
+}
+# seconds of game time a destroyed ship takes to sink: the 'sink' action of the ship
+# graphics (made by development/make_sink_frames.py) shows the sinking for 4 s, then
+# nothing for 1 s, in which the wreck is removed
+SINK_DURATION = 4.0
+UPDATE_INTERVAL = 0.05 # seconds between two updates
+MAX_EFFECTS = 150
+HIT_DISTANCE = 1.0 # tiles: a ball arriving further from the ship it damaged is shown as a splash
+SPLASH_SPREAD = 1.6 # tiles around the point of impact where its splash may rise
+# tiles from the middle of the screen beyond which nothing is shown or heard: where
+# map sounds have faded out (horizons/component/ambientsoundcomponent.py)
+NEAR_VIEW = AUDIBLE_MAX
+
+log = logging.getLogger('world.combateffects')
+_names = itertools.count()
+
+
+def _fife_object():
+	"""The FIFE object of the effects (created once)."""
+	model = horizons.globals.fife.engine.getModel()
+	try:
+		obj = model.createObject(ACTION_SET, 'combatfx')
+	except fife.NameClash:
+		return model.getObject(ACTION_SET, 'combatfx')
+	obj.setBlocking(False)
+	obj.setStatic(False)
+	for action_id, rotations in ActionSetLoader.get_sets()[ACTION_SET].items():
+		action = obj.createAction(f'{action_id}_{ACTION_SET}')
+		fife.ActionVisual.create(action)
+		for rotation in rotations:
+			anim = horizons.globals.fife.animationloader.loadResource(
+				f'{ACTION_SET}+{action_id}+{rotation}')
+			action.get2dGfxVisual().addAnimation(int(rotation), anim)
+			action.setDuration(anim.getDuration())
+	# when an effect's animation has ended before it is removed, the engine would draw
+	# the object's default action again (a flash): a transparent static image instead
+	fife.ObjectVisual.create(obj)
+	for rotation in ActionSetLoader.get_sets()[ACTION_SET]['splash']:
+		splash = horizons.globals.fife.animationloader.loadResource(f'{ACTION_SET}+splash+{rotation}')
+		empty = splash.getFrame(int(splash.getFrameCount()) - 1)
+		obj.get2dGfxVisual().addStaticImage(int(rotation), empty.getHandle())
+	return obj
+
+
+class CombatEffects:
+	"""Smoke, hits and splashes of the cannon fire near the view."""
+
+	def __init__(self, session):
+		self.session = session
+		self.effects = [] # [fife instance, age, lifetime, layer]
+		self._object = None
+		self._last_update = None
+		from horizons.view import View
+		self.active = isinstance(getattr(session, 'view', None), View) # not in the game tests
+		if not self.active:
+			return
+		if ACTION_SET not in ActionSetLoader.get_sets():
+			log.warning('No %s graphics, no combat effects', ACTION_SET)
+			self.active = False
+			return
+		ExtScheduler().add_new_object(self._update, self, UPDATE_INTERVAL, -1)
+
+	# a splash stands in the water: drawn below the ships (and above the coast), so a
+	# hull covers it; smoke and a hit (on the hull) are drawn above the ships. Not on
+	# the objects layer: adding and removing an instance there made the ships flicker.
+	LAYER_OF = {'splash': LAYERS.FIELDS}
+
+	def _layer(self, action):
+		return self.session.view.layers[self.LAYER_OF.get(action, LAYERS.SKY)]
+
+	def end(self):
+		ExtScheduler().rem_all_classinst_calls(self)
+		for instance, _age, _lifetime, layer in self.effects:
+			layer.deleteInstance(instance)
+		self.effects = []
+
+	def near_view(self, x, y):
+		centre = self.session.view.cam.getLocation().getExactLayerCoordinates()
+		return math.hypot(x - centre.x, y - centre.y) < NEAR_VIEW
+
+	def broadside(self, ship, target):
+		"""Powder smoke on the side of *ship* that faces *target* (a Point)."""
+		if not self.active:
+			return
+		pos = ship._instance.getLocationRef().getExactLayerCoordinates()
+		if not self.near_view(pos.x, pos.y):
+			return
+		dx, dy = target.x - pos.x, target.y - pos.y
+		length = math.hypot(dx, dy) or 1
+		dx, dy = dx / length, dy / length
+		# along the hull (it is turned broadside to the target), out on the side of the target
+		for along in (-0.7, 0.0, 0.7):
+			jitter = random.uniform(-0.15, 0.15)
+			self.show('smoke', pos.x + dx * 1.0 - dy * (along + jitter),
+			          pos.y + dy * 1.0 + dx * (along + jitter))
+
+	def impact(self, position, unit_hit):
+		"""A ball arrived at *position* (a Point); *unit_hit* took its whole damage, or None."""
+		if not self.active or not self.near_view(position.x, position.y):
+			return
+		if unit_hit is not None and unit_hit.position.distance(position) <= HIT_DISTANCE:
+			centre = unit_hit.position.center
+			kind = 'hit'
+			x = centre.x + random.uniform(-0.4, 0.4)
+			y = centre.y + random.uniform(-0.4, 0.4)
+		else:
+			# the balls of a broadside are aimed at the same points every time: scatter
+			# the splashes, so they do not rise at the same places again and again
+			kind = 'splash'
+			angle = random.uniform(0, 2 * math.pi)
+			spread = random.uniform(0.3, SPLASH_SPREAD)
+			x = position.x + math.cos(angle) * spread
+			y = position.y + math.sin(angle) * spread
+		self.show(kind, x, y)
+		AmbientSoundComponent.play_ambient_once(SOUNDS[kind], position)
+
+	def sink(self, ship):
+		"""*ship* was destroyed (and is removed right after this): let it go under where
+		it was, with splashes around it."""
+		if not self.active:
+			return
+		instance = getattr(ship, '_instance', None)
+		action_set = getattr(ship, '_action_set_id', None)
+		if instance is None or 'sink' not in (ActionSetLoader.get_set(action_set) or {}):
+			return
+		location = instance.getLocation()
+		pos = location.getExactLayerCoordinates()
+		if not self.near_view(pos.x, pos.y):
+			return
+		from horizons.world.units import UnitClass
+		UnitClass.ensure_action_loaded(action_set, 'sink')
+		layer = location.getLayer()
+		# a copy of the ship that only sinks: the ship itself is gone from the game
+		wreck = layer.createInstance(instance.getObject(), pos, f'combatfx_wreck_{next(_names):d}')
+		fife.InstanceVisual.create(wreck)
+		wreck.setLocation(location)
+		wreck.actOnce(f'sink_{action_set}', instance.getFacingLocation())
+		self.effects.append([wreck, 0.0, SINK_DURATION, layer])
+		for _ in range(4):
+			angle = random.uniform(0, 2 * math.pi)
+			spread = random.uniform(0.4, 1.4)
+			self.show('splash', pos.x + math.cos(angle) * spread, pos.y + math.sin(angle) * spread)
+		AmbientSoundComponent.play_ambient_once(SOUNDS['sink'], ship.position.center)
+
+	def show(self, action, x, y):
+		"""Play the effect *action* once at map position (x, y)."""
+		if len(self.effects) >= MAX_EFFECTS:
+			return
+		if self._object is None:
+			self._object = _fife_object()
+		layer = self._layer(action)
+		location = fife.Location(layer)
+		location.setExactLayerCoordinates(fife.ExactModelCoordinate(x, y, 0))
+		instance = layer.createInstance(self._object, location.getExactLayerCoordinates(),
+		                                f'combatfx_{next(_names):d}')
+		fife.InstanceVisual.create(instance)
+		instance.setLocation(location)
+		# the rotations of an action are differently shaped variants: pick one at random
+		angle = random.uniform(0, 2 * math.pi)
+		facing = fife.Location(layer)
+		facing.setExactLayerCoordinates(fife.ExactModelCoordinate(
+			x + math.cos(angle), y + math.sin(angle), 0))
+		instance.actOnce(f'{action}_{ACTION_SET}', facing)
+		self.effects.append([instance, 0.0, DURATIONS[action], layer])
+
+	def _update(self):
+		now = time.monotonic()
+		elapsed = 0.0 if self._last_update is None else min(0.25, now - self._last_update)
+		self._last_update = now
+		# game time: faster with the game speed, nothing while paused
+		elapsed *= self.session.timer.ticks_per_second / GAME_SPEED.TICKS_PER_SECOND
+		if elapsed <= 0 or not self.effects:
+			return
+		alive = []
+		for effect in self.effects:
+			effect[1] += elapsed
+			if effect[1] >= effect[2]:
+				effect[3].deleteInstance(effect[0])
+			else:
+				alive.append(effect)
+		self.effects = alive

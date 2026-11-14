@@ -20,13 +20,19 @@
 # ###################################################
 
 import logging
+import random
 
 from horizons.component.healthcomponent import HealthComponent
-from horizons.constants import GAME_SPEED
+from horizons.constants import GAME_SPEED, WEAPONS
 from horizons.scheduler import Scheduler
 from horizons.util.changelistener import metaChangeListenerDecorator
 from horizons.util.python.callback import Callback
 from horizons.util.shapes import Point
+
+# the shots of cannons (development/make_cannon_sound.sh), heard when fired in view
+CANNON_SOUNDS = tuple(f'content/audio/sounds/cannon{i}.ogg' for i in range(3))
+# share of the damage that units near the one hit take (within the attack radius)
+SPLASH_SHARE = 0.3
 
 
 @metaChangeListenerDecorator("attack_ready")
@@ -90,10 +96,18 @@ class Weapon:
 		attack_radius = session.db.get_weapon_attack_radius(weapon_id)
 
 		units = session.world.get_health_instances(position, attack_radius)
+		# the unit that was hit takes the whole damage, the others around it only some:
+		# the one nearest to the point of impact (the target, unless it sailed away),
+		# by worldid if two are as near (the same in every multiplayer game)
+		units.sort(key=lambda unit: (unit.position.distance(position), unit.worldid))
+		effects = getattr(session, 'combat_effects', None)
+		if effects is not None: # before the damage: a unit may sink from it
+			effects.impact(position, units[0] if units else None)
 
-		for unit in units:
+		for i, unit in enumerate(units):
+			share = 1 if i == 0 else SPLASH_SHARE
 			cls.log.debug("dealing damage to %s", unit)
-			unit.get_component(HealthComponent).deal_damage(weapon_id, damage)
+			unit.get_component(HealthComponent).deal_damage(weapon_id, damage * share)
 
 	def make_attack_ready(self):
 		self.attack_ready = True
@@ -129,6 +143,18 @@ class Weapon:
 
 		self.attack_ready = False
 		self.on_weapon_fired()
+		if self.weapon_id == WEAPONS.CANNON:
+			self._play_shot(position)
+
+	def _play_shot(self, position):
+		"""The sound of a cannon shot fired in view. Only for the local player's ears:
+		python random, nothing of the game depends on it."""
+		effects = getattr(self.session, 'combat_effects', None)
+		# not in the game tests (no graphics), nor out of earshot (see CombatEffects)
+		if effects is None or not effects.active or not effects.near_view(position.x, position.y):
+			return
+		from horizons.component.ambientsoundcomponent import AmbientSoundComponent
+		AmbientSoundComponent.play_ambient_once(random.choice(CANNON_SOUNDS), position)
 
 	def check_target_in_range(self, distance):
 		"""

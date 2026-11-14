@@ -19,7 +19,6 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
-from horizons.component.commandablecomponent import CommandableComponent
 from horizons.constants import GAME_SPEED, WEAPONS
 from horizons.world.units.ship import Ship
 from horizons.world.units.weaponholder import MovingWeaponHolder
@@ -37,20 +36,19 @@ class FightingShip(MovingWeaponHolder, Ship):
 		# add default weapons
 		for i in range(WEAPONS.DEFAULT_FIGHTING_SHIP_WEAPONS_NUM):
 			self.add_weapon_to_storage(WEAPONS.CANNON)
-		print("Ship created and weapons loaded.")
 
 	def go(self, x, y):
-		self.get_component(CommandableComponent).go(x, y)
-		print(f"Ship moved to coordinates: ({x}, {y})")
+		# a move order ends the attack; MovingWeaponHolder.go tells the stance that the
+		# player gave it (calling CommandableComponent.go directly skipped that, so the
+		# stance went back to the enemy as soon as the attack had stopped)
 		self.stop_attack()
-		print(f"Moving ship to ({x},{y}).")
+		super().go(x, y)
 
 	def fire_all_weapons(self, dest, rotate=True):
 		"""
 		Fire weapons at rotated coordinates
 		"""
 		super().fire_all_weapons(dest, rotate)
-		print("Weapons fired!")
 
 	def act_attack(self, dest):
 		"""
@@ -93,5 +91,9 @@ class FightingShip(MovingWeaponHolder, Ship):
 		facing_location.setMapCoordinates(facing_coords)
 		self._instance.setFacingLocation(facing_location)
 		self.act(f'fire_{direction}', facing_location, repeating=False)
+		if not self.has_action(f'fire_{direction}'):
+			# no fire animation (the pirate ship): at least the powder smoke is seen
+			effects = getattr(self.session, 'combat_effects', None)
+			if effects is not None:
+				effects.broadside(self, dest)
 		self._action = 'idle'
-		print("Ship rotated and ready for combat.")

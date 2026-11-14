@@ -41,6 +41,15 @@ DEFAULT_AMBIENT_SOUND = AmbientSound(gain=1.0, interval=(20, 35), min_gap=0)
 AMBIENT_SOUNDS = {
 	# seagulls at the warehouse and the fisherman: were loud and very frequent
 	'content/audio/sounds/warehouse.ogg': AmbientSound(gain=0.35, interval=(60, 120), min_gap=45),
+	# cannon shots (horizons/world/units/weapon.py): a volley must not pile up into one blast
+	**{f'content/audio/sounds/cannon{i}.ogg': AmbientSound(gain=0.5, interval=(0, 0), min_gap=0.25)
+	   for i in range(3)},
+	# a ball hitting a ship or falling into the water (horizons/world/combateffects.py)
+	'content/audio/sounds/cannon_hit.ogg': AmbientSound(gain=0.3, interval=(0, 0), min_gap=0.35),
+	'content/audio/sounds/cannon_splash.ogg': AmbientSound(gain=0.45, interval=(0, 0), min_gap=0.3),
+	'content/audio/sounds/ship_sinking.ogg': AmbientSound(gain=0.6, interval=(0, 0), min_gap=1),
+	# the horn call of an attack order (horizons/gui/mousetools/attackingtool.py)
+	'content/audio/sounds/attack_order.ogg': AmbientSound(gain=0.6, interval=(0, 0), min_gap=3),
 }
 
 

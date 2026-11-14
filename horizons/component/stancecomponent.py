@@ -179,7 +179,10 @@ class LimitedMoveStance(StanceComponent):
 		"""
 		When moving back try to find target. If found, attack it and drop movement
 		"""
-		target = self.get_target(self.stance_radius + self.instance._max_range)
+		# only targets in the area the unit holds: searching around the unit itself, it
+		# turned to the target it had just given up, and chased it across the map
+		target = self.get_target(self.stance_radius + self.instance._max_range,
+		                         getattr(self, "return_position", None))
 		if target:
 			self.instance.attack(target)
 			self.state = "auto_attack"
@@ -192,17 +195,21 @@ class LimitedMoveStance(StanceComponent):
 		"""
 		if not Circle(self.return_position, self.move_range).contains(self.instance.position.center) or \
 			not self.instance.is_attacking():
+			# give the target up, or the chase (MovingWeaponHolder._check_pursuit) goes on
+			self.instance.stop_attack()
 			try:
 				self.instance.move(self.return_position)
 			except MoveNotPossible:
 				self.instance.move(Circle(self.return_position, self.stance_radius))
 			self.state = "move_back"
 
-	def get_target(self, radius: int | float):
+	def get_target(self, radius: int | float, centre=None):
 		"""
-		Returns closest attackable unit in radius
+		Returns closest attackable unit in radius (around centre, default: the unit)
 		"""
-		enemies = [u for u in self.session.world.get_health_instances(self.instance.position.center, radius)
+		if centre is None:
+			centre = self.instance.position.center
+		enemies = [u for u in self.session.world.get_health_instances(centre, radius)
 		           if self.session.world.diplomacy.are_enemies(u.owner, self.instance.owner)]
 
 		if not enemies:
