@@ -49,6 +49,9 @@ class ProducerOverviewTabBase(OverviewTab):
 class UnitbuilderTabBase(ProducerOverviewTabBase):
 	"""Tab Baseclass that can be used by unit builders."""
 
+	# queue icons that fit next to each other into the tab
+	QUEUE_ICONS = 4
+
 	def show(self):
 		self._shown_queue = None
 		super().show()
@@ -150,7 +153,9 @@ class UnitbuilderTabBase(ProducerOverviewTabBase):
 		self._shown_queue = list(queue)
 		queue_container = container_active.findChild(name="queue_container")
 		queue_container.removeAllChildren()
-		for place_in_queue, unit_type in enumerate(queue):
+		# as many icons as fit into the tab, then "+N" for the rest
+		shown = queue if len(queue) <= self.QUEUE_ICONS else queue[:self.QUEUE_ICONS - 1]
+		for place_in_queue, unit_type in enumerate(shown):
 			image = self.__class__.UNIT_THUMBNAIL.format(type_id=unit_type)
 			helptext = T("{ship} (place in queue: {place})").format(
 		            ship=self.instance.session.db.get_unit_type_name(unit_type),
@@ -177,6 +182,9 @@ class UnitbuilderTabBase(ProducerOverviewTabBase):
 				# a gap, the sails of the thumbnails fill their width
 				queue_container.addChild(Spacer(fixed_size=(8, 1)))
 			queue_container.addChild(icon)
+		if len(shown) < len(queue):
+			queue_container.addChild(Spacer(fixed_size=(8, 1)))
+			queue_container.addChild(Label(name="queue_more", text=f"+{len(queue) - len(shown)}"))
 
 	def update_needed_resources(self, needed_res_container):
 		""" Update needed resources """
