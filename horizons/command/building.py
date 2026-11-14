@@ -33,6 +33,11 @@ from horizons.util.shapes import Point
 from horizons.util.worldobject import WorldObject, WorldObjectNotFound
 
 
+def _get_auto_unload_setting():
+	fife = horizons.globals.fife
+	return True if fife is None else bool(fife.get_uh_setting("AutoUnload"))
+
+
 class Build(Command):
 	"""Command class that builds an object."""
 	def __init__(self, building, x, y, island, rotation=45, ship=None, ownerless=False,
@@ -62,6 +67,10 @@ class Build(Command):
 		self.tearset = tearset or set()
 		self.data = data or {}
 		self.action_set_id = action_set_id
+		# whether a ship that founds a settlement unloads into the new warehouse: the setting
+		# of the player who gives the order, sent along with the command, so that every
+		# computer in a multiplayer game does the same
+		self.auto_unload = self.ship is not None and _get_auto_unload_setting()
 
 	def __call__(self, issuer=None):
 		"""Execute the command
@@ -151,7 +160,7 @@ class Build(Command):
 		from horizons.world.player import HumanPlayer
 		if (building.id == BUILDINGS.WAREHOUSE
 		    and isinstance(building.owner, HumanPlayer)
-		    and horizons.globals.fife.get_uh_setting("AutoUnload")):
+		    and getattr(self, 'auto_unload', True)):
 			ship = WorldObject.get_object_by_id(self.ship)
 			ship_inv = ship.get_component(StorageComponent).inventory
 			settlement_inv = building.settlement.get_component(StorageComponent).inventory
