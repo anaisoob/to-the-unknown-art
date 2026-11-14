@@ -128,6 +128,10 @@ More details can be found at http://www.musopen.org/music/piece/1568
 development/models/fox.glb and rendered with development/render_unit.py into
 content/gfx/units/animals/as_fox0/ . Source: https://poly.pizza/m/Bc97C66HKi
 
+"cannon fire" by Thimras, released under CC0 1.0, made into
+content/audio/sounds/cannon0.ogg, cannon1.ogg and cannon2.ogg (mono, three pitches)
+by development/make_cannon_sound.sh . Source: https://opengameart.org/content/cannon-fire
+
 
 Published under the terms of Creative Commons Attribution 3.0 Unported License
 (see CC-BY) are:

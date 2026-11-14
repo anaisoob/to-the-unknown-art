@@ -68,6 +68,16 @@ Linux tarball in `dist/`).
    - Barracks: more than the swordsman (the scout production line is an empty
      placeholder).
    - Ground combat and its use by the AI.
+   - Sea combat (asked for 2026-11-14):
+     - smarter defence: a ship under fire fires back if it is a warship, other
+       ships flee;
+     - the small fishing boats can be targeted too;
+     - smoke over a badly damaged ship while it is being fought, not later when it
+       only lies there with little health in peace time;
+     - a ship that is destroyed sinks for a few seconds instead of vanishing (the CC0
+       pack of the cannon shot also has ship_destroyed, cannon_hit and cannon_miss:
+       https://opengameart.org/content/battle-at-sea);
+     - a sound or a voice ("Attack!") when a target is given with the right click.
 
 4. **Quality of life**
    - Done: input resources in the production overview lead to their producers

@@ -30,8 +30,10 @@ from horizons.util.changelistener import metaChangeListenerDecorator
 from horizons.util.python.callback import Callback
 from horizons.util.shapes import Point
 
-# the shots of cannons (development/make_cannon_sound.py), heard when fired in view
+# the shots of cannons (development/make_cannon_sound.sh), heard when fired in view
 CANNON_SOUNDS = tuple(f'content/audio/sounds/cannon{i}.ogg' for i in range(3))
+# share of the damage that units near the one hit take (within the attack radius)
+SPLASH_SHARE = 0.3
 
 
 @metaChangeListenerDecorator("attack_ready")
@@ -95,10 +97,15 @@ class Weapon:
 		attack_radius = session.db.get_weapon_attack_radius(weapon_id)
 
 		units = session.world.get_health_instances(position, attack_radius)
+		# the unit that was hit takes the whole damage, the others around it only some:
+		# the one nearest to the point of impact (the target, unless it sailed away),
+		# by worldid if two are as near (the same in every multiplayer game)
+		units.sort(key=lambda unit: (unit.position.distance(position), unit.worldid))
 
-		for unit in units:
+		for i, unit in enumerate(units):
+			share = 1 if i == 0 else SPLASH_SHARE
 			cls.log.debug("dealing damage to %s", unit)
-			unit.get_component(HealthComponent).deal_damage(weapon_id, damage)
+			unit.get_component(HealthComponent).deal_damage(weapon_id, damage * share)
 
 	def make_attack_ready(self):
 		self.attack_ready = True
