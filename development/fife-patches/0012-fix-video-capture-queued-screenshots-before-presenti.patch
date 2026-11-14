@@ -1,0 +1,167 @@
+From 6ab88b4d64595816e0d6b63dec2c670d7f0d8af2 Mon Sep 17 00:00:00 2001
+From: anaisoob <anaisoob@tutamail.com>
+Date: Sat, 14 Nov 2026 23:07:56 +0100
+Subject: [PATCH] fix(video): capture queued screenshots before presenting
+
+Keyboard callbacks run before rendering a frame. Queue the capture until
+endFrame, while the window backbuffer contains the completed scene and GUI,
+before SDL presentation or OpenGL buffer swapping invalidates its contents.
+The synchronous captureScreen API remains available for existing callers.
+---
+ FORK.md                                       |  7 ++++++-
+ src/fife/video/opengl/renderbackendopengl.cpp |  2 ++
+ src/fife/video/renderbackend.cpp              | 15 +++++++++++++++
+ src/fife/video/renderbackend.h                | 11 +++++++++++
+ src/fife/video/sdl/renderbackendsdl.cpp       |  2 ++
+ src/fife/video/video.i                        |  2 ++
+ 6 files changed, 38 insertions(+), 1 deletion(-)
+
+diff --git a/FORK.md b/FORK.md
+index bef5374c6..e2d007bb1 100644
+--- a/FORK.md
++++ b/FORK.md
+@@ -37,4 +37,9 @@ fifengine: LGPL-2.1-or-later (see LICENSE.md).
+   raising a KeyError ('mouseEntered' when a widget with a tooltip went away), which
+   ended the game.
+ 
+-The full list is `git log 1f4f20235..HEAD`.
++- 2026-11-14, `video/renderbackend.{h,cpp}`, `video/video.i`,
++  `video/{sdl,opengl}/renderbackend*.cpp`: queued screenshots are captured from
++  the completed frame before presentation. Reading the backbuffer directly in
++  a key event could save an entirely black image.
++
++The full list is `git log 1f4f20235..HEAD` (plus the shipped patches).
+diff --git a/src/fife/video/opengl/renderbackendopengl.cpp b/src/fife/video/opengl/renderbackendopengl.cpp
+index 1e72d00b7..6b50ec655 100644
+--- a/src/fife/video/opengl/renderbackendopengl.cpp
++++ b/src/fife/video/opengl/renderbackendopengl.cpp
+@@ -1,5 +1,6 @@
+ // SPDX-License-Identifier: LGPL-2.1-or-later
+ // SPDX-FileCopyrightText: 2005 - 2026 Fifengine contributors
++// Modified 2026-11-14 for To The Unknown: capture queued screenshots before presentation (see FORK.md).
+ 
+ #include "renderbackendopengl.h"
+ 
+@@ -391,6 +392,7 @@ namespace FIFE
+ 
+     void RenderBackendOpenGL::endFrame()
+     {
++        capturePendingScreenshots();
+         if (m_window != nullptr) {
+             SDL_GL_SwapWindow(m_window);
+         }
+diff --git a/src/fife/video/renderbackend.cpp b/src/fife/video/renderbackend.cpp
+index 9079867d8..b560c32ea 100644
+--- a/src/fife/video/renderbackend.cpp
++++ b/src/fife/video/renderbackend.cpp
+@@ -1,5 +1,6 @@
+ // SPDX-License-Identifier: LGPL-2.1-or-later
+ // SPDX-FileCopyrightText: 2005 - 2026 Fifengine contributors
++// Modified 2026-11-14 for To The Unknown: capture queued screenshots before presentation (see FORK.md).
+ 
+ // Corresponding header include
+ #include "renderbackend.h"
+@@ -65,6 +66,20 @@ namespace FIFE
+         }
+     }
+ 
++    void RenderBackend::requestScreenshot(std::string const & filename)
++    {
++        m_pendingScreenshots.push_back(filename);
++    }
++
++    void RenderBackend::capturePendingScreenshots()
++    {
++        std::vector<std::string> requests;
++        requests.swap(m_pendingScreenshots);
++        for (auto const & filename : requests) {
++            captureScreen(filename);
++        }
++    }
++
+     void RenderBackend::endFrame()
+     {
+         if (m_isframelimit && m_framelimit > 0) {
+diff --git a/src/fife/video/renderbackend.h b/src/fife/video/renderbackend.h
+index 52245c368..bf4cfff9a 100644
+--- a/src/fife/video/renderbackend.h
++++ b/src/fife/video/renderbackend.h
+@@ -1,5 +1,6 @@
+ // SPDX-License-Identifier: LGPL-2.1-or-later
+ // SPDX-FileCopyrightText: 2005 - 2026 Fifengine contributors
++// Modified 2026-11-14 for To The Unknown: capture queued screenshots before presentation (see FORK.md).
+ 
+ #ifndef FIFE_VIDEO_RENDERBACKEND_H
+ #define FIFE_VIDEO_RENDERBACKEND_H
+@@ -232,6 +233,12 @@ namespace FIFE
+              */
+             virtual void captureScreen(std::string const & filename, uint32_t width, uint32_t height) = 0;
+ 
++            /** Queue a screenshot of the next completed window frame, before presenting.
++             * Input handlers run before rendering, when the backbuffer is not valid.
++             * The file is written by endFrame(), not synchronously by this method.
++             */
++            void requestScreenshot(std::string const & filename);
++
+             SDL_Window* getWindow()
+             {
+                 return m_window;
+@@ -648,6 +655,9 @@ namespace FIFE
+             void addControlPoints(std::vector<Point> const & points, std::vector<Point>& newPoints);
+ 
+         protected:
++            /** Called by each backend immediately before swapping/presenting. */
++            void capturePendingScreenshots();
++
+             /** Sets given clip area into image
+              *  @see pushClipArea
+              */
+@@ -710,6 +720,7 @@ namespace FIFE
+             ScalingMode m_scalingMode;
+ 
+         private:
++            std::vector<std::string> m_pendingScreenshots;
+             bool m_isframelimit;
+             Uint64 m_frame_start;
+             uint16_t m_framelimit;
+diff --git a/src/fife/video/sdl/renderbackendsdl.cpp b/src/fife/video/sdl/renderbackendsdl.cpp
+index 4ca6cf70e..5dbfb52eb 100644
+--- a/src/fife/video/sdl/renderbackendsdl.cpp
++++ b/src/fife/video/sdl/renderbackendsdl.cpp
+@@ -1,5 +1,6 @@
+ // SPDX-License-Identifier: LGPL-2.1-or-later
+ // SPDX-FileCopyrightText: 2005 - 2026 Fifengine contributors
++// Modified 2026-11-14 for To The Unknown: capture queued screenshots before presentation (see FORK.md).
+ // Modified 2026-11-08 and 2026-11-10 in the To The Unknown fork (see FORK.md): HiDPI render scale in startFrame(), FIFE_PIXEL_DENSITY, renderer name on stdout
+ 
+ // Corresponding header include
+@@ -246,6 +247,7 @@ namespace FIFE
+ 
+     void RenderBackendSDL::endFrame()
+     {
++        capturePendingScreenshots();
+         SDL_RenderPresent(m_renderer);
+         RenderBackend::endFrame();
+     }
+diff --git a/src/fife/video/video.i b/src/fife/video/video.i
+index ab7bb61cc..e3d841c9c 100644
+--- a/src/fife/video/video.i
++++ b/src/fife/video/video.i
+@@ -1,5 +1,6 @@
+ // SPDX-License-Identifier: LGPL-2.1-or-later
+ // SPDX-FileCopyrightText: 2005 - 2026 Fifengine contributors
++// Modified 2026-11-14 for To The Unknown: capture queued screenshots before presentation (see FORK.md).
+ // Modified 2026-11-10 in the To The Unknown fork (see FORK.md): nearest scaling for images (no dark lines between ground tiles when zoomed)
+ 
+ %module fife
+@@ -194,6 +195,7 @@ namespace FIFE {
+ 
+ 		void captureScreen(const std::string& filename);
+ 		void captureScreen(const std::string& filename, uint32_t width, uint32_t height);
++		void requestScreenshot(const std::string& filename);
+ 		uint32_t getWidth() const;
+ 		uint32_t getHeight() const;
+ 		uint32_t getScreenWidth() const;
+-- 
+2.47.3
+

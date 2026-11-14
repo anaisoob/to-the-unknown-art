@@ -20,6 +20,7 @@
 # ###################################################
 
 import datetime
+import logging
 import os
 import os.path
 import shutil
@@ -29,8 +30,10 @@ from fife import fife
 
 import horizons.globals
 from horizons.constants import PATHS
+from horizons.extscheduler import ExtScheduler
 from horizons.i18n import gettext as T
 from horizons.util.living import LivingObject
+from horizons.util.python.callback import Callback
 
 from .keyconfig import KeyConfig
 
@@ -78,20 +81,18 @@ class MainListener(fife.IKeyListener, fife.ICommandListener, LivingObject):
 			# save the screenshot into a temporary file because fife doesn't support unicode paths
 			temp_handle, temp_path = tempfile.mkstemp()
 			os.close(temp_handle)
-			horizons.globals.fife.engine.getRenderBackend().captureScreen(temp_path)
-
-			# move the screenshot into the final location
 			filename = datetime.datetime.now().isoformat('.').replace(":", "-") + ".png"
 			final_path = os.path.join(PATHS.SCREENSHOT_DIR, filename)
-			shutil.move(temp_path, final_path)
-
-			# ingame message if there is a session and it is fully initialized:
-			# pressing S on loading screen finds a session but no gui usually.
-			main_module = _get_horizons_main()
-			session = main_module.session
-			if session is not None and session.ingame_gui is not None:
-				session.ingame_gui.message_widget.add('SCREENSHOT',
-				                                      message_dict={'file': final_path})
+			backend = horizons.globals.fife.engine.getRenderBackend()
+			if hasattr(backend, 'requestScreenshot'):
+				# Key events run before the scene is drawn. Capture the completed
+				# frame before presentation, then move the file after the pump.
+				backend.requestScreenshot(temp_path)
+				ExtScheduler().add_new_object(Callback(self._finish_screenshot, temp_path, final_path),
+				                              self, run_in=0)
+			else: # compatibility with an engine built without the queued capture API
+				backend.captureScreen(temp_path)
+				self._finish_screenshot(temp_path, final_path)
 		elif action == _Actions.QUICKLOAD:
 			_get_horizons_main()._load_last_quicksave()
 		elif action == _Actions.NEXT_TRACK:
@@ -103,6 +104,17 @@ class MainListener(fife.IKeyListener, fife.ICommandListener, LivingObject):
 
 		if key_event_handled:
 			evt.consume() # prevent other listeners from being called
+
+	def _finish_screenshot(self, temp_path, final_path):
+		if not os.path.getsize(temp_path):
+			os.unlink(temp_path)
+			logging.getLogger('gui.screenshot').warning('Could not capture screenshot')
+			return
+		shutil.move(temp_path, final_path)
+		# The loading screen may have a session without an ingame GUI yet.
+		session = _get_horizons_main().session
+		if session is not None and session.ingame_gui is not None:
+			session.ingame_gui.message_widget.add('SCREENSHOT', message_dict={'file': final_path})
 
 	def keyReleased(self, evt):
 		pass
