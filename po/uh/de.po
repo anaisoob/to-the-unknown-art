@@ -6174,7 +6174,7 @@ msgstr "Serveradresse:"
 
 #: horizons/gui/modules/multiplayermenu.py
 msgid "Host on this computer"
-msgstr "Auf diesem Computer bereitstellen"
+msgstr "Auf diesem PC bereitstellen"
 
 #: horizons/gui/modules/multiplayermenu.py
 msgid "Enter the address of the computer that hosts the game, for example 192.168.1.20."
@@ -6209,7 +6209,7 @@ msgstr "Keine Verbindung zum Server unter {address}."
 #: horizons/gui/modules/multiplayermenu.py
 #, python-brace-format
 msgid "Check the address, and that the hosting player has chosen 'Host on this computer'. A firewall on that computer must let UDP port {port} through."
-msgstr "Prüft die Adresse und ob der bereitstellende Spieler „Auf diesem Computer bereitstellen“ gewählt hat. Eine Firewall auf jenem Computer muss UDP-Port {port} durchlassen."
+msgstr "Prüft die Adresse und ob der bereitstellende Spieler „Auf diesem PC bereitstellen“ gewählt hat. Eine Firewall auf jenem Computer muss UDP-Port {port} durchlassen."
 
 #: horizons/gui/modules/multiplayermenu.py
 msgid "Host a game"
