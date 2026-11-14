@@ -73,23 +73,36 @@ Linux tarball in `dist/`).
      a chasing ship sets a new course when its target sails off; only the ship hit
      takes the whole cannon damage, the ones near it 30 %; pirate ships mend at sea
      (1 % every 2 s) while they do not fight; cannon damage 2 instead of 7 (a huker
-     sank in ~9 s under one frigate, now ~32 s).
+     sank in ~9 s under one frigate, now ~32 s); a horn call when an attack is
+     ordered (CC0 "War Horns" by Eldritch Grim).
    - Sea combat (asked for 2026-11-14):
      - smarter defence: a ship under fire fires back if it is a warship, other
        ships flee;
      - the small fishing boats can be targeted too, and flee home to their
        fisherman when attacked;
-     - pirates have no warehouse, so their ships are never repaired: a hideout, or
-       slow repair at sea out of combat;
      - smoke over a badly damaged ship while it is being fought, not later when it
        only lies there with little health in peace time;
      - a ship that is destroyed sinks for a few seconds instead of vanishing (the CC0
        pack of the cannon shot also has ship_destroyed, cannon_hit and cannon_miss:
        https://opengameart.org/content/battle-at-sea);
-     - a sound or a voice ("Attack!") when a target is given with the right click;
      - ships can attack buildings (on the coast, in cannon range), which lose health
        much slower than ships;
      - a damaged ship hits less hard: the more damaged, the less damage its cannons do.
+   - Sea combat, proposed 2026-11-14 (not asked for yet):
+     - shots are invisible: a puff of smoke at the cannons, a splash where a ball
+       falls into the water, a flash and splinters on a hit, with the hit and miss
+       sounds of the same CC0 pack as the cannon shot;
+     - a message when an own ship is attacked out of view, with a button to look at
+       it (ships are often far away, e.g. on a trade route);
+     - shots may miss, more often at long range (session random, so multiplayer
+       stays in sync);
+     - repair at the warehouse costs boards (and tools for warships) instead of
+       being free;
+     - a sunk ship loses its cargo (floating goods to pick up?); sinking a pirate
+       brings a reward in gold;
+     - a warship can escort a trade ship (follow it, defend it); AI warships guard
+       their trade routes;
+     - tooltips that explain the stances of a warship.
 
 4. **Quality of life**
    - Done: input resources in the production overview lead to their producers

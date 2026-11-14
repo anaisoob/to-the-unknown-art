@@ -24,8 +24,12 @@ from fife import fife
 import horizons.globals
 from horizons.command.diplomacy import AddEnemyPair
 from horizons.command.unit import Act, Attack
+from horizons.component.ambientsoundcomponent import AmbientSoundComponent
 from horizons.component.healthcomponent import HealthComponent
 from horizons.gui.mousetools.selectiontool import SelectionTool
+
+# development/make_attack_sound.sh
+ATTACK_ORDER_SOUND = 'content/audio/sounds/attack_order.ogg'
 
 
 class AttackingTool(SelectionTool):
@@ -55,9 +59,13 @@ class AttackingTool(SelectionTool):
 			if target:
 				if not self.session.world.diplomacy.are_enemies(self.session.world.player, target.owner):
 					AddEnemyPair(self.session.world.player, target.owner).execute(self.session)
-				for i in self.session.selected_instances:
-					if hasattr(i, 'attack'):
-						Attack(i, target).execute(self.session)
+				attackers = [i for i in self.session.selected_instances if hasattr(i, 'attack')]
+				for i in attackers:
+					Attack(i, target).execute(self.session)
+				if attackers:
+					# the order is heard: a horn call (not on the map, not more often than
+					# its min_gap in AMBIENT_SOUNDS)
+					AmbientSoundComponent.play_ambient_once(ATTACK_ORDER_SOUND)
 			else:
 				for i in self.session.selected_instances:
 					if i.movable:

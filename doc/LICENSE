@@ -132,6 +132,10 @@ content/gfx/units/animals/as_fox0/ . Source: https://poly.pizza/m/Bc97C66HKi
 content/audio/sounds/cannon0.ogg, cannon1.ogg and cannon2.ogg (mono, three pitches)
 by development/make_cannon_sound.sh . Source: https://opengameart.org/content/cannon-fire
 
+"War Horns" by Eldritch Grim, released under CC0 1.0: its first horn call is
+content/audio/sounds/attack_order.ogg (development/make_attack_sound.sh).
+Source: https://opengameart.org/content/war-horns
+
 
 Published under the terms of Creative Commons Attribution 3.0 Unported License
 (see CC-BY) are:

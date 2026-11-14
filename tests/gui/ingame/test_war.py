@@ -23,12 +23,15 @@
 
 from unittest import mock
 
+from fife import fife
+
 import horizons.globals
 from horizons.command.unit import CreateUnit
 from horizons.component.ambientsoundcomponent import AmbientSoundComponent
 from horizons.component.healthcomponent import HealthComponent
 from horizons.constants import UNITS, WEAPONS
 from horizons.gui.mousetools import AttackingTool, SelectionTool
+from horizons.gui.mousetools.attackingtool import ATTACK_ORDER_SOUND
 from horizons.util.shapes import Point
 from horizons.world.units import weapon
 from tests.gui import gui_test
@@ -104,3 +107,33 @@ def test_cannon_shots_are_heard_in_view(gui):
 		# a shot far out of view is not heard
 		cannon._play_shot(Point(x + 200, y + 200))
 		assert play.call_count == shots
+
+
+@gui_test(use_fixture='plain', timeout=60)
+def test_an_attack_order_is_heard(gui):
+	session = gui.session
+	player = session.world.player
+	pirate = session.world.pirate
+	x, y = _open_water(session)
+	frigate = CreateUnit(player.worldid, UNITS.FRIGATE, x, y)(player)
+	enemy = CreateUnit(pirate.worldid, UNITS.PIRATE_SHIP, x + 8, y)(pirate)
+	gui.select([frigate])
+	tool = session.ingame_gui.cursor
+	assert isinstance(tool, AttackingTool)
+
+	evt = mock.Mock()
+	evt.getButton.return_value = fife.MouseEvent.RIGHT
+	evt.isConsumedByWidgets.return_value = False
+	evt.getX.return_value = evt.getY.return_value = 100
+	with mock.patch.object(AmbientSoundComponent, 'play_ambient_once') as play, \
+	     mock.patch.object(tool, '_get_attackable_instance', return_value=enemy):
+		tool.mousePressed(evt)
+	# (the cannons may already fire too)
+	assert [c for c in play.call_args_list if c[0] == (ATTACK_ORDER_SOUND,)] == [mock.call(ATTACK_ORDER_SOUND)]
+	assert frigate.get_attack_target() is enemy
+
+	# a plain move order is silent
+	with mock.patch.object(AmbientSoundComponent, 'play_ambient_once') as play, \
+	     mock.patch.object(tool, '_get_attackable_instance', return_value=None):
+		tool.mousePressed(evt)
+	assert not [c for c in play.call_args_list if c[0] == (ATTACK_ORDER_SOUND,)]

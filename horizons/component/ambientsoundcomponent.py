@@ -44,6 +44,8 @@ AMBIENT_SOUNDS = {
 	# cannon shots (horizons/world/units/weapon.py): a volley must not pile up into one blast
 	**{f'content/audio/sounds/cannon{i}.ogg': AmbientSound(gain=0.5, interval=(0, 0), min_gap=0.25)
 	   for i in range(3)},
+	# the horn call of an attack order (horizons/gui/mousetools/attackingtool.py)
+	'content/audio/sounds/attack_order.ogg': AmbientSound(gain=0.6, interval=(0, 0), min_gap=3),
 }
 
 
