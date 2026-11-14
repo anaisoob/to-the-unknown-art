@@ -30,7 +30,8 @@ pytestmark = pytest.mark.skipif(enet is None, reason='No enet bindings available
 
 @gui_test(timeout=120)
 def test_host_on_this_computer(gui):
-	"""'Host on this computer' starts the game's own server and connects to it."""
+	"""'Host on this computer' starts the game's own server and goes straight to
+	choosing the map, then into the lobby; leaving both returns to the main menu."""
 	def host():
 		gui.trigger('multiplayer_connect_window/host')
 		# then a popup tells the address the other players join with
@@ -40,17 +41,30 @@ def test_host_on_this_computer(gui):
 
 	with gui.handler(host):
 		gui.trigger('menu/multi_label')
+	gui.run(1)
 
 	assert localserver.is_running()
 	assert NetworkInterface().is_connected
-	assert len(NetworkInterface().get_active_games()) == 0
+	assert not gui.find('multiplayermenu')  # no list of games
+	assert gui.find('multiplayer_creategame')
 
-	gui.trigger('multiplayermenu/create')
 	gui.find('maplist').select('quattro')
 	gui.find('playerlimit').select(2)
 	gui.trigger('multiplayer_creategame/create')
 	assert len(NetworkInterface().get_active_games()) == 1
 
+	# send a chat message, change the name in the lobby
+	gui.find('chatTextField').write('Text').enter()
+	gui.trigger('multiplayer_gamelobby/pname_' + NetworkInterface().get_client_name())
+	gui.find('set_player_details_dialog_window/playername').write('Darkwing')
+	gui.trigger('set_player_details_dialog_window/okButton')
+	gui.run(2)
+	assert NetworkInterface().get_client_name() == 'Darkwing'
+
 	gui.trigger('multiplayer_gamelobby/cancel')
+	gui.trigger('multiplayer_creategame/cancel')
+	gui.run(1)
+	assert gui.find('menu')
+	assert not NetworkInterface().is_connected
 	localserver.stop()
 	assert not localserver.is_running()

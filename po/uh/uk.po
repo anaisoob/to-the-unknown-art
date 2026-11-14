@@ -4776,3 +4776,23 @@ msgstr "Не вдалося під’єднатися до сервера за �
 #, python-brace-format
 msgid "Check the address, and that the hosting player has chosen 'Host on this computer'. A firewall on that computer must let UDP port {port} through."
 msgstr "Перевірте адресу і те, що гравець, який розміщує гру, вибрав «Розмістити на цьому комп’ютері». Брандмауер на тому комп’ютері має пропускати UDP-порт {port}."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host a game"
+msgstr "Розмістити гру"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "You choose the map, the others join you."
+msgstr "Ви вибираєте карту, інші приєднуються до вас."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join a game"
+msgstr "Приєднатися до гри"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join"
+msgstr "Приєднатися"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The host hasn't started a game yet. Try again in a moment."
+msgstr "Господар ще не почав гру. Спробуйте ще раз трохи згодом."

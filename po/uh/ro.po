@@ -4362,3 +4362,23 @@ msgstr "Nu s-a putut face conexiunea cu serverul de la {address}."
 #, python-brace-format
 msgid "Check the address, and that the hosting player has chosen 'Host on this computer'. A firewall on that computer must let UDP port {port} through."
 msgstr "Verifică adresa și dacă jucătorul gazdă a ales „Găzduiește pe acest calculator”. Paravanul de protecție de pe acel calculator trebuie să lase să treacă portul UDP {port}."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host a game"
+msgstr "Găzduiește un joc"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "You choose the map, the others join you."
+msgstr "Tu alegi harta, ceilalți ți se alătură."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join a game"
+msgstr "Alătură-te unui joc"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join"
+msgstr "Alătură-te"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The host hasn't started a game yet. Try again in a moment."
+msgstr "Gazda nu a pornit încă un joc. Încearcă din nou peste câteva momente."

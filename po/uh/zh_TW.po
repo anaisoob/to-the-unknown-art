@@ -4410,3 +4410,23 @@ msgstr "無法連線到位於 {address} 的伺服器。"
 #, python-brace-format
 msgid "Check the address, and that the hosting player has chosen 'Host on this computer'. A firewall on that computer must let UDP port {port} through."
 msgstr "請檢查位址，並確認主持的玩家已選擇「在這台電腦上主持」。那台電腦的防火牆必須允許 UDP 連接埠 {port} 通過。"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host a game"
+msgstr "主持遊戲"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "You choose the map, the others join you."
+msgstr "你來選擇地圖，其他人加入你。"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join a game"
+msgstr "加入遊戲"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join"
+msgstr "加入"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The host hasn't started a game yet. Try again in a moment."
+msgstr "主持者還沒有開始遊戲。請稍後再試。"

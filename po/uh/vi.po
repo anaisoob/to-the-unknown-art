@@ -4335,3 +4335,23 @@ msgstr "Không thể kết nối tới máy chủ tại {address}."
 #, python-brace-format
 msgid "Check the address, and that the hosting player has chosen 'Host on this computer'. A firewall on that computer must let UDP port {port} through."
 msgstr "Hãy kiểm tra địa chỉ, và xem người chơi làm chủ đã chọn 'Làm chủ trên máy tính này' chưa. Tường lửa trên máy tính đó phải cho phép cổng UDP {port} đi qua."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host a game"
+msgstr "Làm chủ trò chơi"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "You choose the map, the others join you."
+msgstr "Bạn chọn bản đồ, những người khác tham gia cùng bạn."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join a game"
+msgstr "Tham gia trò chơi"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join"
+msgstr "Tham gia"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The host hasn't started a game yet. Try again in a moment."
+msgstr "Chủ trò chơi chưa bắt đầu trò chơi nào. Hãy thử lại sau giây lát."

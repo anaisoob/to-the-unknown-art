@@ -4790,3 +4790,23 @@ msgstr "Nije se moguće spojiti s poslužiteljem na {address}."
 #, python-brace-format
 msgid "Check the address, and that the hosting player has chosen 'Host on this computer'. A firewall on that computer must let UDP port {port} through."
 msgstr "Provjeri adresu i je li igrač koji pokreće igru odabrao „Pokreni na ovom računalu”. Vatrozid na tom računalu mora propuštati UDP port {port}."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host a game"
+msgstr "Pokreni igru"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "You choose the map, the others join you."
+msgstr "Ti biraš kartu, a ostali ti se pridružuju."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join a game"
+msgstr "Pridruži se igri"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join"
+msgstr "Pridruži se"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The host hasn't started a game yet. Try again in a moment."
+msgstr "Domaćin još nije pokrenuo igru. Pokušaj ponovno za trenutak."

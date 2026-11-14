@@ -4339,3 +4339,23 @@ msgstr "Níorbh fhéidir ceangal leis an bhfreastalaí ag {address}."
 #, python-brace-format
 msgid "Check the address, and that the hosting player has chosen 'Host on this computer'. A firewall on that computer must let UDP port {port} through."
 msgstr "Seiceáil an seoladh, agus gur roghnaigh an t-imreoir óstála 'Óstáil ar an ríomhaire seo'. Caithfidh balla dóiteáin an ríomhaire sin port UDP {port} a ligean tríd."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host a game"
+msgstr "Óstáil cluiche"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "You choose the map, the others join you."
+msgstr "Roghnaíonn tusa an léarscáil, tagann na daoine eile isteach chugat."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join a game"
+msgstr "Téigh isteach i gcluiche"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join"
+msgstr "Téigh isteach"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The host hasn't started a game yet. Try again in a moment."
+msgstr "Níor thosaigh an t-óstach cluiche fós. Bain triail eile as i gceann nóiméid."

@@ -4347,3 +4347,23 @@ msgstr "Nepavyko prisijungti prie serverio adresu {address}."
 #, python-brace-format
 msgid "Check the address, and that the hosting player has chosen 'Host on this computer'. A firewall on that computer must let UDP port {port} through."
 msgstr "Patikrinkite adresą ir ar žaidimo šeimininkas pasirinko „Būti šeimininku šiame kompiuteryje“. To kompiuterio užkarda turi praleisti UDP prievadą {port}."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host a game"
+msgstr "Būti žaidimo šeimininku"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "You choose the map, the others join you."
+msgstr "Jūs pasirenkate žemėlapį, kiti prisijungia prie jūsų."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join a game"
+msgstr "Prisijungti prie žaidimo"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join"
+msgstr "Prisijungti"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The host hasn't started a game yet. Try again in a moment."
+msgstr "Šeimininkas dar nepradėjo žaidimo. Pabandykite vėl po akimirkos."

@@ -5523,3 +5523,23 @@ msgstr "Yhteyttä palvelimeen osoitteessa {address} ei saatu."
 #, python-brace-format
 msgid "Check the address, and that the hosting player has chosen 'Host on this computer'. A firewall on that computer must let UDP port {port} through."
 msgstr "Tarkista osoite ja että isännöivä pelaaja on valinnut ”Isännöi tällä tietokoneella”. Sen tietokoneen palomuurin on päästettävä UDP-portti {port} läpi."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host a game"
+msgstr "Isännöi peliä"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "You choose the map, the others join you."
+msgstr "Sinä valitset kartan, muut liittyvät seuraasi."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join a game"
+msgstr "Liity peliin"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join"
+msgstr "Liity"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The host hasn't started a game yet. Try again in a moment."
+msgstr "Isäntä ei ole vielä aloittanut peliä. Yritä hetken päästä uudelleen."

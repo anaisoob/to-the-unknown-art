@@ -5787,3 +5787,23 @@ msgstr "Kon geen verbinding maken met de server op {address}."
 #, python-brace-format
 msgid "Check the address, and that the hosting player has chosen 'Host on this computer'. A firewall on that computer must let UDP port {port} through."
 msgstr "Controleer het adres, en of de hostende speler ‘Hosten op deze computer’ heeft gekozen. Een firewall op die computer moet UDP-poort {port} doorlaten."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host a game"
+msgstr "Een spel hosten"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "You choose the map, the others join you."
+msgstr "Jij kiest de kaart, de anderen doen met je mee."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join a game"
+msgstr "Aan een spel deelnemen"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join"
+msgstr "Deelnemen"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The host hasn't started a game yet. Try again in a moment."
+msgstr "De host heeft nog geen spel gestart. Probeer het zo meteen opnieuw."

@@ -4423,3 +4423,23 @@ msgstr "ไม่สามารถเชื่อมต่อกับเซิ
 #, python-brace-format
 msgid "Check the address, and that the hosting player has chosen 'Host on this computer'. A firewall on that computer must let UDP port {port} through."
 msgstr "ตรวจสอบที่อยู่ และตรวจสอบว่าผู้เล่นที่เป็นโฮสต์ได้เลือก 'เป็นโฮสต์บนคอมพิวเตอร์เครื่องนี้' แล้ว ไฟร์วอลล์ของคอมพิวเตอร์เครื่องนั้นต้องอนุญาตพอร์ต UDP {port}"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host a game"
+msgstr "เป็นโฮสต์เกม"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "You choose the map, the others join you."
+msgstr "คุณเลือกแผนที่ ส่วนคนอื่นเข้าร่วมกับคุณ"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join a game"
+msgstr "เข้าร่วมเกม"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join"
+msgstr "เข้าร่วม"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The host hasn't started a game yet. Try again in a moment."
+msgstr "โฮสต์ยังไม่ได้เริ่มเกม ลองใหม่อีกครั้งในอีกสักครู่"

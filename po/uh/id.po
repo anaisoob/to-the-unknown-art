@@ -4500,3 +4500,23 @@ msgstr "Tidak dapat terhubung ke server di {address}."
 #, python-brace-format
 msgid "Check the address, and that the hosting player has chosen 'Host on this computer'. A firewall on that computer must let UDP port {port} through."
 msgstr "Periksa alamatnya, dan apakah pemain tuan rumah telah memilih 'Jadi tuan rumah di komputer ini'. Firewall di komputer itu harus meloloskan port UDP {port}."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host a game"
+msgstr "Jadi tuan rumah permainan"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "You choose the map, the others join you."
+msgstr "Anda memilih peta, yang lain bergabung dengan Anda."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join a game"
+msgstr "Bergabung ke permainan"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join"
+msgstr "Bergabung"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The host hasn't started a game yet. Try again in a moment."
+msgstr "Tuan rumah belum memulai permainan. Coba lagi sebentar lagi."

@@ -85,15 +85,21 @@ class MultiplayerConnect(Dialog):
 		self._gui.findChild(name='limits').text = T(
 			"Multiplayer games can't be saved yet, and the game ends for everyone when "
 			"one player leaves.")
+		self._gui.findChild(name='host_headline').text = T("Host a game")
+		self._gui.findChild(name='host_text').text = T("You choose the map, the others join you.")
+		self._gui.findChild(name='host').text = T("Host on this computer")
+		self._gui.findChild(name='join_headline').text = T("Join a game")
 		self._gui.findChild(name='address_label').text = T("Server address:")
 		address = self._gui.findChild(name='server_address')
 		address.text = str(horizons.globals.fife.get_uh_setting("MPServerAddress") or "")
-		self._gui.findChild(name='host').text = T("Host on this computer")
+		# Enter in the address field joins
+		address.capture(Callback(self._abort, 'join'))
+		self._gui.findChild(name='join').text = T("Join")
 		self._gui.adaptLayout()
 		self.return_events = {
-			OkButton.DEFAULT_NAME: 'join',
 			CancelButton.DEFAULT_NAME: None,
 			'host': 'host',
+			'join': 'join',
 		}
 
 	def act(self, retval):
@@ -136,7 +142,7 @@ def open_multiplayer(windows, multiplayermenu):
 		else:
 			text = T("Other players in your network join with the address of this computer.")
 		windows.open_popup(T("Your server is running"), text)
-	windows.open(multiplayermenu)
+	multiplayermenu.start(mode)
 
 
 def _use_server(host, port):
@@ -166,6 +172,18 @@ class MultiplayerMenu(Window):
 
 		# to track if the menu window is opened or not.
 		self._is_open = False
+		# 'host' or 'join': open the game creation or the host's lobby right away
+		# instead of the list of games (see `start`)
+		self._action = None
+		self._acted = False
+
+	def start(self, action):
+		"""Connect and go on to create a game ('host') or into the lobby of the first
+		open game on the server ('join'). The list of games is not shown: in a game
+		within one's own network there is one game on the server."""
+		self._action = action
+		self._acted = False
+		self._windows.open(self)
 
 	def hide(self):
 		# Save the player-data on hide so that other menus gets updated data
@@ -189,6 +207,17 @@ class MultiplayerMenu(Window):
 
 		# get updated player data
 		self._playerdata.update_data()
+
+		if self._action is not None or self._acted:
+			# never shown: act once, close when the player comes back from the
+			# game creation or the lobby (or when there was nothing to join)
+			action, self._action = self._action, None
+			if action is None:
+				ExtScheduler().add_new_object(self._close_if_on_top, self, run_in=0)
+			else:
+				self._acted = True
+				ExtScheduler().add_new_object(Callback(self._act, action), self, run_in=0)
+			return
 
 		self._gui.show()
 
@@ -330,13 +359,31 @@ class MultiplayerMenu(Window):
 		vbox_inner = self._gui.findChild(name="game_info")
 		vbox_inner.adaptLayout()
 
-	def _join_game(self):
+	def _act(self, action):
+		if action == 'host':
+			self._create_game()
+		else:
+			games = [g for g in self._games if g.uuid != -1 and g.player_count < g.player_limit]
+			if not games:
+				self._windows.open_popup(T("Multiplayer"),
+				                         T("The host hasn't started a game yet. Try again in a moment."))
+			else:
+				self._join_game(games[0])
+		# nothing opened on top (e.g. joining failed): back to the main menu
+		self._close_if_on_top()
+
+	def _close_if_on_top(self):
+		if self._windows._windows and self._windows._windows[-1] is self:
+			self._windows.close()
+
+	def _join_game(self, game=None):
 		"""Joins a multiplayer game. Displays lobby for that specific game"""
-		try:
-			index = self._gui.collectData('gamelist')
-			game = self._games[index]
-		except IndexError:
-			return
+		if game is None:
+			try:
+				index = self._gui.collectData('gamelist')
+				game = self._games[index]
+			except IndexError:
+				return
 
 		if game.uuid == -1: # -1 signals no game
 			if not horizons.globals.fife.get_uh_setting("MuteUISounds"):

@@ -4336,3 +4336,23 @@ msgstr ""
 #, python-brace-format
 msgid "Check the address, and that the hosting player has chosen 'Host on this computer'. A firewall on that computer must let UDP port {port} through."
 msgstr ""
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host a game"
+msgstr ""
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "You choose the map, the others join you."
+msgstr ""
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join a game"
+msgstr ""
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join"
+msgstr ""
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The host hasn't started a game yet. Try again in a moment."
+msgstr ""

@@ -6433,3 +6433,23 @@ msgstr "Povezava s strežnikom na {address} ni uspela."
 #, python-brace-format
 msgid "Check the address, and that the hosting player has chosen 'Host on this computer'. A firewall on that computer must let UDP port {port} through."
 msgstr "Preverite naslov in ali je igralec, ki gosti, izbral »Gosti na tem računalniku«. Požarni zid na tistem računalniku mora prepuščati vrata UDP {port}."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host a game"
+msgstr "Gosti igro"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "You choose the map, the others join you."
+msgstr "Vi izberete zemljevid, drugi se vam pridružijo."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join a game"
+msgstr "Pridruži se igri"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join"
+msgstr "Pridruži se"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The host hasn't started a game yet. Try again in a moment."
+msgstr "Gostitelj še ni začel igre. Poskusite znova čez trenutek."

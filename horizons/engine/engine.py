@@ -210,8 +210,13 @@ class Fife:
 			'attacking': 'content/gui/images/cursors/cursor_attack.png',
 			'pipette':   'content/gui/images/cursors/cursor_pipette.png',
 			'rename':    'content/gui/images/cursors/cursor_rename.png',
+			'text':      'content/gui/images/cursors/cursor_text.png', # development/make_text_cursor.py
 		}
 		self.cursor_images = {k: self.imagemanager.load(v) for k, v in cursor_images.items()}
+		# the text cursor clicks with the middle of its beam, the others with their top left
+		text_cursor = self.cursor_images['text']
+		text_cursor.setXShift(-(text_cursor.getWidth() // 2))
+		text_cursor.setYShift(-(text_cursor.getHeight() // 2))
 		# A mouse tool (tearing, pipette, ...) sets its own cursor image, but
 		# over gui widgets the normal cursor is shown (upstream #1291); a
 		# hovered widget may ask for its own image (renaming).

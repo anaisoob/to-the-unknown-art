@@ -4431,3 +4431,23 @@ msgstr "{address}의 서버에 연결할 수 없습니다."
 #, python-brace-format
 msgid "Check the address, and that the hosting player has chosen 'Host on this computer'. A firewall on that computer must let UDP port {port} through."
 msgstr "주소를 확인하고, 호스트하는 플레이어가 '이 컴퓨터에서 호스트'를 선택했는지 확인하세요. 그 컴퓨터의 방화벽은 UDP 포트 {port}를 허용해야 합니다."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host a game"
+msgstr "게임 호스트"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "You choose the map, the others join you."
+msgstr "당신이 맵을 고르면 다른 플레이어들이 참가합니다."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join a game"
+msgstr "게임 참가"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join"
+msgstr "참가"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The host hasn't started a game yet. Try again in a moment."
+msgstr "호스트가 아직 게임을 시작하지 않았습니다. 잠시 후 다시 시도하세요."

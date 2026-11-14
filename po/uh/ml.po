@@ -4340,3 +4340,23 @@ msgstr "{address} എന്ന സെർവറുമായി ബന്ധിപ
 #, python-brace-format
 msgid "Check the address, and that the hosting player has chosen 'Host on this computer'. A firewall on that computer must let UDP port {port} through."
 msgstr "വിലാസം പരിശോധിക്കുക, ഹോസ്റ്റ് ചെയ്യുന്ന കളിക്കാരൻ 'ഈ കമ്പ്യൂട്ടറിൽ ഹോസ്റ്റ് ചെയ്യുക' തിരഞ്ഞെടുത്തിട്ടുണ്ടോ എന്നും. ആ കമ്പ്യൂട്ടറിലെ ഫയർവാൾ UDP പോർട്ട് {port} അനുവദിക്കണം."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host a game"
+msgstr "കളി ഹോസ്റ്റ് ചെയ്യുക"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "You choose the map, the others join you."
+msgstr "നിങ്ങൾ മാപ്പ് തിരഞ്ഞെടുക്കുന്നു, മറ്റുള്ളവർ നിങ്ങളോടൊപ്പം ചേരുന്നു."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join a game"
+msgstr "കളിയിൽ ചേരുക"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join"
+msgstr "ചേരുക"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The host hasn't started a game yet. Try again in a moment."
+msgstr "ഹോസ്റ്റ് ഇതുവരെ കളി ആരംഭിച്ചിട്ടില്ല. അൽപ്പസമയത്തിനുശേഷം വീണ്ടും ശ്രമിക്കുക."

@@ -4483,3 +4483,23 @@ msgstr "{address} पर सर्वर से कनेक्ट नहीं 
 #, python-brace-format
 msgid "Check the address, and that the hosting player has chosen 'Host on this computer'. A firewall on that computer must let UDP port {port} through."
 msgstr "पता जाँचें, और यह भी कि होस्ट करने वाले खिलाड़ी ने 'इस कंप्यूटर पर होस्ट करें' चुना है। उस कंप्यूटर के फ़ायरवॉल को UDP पोर्ट {port} को गुज़रने देना चाहिए।"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host a game"
+msgstr "खेल होस्ट करें"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "You choose the map, the others join you."
+msgstr "आप नक्शा चुनते हैं, बाकी आपसे जुड़ते हैं।"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join a game"
+msgstr "खेल में शामिल हों"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join"
+msgstr "शामिल हों"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The host hasn't started a game yet. Try again in a moment."
+msgstr "होस्ट ने अभी तक खेल शुरू नहीं किया है। थोड़ी देर में फिर से कोशिश करें।"

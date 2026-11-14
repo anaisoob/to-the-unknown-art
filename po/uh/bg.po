@@ -4385,3 +4385,23 @@ msgstr "Не може да се свърже със сървъра на {address
 #, python-brace-format
 msgid "Check the address, and that the hosting player has chosen 'Host on this computer'. A firewall on that computer must let UDP port {port} through."
 msgstr "Проверете адреса и дали играчът домакин е избрал „Домакин на този компютър“. Защитната стена на онзи компютър трябва да пропуска UDP порт {port}."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host a game"
+msgstr "Домакин на игра"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "You choose the map, the others join you."
+msgstr "Вие избирате картата, останалите се присъединяват към вас."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join a game"
+msgstr "Присъединяване към игра"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join"
+msgstr "Присъедини се"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The host hasn't started a game yet. Try again in a moment."
+msgstr "Домакинът още не е започнал игра. Опитайте отново след малко."

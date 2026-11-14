@@ -4377,3 +4377,23 @@ msgstr "Δεν ήταν δυνατή η σύνδεση με τον διακομ�
 #, python-brace-format
 msgid "Check the address, and that the hosting player has chosen 'Host on this computer'. A firewall on that computer must let UDP port {port} through."
 msgstr "Ελέγξτε τη διεύθυνση και ότι ο παίκτης που φιλοξενεί έχει επιλέξει «Φιλοξενία σε αυτόν τον υπολογιστή». Το τείχος προστασίας εκείνου του υπολογιστή πρέπει να επιτρέπει τη θύρα UDP {port}."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host a game"
+msgstr "Φιλοξενία παιχνιδιού"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "You choose the map, the others join you."
+msgstr "Εσείς επιλέγετε τον χάρτη, οι άλλοι συνδέονται μαζί σας."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join a game"
+msgstr "Συμμετοχή σε παιχνίδι"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join"
+msgstr "Συμμετοχή"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The host hasn't started a game yet. Try again in a moment."
+msgstr "Ο οικοδεσπότης δεν έχει ξεκινήσει ακόμη παιχνίδι. Δοκιμάστε ξανά σε λίγο."

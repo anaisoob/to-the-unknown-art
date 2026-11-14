@@ -48,69 +48,36 @@ def master_server():
 mpmenu_test = functools.partial(gui_test, additional_cmdline=["--mp-master", "localhost:2002"])
 
 
-def open_multiplayer_menu(gui, address='localhost'):
-	"""Main menu -> Multiplayer, join the server at *address*."""
+def join(gui, address='localhost'):
+	"""Main menu -> Multiplayer, join the server at *address*. With no game on the
+	server a popup says so, and it is closed."""
 	def connect():
 		gui.find('multiplayer_connect_window/server_address').write(address)
-		gui.trigger('multiplayer_connect_window/okButton')
+		gui.trigger('multiplayer_connect_window/join')
+		# no game on this server yet: a popup says so
+		while not gui.find('popup_window'):
+			gui.run()
+		gui.trigger('popup_window/okButton')
 
 	with gui.handler(connect):
 		gui.trigger('menu/multi_label')
 
 
 @mpmenu_test()
-def test_show_menu(gui):
-	"""Test that the multiplayer page shows up and closes correctly."""
-	open_multiplayer_menu(gui)
-	gui.trigger('multiplayermenu/cancel')
-
-
-@mpmenu_test()
-def test_games_list(gui):
-	"""Test refreshing of active games list."""
-	# TODO add some games so this test does something more useful
-
-	open_multiplayer_menu(gui)
-
-	gui.trigger('multiplayermenu/refresh')
-
-
-@mpmenu_test()
-def test_create_game(gui):
-	"""Create a game, join the lobby, change player details, send chat message."""
-	open_multiplayer_menu(gui)
-
-	games = NetworkInterface().get_active_games()
-	assert len(games) == 0
-
-	# create a game and enter lobby
-	gui.trigger('multiplayermenu/create')
-	gui.find('maplist').select('quattro')
-	gui.find('playerlimit').select(2)
-	gui.trigger('multiplayer_creategame/create')
-
-	games = NetworkInterface().get_active_games()
-	assert len(games) == 1
-
-	# send a chat message
-	gui.find('chatTextField').write('Text').enter()
-
-	# change player color (click on color)
-	gui.trigger('multiplayer_gamelobby/pcolor_' + NetworkInterface().get_client_name())
-	gui.trigger('set_player_details_dialog_window/cyan')
-	gui.trigger('set_player_details_dialog_window/okButton')
-
+def test_join_without_a_game(gui):
+	"""Joining a server without a game tells so and returns to the main menu."""
+	join(gui)
 	gui.run(1)
-	# change player name (click on name)
-	gui.trigger('multiplayer_gamelobby/pname_' + NetworkInterface().get_client_name())
-	gui.find('set_player_details_dialog_window/playername').write('Darkwing')
-	gui.trigger('set_player_details_dialog_window/okButton')
+	assert gui.find('menu')
+	assert not gui.find('multiplayermenu')
+	assert not NetworkInterface().is_connected
 
-	# run some time to wait for the server's acknowledgment of the new name
-	gui.run(2)
-	assert NetworkInterface().get_client_name() == 'Darkwing'
 
-	gui.trigger('multiplayer_gamelobby/cancel')
+@mpmenu_test()
+def test_cancel(gui):
+	def cancel():
+		gui.trigger('multiplayer_connect_window/cancelButton')
 
-	games = NetworkInterface().get_active_games()
-	assert len(games) == 0
+	with gui.handler(cancel):
+		gui.trigger('menu/multi_label')
+	assert gui.find('menu')

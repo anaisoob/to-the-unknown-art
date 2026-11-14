@@ -4582,3 +4582,23 @@ msgstr "{address} のサーバーに接続できませんでした。"
 #, python-brace-format
 msgid "Check the address, and that the hosting player has chosen 'Host on this computer'. A firewall on that computer must let UDP port {port} through."
 msgstr "アドレスを確認し、ホストするプレイヤーが「このコンピューターでホストする」を選んだか確認してください。そのコンピューターのファイアウォールは UDP ポート {port} を通す必要があります。"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host a game"
+msgstr "ゲームをホストする"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "You choose the map, the others join you."
+msgstr "あなたがマップを選び、他のプレイヤーが参加します。"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join a game"
+msgstr "ゲームに参加する"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join"
+msgstr "参加"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The host hasn't started a game yet. Try again in a moment."
+msgstr "ホストはまだゲームを開始していません。少し待ってからもう一度お試しください。"

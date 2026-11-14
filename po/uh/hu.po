@@ -5327,3 +5327,23 @@ msgstr "Nem sikerült csatlakozni a(z) {address} címen lévő szerverhez."
 #, python-brace-format
 msgid "Check the address, and that the hosting player has chosen 'Host on this computer'. A firewall on that computer must let UDP port {port} through."
 msgstr "Ellenőrizd a címet, és hogy a játékot indító játékos az „Indítás ezen a számítógépen” lehetőséget választotta-e. Annak a számítógépnek a tűzfala engedje át a(z) {port} UDP-portot."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host a game"
+msgstr "Játék indítása"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "You choose the map, the others join you."
+msgstr "Te választod ki a térképet, a többiek csatlakoznak hozzád."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join a game"
+msgstr "Csatlakozás egy játékhoz"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join"
+msgstr "Csatlakozás"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The host hasn't started a game yet. Try again in a moment."
+msgstr "A házigazda még nem indított játékot. Próbáld újra egy kicsit később."

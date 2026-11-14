@@ -5139,3 +5139,23 @@ msgstr "Kunne ikke koble til serveren på {address}."
 #, python-brace-format
 msgid "Check the address, and that the hosting player has chosen 'Host on this computer'. A firewall on that computer must let UDP port {port} through."
 msgstr "Sjekk adressen, og at spilleren som er vert har valgt «Vær vert på denne datamaskinen». En brannmur på den datamaskinen må slippe gjennom UDP-port {port}."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host a game"
+msgstr "Vær vert for et spill"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "You choose the map, the others join you."
+msgstr "Du velger kartet, de andre blir med deg."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join a game"
+msgstr "Bli med i et spill"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join"
+msgstr "Bli med"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The host hasn't started a game yet. Try again in a moment."
+msgstr "Verten har ikke startet et spill ennå. Prøv igjen om et øyeblikk."

@@ -4358,3 +4358,23 @@ msgstr "Kon nie aan die bediener by {address} koppel nie."
 #, python-brace-format
 msgid "Check the address, and that the hosting player has chosen 'Host on this computer'. A firewall on that computer must let UDP port {port} through."
 msgstr "Kontroleer die adres, en dat die aanbiedende speler 'Bied aan op hierdie rekenaar' gekies het. 'n Brandmuur op daardie rekenaar moet UDP-poort {port} deurlaat."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host a game"
+msgstr "Bied 'n spel aan"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "You choose the map, the others join you."
+msgstr "Jy kies die kaart, die ander sluit by jou aan."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join a game"
+msgstr "Sluit by 'n spel aan"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join"
+msgstr "Sluit aan"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The host hasn't started a game yet. Try again in a moment."
+msgstr "Die gasheer het nog nie 'n spel begin nie. Probeer weer oor 'n oomblik."

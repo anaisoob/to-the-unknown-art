@@ -5313,3 +5313,23 @@ msgstr "Nepodařilo se připojit k serveru na {address}."
 #, python-brace-format
 msgid "Check the address, and that the hosting player has chosen 'Host on this computer'. A firewall on that computer must let UDP port {port} through."
 msgstr "Zkontrolujte adresu a to, zda hostující hráč zvolil „Hostovat na tomto počítači“. Firewall na tom počítači musí propouštět UDP port {port}."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host a game"
+msgstr "Hostovat hru"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "You choose the map, the others join you."
+msgstr "Vy zvolíte mapu, ostatní se k vám připojí."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join a game"
+msgstr "Připojit se ke hře"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join"
+msgstr "Připojit"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The host hasn't started a game yet. Try again in a moment."
+msgstr "Hostitel ještě nezaložil hru. Zkuste to za chvíli znovu."

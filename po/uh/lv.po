@@ -4395,3 +4395,23 @@ msgstr "Neizdevās savienoties ar serveri adresē {address}."
 #, python-brace-format
 msgid "Check the address, and that the hosting player has chosen 'Host on this computer'. A firewall on that computer must let UDP port {port} through."
 msgstr "Pārbaudiet adresi un to, vai mitinošais spēlētājs ir izvēlējies “Mitināt šajā datorā”. Tā datora ugunsmūrim jāļauj cauri UDP portam {port}."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host a game"
+msgstr "Mitināt spēli"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "You choose the map, the others join you."
+msgstr "Jūs izvēlaties karti, pārējie pievienojas jums."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join a game"
+msgstr "Pievienoties spēlei"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join"
+msgstr "Pievienoties"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The host hasn't started a game yet. Try again in a moment."
+msgstr "Mitinātājs vēl nav sācis spēli. Mēģiniet vēlreiz pēc brīža."

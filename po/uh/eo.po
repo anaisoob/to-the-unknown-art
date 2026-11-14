@@ -4338,3 +4338,23 @@ msgstr "Ne eblis konektiĝi al la servilo ĉe {address}."
 #, python-brace-format
 msgid "Check the address, and that the hosting player has chosen 'Host on this computer'. A firewall on that computer must let UDP port {port} through."
 msgstr "Kontrolu la adreson, kaj ke la gastiganta ludanto elektis «Gastigi ĉe ĉi tiu komputilo». Fajroŝirmilo ĉe tiu komputilo devas trairigi la UDP-pordon {port}."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host a game"
+msgstr "Gastigi ludon"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "You choose the map, the others join you."
+msgstr "Vi elektas la mapon, la aliaj aliĝas al vi."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join a game"
+msgstr "Aliĝi al ludo"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join"
+msgstr "Aliĝi"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The host hasn't started a game yet. Try again in a moment."
+msgstr "La gastiganto ankoraŭ ne komencis ludon. Reprovu post momento."
