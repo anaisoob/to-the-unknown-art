@@ -25,6 +25,11 @@ OUT = os.path.join(os.path.dirname(__file__), '..', 'content', 'gfx', 'units', '
 
 # action: (width, height, frames, duration in ms)
 # keep the durations in sync with DURATIONS in horizons/world/combateffects.py
+# Each animation ends with empty frames for TAIL_MS. The effect is removed when its
+# animation is over (DURATIONS), and until then the engine shows these. Without them,
+# the engine may show the first frame again for a moment as the animation ends.
+TAIL_MS = 600
+
 ACTIONS = {
 	'smoke': (96, 112, 16, 1600),
 	'splash': (40, 64, 12, 900),
@@ -152,7 +157,9 @@ def main():
 	if os.path.isdir(OUT):
 		shutil.rmtree(OUT)
 	for n, (action, (width, height, frames, duration)) in enumerate(ACTIONS.items()):
-		folder = os.path.join(OUT, action, f'tm_{duration}')
+		frame_ms = duration / frames
+		tail = math.ceil(TAIL_MS / frame_ms)
+		folder = os.path.join(OUT, action, f'tm_{round(frame_ms * (frames + tail))}')
 		os.makedirs(folder)
 		open(os.path.join(folder, '.keepme'), 'w').close()
 		for variant, rotation in enumerate(range(0, 360, 45)):
@@ -160,6 +167,7 @@ def main():
 			os.makedirs(folder)
 			images = MAKERS[action](width, height, frames, np.random.default_rng(100 * n + variant))
 			images[-1] = Image.new('RGBA', (width, height)) # nothing left when it is removed
+			images += [Image.new('RGBA', (width, height)) for _ in range(tail)]
 			for i, image in enumerate(images):
 				image.save(os.path.join(folder, f'{i}.png'), optimize=True)
 

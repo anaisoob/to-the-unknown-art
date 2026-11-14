@@ -50,7 +50,8 @@ SOUNDS = {
 	'sink': 'content/audio/sounds/ship_sinking.ogg',
 }
 # seconds of game time a destroyed ship takes to sink: the 'sink' action of the ship
-# graphics, made by development/make_sink_frames.py
+# graphics (made by development/make_sink_frames.py) shows the sinking for 4 s, then
+# nothing for 1 s, in which the wreck is removed
 SINK_DURATION = 4.0
 UPDATE_INTERVAL = 0.05 # seconds between two updates
 MAX_EFFECTS = 150
@@ -81,6 +82,13 @@ def _fife_object():
 				f'{ACTION_SET}+{action_id}+{rotation}')
 			action.get2dGfxVisual().addAnimation(int(rotation), anim)
 			action.setDuration(anim.getDuration())
+	# when an effect's animation has ended before it is removed, the engine would draw
+	# the object's default action again (a flash): a transparent static image instead
+	fife.ObjectVisual.create(obj)
+	for rotation in ActionSetLoader.get_sets()[ACTION_SET]['splash']:
+		splash = horizons.globals.fife.animationloader.loadResource(f'{ACTION_SET}+splash+{rotation}')
+		empty = splash.getFrame(int(splash.getFrameCount()) - 1)
+		obj.get2dGfxVisual().addStaticImage(int(rotation), empty.getHandle())
 	return obj
 
 

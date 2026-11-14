@@ -19,8 +19,12 @@ import numpy as np
 from PIL import Image
 
 SHIPS = os.path.join(os.path.dirname(__file__), '..', 'content', 'gfx', 'units', 'ships')
-FRAMES = 24
-DURATION_MS = 4000 # keep in sync with DURATIONS['sink'] in horizons/world/combateffects.py
+FRAMES = 24 # of the sinking, 4 s (SINK_DURATION in horizons/world/combateffects.py)
+# then nothing for 1 s: the wreck is removed when the sinking is over, and until then
+# (late at high game speed) the engine shows these empty frames. Once the animation has
+# ended it would show the ship's idle image again.
+TAIL = 6
+DURATION_MS = 5000
 FOAM = np.array((236, 242, 242), float)
 
 
@@ -59,7 +63,7 @@ def sink_frames(idle, rng):
 		rgba[..., 3] *= fade
 		frames.append(Image.fromarray(np.clip(rgba, 0, 255).astype(np.uint8), 'RGBA'))
 	frames[-1] = Image.new('RGBA', (w, h))
-	return frames
+	return frames + [Image.new('RGBA', (w, h)) for _ in range(TAIL)]
 
 
 def main():
