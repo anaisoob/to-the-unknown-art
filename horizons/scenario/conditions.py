@@ -294,6 +294,32 @@ def player_number_of_ships_lt(session, player_id, limit):
 	return number_of_ships < limit
 
 
+@register(periodically=True)
+def player_ships_of_type_gt(session, ship_type, limit):
+	"""Returns whether the local player owns more than *limit* ships of the unit type *ship_type*."""
+	player = session.world.player
+	return sum(1 for s in session.world.ships if s.owner is player and s.id == ship_type) > limit
+
+
+@register(periodically=True)
+def player_trade_routes_gt(session, limit):
+	"""Returns whether more than *limit* ships of the local player sail a trade route
+	(enabled, with at least two stops)."""
+	player = session.world.player
+	routes = 0
+	for ship in session.world.ships:
+		route = getattr(ship, 'route', None)
+		if ship.owner is player and route is not None and route.enabled and len(route.waypoints) >= 2:
+			routes += 1
+	return routes > limit
+
+
+@register(periodically=True)
+def pirate_ships_sunk_gt(session, limit):
+	"""Returns whether more than *limit* pirate ships were sunk in fights since the scenario began."""
+	return _get_scenario_vars(session).get('_pirate_ships_sunk', 0) > limit
+
+
 def _building_connected_to_all_of(session, building_class, *classes):
 	"""Returns the exact amount of buildings of type *building_class* that are
 	connected to any building of each class in *classes*. Counts all player settlements."""

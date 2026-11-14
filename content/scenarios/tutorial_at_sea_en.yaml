@@ -1,0 +1,227 @@
+# Second tutorial: ships, a second island, trade routes and sea combat.
+#
+# The actual scenario definitions follow in "events" after "logbook-data".
+#
+logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logbook, arguments: *ANCHOR}
+# All anchors are replaced by the YAML parser upon file load.
+- &WELCOME
+  - [Message, "Found a settlement: sail to an island and build a Warehouse on its coast."]
+  - [Headline, "OUT TO SEA"]
+  - [Image, "content/gui/images/background/hr.png"]
+  - This tutorial is about ships. You will build your own ships, settle a second island, connect both islands with a trade route and defend them against the pirate.
+  - It expects that you know the basics from the first tutorial, such as building, roads and the Warehouse.
+  - [Pagebreak]
+  - [Headline, "NEW TASK: A SETTLEMENT"]
+  - [Image, "content/gui/images/background/hr.png"]
+  - Select your ship with a left-click and right-click on the sea to sail there. Once the ship is close to a coast, press 'Build Settlement' in its menu and place the Warehouse on the coast.
+  - [Gallery, ["content/gui/icons/ship/anchor.png"]]
+  - |
+
+  - [BoldLabel, "Task: Found a settlement."]
+
+- &BOATBUILDER
+  - [Message, "Build a Boat Builder on the coast and connect it to the Warehouse."]
+  - [Headline, "NEW TASK: A BOAT BUILDER"]
+  - [Image, "content/gui/images/background/hr.png"]
+  - Your settlement has received supplies for shipbuilding, and the Pioneers' buildings are open to you, so you don't have to grow your town first.
+  - The Boat Builder builds ships. It stands on the coast like the Warehouse, and its collector fetches boards, textile, tools and cannons from the Warehouse, so it needs a road to it.
+  - You find it in the Build Menu on the Pioneers' tab.
+  - [Gallery, ["content/gui/icons/buildmenu/012.png"]]
+  - |
+
+  - [BoldLabel, "Task: Build a Boat Builder and connect it to the Warehouse."]
+
+- &HUKER
+  - [Message, "Order a Huker at the Boat Builder."]
+  - [Headline, "NEW TASK: A TRADE SHIP"]
+  - [Image, "content/gui/images/background/hr.png"]
+  - Click the Boat Builder. Its tabs list the ships it can build. On the 'Trade boats' tab, press the button next to the Huker; the first tab then shows the order and its progress.
+  - The Boat Builder starts as soon as its collector has brought the materials. The new ship appears on the water next to it.
+  - The Huker carries goods and trades, but it has no cannons and can't defend itself.
+  - |
+
+  - [BoldLabel, "Task: Build a Huker."]
+
+- &SECOND_ISLAND
+  - [Message, "Load boards on a ship, sail to another island and found a second settlement."]
+  - [Headline, "NEW TASK: A SECOND ISLAND"]
+  - [Image, "content/gui/images/background/hr.png"]
+  - One island rarely has everything. Clay, iron or good soil for some fields may only be found on another one. You can found one settlement on each island.
+  - A new Warehouse is built from the ship that founds it, so the ship must carry its building material.
+  - Sail a ship next to your Warehouse, open its trade tab ('Load/Unload') and move at least 12 boards on board. Then sail to another island and press 'Build Settlement' again.
+  - [Gallery, ["content/gui/icons/resources/32/004.png"]]
+  - |
+
+  - [BoldLabel, "Task: Found a settlement on a second island."]
+
+- &TRADE_ROUTE
+  - [Message, "Set up a trade route between your two Warehouses."]
+  - [Headline, "NEW TASK: A TRADE ROUTE"]
+  - [Image, "content/gui/images/background/hr.png"]
+  - A new settlement needs supplies until it can produce them itself. A trade route lets a ship do the sailing for you.
+  - Select a ship and press 'Configure trade route' in its menu. Click your settlements on the map to add them as stops. For each stop, choose which goods the ship loads and which it unloads there.
+  - Then press 'Start route'. The ship sails from stop to stop on its own until you stop the route again.
+  - Keep an eye on the pirate, he likes to chase trade ships.
+  - |
+
+  - [BoldLabel, "Task: Start a trade route with two stops."]
+
+- &FRIGATE
+  - [Message, "Build a Frigate at the Boat Builder."]
+  - [Headline, "NEW TASK: A WARSHIP"]
+  - [Image, "content/gui/images/background/hr.png"]
+  - Trade ships need protection. The Frigate is a warship with cannons; it needs cannons from your stock to be built.
+  - Click the Boat Builder again and order a Frigate on the 'War ships' tab.
+  - [Gallery, ["content/gui/icons/resources/32/040.png"]]
+  - |
+
+  - [BoldLabel, "Task: Build a Frigate."]
+
+- &PIRATE
+  - [Message, "Find the pirate ship and sink it with your Frigate."]
+  - [Headline, "NEW TASK: THE PIRATE"]
+  - [Image, "content/gui/images/background/hr.png"]
+  - The pirate sails the sea and attacks ships that come near. Select your Frigate and right-click the pirate ship to attack it. The Frigate sails into range by itself. Press 'K' to show the health of all ships.
+  - Ships take damage on both sides. A damaged ship sails slower. Bring it to one of your Warehouses and it is repaired there, but not right after it was hit. The pirate mends his ship at sea while he doesn't fight, so don't give him time.
+  - In the Frigate's menu you can set how it behaves on its own. Aggressive attacks enemies that come close, Hold ground stays where it is, Passive does not fight, Flee sails away.
+  - [Pagebreak]
+  - A ship that loses all its health goes under, with everything it carries. Sometimes it is better to retreat and come back repaired, or with a second Frigate.
+  - |
+
+  - [BoldLabel, "Task: Sink the pirate ship."]
+
+- &WON
+  - [Message, "Well done! You know your way around at sea."]
+  - [Headline, "NO TASKS LEFT"]
+  - [Image, "content/gui/images/background/hr.png"]
+  - The pirate ship went down. Another one will appear, as there is always a pirate at sea.
+  - In games with other players, the Diplomacy button below the mini-map shows them. You are an ally, neutral or at war with each of them, and only ships of players at war fight each other. Ordering an attack on a player you are not at war with declares war on that player.
+  - You have completed all tasks of this tutorial. Good luck on your voyages!
+
+events:
+- # Welcome and the first task
+  actions:
+   - type: logbook
+     arguments: *WELCOME
+   - type: set_var
+     arguments: ["tutorial_progress", 10]
+  conditions:
+   - type: game_started
+     arguments: []
+
+- # A settlement. This is checked while its warehouse is being built, so the
+  # supplies follow in the next event, at the end of the tick.
+  actions:
+   - type: set_var
+     arguments: ["tutorial_progress", 15]
+  conditions:
+   - type: settlements_num_greater
+     arguments: [0]
+   - type: var_eq
+     arguments: ["tutorial_progress", 10]
+
+- # Supplies for shipbuilding and the Pioneers' buildings
+  actions:
+   - type: alter_inventory
+     arguments: [RES.BOARDS, 60]
+   - type: alter_inventory
+     arguments: [RES.TOOLS, 20]
+   - type: alter_inventory
+     arguments: [RES.TEXTILE, 20]
+   - type: change_increment
+     arguments: [2]
+   - type: logbook
+     arguments: *BOATBUILDER
+   - type: set_var
+     arguments: ["tutorial_progress", 20]
+  conditions:
+   - type: var_eq
+     arguments: ["tutorial_progress", 15]
+
+- # Boat builder connected to the warehouse
+  actions:
+   - type: logbook
+     arguments: *HUKER
+   - type: set_var
+     arguments: ["tutorial_progress", 30]
+  conditions:
+   - type: buildings_connected_to_warehouse_gt
+     arguments: [BUILDINGS.BOAT_BUILDER, 0]
+   - type: var_eq
+     arguments: ["tutorial_progress", 20]
+
+- # A second huker (the ship of the start is one)
+  actions:
+   - type: logbook
+     arguments: *SECOND_ISLAND
+   - type: set_var
+     arguments: ["tutorial_progress", 40]
+  conditions:
+   - type: player_ships_of_type_gt
+     arguments: [UNITS.HUKER_SHIP, 1]
+   - type: var_eq
+     arguments: ["tutorial_progress", 30]
+
+- # Second settlement
+  actions:
+   - type: logbook
+     arguments: *TRADE_ROUTE
+   - type: set_var
+     arguments: ["tutorial_progress", 50]
+  conditions:
+   - type: settlements_num_greater
+     arguments: [1]
+   - type: var_eq
+     arguments: ["tutorial_progress", 40]
+
+- # Trade route
+  actions:
+   - type: logbook
+     arguments: *FRIGATE
+   - type: set_var
+     arguments: ["tutorial_progress", 60]
+  conditions:
+   - type: player_trade_routes_gt
+     arguments: [0]
+   - type: var_eq
+     arguments: ["tutorial_progress", 50]
+
+- # Frigate
+  actions:
+   - type: logbook
+     arguments: *PIRATE
+   - type: set_var
+     arguments: ["tutorial_progress", 70]
+  conditions:
+   - type: player_ships_of_type_gt
+     arguments: [UNITS.FRIGATE, 0]
+   - type: var_eq
+     arguments: ["tutorial_progress", 60]
+
+- # Pirate sunk
+  actions:
+   - type: logbook
+     arguments: *WON
+   - type: set_var
+     arguments: ["tutorial_progress", 80]
+  conditions:
+   - type: pirate_ships_sunk_gt
+     arguments: [0]
+   - type: var_eq
+     arguments: ["tutorial_progress", 70]
+
+- # Winning conditions
+  actions:
+   - type: win
+  conditions:
+   - type: var_gt
+     arguments: ["tutorial_progress", 75]
+
+metadata:
+  mapfile: quattro.sqlite
+  difficulty: Tutorial
+  author: To The Unknown
+  description: |
+   The second tutorial:
+   Build ships, settle a second island, set up a trade route and fight the pirate.
+  locale: en
