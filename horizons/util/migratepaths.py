@@ -84,7 +84,7 @@ def link_data():
 def leave_note():
 	notefile = os.path.join(PATHS.USER_DATA_DIR, "migration_readme.txt")
 	notetext = f"""
-In the latest version of unknown-horizons the user data directories have been moved.
+In the latest version of To The Unknown the user data directories have been moved.
 This has been done automatically, and symlinks have been created to minimize inconvenience.
 
 The data is now in the following directories:
@@ -95,10 +95,7 @@ cache: {PATHS.CACHE_DIR}
 
 It is safe to remove these symlinks and this readme file.
 
-If you ever downgrade the UH version you might need more care.
-
-For more information, see the wiki:
-https://github.com/unknown-horizons/unknown-horizons/wiki/2018-user-data-migration
+If you ever go back to an older version you might need more care.
 """
 	print(notetext)
 	with open(notefile, 'w') as f:

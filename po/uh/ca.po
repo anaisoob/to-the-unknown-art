@@ -2017,8 +2017,8 @@ msgid ""
 "Please check your Internet connection. If it is fine, it means our master "
 "server is temporarily down."
 msgstr ""
-"Si la vostra connexió a Internet és correcta, vol dir que el servidor "
-"principal de l'Unknown Horizons està temporalment fora de servei."
+"Si la vostra connexió a Internet és correcta, vol dir que el nostre "
+"servidor principal està temporalment fora de servei."
 
 #: horizons/gui/modules/multiplayermenu.py:169 horizons/mpsession.py:54
 msgid "Something went wrong with the network:"

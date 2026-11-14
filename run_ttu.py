@@ -201,7 +201,7 @@ def exithandler(exitcode, signum, frame):
 	logfile_open = logfile is not None
 	if logfile:
 		logfile.close()
-	print('\nOh my god! They killed UH. \nYou bastards!')
+	print('\nTo The Unknown was interrupted.')
 	if not logfile_open:
 		sys.tracebacklimit = 0 # hack for issue #1974 - silence "dirty" SIGINT traceback
 	sys.exit(exitcode)
@@ -239,7 +239,7 @@ def setup_debugging(options):
 		if options.logfile:
 			logfilename = options.logfile
 		else:
-			logfilename = os.path.join(PATHS.LOG_DIR, "unknown-horizons-{}.log".
+			logfilename = os.path.join(PATHS.LOG_DIR, "to-the-unknown-{}.log".
 			                           format(time.strftime("%Y-%m-%d_%H-%M-%S")))
 		print('Logging to {uh} and {fife}'.format(
 			uh=logfilename.encode('utf-8', 'replace'),
