@@ -51,8 +51,10 @@ and its later development. The history of Unknown Horizons itself is in
 - The rotate buttons under the minimap work again; the side buttons of the mouse
   rotate the map.
 - Free play no longer lists the development and test maps.
+- Text fields show a plain text cursor instead of an arrow with a caret.
 - Multiplayer in your own network: "Host on this computer" starts the game's own
-  server, the other players join with that computer's address. The game says
+  server and goes straight to choosing the map; the other players join with that
+  computer's address and come straight into the host's lobby. The game says
   that there are no public servers. The Linux package brings the network library
   (pyenet). Multiplayer games still can't be saved, and a game ends when a player
   leaves.
