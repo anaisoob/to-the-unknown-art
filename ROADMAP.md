@@ -89,9 +89,10 @@ Linux tarball in `dist/`).
        much slower than ships;
      - a damaged ship hits less hard: the more damaged, the less damage its cannons do.
    - Sea combat, proposed 2026-11-14 (not asked for yet):
-     - shots are invisible: a puff of smoke at the cannons, a splash where a ball
-       falls into the water, a flash and splinters on a hit, with the hit and miss
-       sounds of the same CC0 pack as the cannon shot;
+     - the balls cannot be seen (the ships' fire animation already shows smoke at
+       the cannons): a splash where a ball falls into the water, a flash and
+       splinters on a hit, with the hit and miss sounds of the same CC0 pack as the
+       cannon shot;
      - a message when an own ship is attacked out of view, with a button to look at
        it (ships are often far away, e.g. on a trade route);
      - shots may miss, more often at long range (session random, so multiplayer
@@ -102,7 +103,12 @@ Linux tarball in `dist/`).
        brings a reward in gold;
      - a warship can escort a trade ship (follow it, defend it); AI warships guard
        their trade routes;
-     - tooltips that explain the stances of a warship.
+     - tooltips that explain the stances of a warship;
+     - pirates: now there is always exactly one pirate ship, and a sunk one is
+       replaced within 2 s somewhere at random (`Pirate.ship_count`,
+       `maintain_ship_count`). Instead: a new pirate ship now and then (a few
+       minutes after the last one sank), and a few of them at the same time on
+       bigger maps or later in the game, but never too many (e.g. at most 3).
 
 4. **Quality of life**
    - Done: input resources in the production overview lead to their producers
