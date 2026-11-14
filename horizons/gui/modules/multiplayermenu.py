@@ -113,7 +113,8 @@ class MultiplayerConnect(Dialog):
 			self._windows.open_popup(T("Multiplayer"),
 			                         T("Enter the address of the computer that hosts the game, "
 			                           "for example 192.168.1.20."))
-			return None
+			# back to this dialog, not to the main menu
+			return self._windows.open(self)
 		horizons.globals.fife.set_uh_setting("MPServerAddress", text.strip())
 		horizons.globals.fife.save_settings()
 		return ('join', server)

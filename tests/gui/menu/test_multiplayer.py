@@ -81,3 +81,23 @@ def test_cancel(gui):
 	with gui.handler(cancel):
 		gui.trigger('menu/multi_label')
 	assert gui.find('menu')
+
+
+@mpmenu_test()
+def test_join_without_an_address(gui):
+	"""Join with an empty address asks for one and comes back to the dialog."""
+	def dialog():
+		gui.find('multiplayer_connect_window/server_address').write('')
+		gui.trigger('multiplayer_connect_window/join')
+		while not gui.find('popup_window'):
+			gui.run()
+		gui.trigger('popup_window/okButton')
+		# the dialog is shown again
+		while not gui.find('multiplayer_connect_window'):
+			gui.run()
+		gui.trigger('multiplayer_connect_window/cancelButton')
+
+	with gui.handler(dialog):
+		gui.trigger('menu/multi_label')
+	assert gui.find('menu')
+	assert NetworkInterface() is None or not NetworkInterface().is_connected
