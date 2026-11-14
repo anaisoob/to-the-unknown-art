@@ -4305,3 +4305,74 @@ msgstr "„{title}” се више неће пуштати. Враћа се п�
 #: horizons/gui/keylisteners/mainlistener.py
 msgid "All music tracks are switched off."
 msgstr "Све музичке нумере су искључене."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "For now, multiplayer works only within your own network: one player hosts the game on their computer, the others join with its address. There are no public servers; they may come if there is enough interest."
+msgstr "За сада игра за више играча ради само унутар ваше сопствене мреже: један играч покреће игру на свом рачунару, а остали се придружују преко његове адресе. Јавних сервера нема; можда ће доћи ако буде довољно интересовања."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Multiplayer games can't be saved yet, and the game ends for everyone when one player leaves."
+msgstr "Игре за више играча још се не могу сачувати, а игра се завршава за све када један играч изађе."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Server address:"
+msgstr "Адреса сервера:"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host on this computer"
+msgstr "Покрени на овом рачунару"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Enter the address of the computer that hosts the game, for example 192.168.1.20."
+msgstr "Унесите адресу рачунара на ком је игра покренута, на пример 192.168.1.20."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Could not start the server"
+msgstr "Сервер није могао да се покрене"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The multiplayer server could not be started on this computer."
+msgstr "Сервер за игру за више играча није могао да се покрене на овом рачунару."
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Other players in your network join with this address: {address}"
+msgstr "Остали играчи у вашој мрежи придружују се преко ове адресе: {address}"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Other players in your network join with the address of this computer."
+msgstr "Остали играчи у вашој мрежи придружују се преко адресе овог рачунара."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Your server is running"
+msgstr "Ваш сервер ради"
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Could not connect to the server at {address}."
+msgstr "Није могуће повезати се са сервером на {address}."
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Check the address, and that the hosting player has chosen 'Host on this computer'. A firewall on that computer must let UDP port {port} through."
+msgstr "Проверите адресу и да ли је играч који покреће игру изабрао „Покрени на овом рачунару”. Заштитни зид на том рачунару мора да пропушта UDP порт {port}."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host a game"
+msgstr "Покрени игру"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "You choose the map, the others join you."
+msgstr "Ви бирате мапу, а остали вам се придружују."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join a game"
+msgstr "Придружи се игри"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join"
+msgstr "Придружи се"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The host hasn't started a game yet. Try again in a moment."
+msgstr "Домаћин још није покренуо игру. Покушајте поново за тренутак."

@@ -84,23 +84,8 @@ def _visible_entries(gui):
 	return [name for name in MainMenu.ENTRIES if gui.find(name).isVisible()]
 
 
-@gui_test(timeout=60, env={'INCLUDE_MULTIPLAYER': ''})
-def test_multiplayer_hidden_by_default(gui):
-	"""Multiplayer is untested in the fork: no menu entry, no gap in the column."""
-	entries = _visible_entries(gui)
-	assert 'multi_label' not in entries
-	assert gui.find('editor_label').position[1] - gui.find('load_label').position[1] == \
-	       MainMenu.ENTRY_SIZE[1] + MainMenu.ENTRY_SPACING
-	_main_menu_layout_fits(gui)
-
-	# a dialog in between does not bring it back
-	gui.trigger('menu/credits_label')
-	gui.trigger('credits_window/okButton')
-	assert 'multi_label' not in _visible_entries(gui)
-
-
-@gui_test(timeout=60, env={'INCLUDE_MULTIPLAYER': 'true'})
-def test_multiplayer_shown_with_env(gui):
+@gui_test(timeout=60)
+def test_multiplayer_entry(gui):
 	entries = _visible_entries(gui)
 	assert 'multi_label' in entries
 	assert entries.index('multi_label') == entries.index('load_label') + 1

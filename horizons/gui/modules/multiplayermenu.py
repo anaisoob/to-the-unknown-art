@@ -34,23 +34,124 @@ def _get_horizons_main():
 
 
 import horizons.globals
-from horizons.constants import MULTIPLAYER
+from horizons.constants import MULTIPLAYER, NETWORK
 from horizons.extscheduler import ExtScheduler
 from horizons.gui.util import load_uh_widget, show_too_many_players
 from horizons.gui.widgets.icongroup import hr as HRule
 from horizons.gui.widgets.imagebutton import CancelButton, OkButton
 from horizons.gui.widgets.minimap import Minimap
-from horizons.gui.windows import Popup, Window
+from horizons.gui.windows import Dialog, Popup, Window
 from horizons.i18n import gettext as T
-from horizons.network import enet
+from horizons.network import enet, localserver
 from horizons.network.common import ErrorType
 from horizons.network.networkinterface import NetworkInterface
 from horizons.savegamemanager import SavegameManager
 from horizons.util.color import Color
+from horizons.util.python import parse_port
 from horizons.util.python.callback import Callback
 from horizons.world import load_raw_world
 
 from .playerdataselection import PlayerDataSelection
+
+
+def parse_server_address(text):
+	"""'host' or 'host:port' -> (host, port); None if it can't be used."""
+	host, _, port = text.strip().partition(':')
+	host = host.strip()
+	if not host:
+		return None
+	try:
+		return host, parse_port(port, allow_zero=False) if port.strip() else NETWORK.SERVER_PORT
+	except ValueError:
+		return None
+
+
+class MultiplayerConnect(Dialog):
+	"""First step of the Multiplayer entry: host a game on this computer or join one.
+
+	There are no public servers; players play in their own network.
+	@return: ('host', None), ('join', (host, port)) or None
+	"""
+	modal = True
+	focus = 'server_address'
+
+	def prepare(self):
+		self._gui = load_uh_widget('multiplayer_connect.xml')
+		self._gui.findChild(name='headline').text = T("Multiplayer")
+		self._gui.findChild(name='notice').text = T(
+			"For now, multiplayer works only within your own network: one player hosts "
+			"the game on their computer, the others join with its address. There are no "
+			"public servers; they may come if there is enough interest.")
+		self._gui.findChild(name='limits').text = T(
+			"Multiplayer games can't be saved yet, and the game ends for everyone when "
+			"one player leaves.")
+		self._gui.findChild(name='host_headline').text = T("Host a game")
+		self._gui.findChild(name='host_text').text = T("You choose the map, the others join you.")
+		self._gui.findChild(name='host').text = T("Host on this computer")
+		self._gui.findChild(name='join_headline').text = T("Join a game")
+		self._gui.findChild(name='address_label').text = T("Server address:")
+		address = self._gui.findChild(name='server_address')
+		address.text = str(horizons.globals.fife.get_uh_setting("MPServerAddress") or "")
+		# Enter in the address field joins
+		address.capture(Callback(self._abort, 'join'))
+		self._gui.findChild(name='join').text = T("Join")
+		self._gui.adaptLayout()
+		self.return_events = {
+			CancelButton.DEFAULT_NAME: None,
+			'host': 'host',
+			'join': 'join',
+		}
+
+	def act(self, retval):
+		if retval == 'host':
+			return ('host', None)
+		if retval != 'join':
+			return None
+		text = self._gui.findChild(name='server_address').text
+		server = parse_server_address(text)
+		if server is None:
+			self._windows.open_popup(T("Multiplayer"),
+			                         T("Enter the address of the computer that hosts the game, "
+			                           "for example 192.168.1.20."))
+			# back to this dialog, not to the main menu
+			return self._windows.open(self)
+		horizons.globals.fife.set_uh_setting("MPServerAddress", text.strip())
+		horizons.globals.fife.save_settings()
+		return ('join', server)
+
+
+def open_multiplayer(windows, multiplayermenu):
+	"""Main menu entry: choose host or join, then show the games on that server."""
+	choice = windows.open(MultiplayerConnect(windows))
+	if not choice:
+		return
+	mode, server = choice
+	if mode == 'host':
+		if enet is not None:
+			problem = localserver.start(localserver.DEFAULT_PORT)
+			if problem is not None:
+				windows.open_error_popup(T("Could not start the server"),
+				                         T("The multiplayer server could not be started on this computer."),
+				                         details=problem)
+				return
+		server = ('localhost', localserver.DEFAULT_PORT)
+	_use_server(*server)
+	if mode == 'host' and enet is not None:
+		lan = localserver.lan_address()
+		if lan:
+			text = T("Other players in your network join with this address: {address}").format(address=lan)
+		else:
+			text = T("Other players in your network join with the address of this computer.")
+		windows.open_popup(T("Your server is running"), text)
+	multiplayermenu.start(mode)
+
+
+def _use_server(host, port):
+	if NetworkInterface() is not None:
+		NetworkInterface().set_server_address(host, port)
+	else:
+		NETWORK.SERVER_ADDRESS = host
+		NETWORK.SERVER_PORT = port
 
 
 class MultiplayerMenu(Window):
@@ -72,6 +173,18 @@ class MultiplayerMenu(Window):
 
 		# to track if the menu window is opened or not.
 		self._is_open = False
+		# 'host' or 'join': open the game creation or the host's lobby right away
+		# instead of the list of games (see `start`)
+		self._action = None
+		self._acted = False
+
+	def start(self, action):
+		"""Connect and go on to create a game ('host') or into the lobby of the first
+		open game on the server ('join'). The list of games is not shown: in a game
+		within one's own network there is one game on the server."""
+		self._action = action
+		self._acted = False
+		self._windows.open(self)
 
 	def hide(self):
 		# Save the player-data on hide so that other menus gets updated data
@@ -95,6 +208,17 @@ class MultiplayerMenu(Window):
 
 		# get updated player data
 		self._playerdata.update_data()
+
+		if self._action is not None or self._acted:
+			# never shown: act once, close when the player comes back from the
+			# game creation or the lobby (or when there was nothing to join)
+			action, self._action = self._action, None
+			if action is None:
+				ExtScheduler().add_new_object(self._close_if_on_top, self, run_in=0)
+			else:
+				self._acted = True
+				ExtScheduler().add_new_object(Callback(self._act, action), self, run_in=0)
+			return
 
 		self._gui.show()
 
@@ -134,9 +258,7 @@ class MultiplayerMenu(Window):
 			headline = T("Unable to find pyenet")
 			descr = T('The multiplayer feature requires the library "pyenet", '
 			          "which could not be found on your system.")
-			advice = T("For instructions on installing pyenet see:"
-			           "https://github.com/unknown-horizons/unknown-horizons/wiki/Installing-PyEnet")
-			self._windows.open_error_popup(headline, descr, advice)
+			self._windows.open_error_popup(headline, descr)
 			return False
 
 		if NetworkInterface() is None:
@@ -157,15 +279,16 @@ class MultiplayerMenu(Window):
 				self._windows.close()
 				headline = T("Pyenet type error")
 				descr = T("You are probably using an incompatible pyenet installation")
-				advice = T("For instructions on properly installing pyenet see: "
-				           "https://github.com/unknown-horizons/unknown-horizons/wiki/Installing-PyEnet")
-				self._windows.open_error_popup(headline, descr, advice, str(terr))
+				self._windows.open_error_popup(headline, descr, details=str(terr))
+				return False
 			except Exception as err:
 				self._windows.close()
 				headline = T("Fatal Network Error")
-				descr = T("Could not connect to master server.")
-				advice = T("Please check your Internet connection. If it is fine, "
-				           "it means our master server is temporarily down.")
+				descr = T("Could not connect to the server at {address}.").format(
+					address=f"{NETWORK.SERVER_ADDRESS}:{NETWORK.SERVER_PORT}")
+				advice = T("Check the address, and that the hosting player has chosen 'Host on this "
+				           "computer'. A firewall on that computer must let UDP port {port} through.").format(
+					port=NETWORK.SERVER_PORT)
 				self._windows.open_error_popup(headline, descr, advice, str(err))
 				return False
 
@@ -237,13 +360,31 @@ class MultiplayerMenu(Window):
 		vbox_inner = self._gui.findChild(name="game_info")
 		vbox_inner.adaptLayout()
 
-	def _join_game(self):
+	def _act(self, action):
+		if action == 'host':
+			self._create_game()
+		else:
+			games = [g for g in self._games if g.uuid != -1 and g.player_count < g.player_limit]
+			if not games:
+				self._windows.open_popup(T("Multiplayer"),
+				                         T("The host hasn't started a game yet. Try again in a moment."))
+			else:
+				self._join_game(games[0])
+		# nothing opened on top (e.g. joining failed): back to the main menu
+		self._close_if_on_top()
+
+	def _close_if_on_top(self):
+		if self._windows._windows and self._windows._windows[-1] is self:
+			self._windows.close()
+
+	def _join_game(self, game=None):
 		"""Joins a multiplayer game. Displays lobby for that specific game"""
-		try:
-			index = self._gui.collectData('gamelist')
-			game = self._games[index]
-		except IndexError:
-			return
+		if game is None:
+			try:
+				index = self._gui.collectData('gamelist')
+				game = self._games[index]
+			except IndexError:
+				return
 
 		if game.uuid == -1: # -1 signals no game
 			if not horizons.globals.fife.get_uh_setting("MuteUISounds"):

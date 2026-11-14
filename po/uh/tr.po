@@ -4595,3 +4595,74 @@ msgstr "\"{title}\" artık çalınmayacak. Ayarlar, Müzik bölümünden geri al
 #: horizons/gui/keylisteners/mainlistener.py
 msgid "All music tracks are switched off."
 msgstr "Tüm müzik parçaları kapalı."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "For now, multiplayer works only within your own network: one player hosts the game on their computer, the others join with its address. There are no public servers; they may come if there is enough interest."
+msgstr "Şimdilik çok oyunculu mod yalnızca kendi ağınızda çalışır: bir oyuncu oyunu kendi bilgisayarında barındırır, diğerleri onun adresiyle katılır. Herkese açık sunucu yok; yeterli ilgi olursa gelebilir."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Multiplayer games can't be saved yet, and the game ends for everyone when one player leaves."
+msgstr "Çok oyunculu oyunlar henüz kaydedilemez ve bir oyuncu ayrıldığında oyun herkes için biter."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Server address:"
+msgstr "Sunucu adresi:"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host on this computer"
+msgstr "Bu bilgisayarda barındır"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Enter the address of the computer that hosts the game, for example 192.168.1.20."
+msgstr "Oyunu barındıran bilgisayarın adresini girin, örneğin 192.168.1.20."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Could not start the server"
+msgstr "Sunucu başlatılamadı"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The multiplayer server could not be started on this computer."
+msgstr "Çok oyunculu sunucu bu bilgisayarda başlatılamadı."
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Other players in your network join with this address: {address}"
+msgstr "Ağınızdaki diğer oyuncular bu adresle katılır: {address}"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Other players in your network join with the address of this computer."
+msgstr "Ağınızdaki diğer oyuncular bu bilgisayarın adresiyle katılır."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Your server is running"
+msgstr "Sunucunuz çalışıyor"
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Could not connect to the server at {address}."
+msgstr "{address} adresindeki sunucuya bağlanılamadı."
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Check the address, and that the hosting player has chosen 'Host on this computer'. A firewall on that computer must let UDP port {port} through."
+msgstr "Adresi ve barındıran oyuncunun 'Bu bilgisayarda barındır' seçeneğini seçip seçmediğini kontrol edin. O bilgisayardaki güvenlik duvarı UDP {port} bağlantı noktasına izin vermelidir."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host a game"
+msgstr "Oyun barındır"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "You choose the map, the others join you."
+msgstr "Haritayı sen seçersin, diğerleri sana katılır."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join a game"
+msgstr "Bir oyuna katıl"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join"
+msgstr "Katıl"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The host hasn't started a game yet. Try again in a moment."
+msgstr "Ev sahibi henüz bir oyun başlatmadı. Birazdan tekrar deneyin."

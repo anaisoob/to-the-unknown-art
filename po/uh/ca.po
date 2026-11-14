@@ -4575,3 +4575,74 @@ msgstr "«{title}» no es tornarà a reproduir. Configuració, Música la recupe
 #: horizons/gui/keylisteners/mainlistener.py
 msgid "All music tracks are switched off."
 msgstr "Totes les peces de música estan desactivades."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "For now, multiplayer works only within your own network: one player hosts the game on their computer, the others join with its address. There are no public servers; they may come if there is enough interest."
+msgstr "De moment, el mode multijugador només funciona dins de la vostra pròpia xarxa: un jugador allotja la partida al seu ordinador i els altres s'hi uneixen amb la seva adreça. No hi ha servidors públics; potser n'hi haurà si hi ha prou interès."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Multiplayer games can't be saved yet, and the game ends for everyone when one player leaves."
+msgstr "Les partides multijugador encara no es poden desar, i la partida s'acaba per a tothom quan un jugador en surt."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Server address:"
+msgstr "Adreça del servidor:"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host on this computer"
+msgstr "Allotja en aquest ordinador"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Enter the address of the computer that hosts the game, for example 192.168.1.20."
+msgstr "Introduïu l'adreça de l'ordinador que allotja la partida, per exemple 192.168.1.20."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Could not start the server"
+msgstr "No s'ha pogut iniciar el servidor"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The multiplayer server could not be started on this computer."
+msgstr "El servidor multijugador no s'ha pogut iniciar en aquest ordinador."
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Other players in your network join with this address: {address}"
+msgstr "Els altres jugadors de la vostra xarxa s'hi uneixen amb aquesta adreça: {address}"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Other players in your network join with the address of this computer."
+msgstr "Els altres jugadors de la vostra xarxa s'hi uneixen amb l'adreça d'aquest ordinador."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Your server is running"
+msgstr "El vostre servidor està en marxa"
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Could not connect to the server at {address}."
+msgstr "No s'ha pogut connectar al servidor a {address}."
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Check the address, and that the hosting player has chosen 'Host on this computer'. A firewall on that computer must let UDP port {port} through."
+msgstr "Comproveu l'adreça, i que el jugador amfitrió hagi triat «Allotja en aquest ordinador». El tallafoc d'aquell ordinador ha de deixar passar el port UDP {port}."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host a game"
+msgstr "Allotja una partida"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "You choose the map, the others join you."
+msgstr "Tu tries el mapa, els altres s'uneixen a tu."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join a game"
+msgstr "Uneix-te a una partida"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join"
+msgstr "Uneix-t'hi"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The host hasn't started a game yet. Try again in a moment."
+msgstr "L'amfitrió encara no ha començat cap partida. Torneu-ho a provar d'aquí a un moment."

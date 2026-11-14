@@ -5076,3 +5076,74 @@ msgstr "”{title}” spelas inte igen. Inställningar, Musik tar tillbaka det."
 #: horizons/gui/keylisteners/mainlistener.py
 msgid "All music tracks are switched off."
 msgstr "Alla musikspår är avstängda."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "For now, multiplayer works only within your own network: one player hosts the game on their computer, the others join with its address. There are no public servers; they may come if there is enough interest."
+msgstr "Än så länge fungerar flerspelarläget bara inom ditt eget nätverk: en spelare är värd för spelet på sin dator, de andra ansluter med dess adress. Det finns inga offentliga servrar; de kanske kommer om intresset är tillräckligt stort."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Multiplayer games can't be saved yet, and the game ends for everyone when one player leaves."
+msgstr "Flerspelarspel kan inte sparas ännu, och spelet tar slut för alla när en spelare lämnar."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Server address:"
+msgstr "Serveradress:"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host on this computer"
+msgstr "Var värd på den här datorn"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Enter the address of the computer that hosts the game, for example 192.168.1.20."
+msgstr "Ange adressen till datorn som är värd för spelet, till exempel 192.168.1.20."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Could not start the server"
+msgstr "Kunde inte starta servern"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The multiplayer server could not be started on this computer."
+msgstr "Flerspelarservern kunde inte startas på den här datorn."
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Other players in your network join with this address: {address}"
+msgstr "Andra spelare i ditt nätverk ansluter med den här adressen: {address}"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Other players in your network join with the address of this computer."
+msgstr "Andra spelare i ditt nätverk ansluter med den här datorns adress."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Your server is running"
+msgstr "Din server körs"
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Could not connect to the server at {address}."
+msgstr "Kunde inte ansluta till servern på {address}."
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Check the address, and that the hosting player has chosen 'Host on this computer'. A firewall on that computer must let UDP port {port} through."
+msgstr "Kontrollera adressen, och att värdspelaren har valt ”Var värd på den här datorn”. En brandvägg på den datorn måste släppa igenom UDP-port {port}."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host a game"
+msgstr "Var värd för ett spel"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "You choose the map, the others join you."
+msgstr "Du väljer kartan, de andra ansluter till dig."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join a game"
+msgstr "Anslut till ett spel"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join"
+msgstr "Anslut"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The host hasn't started a game yet. Try again in a moment."
+msgstr "Värden har inte startat något spel än. Försök igen om en stund."

@@ -4449,3 +4449,74 @@ msgstr "\"{title}\" tidak akan diputar lagi. Pengaturan, Musik mengembalikannya.
 #: horizons/gui/keylisteners/mainlistener.py
 msgid "All music tracks are switched off."
 msgstr "Semua lagu musik dimatikan."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "For now, multiplayer works only within your own network: one player hosts the game on their computer, the others join with its address. There are no public servers; they may come if there is enough interest."
+msgstr "Untuk saat ini, multipemain hanya berfungsi di dalam jaringan Anda sendiri: satu pemain menjadi tuan rumah permainan di komputernya, yang lain bergabung dengan alamatnya. Tidak ada server publik; mungkin akan ada jika minatnya cukup."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Multiplayer games can't be saved yet, and the game ends for everyone when one player leaves."
+msgstr "Permainan multipemain belum bisa disimpan, dan permainan berakhir untuk semua orang ketika satu pemain keluar."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Server address:"
+msgstr "Alamat server:"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host on this computer"
+msgstr "Jadi tuan rumah di komputer ini"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Enter the address of the computer that hosts the game, for example 192.168.1.20."
+msgstr "Masukkan alamat komputer yang menjadi tuan rumah permainan, misalnya 192.168.1.20."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Could not start the server"
+msgstr "Server tidak dapat dijalankan"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The multiplayer server could not be started on this computer."
+msgstr "Server multipemain tidak dapat dijalankan di komputer ini."
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Other players in your network join with this address: {address}"
+msgstr "Pemain lain di jaringan Anda bergabung dengan alamat ini: {address}"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Other players in your network join with the address of this computer."
+msgstr "Pemain lain di jaringan Anda bergabung dengan alamat komputer ini."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Your server is running"
+msgstr "Server Anda sedang berjalan"
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Could not connect to the server at {address}."
+msgstr "Tidak dapat terhubung ke server di {address}."
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Check the address, and that the hosting player has chosen 'Host on this computer'. A firewall on that computer must let UDP port {port} through."
+msgstr "Periksa alamatnya, dan apakah pemain tuan rumah telah memilih 'Jadi tuan rumah di komputer ini'. Firewall di komputer itu harus meloloskan port UDP {port}."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host a game"
+msgstr "Jadi tuan rumah permainan"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "You choose the map, the others join you."
+msgstr "Anda memilih peta, yang lain bergabung dengan Anda."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join a game"
+msgstr "Bergabung ke permainan"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join"
+msgstr "Bergabung"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The host hasn't started a game yet. Try again in a moment."
+msgstr "Tuan rumah belum memulai permainan. Coba lagi sebentar lagi."

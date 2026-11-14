@@ -21,7 +21,6 @@
 
 import glob
 import logging
-import os
 from collections import deque
 
 from fife.extensions.pychan.widgets import Container, Icon
@@ -38,6 +37,7 @@ from horizons.gui.modules import (
 	SingleplayerMenu,
 )
 from horizons.gui.modules.editorstartmenu import EditorStartMenu
+from horizons.gui.modules.multiplayermenu import open_multiplayer
 from horizons.gui.util import load_uh_widget
 from horizons.gui.widgets.fpsdisplay import FPSDisplay
 from horizons.gui.widgets.pickbeltwidget import CreditsPickbeltWidget
@@ -66,20 +66,10 @@ class MainMenu(Window):
 	ENTRY_BACKGROUND_COLOR = [(0, 0, 0, 0), (198, 160, 92, 90)]
 	CHANGE_BACKGROUND_LABEL_BACKGROUND_COLOR = [(0, 0, 0, 0), (255, 255, 255, 40)]
 
-	# Multiplayer is untested in this fork; its menu entry is only shown when the
-	# game is started with this environment variable set, e.g. INCLUDE_MULTIPLAYER=true.
-	MULTIPLAYER_ENV = 'INCLUDE_MULTIPLAYER'
-
-	@classmethod
-	def multiplayer_enabled(cls):
-		return os.environ.get(cls.MULTIPLAYER_ENV, '').strip().lower() in ('1', 'true', 'yes', 'on')
-
 	def _visible_entries(self):
 		hidden = set()
 		if not self._can_continue:
 			hidden.add('continue_label')
-		if not self.multiplayer_enabled():
-			hidden.add('multi_label')
 		return [name for name in self.ENTRIES if name not in hidden], hidden
 
 	def __init__(self, gui, windows):
@@ -93,7 +83,7 @@ class MainMenu(Window):
 			'continue_label': self.continue_game,
 			'single_label': lambda: self._windows.open(gui.singleplayermenu),
 			'load_label': gui.load_game,
-			'multi_label': lambda: self._windows.open(gui.multiplayermenu),
+			'multi_label': lambda: open_multiplayer(self._windows, gui.multiplayermenu),
 			'editor_label': gui.show_editor_start_menu,
 			'settings_label': lambda: self._windows.open(gui.settings_dialog),
 			'help_label': gui.on_help,
