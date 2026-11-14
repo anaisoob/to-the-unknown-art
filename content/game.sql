@@ -347,7 +347,9 @@ CREATE TABLE "weapon" (
 	"stackable" BOOL
 );
 -- cannon damage 2 (was 7): a frigate with its 7 cannons sank a huker in ~9 s, now ~32 s
-INSERT INTO "weapon" VALUES(40, 'ranged', 2, 5, 15, 3, 4, 2, 1);
+-- ball speed 12 tiles/s (was 4): balls flew up to 3.75 s, so after a ship had sunk its
+-- last balls (and the ones fired at it) still fell for seconds
+INSERT INTO "weapon" VALUES(40, 'ranged', 2, 5, 15, 3, 12, 2, 1);
 INSERT INTO "weapon" VALUES(41, 'melee',  3, 1,  1, 3, 2, 1, 0);
 
 CREATE TABLE "tier" (
