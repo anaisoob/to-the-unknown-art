@@ -79,7 +79,10 @@ Linux tarball in `dist/`).
      a column of water where it falls into the sea, with hit and splash sounds
      (horizons/world/combateffects.py, development/make_combat_fx.py); a destroyed
      ship heels over and goes under in 4 s with splashes and the sound of breaking
-     wood ('sink' action of every ship, development/make_sink_frames.py).
+     wood ('sink' action of every ship, development/make_sink_frames.py); fishing
+     boats do not sail through other ships either (no gap kept) and cross the beach
+     edge only where they must; a ship that finds its way taken three times in a row
+     (and no way around, e.g. in a bay one tile wide) passes through.
    - Sea combat (asked for 2026-11-14):
      - smarter defence: a ship under fire fires back if it is a warship, other
        ships flee;

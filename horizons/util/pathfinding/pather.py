@@ -258,13 +258,24 @@ class ShipPather(AbstractPather):
 			if path is not None:
 				self._clear_path = path
 				return path
-		return super()._find_path(source, destination)
+		path = super()._find_path(source, destination)
+		if path is None and not self.unit.is_moving():
+			# e.g. a ship lies in the only way out of a bay: set out through it anyway;
+			# there, the ship waits for it to move away (see patience), then passes
+			path = FindPath()(source, destination, self._get_path_nodes(), [],
+			                  self.move_diagonal, self.make_target_walkable)
+		return path
 
 	def move_on_path(self, path, source=None, destination_in_building=False):
 		# also called with paths from elsewhere (and calc_path may only check a path)
 		self._keeps_clearance = path is getattr(self, '_clear_path', None)
 		self._clear_path = None
 		super().move_on_path(path, source, destination_in_building)
+
+	# A ship that finds the same next tile taken this many times in a row (and no way
+	# around) sails through: two ships meeting in a channel one tile wide would else
+	# wait for each other for ever.
+	patience = 3
 
 	def _check_for_obstacles(self, point):
 		"""The next step is blocked by another ship, or would come too close to one while
@@ -273,7 +284,13 @@ class ShipPather(AbstractPather):
 		already next to another one (leaving it, or on a path that could not keep clear)
 		is only stopped by ships in the way, else every step would search again."""
 		if point in self._get_blocked_coords():
+			waited = getattr(self, '_waited_for', {}).get(tuple(point), 0) + 1
+			if waited > self.patience:
+				self._waited_for = {}
+				return False
+			self._waited_for = {tuple(point): waited}
 			return True
+		self._waited_for = {}
 		if not (self.clearance and getattr(self, '_keeps_clearance', False)) or self.cur < 1:
 			return False
 		if self.cur == len(self.path) - 1:
@@ -284,14 +301,13 @@ class ShipPather(AbstractPather):
 
 class FisherShipPather(ShipPather):
 	"""Can also drive through shallow water"""
-	# the small fishing boats are not blocked by other ships (#1023)
+	# The small fishing boats do not sail through other ships, but keep no gap to them:
+	# they work in the shallows near the coast, where there is little room. (They were
+	# not blocked at all against deadlocks, #1023: ShipPather.patience handles those.)
 	clearance = 0
 
 	def _get_path_nodes(self):
 		return self.session.world.water_and_coastline
-
-	def _get_blocked_coords(self):
-		return []
 
 
 class BuildingCollectorPather(AbstractPather):

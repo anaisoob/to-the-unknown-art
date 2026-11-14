@@ -52,6 +52,10 @@ from horizons.world.island import Island
 from horizons.world.player import HumanPlayer
 from horizons.world.units.weapon import Weapon
 
+# ground of the tiles where the beach meets the shallow water (GROUND.COAST_*)
+BEACH_EDGE = GROUND.COAST_SOUTH[0]
+BEACH_EDGE_COST = 4.0 # a step over it counts like four over water
+
 
 class World(BuildingOwner, WorldObject):
 	"""The World class represents an Unknown Horizons map with all its units, grounds, buildings, etc.
@@ -186,7 +190,11 @@ class World(BuildingOwner, WorldObject):
 		self.water_and_coastline = copy.copy(self.water)
 		for island in self.islands:
 			for coord, tile in island.ground_map.items():
-				if 'coastline' in tile.classes or 'constructible' not in tile.classes:
+				if tile.id == BEACH_EDGE:
+					# half sand: fishing boats cross it only where they must (leaving or
+					# reaching the fisherman), not as a short cut along the shore
+					self.water_and_coastline[coord] = BEACH_EDGE_COST
+				elif 'coastline' in tile.classes or 'constructible' not in tile.classes:
 					self.water_and_coastline[coord] = 1.0
 		self._init_shallow_water_bodies()
 		self.shallow_sea_number = self.shallow_water_body[(self.min_x, self.min_y)]
