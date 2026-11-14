@@ -5,20 +5,21 @@ inhabitants want goods and services; when they get them they are happy, pay
 more taxes and move up to the next tier, which wants more. Trade, pirates and
 other players make it harder.
 
-If this is your first game, play the **tutorial** first (main menu → Single
-player → Scenario → tutorial). It walks you through founding your first
+If this is your first game, play the **tutorial** first (main menu →
+Singleplayer → Scenario → tutorial). It walks you through founding your first
 settlement.
 
 ## Starting a game
 
-**Single player → Free play** starts a game on a ready map, **Random map** on a
+**Singleplayer → Free play** starts a game on a ready map, **Random map** on a
 new island world. You can choose the number of AI players (the game proposes as many as the map is
 made for), and switch the pirate, the free trader and disasters on or off.
 
 You start with gold and one ship carrying boards, food, tools and cannons. Sail
 it to an island (click the ship, then right-click on the water), and when it is
 close to the coast press **Build settlement** in the ship's menu. This places
-your first warehouse; everything on the ship goes into it.
+your first warehouse; the goods on the ship are unloaded into it (setting
+"Auto-unload ship").
 
 Camera and game speed:
 
@@ -41,14 +42,14 @@ their goods.
   you click.
 - Every building costs gold and materials to build, and most of them cost
   upkeep while they stand.
-- A production building with nothing to do shows an icon above it; click it to
-  see what is missing. In a building's production overview, click an input good
+- A building with a problem (no raw material, full storage, no road, ...) shows
+  an icon above it; move the mouse over the building to see what is wrong. In a building's production overview, click an input good
   to jump to the nearest building that makes it.
 
 ### The first steps
 
 1. **Lumberjack** near a forest: boards, which almost everything needs. Plant
-   new trees around it.
+   new trees around it from the lumberjack's menu.
 2. **Fisherman** on the coast near fish, or a **hunter** near a forest with deer
    and rabbits: food.
 3. **Tents** for the first inhabitants, around a **main square**.
@@ -81,8 +82,12 @@ Where the goods come from:
 | Tobaccos | tobacconist | tobacco leaves from a farm with tobacco fields |
 | Hygiene | public bath | – |
 
-A house only gets goods from buildings whose range reaches it; place main
-squares, pavilions, schools and taverns in the middle of your houses.
+Each house sends its own carrier along the roads to fetch what it needs, from
+the warehouse or a main square (which hand out your stock) and from pavilions,
+schools and taverns, but only from those close to the house. A house also needs a
+main square nearby that it reaches by road, or it shows a warning icon. Place main
+squares, pavilions, schools and taverns in the middle of your houses and connect
+everything with roads.
 
 **Happiness** decides what the inhabitants do. Click a house to see it.
 
@@ -151,7 +156,7 @@ columns of water where it falls into the sea. Press **K** to show the health bar
 
 A frigate has a stance in its menu: **aggressive** (fires at enemies in range,
 also while sailing, and chases them a bit), **hold ground** (stays near its
-place), **none** or **flee** (sails away from approaching enemies).
+place), **passive** or **flee** (sails away from approaching enemies).
 
 A ship that loses all its health heels over and sinks, with everything it
 carries.
@@ -162,13 +167,14 @@ frigate. If you sink the pirate ship, another one appears soon somewhere at sea.
 
 **Diplomacy:** the button under the minimap shows the other players. With each
 you are an ally, neutral or at war; only ships of players at war with you fight
-yours. **F2** compares your settlements and wealth with theirs.
+yours. Ordering an attack on the ship of a player you are not at war with
+declares war on that player. **F2** compares your settlements and wealth with theirs.
 
 ## Other keys
 
 | Key | |
 |---|---|
-| F1 | help: all keys |
+| F1 | tips for playing |
 | L | logbook (messages and goals) |
 | G | grid |
 | T | see-through buildings |
