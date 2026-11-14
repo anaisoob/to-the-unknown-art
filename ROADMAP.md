@@ -86,6 +86,11 @@ Linux tarball in `dist/`).
      on the way; decoration only (not saved, own random, pauses with the game, flies
      on until out of sight). Graphics from development/render_bird.py (wings flapped in
      Blender, static CC-BY model).
+   - Done: sailing ships show foam crests at the bow (attached to the hull, gone when
+     the ship stops) and leave a short trail of foam that fades in place
+     (`horizons/world/wakes.py`, on a WAKE layer between the water and the coast, so
+     land and hulls cover it); decoration only like the seagulls, follows the game
+     speed. Graphics from development/make_foam.py; hull sizes per ship in `HULLS`.
    - Done: ambient sounds of buildings follow the effects volume (they started at full
      gain whatever the slider said); the seagulls of warehouses and fishermen
      (`warehouse.ogg`) play at 35 %, every 60-120 s, and once per 45 s at most over all

@@ -81,7 +81,7 @@ def test_a_flock_crosses_the_sea_and_is_removed(gui):
 	flock.travelled = flock.length + 400
 	gui.run(2)
 	assert seagulls.flocks == []
-	assert not [i for i in layer.getInstances() if i.getId().startswith('seagull_')]
+	assert not [i for i in layer.getInstances() if i.getName().startswith('seagull_')]
 
 
 @gui_test(use_fixture='plain', timeout=120)

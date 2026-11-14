@@ -52,15 +52,16 @@ class View(ChangeListener):
 
 		using_opengl = horizons.globals.fife.engine.getRenderBackend().getName() == "OpenGL"
 
-		self.layers = []
-		for layer_id in range(LAYERS.NUM):
+		self.layers = [None] * LAYERS.NUM
+		# FIFE draws the layers in the order in which they are created
+		for layer_id in LAYERS.DRAW_ORDER:
 			layer = self.map.createLayer(str(layer_id), cellgrid)
 			if layer_id == LAYERS.OBJECTS:
 				layer.setPathingStrategy(fife.CELL_EDGES_AND_DIAGONALS)
 				layer.setWalkable(True)
 			elif using_opengl and layer_id == LAYERS.WATER:
 				layer.setStatic(True)
-			self.layers.append(layer)
+			self.layers[layer_id] = layer
 
 		self.map.initializeCellCaches()
 		self.map.finalizeCellCaches()
@@ -284,6 +285,28 @@ class View(ChangeListener):
 		self.zoom = zoom
 		self.set_rotation(rotation)
 		self.center(loc_x, loc_y)
+
+	def visible_test(self, margin=0):
+		"""Function (x, y) -> whether a map point is in view or within *margin* tiles of it."""
+		corners = self.get_displayed_area()
+		cx = sum(p[0] for p in corners) / 4
+		cy = sum(p[1] for p in corners) / 4
+		# the view is a convex quadrilateral on the map; grow it around its centre
+		grown = []
+		for px, py in corners:
+			d = math.hypot(px - cx, py - cy) or 1
+			grown.append((px + (px - cx) / d * margin, py + (py - cy) / d * margin))
+
+		def visible(x, y):
+			sign = 0
+			for (ax, ay), (bx, by) in zip(grown, grown[1:] + grown[:1]):
+				cross = (bx - ax) * (y - ay) - (by - ay) * (x - ax)
+				if cross != 0:
+					if sign and (cross > 0) != (sign > 0):
+						return False
+					sign = cross
+			return True
+		return visible
 
 	def resize_layers(self, db):
 		"""Resize layers to the size required by the entire map."""

@@ -608,8 +608,11 @@ class LAYERS:
 	FIELDS = 2 # ironically doesn't apply to fields anymore...
 	OBJECTS = 3
 	SKY = 4 # decoration flying above everything (seagulls)
+	WAKE = 5 # foam that moving ships leave on the water
 
-	NUM = 5 # number of layers
+	NUM = 6 # number of layers
+	# the order in which the layers are drawn (the first one at the bottom)
+	DRAW_ORDER = (WATER, WAKE, GROUND, FIELDS, OBJECTS, SKY)
 
 
 class GFX:

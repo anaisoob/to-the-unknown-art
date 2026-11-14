@@ -276,7 +276,7 @@ class Seagulls:
 		self._last_update = now
 		if not self.flocks or self.session.speed_is_paused():
 			return
-		visible = self._visible_test()
+		visible = self.session.view.visible_test(VIEW_MARGIN)
 		world = self.session.world
 		bounds = (world.min_x, world.min_y, world.max_x, world.max_y)
 		for flock in self.flocks[:]:
@@ -288,25 +288,3 @@ class Seagulls:
 			if flock.finished(visible, bounds):
 				flock.remove(self.layer)
 				self.flocks.remove(flock)
-
-	def _visible_test(self):
-		"""Function (x, y) -> whether a map point is in view or within VIEW_MARGIN of it."""
-		corners = self.session.view.get_displayed_area()
-		cx = sum(p[0] for p in corners) / 4
-		cy = sum(p[1] for p in corners) / 4
-		# the view is a convex quadrilateral on the map; grow it around its centre
-		grown = []
-		for px, py in corners:
-			d = math.hypot(px - cx, py - cy) or 1
-			grown.append((px + (px - cx) / d * VIEW_MARGIN, py + (py - cy) / d * VIEW_MARGIN))
-
-		def visible(x, y):
-			sign = 0
-			for (ax, ay), (bx, by) in zip(grown, grown[1:] + grown[:1]):
-				cross = (bx - ax) * (y - ay) - (by - ay) * (x - ax)
-				if cross != 0:
-					if sign and (cross > 0) != (sign > 0):
-						return False
-					sign = cross
-			return True
-		return visible
