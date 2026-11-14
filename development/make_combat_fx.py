@@ -27,7 +27,7 @@ OUT = os.path.join(os.path.dirname(__file__), '..', 'content', 'gfx', 'units', '
 # keep the durations in sync with DURATIONS in horizons/world/combateffects.py
 ACTIONS = {
 	'smoke': (96, 112, 16, 1600),
-	'splash': (48, 88, 12, 900),
+	'splash': (40, 64, 12, 900),
 	'hit': (72, 80, 12, 900),
 }
 HULL = 24 # pixels above the water where a ball hits the hull, at zoom 1
@@ -81,9 +81,10 @@ def smoke(width, height, frames, rng):
 def splash(width, height, frames, rng):
 	ax, ay = anchor(width, height)
 	# drops of different heights make a column; each lands back at the end of its flight
-	drops = [(rng.normal(0, 1.8), rng.uniform(8, 62), rng.uniform(1.0, 2.2), rng.uniform(0, 0.15))
-	         for _ in range(90)]
-	foam = [(rng.uniform(0, 2 * math.pi), rng.uniform(0.8, 1.2), rng.uniform(1.0, 1.8)) for _ in range(40)]
+	tall = rng.uniform(26, 38) # the variants differ in height
+	drops = [(rng.normal(0, 1.4), rng.uniform(5, tall), rng.uniform(0.8, 1.6), rng.uniform(0, 0.15))
+	         for _ in range(60)]
+	foam = [(rng.uniform(0, 2 * math.pi), rng.uniform(0.8, 1.2), rng.uniform(0.8, 1.4)) for _ in range(30)]
 	out = []
 	for f in range(frames):
 		t = (f + 0.5) / frames
@@ -92,20 +93,20 @@ def splash(width, height, frames, rng):
 		fade = 1 - max(0.0, (t - 0.6) / 0.4)
 		# the body of the column while it shoots up
 		if t < 0.45:
-			top = 50 * t / 0.45
-			body = 3.5 * (1 - t)
+			top = 0.8 * tall * t / 0.45
+			body = 2.5 * (1 - t)
 			draw.ellipse((ax - body, ay - top, ax + body, ay), fill=(232, 241, 246, 200))
 		for vx, up, r, delay in drops:
 			s = (t - delay) / (1 - delay)
 			if s <= 0:
 				continue
 			h = up * 4 * s * (1 - s)
-			x = ax + vx * (1 + 5 * s)
+			x = ax + vx * (1 + 4 * s)
 			draw.ellipse((x - r, ay - h - r, x + r, ay - h + r), fill=(235, 243, 248, int(230 * fade)))
 		# foam spreading on the water around it
 		for angle, k, r in foam:
-			x = ax + math.cos(angle) * (4 + 15 * t) * k
-			y = ay + math.sin(angle) * (2 + 7.5 * t) * k
+			x = ax + math.cos(angle) * (3 + 11 * t) * k
+			y = ay + math.sin(angle) * (1.5 + 5.5 * t) * k
 			draw.ellipse((x - r, y - r / 2, x + r, y + r / 2), fill=(240, 246, 246, int(210 * fade)))
 		out.append(img.filter(ImageFilter.GaussianBlur(0.5)))
 	return out

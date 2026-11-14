@@ -51,6 +51,7 @@ SOUNDS = {
 UPDATE_INTERVAL = 0.05 # seconds between two updates
 MAX_EFFECTS = 150
 HIT_DISTANCE = 1.0 # tiles: a ball arriving further from the ship it damaged is shown as a splash
+SPLASH_SPREAD = 1.6 # tiles around the point of impact where its splash may rise
 # tiles from the middle of the screen beyond which nothing is shown or heard (like the
 # fading of map sounds, horizons/component/ambientsoundcomponent.py: AUDIBLE_MAX)
 NEAR_VIEW = 25
@@ -97,9 +98,10 @@ class CombatEffects:
 			return
 		ExtScheduler().add_new_object(self._update, self, UPDATE_INTERVAL, -1)
 
-	# a splash stands in the water: drawn with the ships, so a hull in front covers it;
-	# smoke and a hit (on the hull) are drawn above the ships
-	LAYER_OF = {'splash': LAYERS.OBJECTS}
+	# a splash stands in the water: drawn below the ships (and above the coast), so a
+	# hull covers it; smoke and a hit (on the hull) are drawn above the ships. Not on
+	# the objects layer: adding and removing an instance there made the ships flicker.
+	LAYER_OF = {'splash': LAYERS.FIELDS}
 
 	def _layer(self, action):
 		return self.session.view.layers[self.LAYER_OF.get(action, LAYERS.SKY)]
@@ -141,9 +143,13 @@ class CombatEffects:
 			x = centre.x + random.uniform(-0.4, 0.4)
 			y = centre.y + random.uniform(-0.4, 0.4)
 		else:
+			# the balls of a broadside are aimed at the same points every time: scatter
+			# the splashes, so they do not rise at the same places again and again
 			kind = 'splash'
-			x = position.x + random.uniform(-0.3, 0.3)
-			y = position.y + random.uniform(-0.3, 0.3)
+			angle = random.uniform(0, 2 * math.pi)
+			spread = random.uniform(0.3, SPLASH_SPREAD)
+			x = position.x + math.cos(angle) * spread
+			y = position.y + math.sin(angle) * spread
 		self.show(kind, x, y)
 		AmbientSoundComponent.play_ambient_once(SOUNDS[kind], position)
 
