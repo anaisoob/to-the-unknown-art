@@ -21,7 +21,7 @@
 
 from horizons.command.diplomacy import AddAllyPair, AddEnemyPair, AddNeutralPair
 from horizons.command.uioptions import EquipWeaponFromInventory, UnequipWeaponToInventory
-from horizons.command.unit import Attack, CreateUnit
+from horizons.command.unit import Act, Attack, CreateUnit
 from horizons.component.healthcomponent import HealthComponent
 from horizons.component.storagecomponent import StorageComponent
 from horizons.constants import UNITS, WEAPONS
@@ -311,3 +311,21 @@ def test_the_ship_hit_takes_more_damage_than_its_neighbour(s, p):
 	assert max_health(s1) - health(s1) == 10
 	assert 0 < max_health(neighbour) - health(neighbour) < 10
 	assert health(s0) == max_health(s0) # out of the attack radius
+
+
+@game_test()
+def test_a_move_order_ends_the_attack(s, p):
+	"""A warship told to sail away while fighting goes there; before, its stance
+	turned it back to the enemy as soon as the attack had stopped."""
+	(p0, s0), (p1, s1) = setup_combat(s, UNITS.FRIGATE)
+	AddEnemyPair(p0, p1).execute(s)
+	Attack(s0, s1)(issuer=p0)
+	s.run(seconds=3)
+	assert s0.is_attacking()
+
+	Act(s0, -8, 45)(issuer=p0) # far out of the reach of its stance
+	s.run(seconds=60)
+	assert not s0.is_attacking()
+	assert s0.position.distance(Point(-8, 45)) <= 1
+	# the enemy held its ground: it chased a little and went back
+	assert s1.position.distance(Point(3, 3)) <= 15 + 1
