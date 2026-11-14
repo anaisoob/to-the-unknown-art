@@ -137,6 +137,9 @@ class Session(LivingObject):
 		if self._has_seagulls:
 			from horizons.world.seagulls import Seagulls  # lazy import to avoid circular import
 			self.seagulls = Seagulls(self)
+		# lazy import to avoid circular import
+		from horizons.world.combateffects import CombatEffects
+		self.combat_effects = CombatEffects(self)
 		self.timer.activate()
 		self.scenario_eventhandler.start()
 		self.reset_autosave()
@@ -190,6 +193,10 @@ class Session(LivingObject):
 		if seagulls is not None:
 			seagulls.end()
 			self.seagulls = None
+		combat_effects = getattr(self, 'combat_effects', None)
+		if combat_effects is not None:
+			combat_effects.end()
+			self.combat_effects = None
 
 		horizons.globals.fife.sound.end()
 

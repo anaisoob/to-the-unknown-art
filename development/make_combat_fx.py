@@ -1,0 +1,167 @@
+#!/usr/bin/env python3
+"""Generate the effects of sea combat (content/gfx/units/effects/as_combatfx0, used by
+horizons/world/combateffects.py):
+
+- smoke: a puff of powder smoke at the side of a ship that fires (for ships whose
+  graphics have no fire animation of their own), rising and drifting apart;
+- splash: a column of water where a ball falls into the sea, with a ring of foam;
+- hit: a flash on the hull, splinters flying and a little dark smoke.
+
+The images are anchored like the units: the point on the water is the centre of a
+rhombus as wide as the image at its bottom (y = height - width / 4). The eight
+"rotations" of an action are differently shaped variants, picked at random.
+
+	uv run --no-project --with numpy --with pillow python development/make_combat_fx.py
+"""
+
+import math
+import os
+import shutil
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
+OUT = os.path.join(os.path.dirname(__file__), '..', 'content', 'gfx', 'units', 'effects', 'as_combatfx0')
+
+# action: (width, height, frames, duration in ms)
+# keep the durations in sync with DURATIONS in horizons/world/combateffects.py
+ACTIONS = {
+	'smoke': (96, 112, 16, 1600),
+	'splash': (48, 88, 12, 900),
+	'hit': (72, 80, 12, 900),
+}
+HULL = 24 # pixels above the water where a ball hits the hull, at zoom 1
+CANNONS = 14 # pixels above the water where the cannons fire, at zoom 1
+
+
+def anchor(width, height):
+	return width / 2, height - width / 4
+
+
+def blob(rng, size, cells=6):
+	"""Soft round cloud with a lumpy edge, values 0..1, size x size."""
+	y, x = np.mgrid[0:size, 0:size]
+	c = (size - 1) / 2
+	d = np.hypot(x - c, y - c) / (size / 2)
+	angle = np.arctan2(y - c, x - c)
+	lumps = sum(rng.uniform(0.04, 0.1) * np.cos(k * angle + rng.uniform(0, 6)) for k in range(2, cells))
+	return np.clip(1 - (d / (0.8 + lumps)) ** 3, 0, 1)
+
+
+def paste(canvas, rgb, alpha, cx, cy):
+	"""Composite an image (rgb colour, alpha array) centred at (cx, cy) onto canvas."""
+	h, w = alpha.shape
+	layer = np.zeros((h, w, 4), np.uint8)
+	layer[..., :3] = rgb
+	layer[..., 3] = np.clip(alpha * 255, 0, 255).astype(np.uint8)
+	img = Image.fromarray(layer, 'RGBA')
+	canvas.alpha_composite(img, (int(round(cx - w / 2)), int(round(cy - h / 2))))
+
+
+def smoke(width, height, frames, rng):
+	ax, ay = anchor(width, height)
+	puffs = [(rng.uniform(-10, 10), rng.uniform(-4, 4), rng.uniform(0.7, 1.1), rng.uniform(-6, 6))
+	         for _ in range(4)]
+	shapes = [blob(rng, 64) for _ in puffs]
+	out = []
+	for f in range(frames):
+		t = (f + 0.5) / frames
+		img = Image.new('RGBA', (width, height))
+		for (dx, dy, scale, drift), shape in zip(puffs, shapes):
+			size = int(14 + 34 * scale * (1 - (1 - t) ** 2))
+			s = np.asarray(Image.fromarray((shape * 255).astype(np.uint8)).resize((size, size), Image.BILINEAR), float) / 255
+			# a little darker than white sails, so it is seen in front of them
+			grey = int(196 - 46 * t)
+			alpha = s * 0.9 * min(1, t / 0.06) * (1 - t) ** 1.2
+			paste(img, (grey, grey, grey - 6), alpha, ax + dx + drift * t, ay - CANNONS + dy - 14 * t)
+		out.append(img.filter(ImageFilter.GaussianBlur(0.6)))
+	return out
+
+
+def splash(width, height, frames, rng):
+	ax, ay = anchor(width, height)
+	# drops of different heights make a column; each lands back at the end of its flight
+	drops = [(rng.normal(0, 1.8), rng.uniform(8, 62), rng.uniform(1.0, 2.2), rng.uniform(0, 0.15))
+	         for _ in range(90)]
+	foam = [(rng.uniform(0, 2 * math.pi), rng.uniform(0.8, 1.2), rng.uniform(1.0, 1.8)) for _ in range(40)]
+	out = []
+	for f in range(frames):
+		t = (f + 0.5) / frames
+		img = Image.new('RGBA', (width, height))
+		draw = ImageDraw.Draw(img)
+		fade = 1 - max(0.0, (t - 0.6) / 0.4)
+		# the body of the column while it shoots up
+		if t < 0.45:
+			top = 50 * t / 0.45
+			body = 3.5 * (1 - t)
+			draw.ellipse((ax - body, ay - top, ax + body, ay), fill=(232, 241, 246, 200))
+		for vx, up, r, delay in drops:
+			s = (t - delay) / (1 - delay)
+			if s <= 0:
+				continue
+			h = up * 4 * s * (1 - s)
+			x = ax + vx * (1 + 5 * s)
+			draw.ellipse((x - r, ay - h - r, x + r, ay - h + r), fill=(235, 243, 248, int(230 * fade)))
+		# foam spreading on the water around it
+		for angle, k, r in foam:
+			x = ax + math.cos(angle) * (4 + 15 * t) * k
+			y = ay + math.sin(angle) * (2 + 7.5 * t) * k
+			draw.ellipse((x - r, y - r / 2, x + r, y + r / 2), fill=(240, 246, 246, int(210 * fade)))
+		out.append(img.filter(ImageFilter.GaussianBlur(0.5)))
+	return out
+
+
+def hit(width, height, frames, rng):
+	ax, ay = anchor(width, height)
+	cy = ay - HULL
+	chips = [(rng.uniform(0, 2 * math.pi), rng.uniform(18, 40), rng.uniform(1.0, 2.2)) for _ in range(18)]
+	shapes = [blob(rng, 48) for _ in range(3)]
+	out = []
+	for f in range(frames):
+		t = (f + 0.5) / frames
+		img = Image.new('RGBA', (width, height))
+		# dark smoke where the ball went in
+		for i, shape in enumerate(shapes):
+			size = int(14 + 34 * t)
+			s = np.asarray(Image.fromarray((shape * 255).astype(np.uint8)).resize((size, size), Image.BILINEAR), float) / 255
+			alpha = s * 0.85 * min(1, t / 0.12) * (1 - t) ** 1.1
+			paste(img, (70, 64, 58), alpha, ax + (i - 1) * 6, cy - 4 - 16 * t)
+		# the flash: bright for the first frames
+		if t < 0.3:
+			k = 1 - t / 0.3
+			y, x = np.mgrid[0:56, 0:56]
+			d = np.hypot(x - 27.5, y - 27.5) / 28
+			paste(img, (255, 214, 120), np.clip(1 - d, 0, 1) ** 1.5 * k, ax, cy)
+			paste(img, (255, 250, 225), np.clip(1 - 2 * d, 0, 1) * k, ax, cy)
+		# splinters flying out and falling
+		draw = ImageDraw.Draw(img)
+		for angle, speed, r in chips:
+			x = ax + math.cos(angle) * speed * t
+			y = cy + math.sin(angle) * speed * t * 0.6 - 18 * t + 40 * t * t
+			a = int(255 * (1 - t))
+			draw.rectangle((x - r, y - r / 2, x + r, y + r / 2), fill=(96, 66, 40, a))
+		out.append(img)
+	return out
+
+
+MAKERS = {'smoke': smoke, 'splash': splash, 'hit': hit}
+
+
+def main():
+	if os.path.isdir(OUT):
+		shutil.rmtree(OUT)
+	for n, (action, (width, height, frames, duration)) in enumerate(ACTIONS.items()):
+		folder = os.path.join(OUT, action, f'tm_{duration}')
+		os.makedirs(folder)
+		open(os.path.join(folder, '.keepme'), 'w').close()
+		for variant, rotation in enumerate(range(0, 360, 45)):
+			folder = os.path.join(OUT, action, str(rotation))
+			os.makedirs(folder)
+			images = MAKERS[action](width, height, frames, np.random.default_rng(100 * n + variant))
+			images[-1] = Image.new('RGBA', (width, height)) # nothing left when it is removed
+			for i, image in enumerate(images):
+				image.save(os.path.join(folder, f'{i}.png'), optimize=True)
+
+
+if __name__ == '__main__':
+	main()

@@ -137,3 +137,37 @@ def test_an_attack_order_is_heard(gui):
 	     mock.patch.object(tool, '_get_attackable_instance', return_value=None):
 		tool.mousePressed(evt)
 	assert not [c for c in play.call_args_list if c[0] == (ATTACK_ORDER_SOUND,)]
+
+
+def _effects(session):
+	return [i for layer in session.view.layers for i in layer.getInstances()
+	        if i.getName().startswith('combatfx_')]
+
+
+@gui_test(use_fixture='plain', timeout=60)
+def test_shots_show_smoke_hits_and_splashes(gui):
+	session = gui.session
+	effects = session.combat_effects
+	player = session.world.player
+	pirate = session.world.pirate
+	x, y = _open_water(session)
+	frigate = CreateUnit(player.worldid, UNITS.FRIGATE, x, y)(player)
+	enemy = CreateUnit(pirate.worldid, UNITS.PIRATE_SHIP, x + 8, y)(pirate)
+
+	# the pirate ship has no fire animation: powder smoke on its side
+	assert not enemy.has_action('fire_left')
+	enemy.act_attack(frigate.position)
+	assert len(_effects(session)) == 3
+
+	# a ball arriving at a ship hits it, one arriving in open water splashes
+	with mock.patch.object(AmbientSoundComponent, 'play_ambient_once') as play:
+		weapon.Weapon.on_impact(session, WEAPONS.CANNON, 1, enemy.position)
+		weapon.Weapon.on_impact(session, WEAPONS.CANNON, 1, Point(x, y + 4))
+	sounds = [c[0][0] for c in play.call_args_list]
+	assert sounds == ['content/audio/sounds/cannon_hit.ogg', 'content/audio/sounds/cannon_splash.ogg']
+	assert len(_effects(session)) == 5
+
+	# they play once and are removed
+	gui.run(3)
+	assert not effects.effects
+	assert not _effects(session)

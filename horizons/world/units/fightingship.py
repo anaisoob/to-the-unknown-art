@@ -93,5 +93,10 @@ class FightingShip(MovingWeaponHolder, Ship):
 		facing_location.setMapCoordinates(facing_coords)
 		self._instance.setFacingLocation(facing_location)
 		self.act(f'fire_{direction}', facing_location, repeating=False)
+		if not self.has_action(f'fire_{direction}'):
+			# no fire animation (the pirate ship): at least the powder smoke is seen
+			effects = getattr(self.session, 'combat_effects', None)
+			if effects is not None:
+				effects.broadside(self, dest)
 		self._action = 'idle'
 		print("Ship rotated and ready for combat.")

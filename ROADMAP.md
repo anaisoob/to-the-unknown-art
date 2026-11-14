@@ -74,7 +74,10 @@ Linux tarball in `dist/`).
      takes the whole cannon damage, the ones near it 30 %; pirate ships mend at sea
      (1 % every 2 s) while they do not fight; cannon damage 2 instead of 7 (a huker
      sank in ~9 s under one frigate, now ~32 s); a horn call when an attack is
-     ordered (CC0 "War Horns" by Eldritch Grim).
+     ordered (CC0 "War Horns" by Eldritch Grim); powder smoke at the side of a ship
+     without fire animation (the pirate), a flash with splinters where a ball hits,
+     a column of water where it falls into the sea, with hit and splash sounds
+     (horizons/world/combateffects.py, development/make_combat_fx.py).
    - Sea combat (asked for 2026-11-14):
      - smarter defence: a ship under fire fires back if it is a warship, other
        ships flee;
@@ -89,13 +92,9 @@ Linux tarball in `dist/`).
        much slower than ships;
      - a damaged ship hits less hard: the more damaged, the less damage its cannons do.
    - Sea combat, proposed 2026-11-14 (not asked for yet):
-     - the pirate ship fires back (pirate AI since 2012), but its graphics have no
-       fire animation (only idle and move), so its shots are only heard: a puff of
-       smoke at the side of ships without one, or render fire_left/fire_right;
-     - the balls cannot be seen (the ships' fire animation already shows smoke at
-       the cannons): a splash where a ball falls into the water, a flash and
-       splinters on a hit, with the hit and miss sounds of the same CC0 pack as the
-       cannon shot;
+     - the pirate ship has no fire animation (only idle and move; its powder smoke
+       comes from horizons/world/combateffects.py): render fire_left/fire_right with
+       cannons run out, maybe cannons on its deck at all;
      - a message when an own ship is attacked out of view, with a button to look at
        it (ships are often far away, e.g. on a trade route);
      - shots may miss, more often at long range (session random, so multiplayer

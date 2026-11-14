@@ -101,6 +101,9 @@ class Weapon:
 		# the one nearest to the point of impact (the target, unless it sailed away),
 		# by worldid if two are as near (the same in every multiplayer game)
 		units.sort(key=lambda unit: (unit.position.distance(position), unit.worldid))
+		effects = getattr(session, 'combat_effects', None)
+		if effects is not None: # before the damage: a unit may sink from it
+			effects.impact(position, units[0] if units else None)
 
 		for i, unit in enumerate(units):
 			share = 1 if i == 0 else SPLASH_SHARE

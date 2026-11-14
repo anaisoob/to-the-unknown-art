@@ -131,6 +131,9 @@ content/gfx/units/animals/as_fox0/ . Source: https://poly.pizza/m/Bc97C66HKi
 "cannon fire" by Thimras, released under CC0 1.0, made into
 content/audio/sounds/cannon0.ogg, cannon1.ogg and cannon2.ogg (mono, three pitches)
 by development/make_cannon_sound.sh . Source: https://opengameart.org/content/cannon-fire
+From the same author's CC0 pack "battle at sea", "cannon_hit_ship_short" and
+"cannon_miss" are content/audio/sounds/cannon_hit.ogg and cannon_splash.ogg
+(development/make_impact_sounds.sh). Source: https://opengameart.org/content/battle-at-sea
 
 "War Horns" by Eldritch Grim, released under CC0 1.0: its first horn call is
 content/audio/sounds/attack_order.ogg (development/make_attack_sound.sh).
