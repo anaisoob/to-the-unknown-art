@@ -89,6 +89,9 @@ Linux tarball in `dist/`).
        much slower than ships;
      - a damaged ship hits less hard: the more damaged, the less damage its cannons do.
    - Sea combat, proposed 2026-11-14 (not asked for yet):
+     - the pirate ship fires back (pirate AI since 2012), but its graphics have no
+       fire animation (only idle and move), so its shots are only heard: a puff of
+       smoke at the side of ships without one, or render fire_left/fire_right;
      - the balls cannot be seen (the ships' fire animation already shows smoke at
        the cannons): a splash where a ball falls into the water, a flash and
        splinters on a hit, with the hit and miss sounds of the same CC0 pack as the
