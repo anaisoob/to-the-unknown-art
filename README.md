@@ -29,9 +29,9 @@ report problems here, not to Unknown Horizons:
   water further out; waves and foam rolling onto the beaches; sailing ships
   push foam at the bow and leave a short wake; now and then a flock of seagulls
   flies over the sea.
-- **Sea combat:** powder smoke at the cannons, flashes and splinters where a
-  ball hits, columns of water and ripples where it misses, with sounds and a
-  horn call when you order an attack; a sinking ship heels over and goes under
+- **Sea combat:** flashes and splinters where a ball hits, columns of water and
+  ripples where it misses, powder smoke at the pirate ship's cannons, with sounds
+  and a horn call when you order an attack; a sinking ship heels over and goes under
   a rippling waterline, leaving rings of foam. Damaged ships sail slower and are
   repaired at their own warehouses, pirate ships mend at sea; fights last longer,
   so there is time to react.
