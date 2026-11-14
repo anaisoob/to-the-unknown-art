@@ -129,14 +129,19 @@ class Session(LivingObject):
 
 		self._old_autosave_interval = None
 
-	# decoration: seagulls flying over the sea in view (not in the editor)
+	# decoration: seagulls flying over the sea in view, foam around sailing ships
+	# (not in the editor)
 	_has_seagulls = True
+	_has_wakes = True
 
 	def start(self):
 		"""Actually starts the game."""
 		if self._has_seagulls:
 			from horizons.world.seagulls import Seagulls  # lazy import to avoid circular import
 			self.seagulls = Seagulls(self)
+		if self._has_wakes:
+			from horizons.world.wakes import Wakes  # lazy import to avoid circular import
+			self.wakes = Wakes(self)
 		self.timer.activate()
 		self.scenario_eventhandler.start()
 		self.reset_autosave()
@@ -190,6 +195,10 @@ class Session(LivingObject):
 		if seagulls is not None:
 			seagulls.end()
 			self.seagulls = None
+		wakes = getattr(self, 'wakes', None)
+		if wakes is not None:
+			wakes.end()
+			self.wakes = None
 
 		horizons.globals.fife.sound.end()
 
