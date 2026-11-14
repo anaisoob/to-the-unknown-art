@@ -4367,3 +4367,7 @@ msgstr "Prisijungti"
 #: horizons/gui/modules/multiplayermenu.py
 msgid "The host hasn't started a game yet. Try again in a moment."
 msgstr "Šeimininkas dar nepradėjo žaidimo. Pabandykite vėl po akimirkos."
+
+#: horizons/gui/tabs/boatbuildertabs.py
+msgid "Next in line:"
+msgstr "Kitas eilėje:"

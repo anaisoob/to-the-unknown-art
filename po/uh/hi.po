@@ -4503,3 +4503,7 @@ msgstr "शामिल हों"
 #: horizons/gui/modules/multiplayermenu.py
 msgid "The host hasn't started a game yet. Try again in a moment."
 msgstr "होस्ट ने अभी तक खेल शुरू नहीं किया है। थोड़ी देर में फिर से कोशिश करें।"
+
+#: horizons/gui/tabs/boatbuildertabs.py
+msgid "Next in line:"
+msgstr "कतार में अगला:"

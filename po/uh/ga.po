@@ -4359,3 +4359,7 @@ msgstr "Téigh isteach"
 #: horizons/gui/modules/multiplayermenu.py
 msgid "The host hasn't started a game yet. Try again in a moment."
 msgstr "Níor thosaigh an t-óstach cluiche fós. Bain triail eile as i gceann nóiméid."
+
+#: horizons/gui/tabs/boatbuildertabs.py
+msgid "Next in line:"
+msgstr "An chéad cheann eile:"

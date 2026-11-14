@@ -4520,3 +4520,7 @@ msgstr "Bergabung"
 #: horizons/gui/modules/multiplayermenu.py
 msgid "The host hasn't started a game yet. Try again in a moment."
 msgstr "Tuan rumah belum memulai permainan. Coba lagi sebentar lagi."
+
+#: horizons/gui/tabs/boatbuildertabs.py
+msgid "Next in line:"
+msgstr "Berikutnya dalam antrean:"

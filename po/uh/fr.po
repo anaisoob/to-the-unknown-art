@@ -6122,3 +6122,7 @@ msgstr "Rejoindre"
 #: horizons/gui/modules/multiplayermenu.py
 msgid "The host hasn't started a game yet. Try again in a moment."
 msgstr "L’hôte n’a pas encore lancé de partie. Réessayez dans un instant."
+
+#: horizons/gui/tabs/boatbuildertabs.py
+msgid "Next in line:"
+msgstr "Suivant dans la file :"

@@ -4405,3 +4405,7 @@ msgstr "Присъедини се"
 #: horizons/gui/modules/multiplayermenu.py
 msgid "The host hasn't started a game yet. Try again in a moment."
 msgstr "Домакинът още не е започнал игра. Опитайте отново след малко."
+
+#: horizons/gui/tabs/boatbuildertabs.py
+msgid "Next in line:"
+msgstr "Следващ на опашката:"

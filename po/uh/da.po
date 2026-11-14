@@ -4357,3 +4357,7 @@ msgstr "Deltag"
 #: horizons/gui/modules/multiplayermenu.py
 msgid "The host hasn't started a game yet. Try again in a moment."
 msgstr "Værten har ikke startet et spil endnu. Prøv igen om et øjeblik."
+
+#: horizons/gui/tabs/boatbuildertabs.py
+msgid "Next in line:"
+msgstr "Næste i køen:"

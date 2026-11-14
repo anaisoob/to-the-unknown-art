@@ -4360,3 +4360,7 @@ msgstr "ചേരുക"
 #: horizons/gui/modules/multiplayermenu.py
 msgid "The host hasn't started a game yet. Try again in a moment."
 msgstr "ഹോസ്റ്റ് ഇതുവരെ കളി ആരംഭിച്ചിട്ടില്ല. അൽപ്പസമയത്തിനുശേഷം വീണ്ടും ശ്രമിക്കുക."
+
+#: horizons/gui/tabs/boatbuildertabs.py
+msgid "Next in line:"
+msgstr "അടുത്തത്:"

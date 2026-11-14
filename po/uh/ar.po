@@ -4416,3 +4416,7 @@ msgstr "انضمام"
 #: horizons/gui/modules/multiplayermenu.py
 msgid "The host hasn't started a game yet. Try again in a moment."
 msgstr "لم يبدأ المضيف لعبة بعد. حاول مجددًا بعد لحظات."
+
+#: horizons/gui/tabs/boatbuildertabs.py
+msgid "Next in line:"
+msgstr "التالي في الدور:"

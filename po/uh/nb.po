@@ -5159,3 +5159,7 @@ msgstr "Bli med"
 #: horizons/gui/modules/multiplayermenu.py
 msgid "The host hasn't started a game yet. Try again in a moment."
 msgstr "Verten har ikke startet et spill ennå. Prøv igjen om et øyeblikk."
+
+#: horizons/gui/tabs/boatbuildertabs.py
+msgid "Next in line:"
+msgstr "Neste i køen:"

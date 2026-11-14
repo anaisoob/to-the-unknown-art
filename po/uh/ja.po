@@ -4602,3 +4602,7 @@ msgstr "参加"
 #: horizons/gui/modules/multiplayermenu.py
 msgid "The host hasn't started a game yet. Try again in a moment."
 msgstr "ホストはまだゲームを開始していません。少し待ってからもう一度お試しください。"
+
+#: horizons/gui/tabs/boatbuildertabs.py
+msgid "Next in line:"
+msgstr "次に建造:"

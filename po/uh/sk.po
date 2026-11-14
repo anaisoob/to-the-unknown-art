@@ -4448,3 +4448,7 @@ msgstr "Pripojiť"
 #: horizons/gui/modules/multiplayermenu.py
 msgid "The host hasn't started a game yet. Try again in a moment."
 msgstr "Hostiteľ ešte nezaložil hru. Skúste to o chvíľu znova."
+
+#: horizons/gui/tabs/boatbuildertabs.py
+msgid "Next in line:"
+msgstr "Ďalší na rade:"

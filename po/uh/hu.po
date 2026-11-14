@@ -5347,3 +5347,7 @@ msgstr "Csatlakozás"
 #: horizons/gui/modules/multiplayermenu.py
 msgid "The host hasn't started a game yet. Try again in a moment."
 msgstr "A házigazda még nem indított játékot. Próbáld újra egy kicsit később."
+
+#: horizons/gui/tabs/boatbuildertabs.py
+msgid "Next in line:"
+msgstr "Következő a sorban:"

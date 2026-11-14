@@ -5147,3 +5147,7 @@ msgstr "Anslut"
 #: horizons/gui/modules/multiplayermenu.py
 msgid "The host hasn't started a game yet. Try again in a moment."
 msgstr "Värden har inte startat något spel än. Försök igen om en stund."
+
+#: horizons/gui/tabs/boatbuildertabs.py
+msgid "Next in line:"
+msgstr "Näst på tur:"

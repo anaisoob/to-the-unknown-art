@@ -5661,3 +5661,7 @@ msgstr "Unisciti"
 #: horizons/gui/modules/multiplayermenu.py
 msgid "The host hasn't started a game yet. Try again in a moment."
 msgstr "L’host non ha ancora avviato una partita. Riprova tra un momento."
+
+#: horizons/gui/tabs/boatbuildertabs.py
+msgid "Next in line:"
+msgstr "Successivo in coda:"

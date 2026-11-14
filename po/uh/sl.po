@@ -6453,3 +6453,7 @@ msgstr "Pridruži se"
 #: horizons/gui/modules/multiplayermenu.py
 msgid "The host hasn't started a game yet. Try again in a moment."
 msgstr "Gostitelj še ni začel igre. Poskusite znova čez trenutek."
+
+#: horizons/gui/tabs/boatbuildertabs.py
+msgid "Next in line:"
+msgstr "Naslednji v vrsti:"

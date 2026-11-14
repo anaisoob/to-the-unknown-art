@@ -4355,3 +4355,7 @@ msgstr "Tham gia"
 #: horizons/gui/modules/multiplayermenu.py
 msgid "The host hasn't started a game yet. Try again in a moment."
 msgstr "Chủ trò chơi chưa bắt đầu trò chơi nào. Hãy thử lại sau giây lát."
+
+#: horizons/gui/tabs/boatbuildertabs.py
+msgid "Next in line:"
+msgstr "Tiếp theo trong hàng:"

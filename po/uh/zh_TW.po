@@ -4430,3 +4430,7 @@ msgstr "加入"
 #: horizons/gui/modules/multiplayermenu.py
 msgid "The host hasn't started a game yet. Try again in a moment."
 msgstr "主持者還沒有開始遊戲。請稍後再試。"
+
+#: horizons/gui/tabs/boatbuildertabs.py
+msgid "Next in line:"
+msgstr "下一個："

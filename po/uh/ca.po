@@ -4646,3 +4646,7 @@ msgstr "Uneix-t'hi"
 #: horizons/gui/modules/multiplayermenu.py
 msgid "The host hasn't started a game yet. Try again in a moment."
 msgstr "L'amfitrió encara no ha començat cap partida. Torneu-ho a provar d'aquí a un moment."
+
+#: horizons/gui/tabs/boatbuildertabs.py
+msgid "Next in line:"
+msgstr "Següent a la cua:"

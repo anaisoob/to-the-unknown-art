@@ -4451,3 +4451,7 @@ msgstr "참가"
 #: horizons/gui/modules/multiplayermenu.py
 msgid "The host hasn't started a game yet. Try again in a moment."
 msgstr "호스트가 아직 게임을 시작하지 않았습니다. 잠시 후 다시 시도하세요."
+
+#: horizons/gui/tabs/boatbuildertabs.py
+msgid "Next in line:"
+msgstr "다음 순서:"
