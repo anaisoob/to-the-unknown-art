@@ -46,6 +46,9 @@ SLOWEST_SPEED = 0.5
 REPAIR_INTERVAL = 2
 REPAIR_SHARE = 0.02
 REPAIR_AFTER = 10
+# Pirates have no warehouse: their ships mend themselves at sea, slower, while they do
+# not fight (no target and not hit for REPAIR_AFTER seconds).
+PIRATE_REPAIR_SHARE = 0.01
 
 
 class Ship(Unit):
@@ -109,7 +112,14 @@ class Ship(Unit):
 		hit = health.last_damage_tick
 		if hit is not None and Scheduler().cur_tick - hit < GAME_SPEED.TICKS_PER_SECOND * REPAIR_AFTER:
 			return # still under fire
-		if self.owner is None or not self.session.world.get_warehouses(self.position, self.radius, self.owner):
+		if self.owner is None:
+			return
+		if self.owner is self.session.world.pirate:
+			if getattr(self, 'is_attacking', lambda: False)():
+				return
+			health.repair(PIRATE_REPAIR_SHARE * health.max_health)
+			return
+		if not self.session.world.get_warehouses(self.position, self.radius, self.owner):
 			return
 		health.repair(REPAIR_SHARE * health.max_health)
 

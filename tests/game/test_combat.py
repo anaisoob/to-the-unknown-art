@@ -263,7 +263,7 @@ def test_combat_save_load():
 	Attack(s0, s1).execute(session)
 	Attack(s1, s0).execute(session)
 
-	session.run(seconds=20)
+	session.run(seconds=60) # 200 health, 7 cannons x 2 damage every 3 s
 
 	# saveload
 	session = saveload(session)

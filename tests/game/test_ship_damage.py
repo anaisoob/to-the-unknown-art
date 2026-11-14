@@ -24,6 +24,8 @@
 from horizons.command.unit import CreateUnit
 from horizons.component.healthcomponent import HealthComponent
 from horizons.constants import UNITS, WEAPONS
+from horizons.util.color import Color
+from horizons.world.player import Player
 from horizons.world.units import ship as ship_module
 from tests.game import game_test, settle
 
@@ -65,3 +67,20 @@ def test_repaired_at_own_warehouse_when_not_under_fire(s, p):
 
 	s.run(seconds=120)
 	assert health.health == health.max_health
+
+
+@game_test()
+def test_pirate_ships_mend_at_sea_when_not_fighting(s, p):
+	# game tests run without the pirate AI (it would sail the ship around): a player
+	# standing in for it
+	pirate = Player(s, 10000000, 'pirate', Color.get(3))
+	pirate.initialize(None)
+	s.world.players.append(pirate)
+	s.world.pirate = pirate
+	ship = CreateUnit(pirate.worldid, UNITS.PIRATE_SHIP, 5, 5)(issuer=pirate)
+	health = ship.get_component(HealthComponent)
+	health.deal_damage(WEAPONS.CANNON, 100)
+	s.run(seconds=ship_module.REPAIR_AFTER - 2)
+	assert health.health == health.max_health - 100
+	s.run(seconds=20)
+	assert health.max_health - 100 < health.health < health.max_health

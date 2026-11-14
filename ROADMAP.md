@@ -71,7 +71,9 @@ Linux tarball in `dist/`).
    - Done: a damaged ship sails slower (down to half speed with no health left) and is
      repaired at a warehouse of its owner (2 % every 2 s, not within 10 s of a hit);
      a chasing ship sets a new course when its target sails off; only the ship hit
-     takes the whole cannon damage, the ones near it 30 %.
+     takes the whole cannon damage, the ones near it 30 %; pirate ships mend at sea
+     (1 % every 2 s) while they do not fight; cannon damage 2 instead of 7 (a huker
+     sank in ~9 s under one frigate, now ~32 s).
    - Sea combat (asked for 2026-11-14):
      - smarter defence: a ship under fire fires back if it is a warship, other
        ships flee;
@@ -84,7 +86,9 @@ Linux tarball in `dist/`).
      - a ship that is destroyed sinks for a few seconds instead of vanishing (the CC0
        pack of the cannon shot also has ship_destroyed, cannon_hit and cannon_miss:
        https://opengameart.org/content/battle-at-sea);
-     - a sound or a voice ("Attack!") when a target is given with the right click.
+     - a sound or a voice ("Attack!") when a target is given with the right click;
+     - ships can attack buildings (on the coast, in cannon range), which lose health
+       much slower than ships.
 
 4. **Quality of life**
    - Done: input resources in the production overview lead to their producers
@@ -190,6 +194,13 @@ To check by hand: #641, #1548; art/design: #645, #816, #1258, #993; multiplayer:
   search again and again for buildings without a road connection. Possible saving:
   remember unreachable targets until the roads change. Low priority, no stutter.
   The measuring tool is kept in `dist/tools/pathfinding-profile/` (not in git).
+- Ships make small detours, e.g. into a little bay and out again (seen
+  2026-11-14): the pathfinder counts a diagonal step like a straight one, but a
+  ship needs 17 ticks for a diagonal tile and 12 for a straight one, so paths
+  with needless diagonals count as "as short". Fix: cost a diagonal step about
+  1.41 and estimate with the octile distance (exact on open water, and the
+  euclidean estimate would then never overestimate); measure the long ship
+  searches before and after.
 - Known and accepted: with diagonal steps the pathfinder estimates the remaining
   way with the euclidean distance, which overestimates diagonals, so a path is
   not always the shortest (in about 0.3 % of small test grids, one step longer).
