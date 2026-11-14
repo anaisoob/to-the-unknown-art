@@ -44,21 +44,34 @@ SERVER_SCRIPT = os.path.join(GAME_DIR, "run_server.py")
 # how long to wait for the server to fail at start (e.g. port taken)
 START_CHECK_SECONDS = 1.0
 
+# the port a hosting player's server listens on; NETWORK.SERVER_PORT changes with the
+# address a player joins, so it is taken here once
+DEFAULT_PORT = NETWORK.SERVER_PORT
+
 _process = None
+_port = None
 
 
 def is_running():
 	return _process is not None and _process.poll() is None
 
 
-def start(port=NETWORK.SERVER_PORT):
+def port():
+	"""The port the running server listens on, or None."""
+	return _port if is_running() else None
+
+
+def start(port=DEFAULT_PORT):
 	"""Start the server if it is not running yet, listening on all network interfaces.
+	A server running on another port is restarted on this one.
 
 	@return: None on success, else a text describing the problem
 	"""
-	global _process
+	global _process, _port
 	if is_running():
-		return None
+		if _port == port:
+			return None
+		stop()
 	if not os.path.isfile(SERVER_SCRIPT):
 		return f"{SERVER_SCRIPT} is missing."
 
@@ -67,10 +80,12 @@ def start(port=NETWORK.SERVER_PORT):
 	log_file = open(log_path, "a")
 	args = [sys.executable, "-s", SERVER_SCRIPT, "-p", str(port), "0.0.0.0"]
 	log.info("starting %s", args)
+	# preexec_fn exists only on POSIX systems (Popen raises ValueError on Windows)
+	extra = {'preexec_fn': _stop_with_parent} if os.name == 'posix' else {}
 	try:
 		_process = subprocess.Popen(args, cwd=GAME_DIR, stdout=log_file, stderr=log_file,
-		                            stdin=subprocess.DEVNULL, preexec_fn=_stop_with_parent)
-	except OSError as e:
+		                            stdin=subprocess.DEVNULL, **extra)
+	except (OSError, ValueError) as e:
 		log_file.close()
 		return str(e)
 	log_file.close()  # the child has its own handle
@@ -82,11 +97,13 @@ def start(port=NETWORK.SERVER_PORT):
 			_process = None
 			return f"The server stopped at once (exit code {code}), see {log_path}."
 		time.sleep(0.05)
+	_port = port
 	return None
 
 
 def stop():
-	global _process
+	global _process, _port
+	_port = None
 	if _process is None:
 		return
 	if _process.poll() is None:

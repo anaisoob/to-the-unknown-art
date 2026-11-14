@@ -121,13 +121,13 @@ def open_multiplayer(windows, multiplayermenu):
 	mode, server = choice
 	if mode == 'host':
 		if enet is not None:
-			problem = localserver.start(NETWORK.SERVER_PORT)
+			problem = localserver.start(localserver.DEFAULT_PORT)
 			if problem is not None:
 				windows.open_error_popup(T("Could not start the server"),
 				                         T("The multiplayer server could not be started on this computer."),
 				                         details=problem)
 				return
-		server = ('localhost', NETWORK.SERVER_PORT)
+		server = ('localhost', localserver.DEFAULT_PORT)
 	_use_server(*server)
 	if mode == 'host' and enet is not None:
 		lan = localserver.lan_address()
