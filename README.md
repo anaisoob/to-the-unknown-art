@@ -48,7 +48,8 @@ report problems here, not to Unknown Horizons:
   #1987, #2263, #2306); savegames carry their map.
 - **Platform:** FIFE 0.5 with SDL3, Python 3.13, Wayland and HiDPI displays.
 
-Everything in detail is in [CHANGELOG.md](CHANGELOG.md), plans in
+New to the game? [doc/PLAYING.md](doc/PLAYING.md) explains how to play.
+Everything that changed is in [CHANGELOG.md](CHANGELOG.md), plans in
 [ROADMAP.md](ROADMAP.md).
 
 ![A town of settlers by the sea](doc/screenshots/city.jpg)

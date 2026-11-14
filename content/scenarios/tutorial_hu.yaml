@@ -363,7 +363,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
   - [Headline, 'ÚJ FELADAT: OKTATÓ MÓD VÉGE']
   - [Image, content/gui/images/background/hr.png]
   - Szállásolj el legalább 50 lakost a városodban további lakóépületek építésével.
-  - Ha sikerül olyan gazdaságot felépítened, amely ki tudja szolgálni az ekkora lakossággal járó igényeket, készen állsz felfedezni az Unknown Horizonst!
+  - Ha sikerül olyan gazdaságot felépítened, amely ki tudja szolgálni az ekkora lakossággal járó igényeket, készen állsz, hogy továbbhajózz az ismeretlenbe!
   - Ennek a gazdaságnak a fenntartásához sok pénzre van szükséged, az egyenleged mindig legyen pozitív (ezt folyamatosan ellenőrizheted a raktár 'Kimutatás' füle alatt).
   - ''
   - [BoldLabel, 'Feladat: Szállásolj el legalább 50 lakost és legyen pozitív egyenleged az oktató mód befejezéséhez.']
@@ -386,10 +386,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
 
 
 
-    Köszönjük, hogy végigjátszottad az oktató módot!
-
-
-    A Te UH-csapatod'
+    Köszönjük, hogy végigjátszottad az oktató módot!'
   - - Gallery
     - [content/packages/to-the-unknown.xpm, content/gfx/misc/status_icons/as_book_flip/idle/45/003.png]
 

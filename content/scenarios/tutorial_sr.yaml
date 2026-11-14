@@ -427,7 +427,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
   - - Image
     - content/gui/images/background/hr.png
   - Try to house a total of 50 or more inhabitants in your city by providing more residential buildings.
-  - Once you are able to keep an economy running which can satisfy this amount of consumers, you are ready to discover new Unknown Horizons!
+  - Once you are able to keep an economy running which can satisfy this amount of consumers, you are ready to sail on into the unknown!
   - You also need enough money to keep this economy running, so a positive balance (check in the Warehouse tab 'Account') is required.
   - ''
   - - BoldLabel
@@ -456,10 +456,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
 
 
 
-    Thanks for playing the tutorial!
-
-
-    Your UH-Team'
+    Thanks for playing the tutorial!'
   - - Gallery
     - - content/packages/to-the-unknown.xpm
       - content/gfx/misc/status_icons/as_book_flip/idle/45/003.png

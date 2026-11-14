@@ -427,7 +427,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
   - - Image
     - content/gui/images/background/hr.png
   - Dosáhnětě 50 a více obyvatel tím, že jim postavíte více domů.
-  - Jakmile zajistíte obyvatele, jste připraveni objevovat nové Neznámé obzory (Unknown Horizons)!
+  - Jakmile zajistíte obyvatele, jste připraveni plout dál do neznáma!
   - You also need enough money to keep this economy running, so a positive balance (check in the Warehouse tab 'Account') is required.
   - ''
   - - BoldLabel
@@ -456,10 +456,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
 
 
 
-    Děkujeme za hraní výuky!
-
-
-    Tvůj UH-Team'
+    Děkujeme za hraní výuky!'
   - - Gallery
     - - content/packages/to-the-unknown.xpm
       - content/gfx/misc/status_icons/as_book_flip/idle/45/003.png
