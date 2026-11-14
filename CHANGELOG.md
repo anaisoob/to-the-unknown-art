@@ -38,6 +38,14 @@ and its later development. The history of Unknown Horizons itself is in
 - Ambient sounds of buildings follow the effects volume; the seagulls at
   warehouses and fishermen are quieter and rarer.
 
+### Tutorials
+
+- A second tutorial, "tutorial_at_sea" (English for now): build ships at a boat
+  builder, settle a second island, connect both with a trade route, build a
+  frigate and sink the pirate.
+- `--start-scenario` finds scenarios with an underscore in their name (such as
+  The_Unknown) and no longer refuses a name that starts another one.
+
 ### Interface
 
 - A modern main menu; "Continue" loads the newest savegame. Dialogs, tooltips

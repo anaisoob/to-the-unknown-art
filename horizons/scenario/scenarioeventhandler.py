@@ -24,7 +24,9 @@ import json
 
 import yaml
 
+from horizons.component.healthcomponent import HealthComponent
 from horizons.i18n import gettext as T
+from horizons.messaging import ShipDestroyed
 from horizons.scheduler import Scheduler
 from horizons.util.living import LivingObject
 from horizons.util.python.callback import Callback
@@ -83,7 +85,11 @@ class ScenarioEventHandler(LivingObject):
 
 		self.sleep_ticks_remaining = 0
 
+	# scenario variable counting the pirate ships that went down in a fight
+	PIRATE_SHIPS_SUNK = '_pirate_ships_sunk'
+
 	def start(self):
+		ShipDestroyed.subscribe(self._on_ship_destroyed)
 		# Add the check_events method to the scheduler to be checked every few seconds
 		self.check_events("game_started")
 		Scheduler().add_new_object(self._scheduled_check, self,
@@ -104,7 +110,17 @@ class ScenarioEventHandler(LivingObject):
 	def _reduce_sleep(self):
 		self.sleep_ticks_remaining -= 1
 
+	def _on_ship_destroyed(self, message):
+		ship = message.sender
+		pirate = getattr(self.session.world, 'pirate', None)
+		health = ship.get_component(HealthComponent)
+		if pirate is None or ship.owner is not pirate or health is None or health.health > 0:
+			return
+		self._scenario_variables[self.PIRATE_SHIPS_SUNK] = \
+			self._scenario_variables.get(self.PIRATE_SHIPS_SUNK, 0) + 1
+
 	def end(self):
+		ShipDestroyed.discard(self._on_ship_destroyed)
 		Scheduler().rem_all_classinst_calls(self)
 		self.session = None
 		self._events = None

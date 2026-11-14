@@ -459,7 +459,8 @@ def _find_scenario(name_or_path, scenario_db):
 
 	# extract name and game_language locale from the path if in correct format
 	if os.path.exists(name_or_path) and name_or_path.endswith(".yaml") and "_" in os.path.basename(name_or_path):
-		name, game_language = os.path.splitext(os.path.basename(name_or_path))[0].split("_")
+		# the language is after the last underscore (names like The_Unknown_en have more)
+		name, game_language = os.path.splitext(os.path.basename(name_or_path))[0].rsplit("_", 1)
 	# name_or_path may be a custom scenario path without specified locale
 	elif os.path.exists(name_or_path) and name_or_path.endswith(".yaml"):
 		return name_or_path
@@ -473,13 +474,6 @@ def _find_scenario(name_or_path, scenario_db):
 	# check if name is a valid scenario name
 	if name not in scenario_db:
 		print(f"Error: scenario '{name}' not in scenario database.")
-		return
-
-	# check if name is ambiguous
-	found_names = [test_name for test_name in scenario_db if test_name.startswith(name)]
-	if len(found_names) > 1:
-		print(f"Error: search for scenario '{name}' returned multiple results.")
-		print("\n".join(found_names))
 		return
 
 	# get path to scenario by name and game_language locale
