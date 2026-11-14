@@ -45,7 +45,7 @@
 			comment="Resumes the currently paused ship production" />
 	</Container>
 
-	<Container position="25,345" size="260,100" name="UB_progress_container">
+	<Container position="25,345" size="260,115" name="UB_progress_container">
 		<!-- Progress display -->
 		<ProgressBar name="progress" max_size="100,12" position="9,3"
 			background="content/gui/images/background/bar_bg.png" />
