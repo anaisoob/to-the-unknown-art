@@ -50,6 +50,26 @@ def test_every_ship_can_sink():
 	assert [os.path.dirname(folder) for folder, _ in ANIMATIONS if '/ships/' in folder] == ships
 
 
+@pytest.mark.parametrize('folder', sorted(glob.glob('content/gfx/units/ships/*/as_*/sink')))
+def test_sinking_keeps_the_initial_silhouette_and_leaves_ripples(folder):
+	"""Replacing a ship must not cut its hull immediately; water remains after it sinks."""
+	for rotation, frames in GeneralLoader._load_rotation(folder).items():
+		ordered = sorted(frames.items(), key=lambda item: item[1])
+		idle_path = glob.glob(os.path.join(os.path.dirname(folder), 'idle', str(rotation), '*.png'))[0]
+		with Image.open(idle_path) as idle, Image.open(ordered[0][0]) as first:
+			assert first.getchannel('A').tobytes() == idle.getchannel('A').tobytes()
+			# Ignore the faint shadow extending beyond the actual hull.
+			bottom = idle.getchannel('A').point(lambda alpha: 255 if alpha > 128 else 0).getbbox()[3]
+			width = idle.width
+		late_path = next(path for path, end in ordered if end > 3.5)
+		with Image.open(late_path) as late:
+			bounds = late.getchannel('A').getbbox()
+			assert bounds is not None # the wake outlives the ship
+			assert bounds[1] >= bottom - width * 0.25 # only water-level foam, no mast or sails
+			assert 0 < bounds[0] < bounds[2] < late.width
+			assert 0 < bounds[1] < bounds[3] < late.height # the expanding rings are not cropped
+
+
 @pytest.mark.parametrize('folder,duration', ANIMATIONS)
 def test_empty_frames_follow_the_effect(folder, duration):
 	rotations = GeneralLoader._load_rotation(folder)

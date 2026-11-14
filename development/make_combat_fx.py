@@ -31,8 +31,8 @@ OUT = os.path.join(os.path.dirname(__file__), '..', 'content', 'gfx', 'units', '
 TAIL_MS = 600
 
 ACTIONS = {
-	'smoke': (96, 112, 16, 1600),
-	'splash': (40, 64, 12, 900),
+	'smoke': (96, 112, 24, 1600),
+	'splash': (48, 64, 20, 1200),
 	'hit': (72, 80, 12, 900),
 }
 HULL = 24 # pixels above the water where a ball hits the hull, at zoom 1
@@ -65,20 +65,23 @@ def paste(canvas, rgb, alpha, cx, cy):
 
 def smoke(width, height, frames, rng):
 	ax, ay = anchor(width, height)
-	puffs = [(rng.uniform(-10, 10), rng.uniform(-4, 4), rng.uniform(0.7, 1.1), rng.uniform(-6, 6))
-	         for _ in range(4)]
+	# A small lead-in differs between variants: the guns do not all vent at once.
+	delay = rng.uniform(0, 0.1)
+	puffs = [(rng.uniform(-8, 8), rng.uniform(-3, 3), rng.uniform(0.8, 1.1), rng.uniform(-5, 5))
+	         for _ in range(5)]
 	shapes = [blob(rng, 64) for _ in puffs]
 	out = []
 	for f in range(frames):
-		t = (f + 0.5) / frames
+		t = max(0, ((f + 0.5) / frames - delay) / (1 - delay))
 		img = Image.new('RGBA', (width, height))
 		for (dx, dy, scale, drift), shape in zip(puffs, shapes):
-			size = int(14 + 34 * scale * (1 - (1 - t) ** 2))
+			# Fast expansion joins neighbouring puffs into a thinning cloud.
+			size = int(10 + 52 * scale * (1 - (1 - t) ** 3))
 			s = np.asarray(Image.fromarray((shape * 255).astype(np.uint8)).resize((size, size), Image.BILINEAR), float) / 255
 			# a little darker than white sails, so it is seen in front of them
-			grey = int(196 - 46 * t)
-			alpha = s * 0.9 * min(1, t / 0.06) * (1 - t) ** 1.2
-			paste(img, (grey, grey, grey - 6), alpha, ax + dx + drift * t, ay - CANNONS + dy - 14 * t)
+			grey = int(184 + 18 * t)
+			alpha = s * 0.65 * min(1, t / 0.07) * (1 - t) ** 1.3
+			paste(img, (grey, grey, grey - 6), alpha, ax + dx + drift * t, ay - CANNONS + dy - 19 * t)
 		out.append(img.filter(ImageFilter.GaussianBlur(0.6)))
 	return out
 
@@ -95,24 +98,30 @@ def splash(width, height, frames, rng):
 		t = (f + 0.5) / frames
 		img = Image.new('RGBA', (width, height))
 		draw = ImageDraw.Draw(img)
-		fade = 1 - max(0.0, (t - 0.6) / 0.4)
+		# The spray lands early, leaving time for ripples to spread and fade.
+		spray_time = min(1, t / 0.72)
+		fade = 1 - max(0.0, (spray_time - 0.55) / 0.45)
 		# the body of the column while it shoots up
-		if t < 0.45:
-			top = 0.8 * tall * t / 0.45
-			body = 2.5 * (1 - t)
+		if spray_time < 0.45:
+			top = 0.8 * tall * spray_time / 0.45
+			body = 2.5 * (1 - spray_time)
 			draw.ellipse((ax - body, ay - top, ax + body, ay), fill=(232, 241, 246, 200))
 		for vx, up, r, delay in drops:
-			s = (t - delay) / (1 - delay)
+			s = (spray_time - delay) / (1 - delay)
 			if s <= 0:
 				continue
 			h = up * 4 * s * (1 - s)
 			x = ax + vx * (1 + 4 * s)
 			draw.ellipse((x - r, ay - h - r, x + r, ay - h + r), fill=(235, 243, 248, int(230 * fade)))
 		# foam spreading on the water around it
-		for angle, k, r in foam:
-			x = ax + math.cos(angle) * (3 + 11 * t) * k
-			y = ay + math.sin(angle) * (1.5 + 5.5 * t) * k
-			draw.ellipse((x - r, y - r / 2, x + r, y + r / 2), fill=(240, 246, 246, int(210 * fade)))
+		for ring, lag in enumerate((0, 0.22)):
+			s = max(0, (t - lag) / (1 - lag))
+			alpha = min(1, s / 0.1) * (1 - s) ** 0.8
+			for angle, k, r in foam:
+				x = ax + math.cos(angle) * (3 + 17 * s) * (0.95 + 0.05 * k)
+				y = ay + math.sin(angle) * (1.5 + 7 * s) * (0.95 + 0.05 * k)
+				draw.ellipse((x - r, y - r / 2, x + r, y + r / 2),
+				             fill=(226, 239, 242, int(210 * alpha / (ring + 1))))
 		out.append(img.filter(ImageFilter.GaussianBlur(0.5)))
 	return out
 
