@@ -38,7 +38,7 @@ class WeakMethodList(list):
 			pass
 		elif callable(callback):
 			list.append(self, WeakMethod(callback))
-		elif isinstance(callback, list, tuple):
+		elif isinstance(callback, (list, tuple)):
 			for i in callback:
 				self.append(i)
 		else:
