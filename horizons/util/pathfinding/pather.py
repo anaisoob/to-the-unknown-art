@@ -77,6 +77,12 @@ class AbstractPather:
 		@return: bool, True if path is blocked"""
 		return (point in self._get_blocked_coords())
 
+	def _find_path(self, source, destination):
+		"""Path from source to destination around the blocked coordinates, None if none."""
+		return FindPath()(source, destination, self._get_path_nodes(),
+		                  self._get_blocked_coords(), self.move_diagonal,
+		                  self.make_target_walkable)
+
 	def _get_position(self):
 		"""Returns current position considering movement status and being in a building"""
 		source = self.unit.position
@@ -103,11 +109,7 @@ class AbstractPather:
 		if source is None:
 			source = self._get_position()
 
-		# call algorithm
-		# to use a different pathfinding code, just change the following line
-		path = FindPath()(source, destination, self._get_path_nodes(),
-		                  self._get_blocked_coords(), self.move_diagonal,
-		                  self.make_target_walkable)
+		path = self._find_path(source, destination)
 
 		if path is None:
 			return False
@@ -217,17 +219,78 @@ class ShipPather(AbstractPather):
 	def _get_path_nodes(self):
 		return self.session.world.water
 
+	# Tiles kept free between this ship and others. A ship is registered on one or two
+	# tiles (where it is and where it moves to), but its picture covers about three, so
+	# without this gap ships sail through each other, e.g. when crossing diagonally.
+	clearance = 1
+
+	def _other_ships_coords(self):
+		"""Tiles taken by other ships (this ship is in the ship map as well)."""
+		return {coords for coords, ship in self.session.world.ship_map.items()
+		        if ship() is not self.unit}
+
 	def _get_blocked_coords(self):
-		return self.session.world.ship_map
+		return self._other_ships_coords()
+
+	def _crowded_coords(self):
+		"""Tiles within the clearance of another ship."""
+		taken = self._other_ships_coords()
+		reach = range(-self.clearance, self.clearance + 1)
+		return {(x + dx, y + dy) for (x, y) in taken for dx in reach for dy in reach}
+
+	def _find_path(self, source, destination):
+		"""Prefer a path that keeps clear of other ships. Where there is none (a narrow
+		channel, a crowded harbour, a destination next to another ship), only the tiles
+		of other ships are avoided, as before, so that no ship gets stuck."""
+		if self.clearance:
+			crowded = self._crowded_coords()
+			start = getattr(source, 'position', source)
+			for x, y in start.tuple_iter():
+				if (x, y) in crowded:
+					# lying next to another ship: the first step away is allowed
+					crowded.difference_update((x + dx, y + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1))
+			# a destination next to another ship can still be reached on such a path
+			target = getattr(destination, 'position', destination)
+			crowded.difference_update(target.tuple_iter())
+			crowded |= self._other_ships_coords()
+			path = FindPath()(source, destination, self._get_path_nodes(), crowded,
+			                  self.move_diagonal, self.make_target_walkable)
+			if path is not None:
+				self._clear_path = path
+				return path
+		return super()._find_path(source, destination)
+
+	def move_on_path(self, path, source=None, destination_in_building=False):
+		# also called with paths from elsewhere (and calc_path may only check a path)
+		self._keeps_clearance = path is getattr(self, '_clear_path', None)
+		self._clear_path = None
+		super().move_on_path(path, source, destination_in_building)
+
+	def _check_for_obstacles(self, point):
+		"""The next step is blocked by another ship, or would come too close to one while
+		the path was meant to keep clear; then a new path is searched (see
+		AbstractPather.get_next_step). Only entering the gap around a ship counts: a ship
+		already next to another one (leaving it, or on a path that could not keep clear)
+		is only stopped by ships in the way, else every step would search again."""
+		if point in self._get_blocked_coords():
+			return True
+		if not (self.clearance and getattr(self, '_keeps_clearance', False)) or self.cur < 1:
+			return False
+		if self.cur == len(self.path) - 1:
+			return False # the destination may lie next to another ship, see _find_path
+		crowded = self._crowded_coords()
+		return point in crowded and tuple(self.path[self.cur - 1]) not in crowded
 
 
 class FisherShipPather(ShipPather):
 	"""Can also drive through shallow water"""
+	# the small fishing boats are not blocked by other ships (#1023)
+	clearance = 0
+
 	def _get_path_nodes(self):
 		return self.session.world.water_and_coastline
 
 	def _get_blocked_coords(self):
-		# don't let fisher be blocked by other ships (#1023)
 		return []
 
 
