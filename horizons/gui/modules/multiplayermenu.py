@@ -97,7 +97,8 @@ class MultiplayerConnect(Dialog):
 		self._gui.findChild(name='join').text = T("Join")
 		self._gui.adaptLayout()
 		self.return_events = {
-			CancelButton.DEFAULT_NAME: None,
+			# not None: Esc triggers the cancel event, and None means "no event"
+			CancelButton.DEFAULT_NAME: 'cancel',
 			'host': 'host',
 			'join': 'join',
 		}

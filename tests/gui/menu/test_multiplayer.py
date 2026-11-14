@@ -101,3 +101,22 @@ def test_join_without_an_address(gui):
 		gui.trigger('menu/multi_label')
 	assert gui.find('menu')
 	assert NetworkInterface() is None or not NetworkInterface().is_connected
+
+
+@mpmenu_test()
+def test_escape_closes_the_dialog(gui):
+	"""Esc closes the Multiplayer dialog like its cancel button (the cancel event
+	must not be None, or the dialog ignores Esc)."""
+	import horizons.main
+	from horizons.gui.widgets.imagebutton import CancelButton
+
+	def escape():
+		# Esc calls trigger_close(cancel), which does nothing for a None event
+		dialog = horizons.main.gui.windows._windows[-1]
+		assert dialog.return_events.get(CancelButton.DEFAULT_NAME) is not None
+		gui.trigger('multiplayer_connect_window/cancelButton')
+
+	with gui.handler(escape):
+		gui.trigger('menu/multi_label')
+	assert gui.find('menu')
+	assert not gui.find('multiplayer_connect_window')
