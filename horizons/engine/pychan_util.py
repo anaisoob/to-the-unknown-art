@@ -164,14 +164,14 @@ def init_pychan():
 
 def setup_cursor_change_on_hover():
 
-	# set cursor to rename on hover for certain widgets
-	def set_cursor():
-		horizons.globals.fife.set_widget_cursor_image("rename")
-
+	# a text cursor over text fields, the rename cursor over names that can be renamed
 	def unset_cursor():
 		horizons.globals.fife.set_widget_cursor_image(None)
 
-	def make_cursor_change_on_hover_class(cls):
+	def make_cursor_change_on_hover_class(cls, cursor):
+		def set_cursor():
+			horizons.globals.fife.set_widget_cursor_image(cursor)
+
 		# this can't be a regular class since vanilla TextFields should have it by default
 		def disable_cursor_change_on_hover(self):
 			self.mapEvents({
@@ -199,9 +199,9 @@ def setup_cursor_change_on_hover():
 		cls.disable_cursor_change_on_hover = disable_cursor_change_on_hover
 		cls.enable_cursor_change_on_hover = enable_cursor_change_on_hover
 
-	make_cursor_change_on_hover_class(pychan.widgets.WIDGETS['TextField'])
-	make_cursor_change_on_hover_class(RenameLabel)
-	make_cursor_change_on_hover_class(RenameImageButton)
+	make_cursor_change_on_hover_class(pychan.widgets.WIDGETS['TextField'], 'text')
+	make_cursor_change_on_hover_class(RenameLabel, 'rename')
+	make_cursor_change_on_hover_class(RenameImageButton, 'rename')
 
 
 def setup_trigger_signals_on_action():

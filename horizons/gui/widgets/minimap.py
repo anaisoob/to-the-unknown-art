@@ -25,9 +25,9 @@ from math import cos, sin
 
 from fife import fife
 
-import horizons.globals
 from horizons.command.unit import Act
 from horizons.component.namedcomponent import NamedComponent
+from horizons.constants import UNITS
 from horizons.extscheduler import ExtScheduler
 from horizons.util.shapes import Circle, Point, Rect
 
@@ -535,8 +535,10 @@ class Minimap:
 		dummy_point0 = fife.Point(0, 0)
 		dummy_point1 = fife.Point(0, 0)
 		for ship in self.world.ships:
-			if not ship.in_ship_map:
-				continue # no fisher ships, etc
+			# Fishers participate in collision avoidance now, but should not clutter
+			# the minimap. Navigation registration is not a visibility filter.
+			if not ship.in_ship_map or ship.id == UNITS.FISHER_BOAT:
+				continue
 			coord = self.transform.world_to_minimap(ship.position.to_tuple())
 			color = ship.owner.color.to_tuple()
 			# set correct icon

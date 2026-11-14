@@ -4284,3 +4284,78 @@ msgstr "\"{title}\" sẽ không được phát lại. Cài đặt, Âm nhạc đ
 #: horizons/gui/keylisteners/mainlistener.py
 msgid "All music tracks are switched off."
 msgstr "Tất cả bản nhạc đã bị tắt."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "For now, multiplayer works only within your own network: one player hosts the game on their computer, the others join with its address. There are no public servers; they may come if there is enough interest."
+msgstr "Hiện tại, chế độ nhiều người chơi chỉ hoạt động trong mạng của chính bạn: một người chơi làm chủ trò chơi trên máy tính của mình, những người khác tham gia bằng địa chỉ của máy đó. Không có máy chủ công cộng; có thể sẽ có nếu đủ người quan tâm."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Multiplayer games can't be saved yet, and the game ends for everyone when one player leaves."
+msgstr "Chưa thể lưu các trò chơi nhiều người chơi, và trò chơi kết thúc với mọi người khi một người chơi rời đi."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Server address:"
+msgstr "Địa chỉ máy chủ:"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host on this computer"
+msgstr "Làm chủ trên máy tính này"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Enter the address of the computer that hosts the game, for example 192.168.1.20."
+msgstr "Nhập địa chỉ của máy tính đang làm chủ trò chơi, ví dụ 192.168.1.20."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Could not start the server"
+msgstr "Không thể khởi động máy chủ"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The multiplayer server could not be started on this computer."
+msgstr "Không thể khởi động máy chủ nhiều người chơi trên máy tính này."
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Other players in your network join with this address: {address}"
+msgstr "Những người chơi khác trong mạng của bạn tham gia bằng địa chỉ này: {address}"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Other players in your network join with the address of this computer."
+msgstr "Những người chơi khác trong mạng của bạn tham gia bằng địa chỉ của máy tính này."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Your server is running"
+msgstr "Máy chủ của bạn đang chạy"
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Could not connect to the server at {address}."
+msgstr "Không thể kết nối tới máy chủ tại {address}."
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Check the address, and that the hosting player has chosen 'Host on this computer'. A firewall on that computer must let UDP port {port} through."
+msgstr "Hãy kiểm tra địa chỉ, và xem người chơi làm chủ đã chọn 'Làm chủ trên máy tính này' chưa. Tường lửa trên máy tính đó phải cho phép cổng UDP {port} đi qua."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host a game"
+msgstr "Làm chủ trò chơi"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "You choose the map, the others join you."
+msgstr "Bạn chọn bản đồ, những người khác tham gia cùng bạn."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join a game"
+msgstr "Tham gia trò chơi"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join"
+msgstr "Tham gia"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The host hasn't started a game yet. Try again in a moment."
+msgstr "Chủ trò chơi chưa bắt đầu trò chơi nào. Hãy thử lại sau giây lát."
+
+#: horizons/gui/tabs/boatbuildertabs.py
+msgid "Next in line:"
+msgstr "Tiếp theo trong hàng:"

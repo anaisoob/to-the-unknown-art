@@ -4372,3 +4372,78 @@ msgstr "\"{title}\" จะไม่ถูกเล่นอีก เปิด�
 #: horizons/gui/keylisteners/mainlistener.py
 msgid "All music tracks are switched off."
 msgstr "ปิดแทร็กเพลงทั้งหมดแล้ว"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "For now, multiplayer works only within your own network: one player hosts the game on their computer, the others join with its address. There are no public servers; they may come if there is enough interest."
+msgstr "ขณะนี้โหมดผู้เล่นหลายคนใช้ได้เฉพาะในเครือข่ายของคุณเองเท่านั้น: ผู้เล่นหนึ่งคนเป็นโฮสต์เกมบนคอมพิวเตอร์ของตน ส่วนคนอื่นเข้าร่วมด้วยที่อยู่ของเครื่องนั้น ไม่มีเซิร์ฟเวอร์สาธารณะ อาจมีในอนาคตหากมีผู้สนใจมากพอ"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Multiplayer games can't be saved yet, and the game ends for everyone when one player leaves."
+msgstr "ยังไม่สามารถบันทึกเกมผู้เล่นหลายคนได้ และเกมจะจบสำหรับทุกคนเมื่อมีผู้เล่นคนหนึ่งออก"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Server address:"
+msgstr "ที่อยู่เซิร์ฟเวอร์:"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host on this computer"
+msgstr "เป็นโฮสต์บนคอมพิวเตอร์เครื่องนี้"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Enter the address of the computer that hosts the game, for example 192.168.1.20."
+msgstr "ป้อนที่อยู่ของคอมพิวเตอร์ที่เป็นโฮสต์เกม เช่น 192.168.1.20"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Could not start the server"
+msgstr "ไม่สามารถเริ่มเซิร์ฟเวอร์ได้"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The multiplayer server could not be started on this computer."
+msgstr "ไม่สามารถเริ่มเซิร์ฟเวอร์ผู้เล่นหลายคนบนคอมพิวเตอร์เครื่องนี้ได้"
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Other players in your network join with this address: {address}"
+msgstr "ผู้เล่นคนอื่นในเครือข่ายของคุณเข้าร่วมด้วยที่อยู่นี้: {address}"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Other players in your network join with the address of this computer."
+msgstr "ผู้เล่นคนอื่นในเครือข่ายของคุณเข้าร่วมด้วยที่อยู่ของคอมพิวเตอร์เครื่องนี้"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Your server is running"
+msgstr "เซิร์ฟเวอร์ของคุณกำลังทำงาน"
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Could not connect to the server at {address}."
+msgstr "ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ที่ {address} ได้"
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Check the address, and that the hosting player has chosen 'Host on this computer'. A firewall on that computer must let UDP port {port} through."
+msgstr "ตรวจสอบที่อยู่ และตรวจสอบว่าผู้เล่นที่เป็นโฮสต์ได้เลือก 'เป็นโฮสต์บนคอมพิวเตอร์เครื่องนี้' แล้ว ไฟร์วอลล์ของคอมพิวเตอร์เครื่องนั้นต้องอนุญาตพอร์ต UDP {port}"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host a game"
+msgstr "เป็นโฮสต์เกม"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "You choose the map, the others join you."
+msgstr "คุณเลือกแผนที่ ส่วนคนอื่นเข้าร่วมกับคุณ"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join a game"
+msgstr "เข้าร่วมเกม"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join"
+msgstr "เข้าร่วม"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The host hasn't started a game yet. Try again in a moment."
+msgstr "โฮสต์ยังไม่ได้เริ่มเกม ลองใหม่อีกครั้งในอีกสักครู่"
+
+#: horizons/gui/tabs/boatbuildertabs.py
+msgid "Next in line:"
+msgstr "คิวถัดไป:"

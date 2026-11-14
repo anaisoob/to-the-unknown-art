@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!-- Overview tab -->
 <Container  size="260,550" name="UB_main_tab">
-<TabBG amount="8" />
+<TabBG amount="9" />
 
 	<Container position="0,70" size="260,80">
 		<HBox position="22,7"  min_size="170,20"  size="230,20">
@@ -23,27 +23,29 @@
 
 	<!--	ONLY ACTIVE WHEN BUILDING -->
 
-	<Container position="25,110" size="260,210" name="container_active">
+	<Container position="25,110" size="260,232" name="container_active">
 		<!-- Current order, pause -->
+		<!-- the ship being built: name and picture; below it the ships ordered next -->
 		<Label name="UB_current_order" text="Currently building:"
 			comment="Information about the ship currently under construction at the boat builder" />
-		<HBox name="queue_container" position="0,18" />
-		<Label name="headline_UB_builtunit_label" position="0,63" />
-		<Icon image="content/gui/images/background/square_120.png" position="0,85"
+		<Label name="headline_UB_builtunit_label" position="0,18" />
+		<Icon image="content/gui/images/background/square_120.png" position="0,40"
 			name="UB_cur_ship_bg" />
-		<Icon name="UB_cur_unit_icon" position="2,87" />
-		<VBox position="125,95" name="UB_upgrades_box" />
+		<Icon name="UB_cur_unit_icon" position="2,42" />
+		<Label name="UB_queue_label" position="0,164" />
+		<HBox name="queue_container" position="0,182" />
+		<VBox position="128,100" name="UB_upgrades_box" />
 
 		<!-- one of those button gets removed at runtime -->
 		<ImageButton path="icons/templates/production/toggle_active" helptext="Pause"
-			position="140,150" name="toggle_active_active"
+			position="135,40" name="toggle_active_active"
 			comment="Pauses the current ship production, can be resumed later" />
 		<ImageButton path="icons/templates/production/toggle_inactive" helptext="Resume"
-			position="140,150" name="toggle_active_inactive"
+			position="135,40" name="toggle_active_inactive"
 			comment="Resumes the currently paused ship production" />
 	</Container>
 
-	<Container position="25,325" size="260,110" name="UB_progress_container">
+	<Container position="25,345" size="260,100" name="UB_progress_container">
 		<!-- Progress display -->
 		<ProgressBar name="progress" max_size="100,12" position="9,3"
 			background="content/gui/images/background/bar_bg.png" />
@@ -59,7 +61,7 @@
 		</HBox>
 	</Container>
 
-	<Container position="25,410" size="260,100" name="UB_cancel_container">
+	<Container position="25,440" size="260,100" name="UB_cancel_container">
 	<!-- Cancel task -->
 		<Label position="10,30" name="UB_cancel_build_label" text="Cancel building:"
 			comment="abort construction of a ship, lose invested resources" />

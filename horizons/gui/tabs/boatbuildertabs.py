@@ -23,7 +23,7 @@ import math
 from operator import itemgetter
 
 from fife import fife
-from fife.extensions.pychan.widgets import Container, HBox, Icon, Label
+from fife.extensions.pychan.widgets import Container, HBox, Icon, Label, Spacer
 
 from horizons.command.production import AddProduction, CancelCurrentProduction, RemoveFromQueue
 from horizons.constants import GAME_SPEED, PRODUCTIONLINES, RES, UNITS
@@ -50,6 +50,7 @@ class UnitbuilderTabBase(ProducerOverviewTabBase):
 	"""Tab Baseclass that can be used by unit builders."""
 
 	def show(self):
+		self._shown_queue = None
 		super().show()
 		Scheduler().add_new_object(Callback(self.refresh), self, run_in=GAME_SPEED.TICKS_PER_SECOND, loops=-1)
 
@@ -140,6 +141,13 @@ class UnitbuilderTabBase(ProducerOverviewTabBase):
 	def update_queue(self, container_active):
 		""" Update the queue display"""
 		queue = self.producer.get_unit_production_queue()
+		label = container_active.findChild(name="UB_queue_label")
+		label.text = T("Next in line:") if queue else ""
+		# rebuild the icons only when the queue changed: refreshed every second, new
+		# icons took away the tooltip of the one under the mouse
+		if queue == getattr(self, '_shown_queue', None):
+			return
+		self._shown_queue = list(queue)
 		queue_container = container_active.findChild(name="queue_container")
 		queue_container.removeAllChildren()
 		for place_in_queue, unit_type in enumerate(queue):
@@ -165,6 +173,9 @@ class UnitbuilderTabBase(ProducerOverviewTabBase):
 			rm_from_queue_cb = Callback(RemoveFromQueue(self.producer, place_in_queue).execute,
 		                                self.instance.session)
 			icon.capture(rm_from_queue_cb, event_name="mouseClicked")
+			if place_in_queue:
+				# a gap, the sails of the thumbnails fill their width
+				queue_container.addChild(Spacer(fixed_size=(8, 1)))
 			queue_container.addChild(icon)
 
 	def update_needed_resources(self, needed_res_container):

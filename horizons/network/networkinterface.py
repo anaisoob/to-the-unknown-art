@@ -119,6 +119,15 @@ class NetworkInterface(metaclass=ManualConstructionSingleton):
 	def is_connected(self):
 		return self._connection.is_connected
 
+	def set_server_address(self, address, port):
+		"""Use another server from the next connect on (disconnects from the current one)."""
+		if self.is_connected:
+			self.disconnect()
+		NETWORK.SERVER_ADDRESS = address
+		NETWORK.SERVER_PORT = port
+		self._connection.server_address_parameters = [address, port]
+		self._connection.server_address = None
+
 	def connect(self):
 		"""
 		@throws: NetworkError

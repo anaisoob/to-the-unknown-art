@@ -4432,3 +4432,78 @@ msgstr "\"{title}\" फिर नहीं बजेगा। तरजीह, �
 #: horizons/gui/keylisteners/mainlistener.py
 msgid "All music tracks are switched off."
 msgstr "सभी संगीत ट्रैक बंद हैं।"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "For now, multiplayer works only within your own network: one player hosts the game on their computer, the others join with its address. There are no public servers; they may come if there is enough interest."
+msgstr "फ़िलहाल मल्टीप्लेयर केवल आपके अपने नेटवर्क में काम करता है: एक खिलाड़ी अपने कंप्यूटर पर खेल होस्ट करता है, बाकी उसके पते से जुड़ते हैं। कोई सार्वजनिक सर्वर नहीं है; पर्याप्त रुचि होने पर वे आ सकते हैं।"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Multiplayer games can't be saved yet, and the game ends for everyone when one player leaves."
+msgstr "मल्टीप्लेयर खेल अभी सहेजे नहीं जा सकते, और किसी एक खिलाड़ी के छोड़ने पर खेल सबके लिए समाप्त हो जाता है।"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Server address:"
+msgstr "सर्वर का पता:"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host on this computer"
+msgstr "इस कंप्यूटर पर होस्ट करें"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Enter the address of the computer that hosts the game, for example 192.168.1.20."
+msgstr "खेल होस्ट करने वाले कंप्यूटर का पता दर्ज करें, उदाहरण के लिए 192.168.1.20।"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Could not start the server"
+msgstr "सर्वर शुरू नहीं हो सका"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The multiplayer server could not be started on this computer."
+msgstr "इस कंप्यूटर पर मल्टीप्लेयर सर्वर शुरू नहीं हो सका।"
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Other players in your network join with this address: {address}"
+msgstr "आपके नेटवर्क के अन्य खिलाड़ी इस पते से जुड़ते हैं: {address}"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Other players in your network join with the address of this computer."
+msgstr "आपके नेटवर्क के अन्य खिलाड़ी इस कंप्यूटर के पते से जुड़ते हैं।"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Your server is running"
+msgstr "आपका सर्वर चल रहा है"
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Could not connect to the server at {address}."
+msgstr "{address} पर सर्वर से कनेक्ट नहीं हो सका।"
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Check the address, and that the hosting player has chosen 'Host on this computer'. A firewall on that computer must let UDP port {port} through."
+msgstr "पता जाँचें, और यह भी कि होस्ट करने वाले खिलाड़ी ने 'इस कंप्यूटर पर होस्ट करें' चुना है। उस कंप्यूटर के फ़ायरवॉल को UDP पोर्ट {port} को गुज़रने देना चाहिए।"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host a game"
+msgstr "खेल होस्ट करें"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "You choose the map, the others join you."
+msgstr "आप नक्शा चुनते हैं, बाकी आपसे जुड़ते हैं।"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join a game"
+msgstr "खेल में शामिल हों"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join"
+msgstr "शामिल हों"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The host hasn't started a game yet. Try again in a moment."
+msgstr "होस्ट ने अभी तक खेल शुरू नहीं किया है। थोड़ी देर में फिर से कोशिश करें।"
+
+#: horizons/gui/tabs/boatbuildertabs.py
+msgid "Next in line:"
+msgstr "कतार में अगला:"

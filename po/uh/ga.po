@@ -4288,3 +4288,78 @@ msgstr "Ní sheinnfear \"{title}\" arís. Socruithe, Ceol a thugann ar ais é."
 #: horizons/gui/keylisteners/mainlistener.py
 msgid "All music tracks are switched off."
 msgstr "Tá gach rian ceoil múchta."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "For now, multiplayer works only within your own network: one player hosts the game on their computer, the others join with its address. There are no public servers; they may come if there is enough interest."
+msgstr "Faoi láthair, ní oibríonn an t-ilimreoir ach laistigh de do líonra féin: óstálann imreoir amháin an cluiche ar a ríomhaire, agus téann na daoine eile isteach lena sheoladh. Níl aon fhreastalaithe poiblí ann; b'fhéidir go dtiocfaidh siad má bhíonn go leor suime ann."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Multiplayer games can't be saved yet, and the game ends for everyone when one player leaves."
+msgstr "Ní féidir cluichí ilimreora a shábháil fós, agus críochnaíonn an cluiche do chách nuair a fhágann imreoir amháin é."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Server address:"
+msgstr "Seoladh an fhreastalaí:"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host on this computer"
+msgstr "Óstáil ar an ríomhaire seo"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Enter the address of the computer that hosts the game, for example 192.168.1.20."
+msgstr "Cuir isteach seoladh an ríomhaire a óstálann an cluiche, mar shampla 192.168.1.20."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Could not start the server"
+msgstr "Níorbh fhéidir an freastalaí a thosú"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The multiplayer server could not be started on this computer."
+msgstr "Níorbh fhéidir an freastalaí ilimreora a thosú ar an ríomhaire seo."
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Other players in your network join with this address: {address}"
+msgstr "Téann imreoirí eile i do líonra isteach leis an seoladh seo: {address}"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Other players in your network join with the address of this computer."
+msgstr "Téann imreoirí eile i do líonra isteach le seoladh an ríomhaire seo."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Your server is running"
+msgstr "Tá do fhreastalaí ag rith"
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Could not connect to the server at {address}."
+msgstr "Níorbh fhéidir ceangal leis an bhfreastalaí ag {address}."
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Check the address, and that the hosting player has chosen 'Host on this computer'. A firewall on that computer must let UDP port {port} through."
+msgstr "Seiceáil an seoladh, agus gur roghnaigh an t-imreoir óstála 'Óstáil ar an ríomhaire seo'. Caithfidh balla dóiteáin an ríomhaire sin port UDP {port} a ligean tríd."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host a game"
+msgstr "Óstáil cluiche"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "You choose the map, the others join you."
+msgstr "Roghnaíonn tusa an léarscáil, tagann na daoine eile isteach chugat."
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join a game"
+msgstr "Téigh isteach i gcluiche"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join"
+msgstr "Téigh isteach"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The host hasn't started a game yet. Try again in a moment."
+msgstr "Níor thosaigh an t-óstach cluiche fós. Bain triail eile as i gceann nóiméid."
+
+#: horizons/gui/tabs/boatbuildertabs.py
+msgid "Next in line:"
+msgstr "An chéad cheann eile:"

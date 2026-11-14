@@ -4289,3 +4289,78 @@ msgstr "「{title}」將不再播放。可在設定、音樂中恢復。"
 #: horizons/gui/keylisteners/mainlistener.py
 msgid "All music tracks are switched off."
 msgstr "所有音樂曲目都已關閉。"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "For now, multiplayer works only within your own network: one player hosts the game on their computer, the others join with its address. There are no public servers; they may come if there is enough interest."
+msgstr "目前多人遊戲只能在你自己的網路內進行：一名玩家在自己的電腦上主持遊戲，其他人用這台電腦的位址加入。沒有公共伺服器；如果有足夠的興趣，以後可能會有。"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Multiplayer games can't be saved yet, and the game ends for everyone when one player leaves."
+msgstr "多人遊戲暫時無法儲存，而且只要有一名玩家離開，所有人的遊戲都會結束。"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Server address:"
+msgstr "伺服器位址："
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host on this computer"
+msgstr "在這台電腦上主持"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Enter the address of the computer that hosts the game, for example 192.168.1.20."
+msgstr "請輸入主持遊戲的電腦的位址，例如 192.168.1.20。"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Could not start the server"
+msgstr "無法啟動伺服器"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The multiplayer server could not be started on this computer."
+msgstr "無法在這台電腦上啟動多人遊戲伺服器。"
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Other players in your network join with this address: {address}"
+msgstr "你網路中的其他玩家使用此位址加入：{address}"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Other players in your network join with the address of this computer."
+msgstr "你網路中的其他玩家使用這台電腦的位址加入。"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Your server is running"
+msgstr "你的伺服器正在執行"
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Could not connect to the server at {address}."
+msgstr "無法連線到位於 {address} 的伺服器。"
+
+#: horizons/gui/modules/multiplayermenu.py
+#, python-brace-format
+msgid "Check the address, and that the hosting player has chosen 'Host on this computer'. A firewall on that computer must let UDP port {port} through."
+msgstr "請檢查位址，並確認主持的玩家已選擇「在這台電腦上主持」。那台電腦的防火牆必須允許 UDP 連接埠 {port} 通過。"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Host a game"
+msgstr "主持遊戲"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "You choose the map, the others join you."
+msgstr "你來選擇地圖，其他人加入你。"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join a game"
+msgstr "加入遊戲"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "Join"
+msgstr "加入"
+
+#: horizons/gui/modules/multiplayermenu.py
+msgid "The host hasn't started a game yet. Try again in a moment."
+msgstr "主持者還沒有開始遊戲。請稍後再試。"
+
+#: horizons/gui/tabs/boatbuildertabs.py
+msgid "Next in line:"
+msgstr "下一個："

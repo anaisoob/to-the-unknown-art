@@ -31,11 +31,26 @@ class UnitProduction(ChangingProduction):
 
 	@property
 	def progress(self):
+		"""How far the unit is built: the resources taken, minus the part of the
+		building time of the last resources taken that has not passed yet. (Only the
+		taken resources showed 100 % while the ship was still being built.)"""
 		get_amount = lambda items: sum(amount for res, amount in items.items() if res != RES.GOLD)
 
 		still_needed = get_amount(self._prod_line.consumed_res)
 		all_needed = get_amount(self.original_prod_line.consumed_res)
-		return 1 - float(still_needed) / all_needed
+		taken = 1 - float(still_needed) / all_needed
+		# each part waits its share of the production time, so the time still to
+		# wait divided by the whole time is the share not built yet (also after loading)
+		ticks = Scheduler().get_ticks(self._prod_line.time)
+		if self._state == PRODUCTION.STATES.producing:
+			remaining = Scheduler().get_remaining_ticks(self, self._produce, assert_present=False)
+		elif self._state == PRODUCTION.STATES.paused and self._pause_old_state == PRODUCTION.STATES.producing:
+			remaining = getattr(self, '_pause_remaining_ticks', None)
+		else:
+			remaining = None
+		if remaining is None or ticks <= 0:
+			return taken
+		return max(0.0, taken - min(1.0, float(remaining) / ticks))
 
 	## PROTECTED METHODS
 	def _get_producing_callback(self):

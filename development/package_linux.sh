@@ -71,6 +71,14 @@ uv export --quiet --frozen --no-default-groups --no-hashes --no-emit-project > "
 uv pip install --quiet --python "$PY" -r "$DIST/requirements.txt"
 rm "$DIST/requirements.txt"
 
+step "pyenet (multiplayer)"
+PYENET_WHEEL="$(ls "$UH_DIR"/external/pyenet/dist/enet-*.whl 2>/dev/null | head -1 || true)"
+if [ -z "$PYENET_WHEEL" ]; then
+	echo "no pyenet wheel in external/pyenet/dist, run development/build_pyenet.sh" >&2
+	exit 1
+fi
+uv pip install --quiet --python "$PY" "$PYENET_WHEEL"
+
 step "FIFE"
 cp -a "$FIFE_PKG" "$SITE/"
 cp -a "$FIFE_OUT"/install/lib/libfifengine.so* "$STAGE/lib/"
@@ -84,6 +92,9 @@ cp "$FIFE_DIR/LICENSE.md" "$LIC/fifengine/"
 [ -f "$FIFE_DIR/FORK.md" ] && cp "$FIFE_DIR/FORK.md" "$LIC/fifengine/"
 cp -r "$UH_DIR/development/fife-patches" "$LIC/fifengine/patches"
 cp "$FIFECHAN_SRC/LICENSE.md" "$LIC/fifechan/"
+mkdir -p "$LIC/pyenet" "$LIC/enet"
+cp "$UH_DIR/external/pyenet/src/LICENSE" "$LIC/pyenet/"
+cp "$UH_DIR/external/pyenet/src/enet/LICENSE" "$LIC/enet/"
 # libraries built by vcpkg and linked into FIFE (build tools and header-only test deps left out)
 for dir in "$FIFE_DIR"/vcpkg_installed/x64-linux/share/*/; do
 	name="$(basename "$dir")"
@@ -118,8 +129,11 @@ $FIFE_FORK_URL, branch local/main). You may replace
 \`lib/libfifengine.so*\` with your own build of it.
 
 **fifechan** (LGPL-2.1-or-later, \`fifechan/LICENSE.md\`), the GUI library in
-\`lib/libfifechan*.so*\`, unmodified: https://github.com/fifengine/fifechan at
-commit $FIFECHAN_COMMIT.
+\`lib/libfifechan*.so*\`, modified: https://github.com/fifengine/fifechan at
+commit $FIFECHAN_COMMIT plus \`fifengine/patches/0013-*\` (the fifechan patch in
+it is \`CMake/patches/fifechan-textfield-caret.patch\` of the fifengine fork:
+a visible, blinking text field caret). Its patched source is in the engine
+source archive.
 
 **Libraries linked into fifengine** (SDL3, SDL3_image, SDL3_ttf, OpenAL Soft,
 FreeType, libpng, zlib, Ogg/Vorbis, GLEW, TinyXML-2, spdlog, ...): their
@@ -128,6 +142,11 @@ and alsa-lib (LGPL-2.1-or-later) are linked statically into libfifengine; their
 sources and the vcpkg build recipes are in the engine source archive, so
 libfifengine can be rebuilt with modified versions of them.
 
+**pyenet** (BSD-3-Clause, \`pyenet/LICENSE\`) and **enet** 1.3.18 (MIT,
+\`enet/LICENSE\`), the network library of multiplayer games, built into the
+Python module \`enet\` in \`site-packages\`: https://github.com/aresch/pyenet and
+https://github.com/lsalzman/enet, unmodified (\`development/build_pyenet.sh\`).
+
 **Python** $PY_VERSION (python-build-standalone): \`python/lib/python$PY_VERSION/LICENSE.txt\`;
 the Python packages in \`site-packages\` carry their licenses in their
 \`*.dist-info\` folders.
@@ -135,7 +154,7 @@ EOF
 
 step "Game files"
 # tracked files of the game itself plus the generated content .gitignore hides
-git ls-files -z -- horizons content run_ttu.py README.md CHANGELOG.md doc | tar --null -T - -cf - | tar -xf - -C "$STAGE"
+git ls-files -z -- horizons content run_ttu.py run_server.py README.md CHANGELOG.md doc | tar --null -T - -cf - | tar -xf - -C "$STAGE"
 tar -cf - content/lang content/atlas.sql content/actionsets.json content/tilesets.json content/gfx/atlas \
 	| tar -xf - -C "$STAGE"
 echo "$VERSION" > "$STAGE/content/packages/gitversion.txt"
@@ -152,6 +171,7 @@ chmod +x "$STAGE/to-the-unknown"
 
 step "Smoke check"
 LD_LIBRARY_PATH="$STAGE/lib" "$PY" -s -c "from fife import fife; print('FIFE', fife.get_major(), fife.get_minor(), fife.get_patch())"
+"$PY" -s -c "import enet; print('enet', enet.__file__)"
 
 step "Archive"
 tar -C "$DIST" -czf "$DIST/$NAME.tar.gz" "$NAME"
@@ -183,7 +203,8 @@ $REPO_URL.
 
 - \`fifengine/\`: fifengine as built (upstream commit $FIFE_BASE plus our
   patches, commit $FIFE_COMMIT; the patches alone are in \`fifengine-patches/\`).
-- \`fifechan/\`: fifechan, unmodified, commit $FIFECHAN_COMMIT.
+- \`fifechan/\`: fifechan at commit $FIFECHAN_COMMIT with the text field caret patch
+  applied (\`fifengine/CMake/patches/fifechan-textfield-caret.patch\`).
 - \`kcat-openal-soft-*.tar.gz\`, \`alsa-project-alsa-lib-*.tar.gz\`: OpenAL Soft and
   alsa-lib as downloaded by vcpkg; \`vcpkg-ports/\` holds the patches and build
   recipes vcpkg applied (vcpkg baseline in \`fifengine/vcpkg.json\`).

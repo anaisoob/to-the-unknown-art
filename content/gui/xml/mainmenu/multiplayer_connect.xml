@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<!-- Opened by the main menu's Multiplayer entry: host a game on this computer or join one.
+     The texts are set in horizons/gui/modules/multiplayermenu.py (MultiplayerConnect). -->
+<Container name="multiplayer_connect_window" size="569,350" position_technique="center:center"
+	background_image="content/gui/images/background/cards/card_350.png">
+
+<VBox position="30,14" name="message_box" padding="6,0">
+	<Label name="headline" />
+	<hr />
+	<Label name="notice" wrap_text="1" fixed_size="500,62" />
+	<Label name="limits" wrap_text="1" fixed_size="500,42" />
+</VBox>
+
+<!-- two framed panels: host on this computer (left), join at an address (right) -->
+<Container name="host_panel" position="30,172" fixed_size="242,112"
+	base_color="150,115,55,55" border_size="0">
+	<VBox position="8,4" padding="4" fixed_size="226,104">
+		<Label name="host_headline" font="headline" />
+		<Label name="host_text" wrap_text="1" fixed_size="226,40" />
+		<Button name="host" border_size="2" fixed_size="226,26" />
+	</VBox>
+</Container>
+
+<Container name="join_panel" position="288,172" fixed_size="242,112"
+	base_color="150,115,55,55" border_size="0">
+	<VBox position="8,4" padding="4" fixed_size="226,104">
+		<Label name="join_headline" font="headline" />
+		<Label name="address_label" />
+		<TextField name="server_address" fixed_size="226,22" />
+		<Button name="join" border_size="2" fixed_size="226,26" />
+	</VBox>
+</Container>
+
+<CancelButton position="25,290" />
+
+</Container>
