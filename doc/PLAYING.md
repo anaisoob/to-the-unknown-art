@@ -7,7 +7,8 @@ other players make it harder.
 
 If this is your first game, play the **tutorial** first (main menu →
 Singleplayer → Scenario → tutorial). It walks you through founding your first
-settlement.
+settlement. The second tutorial, **tutorial_at_sea** (in English for now), is
+about ships: a boat builder, a second island, a trade route and the pirate.
 
 ## Starting a game
 
@@ -169,6 +170,23 @@ frigate. If you sink the pirate ship, another one appears soon somewhere at sea.
 you are an ally, neutral or at war; only ships of players at war with you fight
 yours. Ordering an attack on the ship of a player you are not at war with
 declares war on that player. **F2** compares your settlements and wealth with theirs.
+
+## Multiplayer
+
+For now, multiplayer works only within your own network; there are no public
+servers. Multiplayer games can't be saved yet, and the game ends for everyone
+when one player leaves.
+
+- One player chooses Multiplayer → **Host on this computer**. The game starts its
+  own server, shows the address the others join with (e.g. 192.168.1.20) and
+  opens the choice of the map; then the host waits in the lobby.
+- The others enter that address under **Join a game** and press **Join**. They
+  come straight into the host's lobby.
+- In the lobby everyone can change their name and colour and chat. The game
+  starts when all players are ready.
+
+If joining fails, check the address, and that a firewall on the host's computer
+lets UDP port 2002 through.
 
 ## Other keys
 
