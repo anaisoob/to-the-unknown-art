@@ -26,7 +26,8 @@ from horizons.scheduler import Scheduler
 from horizons.util.changelistener import metaChangeListenerDecorator
 
 
-@metaChangeListenerDecorator("damage_dealt")
+@metaChangeListenerDecorator("damage_dealt") # the unit was hit (it may die of it)
+@metaChangeListenerDecorator("health_changed") # by damage or repair: for displays
 class HealthComponent(Component):
 	"""
 	Class that handles the health component
@@ -50,7 +51,7 @@ class HealthComponent(Component):
 
 	def _add_listeners(self) -> None:
 		self.add_damage_dealt_listener(self.check_if_alive)
-		self.add_damage_dealt_listener(self.redraw_health)
+		self.add_health_changed_listener(self.redraw_health)
 
 	def save(self, db) -> None:
 		db("INSERT INTO unit_health(owner_id, health) VALUES(?, ?)", self.instance.worldid, self.health)
@@ -58,6 +59,11 @@ class HealthComponent(Component):
 	def load(self, db, worldid: int) -> None:
 		self.health = db.get_health(worldid)
 		self._add_listeners()
+		scheduler = Scheduler()
+		if self.health < self.max_health and scheduler is not None:
+			# the time of the last hit is not saved: a damaged unit may have been
+			# under fire, so it counts as just hit (repairs wait, see Ship)
+			self.last_damage_tick = scheduler.cur_tick
 
 	def deal_damage(self, weapon_id: int, damage: int | float) -> None:
 		# TODO: retrieve modifiers from database by owner_id/weapon_id
@@ -76,13 +82,16 @@ class HealthComponent(Component):
 			self.instance,
 			self.health,
 		)
+		self.on_health_changed()
 		self.on_damage_dealt()
+		start_repairs = getattr(self.instance, 'start_repairs', None)
+		if start_repairs is not None and self.health > 0:
+			start_repairs()
 
 	def repair(self, amount: int | float) -> None:
 		"""Give back up to *amount* health (not above the maximum)."""
 		self.health = min(self.max_health, self.health + amount)
-		# the damage listeners redraw the health bars and widgets
-		self.on_damage_dealt()
+		self.on_health_changed() # not damage_dealt: that shows the unit as under attack
 
 	def check_if_alive(self, caller=None) -> None:
 		if self.health <= 0:

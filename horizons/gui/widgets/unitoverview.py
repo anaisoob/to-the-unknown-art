@@ -83,8 +83,8 @@ class HealthWidget(Container):
 		self.instance = instance
 		self.draw_health()
 		health_component = self.instance.get_component(HealthComponent)
-		if not health_component.has_damage_dealt_listener(self.draw_health):
-			health_component.add_damage_dealt_listener(self.draw_health)
+		if not health_component.has_health_changed_listener(self.draw_health):
+			health_component.add_health_changed_listener(self.draw_health)
 
 	def draw_health(self, caller=None):
 		if self.instance is None:
@@ -99,8 +99,8 @@ class HealthWidget(Container):
 		if self.instance is None:
 			return
 		health_component = self.instance.get_component(HealthComponent)
-		if health_component.has_damage_dealt_listener(self.draw_health):
-			health_component.remove_damage_dealt_listener(self.draw_health)
+		if health_component.has_health_changed_listener(self.draw_health):
+			health_component.remove_health_changed_listener(self.draw_health)
 		self.instance = None
 
 

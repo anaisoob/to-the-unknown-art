@@ -24,12 +24,15 @@
 import os
 import tempfile
 
+import pytest
+
 from horizons.command.unit import CreateUnit
 from horizons.constants import GROUND, UNITS
 from horizons.util.dbreader import DbReader
 from horizons.util.pathfinding.pather import FisherShipPather, ShipPather
 from horizons.util.shapes import Point
 from horizons.world import BEACH_EDGE_COST
+from horizons.world.units.unitexeptions import MoveNotPossible
 from tests.game import game_test
 
 
@@ -96,14 +99,30 @@ def test_fishing_boats_do_not_sail_through_ships(s, p):
 
 @game_test(mapgen=bay_map)
 def test_a_ship_does_not_wait_for_ever_in_a_narrow(s, p):
-	"""The only way out of the bay is past a ship lying in it: after a few tries
-	(ShipPather.patience) the ship sails through instead of waiting for ever."""
+	"""The only way out of the bay is past a ship lying in it: the ship waits for it
+	(ShipPather.patience seconds), then sails through instead of waiting for ever."""
 	ship = CreateUnit(p.worldid, UNITS.PLAYER_SHIP, 30, 33)(issuer=p)
-	CreateUnit(p.worldid, UNITS.PLAYER_SHIP, 30, 25)(issuer=p) # lies still
+	blocker = CreateUnit(p.worldid, UNITS.PLAYER_SHIP, 30, 25)(issuer=p) # lies still
 	ship.move(Point(30, 5))
+	while ship.position.y > 26:
+		s.run(ticks=1)
+	# it waits in front of the other ship
+	s.run(seconds=ShipPather.patience - 2)
+	assert ship.position.y == 26
 	for _ in range(60):
 		s.run(seconds=1)
 		if not ship.is_moving():
 			break
 	assert ship.position.to_tuple() == (30, 5)
-	assert ShipPather.patience
+	# passing did not take the other ship's place in the ship map
+	assert s.world.ship_map[(30, 25)]() is blocker
+
+
+@game_test()
+def test_a_destination_taken_by_another_ship_is_not_reached(s, p):
+	"""Sailing onto another ship's tile is refused (the move order then goes next to
+	it), also with the fallback through ships."""
+	ship = CreateUnit(p.worldid, UNITS.PLAYER_SHIP, 2, 8)(issuer=p)
+	CreateUnit(p.worldid, UNITS.PLAYER_SHIP, 12, 8)(issuer=p)
+	with pytest.raises(MoveNotPossible):
+		ship.move(Point(12, 8))

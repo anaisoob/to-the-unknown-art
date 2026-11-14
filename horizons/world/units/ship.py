@@ -74,6 +74,9 @@ class Ship(Unit):
 	def load(self, db, worldid):
 		super().load(db, worldid)
 		self.__init()
+		health = self.get_component(HealthComponent)
+		if health is not None and health.health < health.max_health:
+			self.start_repairs()
 
 		# if ship did not have route configured, do not add attribute
 		if TradeRoute.has_route(db, worldid):
@@ -83,12 +86,33 @@ class Ship(Unit):
 	def __init(self):
 		# register ship in world
 		self.session.world.ships.append(self)
+		self._repairing = False
 		if self.in_ship_map:
-			self.session.world.ship_map[self.position.to_tuple()] = weakref.ref(self)
-		# (the components of a new ship are only added after this)
-		Scheduler().add_new_object(self._repair_tick, self, loops=-1,
-		                           run_in=GAME_SPEED.TICKS_PER_SECOND * REPAIR_INTERVAL,
-		                           loop_interval=GAME_SPEED.TICKS_PER_SECOND * REPAIR_INTERVAL)
+			self._claim(self.position)
+
+	def _claim(self, point):
+		"""Register the ship on a tile of the ship map, unless another ship is there:
+		a ship passing through one that lies still (ShipPather.patience) must not take
+		its tile, or the others would no longer see that ship."""
+		ship_map = self.session.world.ship_map
+		ref = ship_map.get(point.to_tuple())
+		if ref is None or ref() is None or ref() is self:
+			ship_map[point.to_tuple()] = weakref.ref(self)
+
+	def _release(self, point):
+		"""Remove the ship from a tile of the ship map, if it is registered there."""
+		ship_map = self.session.world.ship_map
+		ref = ship_map.get(point.to_tuple())
+		if ref is not None and ref() in (self, None):
+			del ship_map[point.to_tuple()]
+
+	def start_repairs(self):
+		"""Mend the ship every REPAIR_INTERVAL seconds until it is whole again."""
+		if not self._repairing:
+			self._repairing = True
+			Scheduler().add_new_object(self._repair_tick, self, loops=-1,
+			                           run_in=GAME_SPEED.TICKS_PER_SECOND * REPAIR_INTERVAL,
+			                           loop_interval=GAME_SPEED.TICKS_PER_SECOND * REPAIR_INTERVAL)
 
 	def _health_share(self):
 		"""Health left, from 0 to 1 (1 for ships without health)."""
@@ -108,6 +132,8 @@ class Ship(Unit):
 	def _repair_tick(self):
 		health = self.get_component(HealthComponent)
 		if health is None or health.health >= health.max_health:
+			Scheduler().rem_call(self, self._repair_tick)
+			self._repairing = False
 			return
 		hit = health.last_damage_tick
 		if hit is not None and Scheduler().cur_tick - hit < GAME_SPEED.TICKS_PER_SECOND * REPAIR_AFTER:
@@ -136,14 +162,8 @@ class Ship(Unit):
 		self.session.world.ships.remove(self)
 		self.session.view.discard_change_listener(self.draw_health)
 		if self.in_ship_map:
-			if self.position.to_tuple() in self.session.world.ship_map:
-				del self.session.world.ship_map[self.position.to_tuple()]
-			else:
-				self.log.error("Ship %s had in_ship_map flag set as True "
-				               "but tuple %s was not found in world.ship_map",
-				               self, self.position.to_tuple())
-			if self._next_target.to_tuple() in self.session.world.ship_map:
-				del self.session.world.ship_map[self._next_target.to_tuple()]
+			self._release(self.position)
+			self._release(self._next_target)
 			self.in_ship_map = False
 		ShipDestroyed.broadcast(self)
 		super().remove()
@@ -154,13 +174,8 @@ class Ship(Unit):
 	def _move_tick(self, resume=False):
 		"""Keeps track of the ship's position in the global ship_map"""
 
-		# TODO: Originally, only self.in_ship_map should suffice here,
-		# but KeyError is raised during combat.
-		if self.in_ship_map and self.position.to_tuple() in self.session.world.ship_map:
-			del self.session.world.ship_map[self.position.to_tuple()]
-		elif self.in_ship_map:  # logging purposes only
-			self.log.error("Ship %s had in_ship_map flag set as True but tuple %s was "
-			               "not found in world.ship_map", self, self.position.to_tuple())
+		if self.in_ship_map:
+			self._release(self.position)
 
 		try:
 			super()._move_tick(resume)
@@ -169,21 +184,19 @@ class Ship(Unit):
 			# but the exception has to be raised again.
 			if resume:
 				if self.in_ship_map:
-					self.session.world.ship_map[self.position.to_tuple()] = weakref.ref(self)
+					self._claim(self.position)
 				raise
 
 		if self.in_ship_map:
 			# save current and next position for ship, since it will be between them
-			self.session.world.ship_map[self.position.to_tuple()] = weakref.ref(self)
-			self.session.world.ship_map[self._next_target.to_tuple()] = weakref.ref(self)
+			self._claim(self.position)
+			self._claim(self._next_target)
 
 	def _movement_finished(self):
 		if self.in_ship_map:
 			# if the movement somehow stops, the position sticks, and the unit isn't at next_target any more
 			if self._next_target is not None:
-				ship = self.session.world.ship_map.get(self._next_target.to_tuple())
-				if ship is not None and ship() is self:
-					del self.session.world.ship_map[self._next_target.to_tuple()]
+				self._release(self._next_target)
 		super()._movement_finished()
 
 	def go(self, x, y):
@@ -290,8 +303,8 @@ class FisherShip(FisherShipCollector, Ship):
 	"""Represents a fisher ship."""
 	pather_class = FisherShipPather
 	health_bar_y = -50
-
-	in_ship_map = False # (#1023)
+	# in the ship map like every ship, so that ships do not sail through fishing boats
+	# (left out since #1023 against deadlocks: see ShipPather.patience)
 
 	def _update_buoy(self):
 		pass # no buoy for the fisher

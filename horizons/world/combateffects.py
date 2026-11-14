@@ -37,6 +37,7 @@ import time
 from fife import fife
 
 import horizons.globals
+from horizons.component.ambientsoundcomponent import AUDIBLE_MAX, AmbientSoundComponent
 from horizons.constants import GAME_SPEED, LAYERS
 from horizons.extscheduler import ExtScheduler
 from horizons.util.loaders.actionsetloader import ActionSetLoader
@@ -57,9 +58,9 @@ UPDATE_INTERVAL = 0.05 # seconds between two updates
 MAX_EFFECTS = 150
 HIT_DISTANCE = 1.0 # tiles: a ball arriving further from the ship it damaged is shown as a splash
 SPLASH_SPREAD = 1.6 # tiles around the point of impact where its splash may rise
-# tiles from the middle of the screen beyond which nothing is shown or heard (like the
-# fading of map sounds, horizons/component/ambientsoundcomponent.py: AUDIBLE_MAX)
-NEAR_VIEW = 25
+# tiles from the middle of the screen beyond which nothing is shown or heard: where
+# map sounds have faded out (horizons/component/ambientsoundcomponent.py)
+NEAR_VIEW = AUDIBLE_MAX
 
 log = logging.getLogger('world.combateffects')
 _names = itertools.count()
@@ -148,7 +149,6 @@ class CombatEffects:
 		"""A ball arrived at *position* (a Point); *unit_hit* took its whole damage, or None."""
 		if not self.active or not self.near_view(position.x, position.y):
 			return
-		from horizons.component.ambientsoundcomponent import AmbientSoundComponent
 		if unit_hit is not None and unit_hit.position.distance(position) <= HIT_DISTANCE:
 			centre = unit_hit.position.center
 			kind = 'hit'
@@ -178,7 +178,6 @@ class CombatEffects:
 		pos = location.getExactLayerCoordinates()
 		if not self.near_view(pos.x, pos.y):
 			return
-		from horizons.component.ambientsoundcomponent import AmbientSoundComponent
 		from horizons.world.units import UnitClass
 		UnitClass.ensure_action_loaded(action_set, 'sink')
 		layer = location.getLayer()

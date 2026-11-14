@@ -27,7 +27,7 @@ from horizons.command.unit import Act
 from horizons.component.selectablecomponent import SelectableBuildingComponent, SelectableComponent
 from horizons.constants import LAYERS
 from horizons.gui.mousetools.navigationtool import NavigationTool
-from horizons.util.worldobject import WorldObject, WorldObjectNotFound
+from horizons.util.worldobject import WorldObject
 
 
 class SelectionTool(NavigationTool):
@@ -69,14 +69,7 @@ class SelectionTool(NavigationTool):
 
 	def fife_instance_to_uh_instance(self, instance):
 		"""Visual fife instance to uh game logic object or None"""
-		# FIFE 0.5: Instance::getId() is the engine counter; the string id is getName()
-		i_id = instance.getName()
-		if i_id == '':
-			return None
-		try:
-			return WorldObject.get_object_by_id(int(i_id))
-		except WorldObjectNotFound:
-			return None
+		return WorldObject.of_fife_instance(instance)
 
 	def mouseDragged(self, evt):
 		if evt.getButton() == fife.MouseEvent.LEFT and hasattr(self, 'select_begin'):

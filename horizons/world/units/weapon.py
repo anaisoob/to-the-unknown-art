@@ -20,7 +20,6 @@
 # ###################################################
 
 import logging
-import math
 import random
 
 from horizons.component.healthcomponent import HealthComponent
@@ -150,16 +149,11 @@ class Weapon:
 	def _play_shot(self, position):
 		"""The sound of a cannon shot fired in view. Only for the local player's ears:
 		python random, nothing of the game depends on it."""
-		from horizons.component.ambientsoundcomponent import AUDIBLE_MAX, AmbientSoundComponent
-		from horizons.view import View
-		view = getattr(self.session, 'view', None)
-		if not isinstance(view, View): # e.g. the game tests, without graphics
+		effects = getattr(self.session, 'combat_effects', None)
+		# not in the game tests (no graphics), nor out of earshot (see CombatEffects)
+		if effects is None or not effects.active or not effects.near_view(position.x, position.y):
 			return
-		# the sound fades with the distance from the middle of the screen; out of earshot
-		# (a little beyond the edge of the view) it is not played at all
-		centre = view.cam.getLocation().getExactLayerCoordinates()
-		if math.hypot(position.x - centre.x, position.y - centre.y) >= AUDIBLE_MAX:
-			return
+		from horizons.component.ambientsoundcomponent import AmbientSoundComponent
 		AmbientSoundComponent.play_ambient_once(random.choice(CANNON_SOUNDS), position)
 
 	def check_target_in_range(self, distance):

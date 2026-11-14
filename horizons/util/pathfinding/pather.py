@@ -22,6 +22,8 @@
 import logging
 import weakref
 
+from horizons.constants import GAME_SPEED
+from horizons.scheduler import Scheduler
 from horizons.util.pathfinding import PathBlockedError
 from horizons.util.pathfinding.pathfinding import FindPath
 from horizons.util.shapes import Point
@@ -261,8 +263,12 @@ class ShipPather(AbstractPather):
 		path = super()._find_path(source, destination)
 		if path is None and not self.unit.is_moving():
 			# e.g. a ship lies in the only way out of a bay: set out through it anyway;
-			# there, the ship waits for it to move away (see patience), then passes
-			path = FindPath()(source, destination, self._get_path_nodes(), [],
+			# there, the ship waits for it to move away (see patience), then passes.
+			# A destination taken by another ship stays out of reach (the caller may
+			# then try the tiles around it).
+			target = getattr(destination, 'position', destination)
+			taken = self._other_ships_coords().intersection(target.tuple_iter())
+			path = FindPath()(source, destination, self._get_path_nodes(), taken,
 			                  self.move_diagonal, self.make_target_walkable)
 		return path
 
@@ -272,10 +278,11 @@ class ShipPather(AbstractPather):
 		self._clear_path = None
 		super().move_on_path(path, source, destination_in_building)
 
-	# A ship that finds the same next tile taken this many times in a row (and no way
-	# around) sails through: two ships meeting in a channel one tile wide would else
-	# wait for each other for ever.
-	patience = 3
+	# A ship that finds the same next tile taken for this many seconds of game time (and
+	# no way around) sails through: two ships meeting in a channel one tile wide would
+	# else wait for each other for ever.
+	patience = 6
+	_blocked_since = (None, None) # (the tile, the tick it was first found taken)
 
 	def _check_for_obstacles(self, point):
 		"""The next step is blocked by another ship, or would come too close to one while
@@ -284,13 +291,15 @@ class ShipPather(AbstractPather):
 		already next to another one (leaving it, or on a path that could not keep clear)
 		is only stopped by ships in the way, else every step would search again."""
 		if point in self._get_blocked_coords():
-			waited = getattr(self, '_waited_for', {}).get(tuple(point), 0) + 1
-			if waited > self.patience:
-				self._waited_for = {}
+			now = Scheduler().cur_tick
+			tile, since = self._blocked_since
+			if tile != tuple(point):
+				self._blocked_since = (tuple(point), now)
+			elif now - since >= self.patience * GAME_SPEED.TICKS_PER_SECOND:
+				self._blocked_since = (None, None)
 				return False
-			self._waited_for = {tuple(point): waited}
 			return True
-		self._waited_for = {}
+		self._blocked_since = (None, None)
 		if not (self.clearance and getattr(self, '_keeps_clearance', False)) or self.cur < 1:
 			return False
 		if self.cur == len(self.path) - 1:

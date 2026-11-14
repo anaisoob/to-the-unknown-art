@@ -67,6 +67,7 @@ def test_repaired_at_own_warehouse_when_not_under_fire(s, p):
 
 	s.run(seconds=120)
 	assert health.health == health.max_health
+	assert not ship._repairing # the repair loop ends with the repairs
 
 
 @game_test()
@@ -84,3 +85,18 @@ def test_pirate_ships_mend_at_sea_when_not_fighting(s, p):
 	assert health.health == health.max_health - 100
 	s.run(seconds=20)
 	assert health.max_health - 100 < health.health < health.max_health
+
+
+def test_repairs_do_not_count_as_damage():
+	"""Repairs update the health displays, but do not show the unit as under attack
+	(the floating health bar pops up on damage)."""
+	from unittest import mock
+	health = HealthComponent(100)
+	health.health = 50
+	damage, changed = mock.Mock(), mock.Mock()
+	health.add_damage_dealt_listener(damage)
+	health.add_health_changed_listener(changed)
+	health.repair(10)
+	assert health.health == 60
+	damage.assert_not_called()
+	changed.assert_called_once()

@@ -63,3 +63,15 @@ def test_empty_frames_follow_the_effect(folder, duration):
 			if end - step >= duration - 1e-6: # starts once the effect is over
 				with Image.open(path) as image:
 					assert image.getchannel('A').getbbox() is None, path
+
+
+def test_decoration_is_no_world_object():
+	"""Clicking or dragging over an effect or a sinking ship finds no game object
+	(their FIFE instances are named e.g. 'combatfx_wreck_3', not by a world id)."""
+	from unittest import mock
+
+	from horizons.util.worldobject import WorldObject
+	for name in ('combatfx_wreck_3', 'combatfx_7', 'foam_12', ''):
+		instance = mock.Mock()
+		instance.getName.return_value = name
+		assert WorldObject.of_fife_instance(instance) is None
