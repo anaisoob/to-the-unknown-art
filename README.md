@@ -39,6 +39,8 @@ report problems here, not to Unknown Horizons:
   own offspring; animals grow old, and hunters bring in rabbits too.
 - **Sound:** all music tracks play equally loud, and tracks you don't like can
   be switched off; ambient sounds follow the effects volume.
+- **Tutorials:** a second tutorial, "tutorial_at_sea" (English for now): build
+  ships, settle a second island, set up a trade route and sink the pirate.
 - **Interface:** a modern main menu with "Continue", new dialogs, tooltips and
   messages; the game asks to save before leaving; an input resource in a
   production overview leads to the buildings producing it.
