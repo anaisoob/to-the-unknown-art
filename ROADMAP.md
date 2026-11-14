@@ -88,7 +88,8 @@ Linux tarball in `dist/`).
        https://opengameart.org/content/battle-at-sea);
      - a sound or a voice ("Attack!") when a target is given with the right click;
      - ships can attack buildings (on the coast, in cannon range), which lose health
-       much slower than ships.
+       much slower than ships;
+     - a damaged ship hits less hard: the more damaged, the less damage its cannons do.
 
 4. **Quality of life**
    - Done: input resources in the production overview lead to their producers
