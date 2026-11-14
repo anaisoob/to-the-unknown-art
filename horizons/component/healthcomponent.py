@@ -22,6 +22,7 @@
 import logging
 
 from horizons.component import Component
+from horizons.scheduler import Scheduler
 from horizons.util.changelistener import metaChangeListenerDecorator
 
 
@@ -39,6 +40,9 @@ class HealthComponent(Component):
 		super().__init__()
 		assert maxhealth is not None, "Can not add HealthComponent without maxhealth!"
 		self.max_health = float(maxhealth)
+
+	# tick of the last damage, None: none since the game was started or loaded
+	last_damage_tick: int | None = None
 
 	def initialize(self) -> None:
 		self.health = float(self.max_health)
@@ -62,6 +66,9 @@ class HealthComponent(Component):
 			raise ValueError("Damage must be non-negative")
 		scaling_factor = 1
 		self.health -= scaling_factor * damage
+		scheduler = Scheduler()
+		if scheduler is not None: # None outside of a game (unit tests)
+			self.last_damage_tick = scheduler.cur_tick
 		self.health = max(self.health, 0.0) # don't go below 0
 		self.log.debug(
 			"dealing damage %s to %s; new health: %s",
@@ -69,6 +76,12 @@ class HealthComponent(Component):
 			self.instance,
 			self.health,
 		)
+		self.on_damage_dealt()
+
+	def repair(self, amount: int | float) -> None:
+		"""Give back up to *amount* health (not above the maximum)."""
+		self.health = min(self.max_health, self.health + amount)
+		# the damage listeners redraw the health bars and widgets
 		self.on_damage_dealt()
 
 	def check_if_alive(self, caller=None) -> None:

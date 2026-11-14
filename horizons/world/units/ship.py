@@ -25,9 +25,10 @@ from fife import fife
 
 import horizons.globals
 from horizons.component.commandablecomponent import CommandableComponent
+from horizons.component.healthcomponent import HealthComponent
 from horizons.component.namedcomponent import NamedComponent, ShipNameComponent
 from horizons.component.selectablecomponent import SelectableComponent
-from horizons.constants import LAYERS
+from horizons.constants import GAME_SPEED, LAYERS
 from horizons.i18n import gettext as T
 from horizons.messaging import ShipDestroyed
 from horizons.scheduler import Scheduler
@@ -36,6 +37,15 @@ from horizons.util.pathfinding.pather import FisherShipPather, ShipPather
 from horizons.world.traderoute import TradeRoute
 from horizons.world.units.collectors import FisherShipCollector
 from horizons.world.units.unit import Unit
+
+# A damaged ship sails slower: with no health left at SLOWEST_SPEED of its normal speed,
+# in proportion in between.
+SLOWEST_SPEED = 0.5
+# Near a warehouse of its owner a damaged ship is repaired, unless it was hit in the last
+# REPAIR_AFTER seconds: REPAIR_SHARE of its maximum health every REPAIR_INTERVAL seconds.
+REPAIR_INTERVAL = 2
+REPAIR_SHARE = 0.02
+REPAIR_AFTER = 10
 
 
 class Ship(Unit):
@@ -72,6 +82,36 @@ class Ship(Unit):
 		self.session.world.ships.append(self)
 		if self.in_ship_map:
 			self.session.world.ship_map[self.position.to_tuple()] = weakref.ref(self)
+		# (the components of a new ship are only added after this)
+		Scheduler().add_new_object(self._repair_tick, self, loops=-1,
+		                           run_in=GAME_SPEED.TICKS_PER_SECOND * REPAIR_INTERVAL,
+		                           loop_interval=GAME_SPEED.TICKS_PER_SECOND * REPAIR_INTERVAL)
+
+	def _health_share(self):
+		"""Health left, from 0 to 1 (1 for ships without health)."""
+		if not self.has_component(HealthComponent):
+			return 1.0
+		health = self.get_component(HealthComponent)
+		return health.health / health.max_health
+
+	def get_unit_velocity(self):
+		straight, diagonal = super().get_unit_velocity()
+		share = self._health_share()
+		if share >= 1:
+			return straight, diagonal
+		speed = SLOWEST_SPEED + (1 - SLOWEST_SPEED) * share
+		return int(round(straight / speed)), int(round(diagonal / speed))
+
+	def _repair_tick(self):
+		health = self.get_component(HealthComponent)
+		if health is None or health.health >= health.max_health:
+			return
+		hit = health.last_damage_tick
+		if hit is not None and Scheduler().cur_tick - hit < GAME_SPEED.TICKS_PER_SECOND * REPAIR_AFTER:
+			return # still under fire
+		if self.owner is None or not self.session.world.get_warehouses(self.position, self.radius, self.owner):
+			return
+		health.repair(REPAIR_SHARE * health.max_health)
 
 	def set_name(self, name):
 		self.get_component(ShipNameComponent).set_name(name)

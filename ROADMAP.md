@@ -68,10 +68,17 @@ Linux tarball in `dist/`).
    - Barracks: more than the swordsman (the scout production line is an empty
      placeholder).
    - Ground combat and its use by the AI.
+   - Done: a damaged ship sails slower (down to half speed with no health left) and is
+     repaired at a warehouse of its owner (2 % every 2 s, not within 10 s of a hit);
+     a chasing ship sets a new course when its target sails off; only the ship hit
+     takes the whole cannon damage, the ones near it 30 %.
    - Sea combat (asked for 2026-11-14):
      - smarter defence: a ship under fire fires back if it is a warship, other
        ships flee;
-     - the small fishing boats can be targeted too;
+     - the small fishing boats can be targeted too, and flee home to their
+       fisherman when attacked;
+     - pirates have no warehouse, so their ships are never repaired: a hideout, or
+       slow repair at sea out of combat;
      - smoke over a badly damaged ship while it is being fought, not later when it
        only lies there with little health in peace time;
      - a ship that is destroyed sinks for a few seconds instead of vanishing (the CC0
