@@ -109,6 +109,14 @@ Linux tarball in `dist/`).
        shelled buildings; the horn stays the sound of an own attack order. Fixed on
        the way: a new unit never heard of its damage (Unit registered _on_damage
        before it had components), so its health bar did not pop up when hit;
+     - Proposed 2026-11-15 (not built): a message with the ship's bell when an own
+       ship needs repair (e.g. below 50 % health, once per ship until it is mended),
+       and a way to send it to the nearest own warehouse to be repaired: a button in
+       the message or in the ship's menu, or (to discuss) by itself when it has no
+       order and nobody is fighting it. A ship on a trade route would take up its
+       route again once mended. Ships are repaired at their own warehouses already
+       (Ship.start_repairs); the nearest one could reuse the flight's search
+       (`world.get_warehouses`), mind long ship paths (see Performance);
      - repair at the warehouse costs boards (and tools for warships) instead of
        being free;
      - a sunk ship loses its cargo (floating goods to pick up?); sinking a pirate
