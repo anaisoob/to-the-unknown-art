@@ -69,6 +69,11 @@ and its later development. The history of Unknown Horizons itself is in
   damaged building is selected. You are told when your buildings come under
   fire, when one is shot down and when a warehouse falls silent. Warships
   attack buildings only when ordered to.
+- The wooden tower is tougher (3000 health instead of 1000) and, like the
+  warehouse, fires at warships and soldiers only, not at trading ships.
+- Computer players at war (with another player, or just attacked, by the pirate
+  too) build two wooden towers on the coast of each settlement, where they cover
+  sea and buildings the warehouse's cannons do not, once they have the cannons.
 - Fixed: a ship repaired a second time could crash the game.
 
 ### Animals

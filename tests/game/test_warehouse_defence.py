@@ -27,7 +27,8 @@ from horizons.command.diplomacy import AddEnemyPair
 from horizons.command.unit import CreateUnit
 from horizons.component.healthcomponent import HealthComponent
 from horizons.component.stancecomponent import HoldGroundStance, NoneStance
-from horizons.constants import BUILDINGS, UNITS, WEAPONS
+from horizons.component.storagecomponent import StorageComponent
+from horizons.constants import BUILDINGS, RES, UNITS, WEAPONS
 from horizons.util.color import Color
 from horizons.util.shapes import Point
 from horizons.util.worldobject import WorldObject, WorldObjectNotFound
@@ -229,3 +230,37 @@ def test_a_damaged_building_shows_its_health_after_a_hit(s, p):
 	assert jack._hit_recently
 	jack._hide_health_after_hit() # what the real-time scheduler calls after HEALTH_SHOWN_AFTER_HIT
 	assert not jack._hit_recently
+
+
+def build_tower(s, p, settlement, island):
+	settlement.get_component(StorageComponent).inventory.alter(RES.CANNON, 2)
+	home = settlement.warehouse.position.center
+	# the free land nearest to 7 tiles east of the warehouse
+	for x, y in sorted(settlement.ground_map, key=lambda c: (abs(home.distance(Point(*c)) - 7) + abs(c[1] - 20), c)):
+		if x <= home.x + 3:
+			continue
+		tower = Build(BUILDINGS.WOODEN_TOWER, x, y, island, settlement=settlement)(p)
+		if tower:
+			return tower
+	raise AssertionError('no place for a tower')
+
+
+@game_test()
+def test_a_tower_fires_at_warships_but_not_at_trading_ships(s, p):
+	settlement, island = settle(s)
+	tower = build_tower(s, p, settlement, island)
+	assert health(tower).max_health == 3000
+	other = enemy(s, p)
+	centre, home = tower.position.center, settlement.warehouse.position.center
+	# sea in reach of the tower (15), out of reach of the warehouse (12)
+	sea = sorted((x, y) for (x, y) in s.world.water
+	             if centre.distance(Point(x, y)) <= 13 and home.distance(Point(x, y)) > 13
+	             and s.world.get_island_tuple((x, y)) is None)
+	assert len(sea) > 4
+	trader = CreateUnit(other.worldid, UNITS.PLAYER_SHIP, *sea[0])(issuer=other)
+	s.run(seconds=20)
+	assert health(trader).health == health(trader).max_health
+	ship = frigate(other, Point(*sea[-1]))
+	s.run(seconds=30)
+	assert health(ship).health < health(ship).max_health
+	assert health(trader).health == health(trader).max_health

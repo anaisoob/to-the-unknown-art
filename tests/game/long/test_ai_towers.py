@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+"""An AI player at war builds wooden towers on the coast of its settlements."""
+
+from functools import partial
+
+import pytest
+
+from horizons.ai.aiplayer.goal.tower import CoastalTowerGoal
+from horizons.command.diplomacy import AddEnemyPair
+from horizons.component.storagecomponent import StorageComponent
+from horizons.constants import BUILDINGS, RES
+from horizons.util.random_map import generate_map_from_seed
+from tests.game import game_test
+
+
+@pytest.mark.long
+@pytest.mark.parametrize("seed", [5, 6])
+def test_ai_at_war_builds_coastal_towers(seed):
+	@game_test(mapgen=partial(generate_map_from_seed, seed), human_player=False, ai_players=2, timeout=10 * 60)
+	def test(session, _):
+		session.run(seconds=6 * 60)
+		ais = [p for p in session.world.players if hasattr(p, 'navy_planner')]
+		assert len(ais) == 2 and all(ai.settlements for ai in ais)
+		for ai in ais:
+			goal = next(g for m in ai.settlement_managers for g in m._goals if isinstance(g, CoastalTowerGoal))
+			assert not goal.active # at peace
+		AddEnemyPair(*ais).execute(session)
+		for ai in ais:
+			ai.settler_level = max(ai.settler_level, 1) # pioneers: towers can be built
+			for settlement in ai.settlements:
+				inventory = settlement.get_component(StorageComponent).inventory
+				for res, amount in ((RES.CANNON, 4), (RES.BOARDS, 40), (RES.TOOLS, 10), (RES.GOLD, 2000)):
+					inventory.alter(res, amount)
+		session.run(seconds=4 * 60)
+		water = session.world.water
+		for ai in ais:
+			towers = [t for s in ai.settlements for t in s.buildings_by_id.get(BUILDINGS.WOODEN_TOWER, [])]
+			assert towers, ai
+			for tower in towers: # on the coast
+				assert any((x + dx, y + dy) in water for (x, y) in tower.position.tuple_iter()
+				           for dx in range(-4, 5) for dy in range(-4, 5))
+
+	test()

@@ -24,7 +24,7 @@ from horizons.scheduler import Scheduler
 from horizons.util.tile_orientation import get_tile_alignment_action
 from horizons.world.building.buildable import BuildableLine, BuildableSingle
 from horizons.world.building.building import BasicBuilding
-from horizons.world.units.weaponholder import StationaryWeaponHolder
+from horizons.world.units.weaponholder import StationaryWeaponHolder, WeaponHolder
 
 
 class Tower(BuildableSingle, StationaryWeaponHolder, BasicBuilding):
@@ -40,6 +40,17 @@ class Tower(BuildableSingle, StationaryWeaponHolder, BasicBuilding):
 
 	def fire_all_weapons(self, dest, rotate=True):
 		super().fire_all_weapons(dest, rotate)
+
+	def _stance_tick(self):
+		"""Fire at the nearest enemy in range: warships (the pirate too) and soldiers, not
+		trading ships, as the warehouse (Battery)."""
+		centre = self.position.center
+		diplomacy = self.session.world.diplomacy
+		enemies = [unit for unit in self.session.world.get_health_instances(centre, self._max_range)
+		           if diplomacy.are_enemies(unit.owner, self.owner)
+		           and (not unit.is_ship or isinstance(unit, WeaponHolder))]
+		if enemies:
+			self.attack(min(enemies, key=lambda unit: (centre.distance(unit.position), unit.worldid)))
 
 	def update_range(self, caller=None):
 		self._fix_weapon_range()

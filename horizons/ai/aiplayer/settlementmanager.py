@@ -59,6 +59,7 @@ from horizons.ai.aiplayer.goal.productionchaingoal import (
 from horizons.ai.aiplayer.goal.signalfire import SignalFireGoal
 from horizons.ai.aiplayer.goal.storagespace import StorageSpaceGoal
 from horizons.ai.aiplayer.goal.tent import TentGoal
+from horizons.ai.aiplayer.goal.tower import CoastalTowerGoal
 from horizons.ai.aiplayer.goal.tradingship import TradingShipGoal
 from horizons.ai.aiplayer.productionbuilder import ProductionBuilder
 from horizons.ai.aiplayer.productionchain import ProductionChain
@@ -139,6 +140,7 @@ class SettlementManager(WorldObject):
 		self._goals = [] # [SettlementGoal, ...]
 		self._goals.append(BoardsGoal(self))
 		self._goals.append(SignalFireGoal(self))
+		self._goals.append(CoastalTowerGoal(self))
 		self._goals.append(EnlargeCollectorAreaGoal(self))
 		self._goals.append(ImproveCollectorCoverageGoal(self))
 		self._goals.append(BricksGoal(self))

@@ -133,7 +133,13 @@ Linux tarball in `dist/`).
      (once a minute per settlement), shot down, warehouse silent. Warships attack
      buildings only when ordered (an automatic answer to a warehouse's fire was tried and
      dropped: the user's ship sailed off to shell a port).
-     Open: a stronger defence building (see below); the AI does not shell settlements;
+     Wooden tower: 3000 health, fires at warships and soldiers only (`Tower._stance_tick`).
+     AI: `CoastalTowerGoal` builds 2 towers per settlement on the coast while at war
+     (`NavyPlanner.at_war`: war with a non-pirate player, or alarmed), only with the
+     cannons in stock; `TowerEvaluator` prefers sea not yet covered and own buildings.
+     tests/game/long/test_ai_towers.py.
+     Open: a stone coastal fort for the citizens (new graphics; like the warehouse it
+     would only fall silent); the AI does not shell settlements;
      repairs of buildings are free (like those of ships, see "repair at the warehouse
      costs boards" above).
    - Pirate ambushes, agreed 2026-11-15 (not built yet). Now he hunts lone trading

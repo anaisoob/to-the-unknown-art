@@ -66,6 +66,7 @@ from .building.stonemason import AbstractStonemason
 from .building.stonepit import AbstractStonePit
 from .building.tobacconist import AbstractTobacconist
 from .building.toolmaker import AbstractToolmaker
+from .building.tower import AbstractTower
 from .building.tree import AbstractTree
 from .building.villagebuilding import AbstractVillageBuilding
 from .building.weaver import AbstractWeaver

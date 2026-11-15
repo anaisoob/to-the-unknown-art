@@ -93,7 +93,7 @@ class AbstractBuilding:
 		return cls(building_id, name, settler_level)
 
 	monthly_gold_cost = 50
-	resource_cost = {RES.GOLD: 1, RES.BOARDS: 20, RES.BRICKS: 45, RES.TOOLS: 50}
+	resource_cost = {RES.GOLD: 1, RES.BOARDS: 20, RES.BRICKS: 45, RES.TOOLS: 50, RES.CANNON: 100}
 
 	def get_expected_building_cost(self):
 		"""Return a value representing the utility cost of building the building."""

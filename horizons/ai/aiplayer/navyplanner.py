@@ -77,6 +77,19 @@ class NavyPlanner:
 	def alarmed(self):
 		return Scheduler().cur_tick < self._alarm_until
 
+	def at_war(self):
+		"""At war with another player (the pirate, at war with everybody, does not count
+		by himself), or attacked a little while ago (alarmed, by the pirate too)."""
+		if self.alarmed:
+			return True
+		world = self.session.world
+		for player in world.players:
+			if player is self.owner or player is world.pirate or player is world.trader:
+				continue
+			if world.diplomacy.are_enemies(self.owner, player):
+				return True
+		return False
+
 	def warships(self):
 		return [ship for ship in self.owner.ships
 		        if isinstance(ship, FightingShip) and not isinstance(ship, PirateShip)]

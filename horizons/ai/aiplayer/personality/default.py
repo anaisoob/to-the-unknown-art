@@ -320,6 +320,14 @@ class DefaultPersonality:
 		residences_required = 0
 		min_tier = TIER.SAILORS
 
+	class CoastalTowerGoal:
+		enabled = True
+		default_priority = 700 # at war: before most production
+		alarm_priority = 980 # just attacked: right after the warships and cannons
+		residences_required = 0
+		min_tier = TIER.PIONEERS
+		towers = 2 # per settlement, while at war (NavyPlanner.at_war)
+
 	class CannonGoal:
 		enabled = True
 		default_priority = 540
@@ -480,6 +488,12 @@ class DefaultPersonality:
 		shared_tree = 1 # number of points for a shared tree in range (at least one lumberjack already using it)
 		min_forest_value = 30 # minimum number of points to consider the position
 		max_forest_value = 100 # maximum number of relevant points (more than this is ignored)
+
+	class TowerEvaluator:
+		coast_distance = 3 # a tower stands at most this many tiles from the sea
+		new_sea_importance = 1.0 # per tile of sea in its range not yet covered by the warehouse or a tower
+		building_importance = 3.0 # per building of its own in its range
+		alignment_importance = 0.5
 
 	class SignalFireEvaluator:
 		alignment_importance = 1.5 # the larger this value, the larger the effect of alignment on the placement
