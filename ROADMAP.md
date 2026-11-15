@@ -141,7 +141,9 @@ Linux tarball in `dist/`).
      Wooden tower: 3000 health, fires at warships and soldiers only (`Tower._stance_tick`).
      AI: `CoastalTowerGoal` builds 2 towers per settlement on the coast while at war
      (`NavyPlanner.at_war`: war with a non-pirate player, or alarmed), only with the
-     cannons in stock; `TowerEvaluator`: own buildings in reach (15) not guarded yet first,
+     cannons in stock; the materials it lacks for one go to the top of its buy list
+     (`CoastalTowerGoal.missing_materials`, else a settlement without tools and cannons
+     never got a tower); `TowerEvaluator`: own buildings in reach (15) not guarded yet first,
      then danger (`NavyPlanner.danger_near`: hostile warships seen near settlements, hits
      on its buildings and ships, fading over 20 min, at most 10 per cell, a building hit
      counted once per 30 s, only where not guarded yet; not saved), sea only to tell similar

@@ -98,7 +98,8 @@ and its later development. The history of Unknown Horizons itself is in
 - Computer players at war (with another player, or just attacked, by the pirate
   too) build two wooden towers on the coast of each settlement once they have
   the cannons: by their buildings that the warehouse's cannons do not reach, and
-  where they saw hostile warships or were hit in the last minutes.
+  where they saw hostile warships or were hit in the last minutes. What they lack
+  for a tower (tools, boards, cannons) goes to the top of their buy list.
 - Fixed: a ship repaired a second time could crash the game.
 
 ### Animals

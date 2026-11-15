@@ -51,3 +51,32 @@ def test_ai_at_war_builds_coastal_towers(seed):
 				           for dx in range(-4, 5) for dy in range(-4, 5))
 
 	test()
+
+
+@pytest.mark.long
+@pytest.mark.parametrize("seed", [5])
+def test_ai_at_war_buys_the_materials_of_its_towers(seed):
+	"""A settlement that made no tools nor cannons never got its tower: the AI bought
+	other goods with its few trade slots (a game of the user, 2026-11-15)."""
+	@game_test(mapgen=partial(generate_map_from_seed, seed), human_player=False, ai_players=2, timeout=10 * 60)
+	def test(session, _):
+		from horizons.component.tradepostcomponent import TradePostComponent
+		session.run(seconds=6 * 60)
+		ais = [p for p in session.world.players if hasattr(p, 'navy_planner')]
+		AddEnemyPair(*ais).execute(session)
+		for ai in ais:
+			ai.settler_level = max(ai.settler_level, 1)
+			ai.get_component(StorageComponent).inventory.alter(RES.GOLD, 20000)
+			for settlement in ai.settlements:
+				inventory = settlement.get_component(StorageComponent).inventory
+				for res in (RES.CANNON, RES.TOOLS):
+					inventory.alter(res, -inventory[res])
+		session.run(seconds=60)
+		for ai in ais:
+			for manager in ai.settlement_managers:
+				if manager.feeder_island:
+					continue
+				buy = manager.settlement.get_component(TradePostComponent).buy_list
+				assert RES.CANNON in buy and RES.TOOLS in buy, (ai, dict(buy))
+
+	test()

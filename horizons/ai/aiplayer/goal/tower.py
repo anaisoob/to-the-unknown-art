@@ -40,11 +40,26 @@ class CoastalTowerGoal(SettlementGoal):
 			return self.personality.alarm_priority
 		return super().priority
 
+	def wants_tower(self):
+		"""At war, with fewer towers than wanted (whether it has the materials or not)."""
+		return (super().active and self.owner.navy_planner.at_war()
+		        and self.settlement.count_buildings(BUILDINGS.WOODEN_TOWER) < self.personality.towers)
+
+	def missing_materials(self):
+		"""{resource: amount} of the tower's materials (not gold) the settlement lacks while
+		it wants a tower: they go to the top of its buy list (ResourceManager.manager_buysell).
+		Without them a settlement that made no tools nor cannons, and bought others, never
+		got its tower (seen in a game of the user: plenty of gold, 1-2 tools)."""
+		if not self.wants_tower():
+			return {}
+		inventory = self.settlement.get_component(StorageComponent).inventory
+		costs = Entities.buildings[BUILDINGS.WOODEN_TOWER].costs
+		return {res: amount for res, amount in costs.items()
+		        if res != RES.GOLD and inventory[res] < amount}
+
 	@property
 	def active(self):
-		if not super().active or not self.owner.navy_planner.at_war():
-			return False
-		if self.settlement.count_buildings(BUILDINGS.WOODEN_TOWER) >= self.personality.towers:
+		if not self.wants_tower():
 			return False
 		# only with the cannons in stock: waiting for them would hold up all building here
 		cannons = Entities.buildings[BUILDINGS.WOODEN_TOWER].costs.get(RES.CANNON, 0)

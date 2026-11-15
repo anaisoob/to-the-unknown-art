@@ -263,10 +263,17 @@ class ResourceManager(WorldObject):
 		session = self.settlement_manager.session
 		gold = self.settlement_manager.owner.get_component(StorageComponent).inventory[RES.GOLD]
 
+		# the materials of a coastal tower it wants at war come first (CoastalTowerGoal)
+		tower_materials = self.settlement_manager.tower_materials_missing()
+
 		buy_sell_list = [] # [(importance (lower is better), resource_id, limit, sell), ...]
 		for resource_id in managed_resources:
 			current_requirement = self.get_current_resource_requirement(resource_id)
 			self.resource_requirements[resource_id] = current_requirement
+			if resource_id in tower_materials:
+				limit = max(tower_materials[resource_id], int(round(current_requirement * self.personality.buy_threshold)))
+				buy_sell_list.append((-1.0, resource_id, limit, False))
+				continue
 			max_buy = int(round(current_requirement * self.personality.buy_threshold)) # when to stop buying
 			if 0 < current_requirement <= self.personality.low_requirement_threshold: # avoid not buying resources when very little is needed in the first place
 				max_buy = current_requirement

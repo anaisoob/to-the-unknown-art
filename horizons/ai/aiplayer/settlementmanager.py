@@ -175,6 +175,13 @@ class SettlementManager(WorldObject):
 			self._goals.append(DoctorGoal(self))
 			self._goals.append(MedicalHerbsProductsGoal(self))
 
+	def tower_materials_missing(self):
+		"""{resource: amount} the settlement needs to buy for a coastal tower it wants."""
+		for goal in self._goals:
+			if isinstance(goal, CoastalTowerGoal):
+				return goal.missing_materials()
+		return {}
+
 	def save(self, db):
 		super().save(db)
 		db("INSERT INTO ai_settlement_manager(rowid, land_manager) VALUES(?, ?)",
