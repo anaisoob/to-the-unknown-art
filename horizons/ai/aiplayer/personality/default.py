@@ -123,7 +123,7 @@ class DefaultPersonality:
 		default_resource_requirement = 30 # try to always have this much tools and boards in settlement inventory
 		default_food_requirement = 30 # try to always have this much food in settlement inventory in settlements with a village
 		default_feeder_island_brick_requirement = 20 # try to always have this much bricks in feeder island inventory (active on level > 0)
-		default_cannon_requirement = 4
+		default_cannon_requirement = 7 # the cannons of a frigate
 
 		# the following constants affect the way the AI buys and sells resources
 		reserve_time = 1000 # number of ticks to pre-reserve resources for
@@ -143,6 +143,7 @@ class DefaultPersonality:
 		dummy_bricks_requirement = 0.001
 		dummy_boards_requirement = 0.01
 		dummy_tools_requirement = 0.001
+		dummy_cannon_requirement = 0.001
 
 		# tax rates and upgrade rights in new settlements
 		initial_sailor_taxes = 0.5
@@ -315,8 +316,26 @@ class DefaultPersonality:
 	class CombatShipGoal:
 		enabled = True
 		default_priority = 560
+		alarm_priority = 1000 # while attacked (NavyPlanner): before everything else
 		residences_required = 0
 		min_tier = TIER.SAILORS
+
+	class CannonGoal:
+		enabled = True
+		default_priority = 540
+		alarm_priority = 990
+		residences_required = 0
+		min_tier = TIER.CITIZENS
+
+	class NavyPlanner:
+		threat_ratio = 0.8 # want this share of the hostile warships seen near its settlements and ships
+		peace_weight = 0.25 # a warship of a player at peace with it counts this much
+		forget_minutes = 10 # a sighting counts this long
+		alarm_ships = 1 # more warships wanted for alarm_minutes after it was attacked
+		alarm_ships_after_loss = 2 # ... after it lost a warship
+		alarm_minutes = 5
+		residences_per_ship = 15 # at most one warship per this many residences (at least one)
+		max_ships = 6
 
 	class FaithGoal:
 		enabled = True
@@ -470,6 +489,13 @@ class DefaultPersonality:
 		collector_distance_importance = 0.4 # importance of the distance to the nearest collector in the range [0, 1]
 		charcoal_burner_distance_importance = 0.1 # importance of the distance to the nearest charcoal burner in the range [0, 1]
 		distance_penalty = 2 # when no collector or charcoal burner is in reach then apply a penalty of this times the radius
+
+	class CannonFoundryEvaluator:
+		alignment_importance = 0.02 # the larger this value, the larger the effect of alignment on the placement
+		smeltery_distance_importance = 0.4 # importance of the distance to the nearest smeltery in the range [0, 1]
+		lumberjack_distance_importance = 0.1 # importance of the distance to the nearest lumberjack in the range [0, 1]
+		charcoal_burner_distance_importance = 0.4 # importance of the distance to the nearest charcoal burner in the range [0, 1]
+		distance_penalty = 2 # when no smeltery, lumberjack, or charcoal burner is in reach then apply a penalty of this times the radius
 
 	class ToolmakerEvaluator:
 		alignment_importance = 0.02 # the larger this value, the larger the effect of alignment on the placement

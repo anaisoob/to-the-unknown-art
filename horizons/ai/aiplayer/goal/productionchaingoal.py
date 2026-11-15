@@ -117,6 +117,29 @@ class ToolsGoal(ProductionChainGoal):
 		   and self.settlement_manager.get_resource_production(RES.BRICKS) > 0
 
 
+class CannonGoal(ProductionChainGoal):
+	"""A cannon foundry, while the AI wants more warships (see NavyPlanner)."""
+
+	def __init__(self, settlement_manager):
+		super().__init__(settlement_manager, RES.CANNON, 'cannon producer')
+
+	def get_personality_name(self):
+		return 'CannonGoal'
+
+	@property
+	def priority(self):
+		if self.owner.navy_planner.alarmed:
+			return self.personality.alarm_priority
+		return super().priority
+
+	@property
+	def can_be_activated(self):
+		return super().can_be_activated \
+		   and self.owner.need_more_combat_ships \
+		   and self.production_builder.have_deposit(RES.RAW_IRON) \
+		   and self.settlement_manager.get_resource_production(RES.BRICKS) > 0
+
+
 class BoardsGoal(ProductionChainGoal):
 	def __init__(self, settlement_manager):
 		super().__init__(settlement_manager, RES.BOARDS, 'boards producer')

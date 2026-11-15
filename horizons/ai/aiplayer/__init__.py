@@ -44,6 +44,7 @@ from .basicbuilder import BasicBuilder
 from .building import AbstractBuilding
 from .building.boatbuilder import AbstractBoatBuilder
 from .building.brickyard import AbstractBrickyard
+from .building.cannonfoundry import AbstractCannonFoundry
 from .building.charcoalburner import AbstractCharcoalBurner
 from .building.claydeposit import AbstractClayDeposit
 from .building.claypit import AbstractClayPit
@@ -78,6 +79,7 @@ from .mission.foundsettlement import FoundSettlement
 from .mission.internationaltrade import InternationalTrade
 from .mission.preparefoundationship import PrepareFoundationShip
 from .mission.specialdomestictrade import SpecialDomesticTrade
+from .navyplanner import NavyPlanner
 from .personalitymanager import PersonalityManager
 from .settlementfounder import SettlementFounder
 from .settlementmanager import SettlementManager
@@ -133,7 +135,8 @@ class AIPlayer(GenericAI):
 				if isinstance(ship, FightingShip):
 					self.combat_manager.add_new_unit(ship)
 		self.need_more_ships = False
-		self.need_more_combat_ships = False
+		# need_more_combat_ships is up to the NavyPlanner
+		self.navy_planner.update()
 
 	def __init(self):
 		self._enabled = True  # whether this player is enabled (currently disabled at the end of the game)
@@ -153,6 +156,7 @@ class AIPlayer(GenericAI):
 		self.goals = [DoNothingGoal(self)]
 		self.special_domestic_trade_manager = SpecialDomesticTradeManager(self)
 		self.international_trade_manager = InternationalTradeManager(self)
+		self.navy_planner = NavyPlanner(self)
 		SettlementRangeChanged.subscribe(self._on_settlement_range_changed)
 		NewDisaster.subscribe(self.notify_new_disaster)
 		MineEmpty.subscribe(self.notify_mine_empty)
@@ -369,6 +373,7 @@ class AIPlayer(GenericAI):
 		self.need_more_ships = True
 
 	def request_combat_ship(self):
+		"""Not used: the NavyPlanner decides how many warships the AI wants."""
 		self.log.info('%s received request for combat ships', self)
 		self.need_more_combat_ships = True
 
@@ -506,6 +511,8 @@ class AIPlayer(GenericAI):
 		self.goals = None
 		self.special_domestic_trade_manager = None
 		self.international_trade_manager = None
+		self.navy_planner.end()
+		self.navy_planner = None
 		self.strategy_manager.end()
 		self.strategy_manager = None
 		super().end()

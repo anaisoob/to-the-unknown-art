@@ -37,6 +37,13 @@ and its later development. The history of Unknown Horizons itself is in
   hit takes the full damage, ships next to it a part.
 - A chasing ship follows a target that sails off; fishing boats keep off other
   ships and the beach.
+- Warships sail up to about 9 tiles from their target before opening fire,
+  instead of firing from the edge of the cannon range; quieter, fewer splashes.
+- Computer players build warships: a small guard for their settlements, more
+  when they see hostile warships near their islands, and in a hurry when they
+  are attacked or lose a ship, as many as their settlements can support. From
+  the citizens on they cast their own cannons.
+- Fixed: a ship repaired a second time could crash the game.
 
 ### Animals
 
