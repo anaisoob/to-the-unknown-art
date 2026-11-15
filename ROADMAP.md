@@ -89,7 +89,7 @@ Linux tarball in `dist/`).
      (and no way around, e.g. in a bay one tile wide) passes through.
    - Sea combat (asked for 2026-11-14):
      - smarter defence: a ship under fire fires back if it is a warship, other
-       ships flee;
+       ships flee (done for trading ships on feature/naval-war, also saved);
      - the small fishing boats can be targeted too, and flee home to their
        fisherman when attacked;
      - smoke over a badly damaged ship while it is being fought, not later when it
@@ -117,6 +117,22 @@ Linux tarball in `dist/`).
        `maintain_ship_count`). Instead: a new pirate ship now and then (a few
        minutes after the last one sank), and a few of them at the same time on
        bigger maps or later in the game, but never too many (e.g. at most 3).
+   - Pirate ambushes, agreed 2026-11-15 (not built yet). Now he hunts lone trading
+     ships (PirateCombatManager) but roams to random points away from settlements,
+     so he finds them by chance. Plan:
+     - he remembers where he saw trading ships (a place counts more the more often
+       he saw ships there, old sightings fade) and goes back there to lie in wait;
+       he knows only what he saw, the player can feel it and change the route or
+       send an escort;
+     - now and then a tip ("heard in a tavern"): one leg of a real trade route, he
+       waits on its part more than 15 tiles from any warehouse, so short routes
+       along a coast stay safe;
+     - each time he puts to sea about 50 % random roaming, 35 % an ambush at a
+       remembered place, 15 % a tip; he waits about 2 minutes, then sails on;
+     - no tips in the first ~20 minutes, never the same route twice in a row; the
+       safe zone, guard and one minute chase stay;
+     - the memory is saved (a savegame upgrade);
+     - later maybe: a message "rumour has it the pirate lurks between X and Y".
 
 4. **Quality of life**
    - Done: input resources in the production overview lead to their producers
@@ -198,6 +214,16 @@ Linux tarball in `dist/`).
      smaller radius, needing a road connection to the settlement, or claiming only
      land next to used land. Check how the AI uses lookouts before changing it.
    - New scenarios and maps (data only, no engine changes).
+   - More open sea (to discuss, 2026-11-15). Share of the water more than 15 / 25
+     tiles from any land (15 is the pirate's safe zone around warehouses, 25 his
+     roaming distance from them; the real share is higher while islands are
+     unsettled): quattro, triple, full-house, rouver 33-43 % / 13-23 %;
+     fight-for-res 35 % / 13 %; random 150 tiles 50 % water (the default)
+     29-35 % / 8-14 %, 60 % water 44-51 % / 20-32 %, 70 % 59 % / 36-40 %;
+     random 200 and 250 tiles with 50 % water only 20-24 % / 5-9 %, as they
+     place more islands of the same size, not wider gaps. So more water, not a
+     bigger map, gives open sea. Mind the long ship paths (see Performance) and
+     the AI's settlement search on big maps.
 
 ## Upstream issues
 
