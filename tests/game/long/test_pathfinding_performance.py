@@ -58,6 +58,7 @@ def test_pathfinding_ai_war(seed):
 		state += [('ship', s.id, s.position.to_tuple(), s.owner.worldid if s.owner else None)
 		          for s in session.world.ships]
 		result['state_sha256'] = hashlib.sha256(repr(state).encode()).hexdigest()
+		result['rng_sha256'] = hashlib.sha256(repr(session.random.getstate()).encode()).hexdigest()
 		result['buildings'] = sum(len(i.buildings) for i in session.world.islands)
 		result['ships'] = len(session.world.ships)
 		result['road_cache'] = {'hits': sum(i.path_nodes.road_cache_hits for i in session.world.islands),

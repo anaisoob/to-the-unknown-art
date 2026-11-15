@@ -3,7 +3,7 @@ import random
 from types import SimpleNamespace
 from unittest.mock import Mock
 
-from horizons.util.pathfinding.pather import ShipPather
+from horizons.util.pathfinding.pather import FisherShipPather, ShipPather
 from horizons.util.pathfinding.pathfinding import FindPath
 from horizons.util.shapes import Circle, Point
 
@@ -56,3 +56,16 @@ def test_shortcut_and_astar_choose_identical_routes_on_obstructed_seas():
 		pather, _unit = setup_pather(nodes)
 		assert pather._find_water_path(start, end, blocked) == FindPath()(
 			start, end, nodes, blocked, diagonal=True, make_target_walkable=False)
+
+
+def test_fishing_boats_keep_the_weighted_route_around_slow_beach_edges():
+	water = {(x, y): 1.0 for x in range(12) for y in range(3) if (x, y) != (5, 1)}
+	shallows = dict(water)
+	shallows[(5, 1)] = 100.0
+	unit = Mock(position=Point(0, 1))
+	session = SimpleNamespace(world=SimpleNamespace(water=water, water_and_coastline=shallows, ship_map={}))
+	pather = FisherShipPather(unit, session=session)
+	path = pather._find_water_path(Point(0, 1), Point(11, 1), set())
+	assert (5, 1) not in path
+	assert path == FindPath()(Point(0, 1), Point(11, 1), shallows,
+	                          diagonal=True, make_target_walkable=False)

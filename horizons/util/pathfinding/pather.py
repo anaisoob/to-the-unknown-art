@@ -247,7 +247,9 @@ class ShipPather(AbstractPather):
 		nodes = self._get_path_nodes()
 		start = getattr(source, 'position', source)
 		target = getattr(destination, 'position', destination)
-		if self.move_diagonal and type(start) is Point and type(target) is Point:
+		# Fishing boats also use slow beach-edge tiles: they must use weighted A*.
+		if (nodes is self.session.world.water and self.move_diagonal
+		    and type(start) is Point and type(target) is Point):
 			x, y = start.to_tuple()
 			tx, ty = target.to_tuple()
 			if all(type(value) is int for value in (x, y, tx, ty)):
