@@ -54,6 +54,10 @@ class SettlementBuildabilityCache(BinaryBuildabilityCache):
 		for coords in coords_list:
 			assert isinstance(coords, tuple)
 			if coords not in land_or_coast or coords not in self.settlement_ground_map:
+				# A destroyed storage can shrink the settlement. These tiles
+				# must also leave the cached building footprints, not be skipped.
+				if coords in self.coords_set:
+					remove_list.append(coords)
 				continue
 
 			object = self.settlement_ground_map[coords].object

@@ -28,7 +28,7 @@ from horizons.ai.aiplayer.constants import BUILD_RESULT, BUILDING_PURPOSE
 from horizons.ai.aiplayer.roadplanner import RoadPlanner
 from horizons.constants import BUILDINGS
 from horizons.entities import Entities
-from horizons.util.shapes import Rect
+from horizons.util.shapes import Point, Rect
 from horizons.util.worldobject import WorldObject
 
 
@@ -69,6 +69,21 @@ class AreaBuilder(WorldObject):
 				if not rect.contains_tuple(coords):
 					yield self.island.get_tile_tuple(coords)
 
+	def _road_tile_available(self, coords):
+		"""Plans survive shelling and rebuilding; only currently usable tiles count.
+
+		Existing roads remain connected while a collector walks on them. An unbuilt
+		tile occupied by a unit must wait until it leaves.
+		"""
+		tile = self.settlement.ground_map.get(coords)
+		if tile is None or 'constructible' not in tile.classes:
+			return False
+		building = tile.object
+		if building is not None and building.id == BUILDINGS.TRAIL:
+			return building.owner is self.owner
+		return ((building is None or building.buildable_upon)
+		        and coords not in self.session.world.ground_unit_map)
+
 	def iter_possible_road_coords(self, rect, blocked_rect):
 		"""Iterate over the possible road tiles that share a side with
 		the given Rect and are not in the blocked Rect."""
@@ -77,7 +92,7 @@ class AreaBuilder(WorldObject):
 			if tile is None:
 				continue
 			coords = (tile.x, tile.y)
-			if coords in blocked_coords_set or coords in self.land_manager.coastline or coords not in self.settlement.ground_map:
+			if coords in blocked_coords_set or coords in self.land_manager.coastline or not self._road_tile_available(coords):
 				continue
 			if coords in self.land_manager.roads or (coords in self.plan and self.plan[coords][0] == BUILDING_PURPOSE.NONE):
 				yield coords
@@ -110,7 +125,7 @@ class AreaBuilder(WorldObject):
 		distance_to_road = {}
 		distance_to_boundary = {}
 		for coords in self.plan:
-			if coords not in self.settlement.ground_map or coords in self.land_manager.coastline:
+			if coords in self.land_manager.coastline or not self._road_tile_available(coords):
 				continue
 			if self.plan[coords][0] == BUILDING_PURPOSE.NONE:
 				nodes[coords] = 1
@@ -125,7 +140,7 @@ class AreaBuilder(WorldObject):
 					break
 
 		for coords in self.land_manager.village:
-			if coords in self.land_manager.roads and coords in self.settlement.ground_map:
+			if coords in self.land_manager.roads and self._road_tile_available(coords):
 				nodes[coords] = 1
 				distance_to_road[coords] = 0
 				for (dx, dy) in moves:
@@ -184,16 +199,27 @@ class AreaBuilder(WorldObject):
 			destination_coords, beacon, self.get_path_nodes(), blocked_coords=blocked_coords)
 
 	def build_road(self, path):
-		"""Build the road given a valid path or None.
-		Return True if it worked, False if the path was None."""
-		if path is not None:
-			for x, y in path:
-				self.register_change_list([(x, y)], BUILDING_PURPOSE.ROAD, None)
-				building = self.island.ground_map[(x, y)].object
-				if building is not None and building.id == BUILDINGS.TRAIL:
-					continue
-				assert BasicBuilder(BUILDINGS.TRAIL, (x, y), 0).execute(self.land_manager)
-		return path is not None
+		"""Recheck the complete path before spending resources or changing the plan."""
+		if path is None:
+			return False
+		path = list(path)
+		road_class = Entities.buildings[BUILDINGS.TRAIL]
+		for coords in path:
+			if not self._road_tile_available(coords):
+				return False
+			building = self.settlement.ground_map[coords].object
+			if building is not None and building.id == BUILDINGS.TRAIL:
+				continue
+			position = road_class.check_build(self.session, Point(*coords), issuer=self.owner)
+			if not position.buildable:
+				self.log.debug('road at %s is no longer buildable: %s', coords, position.problem)
+				return False
+		for x, y in path:
+			building = self.island.ground_map[(x, y)].object
+			if building is None or building.id != BUILDINGS.TRAIL:
+				BasicBuilder(BUILDINGS.TRAIL, (x, y), 0).execute(self.land_manager)
+			self.register_change_list([(x, y)], BUILDING_PURPOSE.ROAD, None)
+		return True
 
 	def build_road_connection(self, builder):
 		"""Build a road connecting the builder to a building with general collectors.

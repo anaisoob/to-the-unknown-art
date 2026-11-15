@@ -23,6 +23,9 @@ and its later development. The history of Unknown Horizons itself is in
 
 ### Sea combat
 
+- AI construction survives blocked road tiles and settlement territory lost after
+  shelling storage buildings. Reclaiming land registers each building only once.
+
 - Cannon balls hitting land throw up earth dust; wall hits scatter timber and stone.
   Buildings fade beneath a brief collapse cloud, revealing broken beams and masonry
   in the rubble, with separate impact and collapse sounds.
