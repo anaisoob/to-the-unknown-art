@@ -127,13 +127,15 @@ Linux tarball in `dist/`).
      fields and nature; who fired is saved with the balls in flight, savegame rev 80).
      Damaged buildings mend 1 % every 2 s after 15 s without a hit; a building shot down
      leaves rubble on each of its tiles for 5 minutes (`Rubble`, graphics from
-     development/make_rubble.py). Messages: under fire (once a minute per settlement),
-     shot down, warehouse silent. Warships holding their ground answer the fire of enemy
-     warehouses and towers (`StanceComponent.get_target`).
-     Open: a coastal fort (from the citizens) for a stronger defence; the AI does not
-     shell settlements on purpose yet (its warships answer the fire only); repairs of
-     buildings are free (like those of ships, see "repair at the warehouse costs
-     boards" above).
+     development/make_rubble.py; a mine gives its deposit back instead). Not shootable:
+     fields, trees, deposits, fish (`BasicBuilding.shootable`). A health bar over a
+     building after a hit (10 s) and while a damaged one is selected. Messages: under fire
+     (once a minute per settlement), shot down, warehouse silent. Warships attack
+     buildings only when ordered (an automatic answer to a warehouse's fire was tried and
+     dropped: the user's ship sailed off to shell a port).
+     Open: a stronger defence building (see below); the AI does not shell settlements;
+     repairs of buildings are free (like those of ships, see "repair at the warehouse
+     costs boards" above).
    - Pirate ambushes, agreed 2026-11-15 (not built yet). Now he hunts lone trading
      ships (PirateCombatManager) but roams to random points away from settlements,
      so he finds them by chance. Plan:

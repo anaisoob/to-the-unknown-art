@@ -11,6 +11,7 @@ from horizons.command.building import Build
 from horizons.command.unit import CreateUnit
 from horizons.component.healthcomponent import HealthComponent
 from horizons.component.namedcomponent import NamedComponent
+from horizons.component.selectablecomponent import SelectableComponent
 from horizons.component.stancecomponent import NoneStance
 from horizons.constants import BUILDINGS, UNITS, WEAPONS
 from horizons.util.shapes import Point
@@ -76,3 +77,21 @@ def test_warehouse_fires_and_buildings_fall_to_rubble(gui):
 	session.view.center(spot.x, spot.y)
 	gui.run(0.5)
 	_shot('defence-rubble.png')
+
+	# a damaged building shows its health: for a while after the hit, and while selected
+	hut = Build(BUILDINGS.LUMBERJACK, spot.x, spot.y, island, settlement=settlement)(player)
+	assert hut
+	Weapon.on_impact(session, WEAPONS.CANNON, 400, hut.position.center, pirate.worldid)
+	gui.run(1)
+	assert session.view.has_change_listener(hut.draw_health)
+	selectable = hut.get_component(SelectableComponent)
+	gui.select([hut]) # the tab only (see gui.select): select the building as a click does
+	selectable.select()
+	hut._hide_health_after_hit() # as the real-time scheduler does after a while
+	assert session.view.has_change_listener(hut.draw_health) # still selected
+	gui.run(0.5)
+	_shot('defence-health.png')
+	selectable.deselect()
+	gui.select([])
+	gui.run(0.2)
+	assert not session.view.has_change_listener(hut.draw_health)

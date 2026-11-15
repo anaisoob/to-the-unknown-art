@@ -31,6 +31,7 @@ from horizons.world.production.producer import Producer
 class NatureBuilding(BuildableRect, BasicBuilding):
 	"""Class for objects that are part of the environment, the nature"""
 	walkable = True
+	shootable = False # fields, trees, deposits: see BasicBuilding.shootable
 	layer = LAYERS.OBJECTS
 
 
@@ -92,6 +93,7 @@ class ResourceDeposit(NatureBuilding):
 
 
 class Fish(BuildableSingleEverywhere, BuildingResourceHandler, BasicBuilding):
+	shootable = False
 	# the fish swim in the water: drawn below ships (on the objects layer, a fish further
 	# in front was drawn over a ship sailing across it), above the coast
 	layer = LAYERS.FIELDS

@@ -64,10 +64,6 @@ class Battery:
 	def battery_silent(self):
 		return self.health_share() < self.SILENT_BELOW
 
-	def fires_at_ships(self):
-		"""Whether the building shoots at hostile warships now (StanceComponent.get_target)."""
-		return bool(self._battery) and not self.battery_silent
-
 	def _is_battery_target(self, ship):
 		from horizons.world.units.weaponholder import WeaponHolder
 		return (isinstance(ship, WeaponHolder) and ship.has_component(HealthComponent)

@@ -22,7 +22,6 @@
 from collections.abc import Callable
 
 from horizons.component import Component
-from horizons.constants import BUILDINGS
 from horizons.scheduler import Scheduler
 from horizons.util.python.callback import Callback
 from horizons.util.shapes import Annulus, Circle
@@ -194,11 +193,8 @@ class LimitedMoveStance(StanceComponent):
 		"""
 		Check if target still exists or if unit exited the hold ground area
 		"""
-		target = self.instance.get_attack_target()
-		silenced = target is not None and getattr(target, 'is_building', False) and \
-			not self._fires_at_ships(target) # a building that no longer fires is left alone
 		if not Circle(self.return_position, self.move_range).contains(self.instance.position.center) or \
-			not self.instance.is_attacking() or silenced:
+			not self.instance.is_attacking():
 			# give the target up, or the chase (MovingWeaponHolder._check_pursuit) goes on
 			self.instance.stop_attack()
 			try:
@@ -215,34 +211,11 @@ class LimitedMoveStance(StanceComponent):
 			centre = self.instance.position.center
 		enemies = [u for u in self.session.world.get_health_instances(centre, radius)
 		           if self.session.world.diplomacy.are_enemies(u.owner, self.instance.owner)]
-		if not enemies:
-			# no units: answer the fire of buildings (a warehouse's cannons, a tower)
-			enemies = self._firing_buildings(centre, radius)
 
 		if not enemies:
 			return None
 
-		return min(enemies, key=lambda e: (self.instance.position.distance(e.position), e.worldid))
-
-	FIRING_BUILDINGS = (BUILDINGS.WAREHOUSE, BUILDINGS.WOODEN_TOWER)
-
-	def _firing_buildings(self, centre, radius: int | float) -> list:
-		"""Buildings of enemies within *radius* of *centre* that shoot at ships now."""
-		diplomacy = self.session.world.diplomacy
-		found = []
-		for settlement in self.session.world.settlements:
-			if not diplomacy.are_enemies(settlement.owner, self.instance.owner):
-				continue
-			for building_id in self.FIRING_BUILDINGS:
-				for building in settlement.buildings_by_id.get(building_id, []):
-					if building.position.distance(centre) <= radius and self._fires_at_ships(building):
-						found.append(building)
-		return found
-
-	@staticmethod
-	def _fires_at_ships(building) -> bool:
-		fires = getattr(building, 'fires_at_ships', None)
-		return fires is not None and fires()
+		return min(enemies, key=lambda e: self.instance.position.distance(e.position))
 
 
 class AggressiveStance(LimitedMoveStance):

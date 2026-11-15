@@ -107,7 +107,7 @@ def test_warehouse_is_damaged_but_not_destroyed_and_falls_silent(s, p):
 	health(warehouse).deal_damage(WEAPONS.CANNON, 5000)
 	assert health(warehouse).health == 1
 	assert not gone(warehouse.worldid)
-	assert warehouse.battery_silent and not warehouse.fires_at_ships()
+	assert warehouse.battery_silent
 
 	s.run(seconds=BasicBuilding.REPAIR_AFTER - 2)
 	assert health(ship).health == health(ship).max_health # silent
@@ -175,7 +175,9 @@ def test_damaged_buildings_mend_themselves(s, p):
 
 
 @game_test()
-def test_a_warship_holding_ground_answers_the_warehouse_until_it_falls_silent(s, p):
+def test_warships_attack_a_warehouse_only_when_ordered(s, p):
+	"""The warehouse defends itself: a warship holding its ground near it does not take it
+	for a target by itself, though it is shot at."""
 	settlement, island = settle(s)
 	warehouse = settlement.warehouse
 	for own in [ship for ship in s.world.ships if ship.owner is p]:
@@ -184,9 +186,46 @@ def test_a_warship_holding_ground_answers_the_warehouse_until_it_falls_silent(s,
 	ship = frigate(other, NEAR)
 	ship.stance = HoldGroundStance
 	s.run(seconds=20)
-	assert ship.get_attack_target() is warehouse
-	assert health(warehouse).health < health(warehouse).max_health
-
-	health(warehouse).deal_damage(WEAPONS.CANNON, 5000) # silenced
-	s.run(seconds=10)
 	assert ship.get_attack_target() is None
+	assert health(warehouse).health == health(warehouse).max_health
+	assert health(ship).health < health(ship).max_health
+
+
+@game_test()
+def test_fields_and_deposits_are_not_shot_at(s, p):
+	"""Nature would be gone for good at the first hit (10 health)."""
+	settlement, island = settle(s)
+	other = enemy(s, p)
+	field = Build(BUILDINGS.POTATO_FIELD, 30, 25, island, settlement=settlement)(p)
+	deposit = Build(BUILDINGS.CLAY_DEPOSIT, 33, 25, island, ownerless=True)(None)
+	assert field and deposit
+	for building in (field, deposit):
+		Weapon.on_impact(s, WEAPONS.CANNON, 5000, building.position.center, other.worldid)
+	s.run(seconds=1)
+	for building in (field, deposit):
+		assert not gone(building.worldid)
+		assert health(building).health == health(building).max_health
+
+
+@game_test()
+def test_a_clay_pit_shot_down_gives_its_deposit_back(s, p):
+	settlement, island = settle(s)
+	other = enemy(s, p)
+	assert Build(BUILDINGS.CLAY_DEPOSIT, 30, 30, island, ownerless=True)(None)
+	pit = Build(BUILDINGS.CLAY_PIT, 30, 30, island, settlement=settlement)(p)
+	assert pit
+	Weapon.on_impact(s, WEAPONS.CANNON, 5000, pit.position.center, other.worldid)
+	s.run(seconds=1)
+	assert gone(pit.worldid)
+	assert island.get_tile(Point(31, 31)).object.id == BUILDINGS.CLAY_DEPOSIT
+
+
+@game_test()
+def test_a_damaged_building_shows_its_health_after_a_hit(s, p):
+	settlement, island = settle(s)
+	jack = Build(BUILDINGS.LUMBERJACK, 30, 25, island, settlement=settlement)(p)
+	assert not getattr(jack, '_hit_recently', False)
+	health(jack).deal_damage(WEAPONS.CANNON, 100)
+	assert jack._hit_recently
+	jack._hide_health_after_hit() # what the real-time scheduler calls after HEALTH_SHOWN_AFTER_HIT
+	assert not jack._hit_recently

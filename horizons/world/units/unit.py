@@ -32,6 +32,7 @@ from horizons.util.python.callback import Callback
 from horizons.util.python.weakmethod import WeakMethod
 from horizons.util.shapes import Point
 from horizons.util.worldobject import WorldObject
+from horizons.world.healthbar import draw_health_bar
 from horizons.world.resourcehandler import ResourceTransferHandler
 from horizons.world.units.movingobject import MovingObject
 
@@ -137,36 +138,8 @@ class Unit(MovingObject, ResourceTransferHandler):
 		self._last_draw_health_call_on_damage = False
 		self._health_displayed = True
 		health_component = self.get_component(HealthComponent)
-		health = health_component.health
-		max_health = health_component.max_health
-		zoom = self.session.view.zoom
-		height = int(5 * zoom)
-		width = int(50 * zoom)
-		y_pos = int(self.health_bar_y * zoom)
-		relative_x = int((width * health) // max_health - (width // 2))
-		# mid_node is the coord separating healthy (green) and damaged (red) quads
-		mid_node_top = fife.RendererNode(self._instance, fife.Point(relative_x, y_pos - height))
-		mid_node_btm = fife.RendererNode(self._instance, fife.Point(relative_x, y_pos))
-
-		left_upper = fife.RendererNode(self._instance, fife.Point(-width // 2, y_pos - height))
-		right_upper = fife.RendererNode(self._instance, fife.Point(width // 2, y_pos - height))
-		left_lower = fife.RendererNode(self._instance, fife.Point(-width // 2, y_pos))
-		right_lower = fife.RendererNode(self._instance, fife.Point(width // 2, y_pos))
-
-		if health > 0: # draw healthy part of health bar
-			renderer.addQuad(render_name,
-			                 left_upper,
-			                 left_lower,
-			                 mid_node_btm,
-			                 mid_node_top,
-			                 0, 255, 0)
-		if health < max_health: # draw damaged part
-			renderer.addQuad(render_name,
-			                 mid_node_top,
-			                 mid_node_btm,
-			                 right_lower,
-			                 right_upper,
-			                 255, 0, 0)
+		draw_health_bar(renderer, render_name, self._instance, health_component.health,
+		                health_component.max_health, self.health_bar_y, self.session.view.zoom)
 
 	def hide(self):
 		"""Hides the unit."""

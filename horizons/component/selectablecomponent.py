@@ -159,11 +159,18 @@ class SelectableBuildingComponent(SelectableComponent):
 		"""Runs necessary steps to select the building."""
 		super().select(reset_cam)
 		self.set_selection_outline()
+		self._draw_health()
 		if self.instance.owner is None or not self.instance.owner.is_local_player:
 			return # don't show enemy ranges
 		renderer = self.session.view.renderer['InstanceRenderer']
 		self._do_select(renderer, self.instance.position, self.session.world,
 		                self.instance.settlement, self.instance.radius, self.range_applies_only_on_island)
+
+	def _draw_health(self):
+		"""The health bar of a damaged building shows while it is selected (BasicBuilding)."""
+		draw_health = getattr(self.instance, 'draw_health', None)
+		if draw_health is not None and self.instance._instance is not None:
+			draw_health()
 
 	def set_selection_outline(self):
 		"""Only set the selection outline.
@@ -178,6 +185,7 @@ class SelectableBuildingComponent(SelectableComponent):
 		Only deselects if this building has been selected."""
 		if self._selected:
 			super().deselect()
+			self._draw_health()
 			renderer = self.session.view.renderer['InstanceRenderer']
 			renderer.removeOutlined(self.instance._instance)
 			renderer.removeAllColored()

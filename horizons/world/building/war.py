@@ -41,10 +41,6 @@ class Tower(BuildableSingle, StationaryWeaponHolder, BasicBuilding):
 	def fire_all_weapons(self, dest, rotate=True):
 		super().fire_all_weapons(dest, rotate)
 
-	def fires_at_ships(self):
-		"""Whether it shoots at enemies now (StanceComponent.get_target)."""
-		return bool(self._weapon_storage)
-
 	def update_range(self, caller=None):
 		self._fix_weapon_range()
 		super().update_range(caller=caller)

@@ -79,6 +79,7 @@ class Fisher(BuildingResourceHandler, BuildableSingleOnCoast, BasicBuilding):
 
 
 class Mine(BuildingResourceHandler, BuildableSingleOnDeposit, BasicBuilding):
+	leaves_rubble = False # shot down, it gives its deposit back (remove)
 	def __init__(self, inventory, deposit_class: int, *args, **kwargs):
 		"""
 		@param inventory: inventory dump of deposit (collected by get_prebuild_data())

@@ -28,8 +28,10 @@ from horizons.component.collectingcomponent import CollectingComponent
 from horizons.component.componentholder import ComponentHolder
 from horizons.component.healthcomponent import HealthComponent
 from horizons.component.namedcomponent import NamedComponent
+from horizons.component.selectablecomponent import SelectableComponent
 from horizons.component.storagecomponent import StorageComponent
 from horizons.constants import BUILDINGS, GAME, GAME_SPEED, LAYERS, RES
+from horizons.extscheduler import ExtScheduler
 from horizons.i18n import disable_translations
 from horizons.scheduler import Scheduler
 from horizons.util.loaders.actionsetloader import ActionSetLoader
@@ -37,6 +39,7 @@ from horizons.util.shapes import ConstRect, Point, distances
 from horizons.util.worldobject import WorldObject
 from horizons.world.building.buildable import BuildableSingle
 from horizons.world.concreteobject import ConcreteObject
+from horizons.world.healthbar import draw_health_bar
 from horizons.world.settlement import Settlement
 
 
@@ -61,6 +64,14 @@ class BasicBuilding(ComponentHolder, ConcreteObject):
 	REPAIR_SHARE = 0.01
 	REPAIR_AFTER = 15
 	SHELLING_MESSAGE_INTERVAL = 60
+	# Whether cannon balls damage it (Weapon._buildings_hit): not nature (fields, trees,
+	# deposits), which would be gone for good at the first hit.
+	shootable = True
+	# Whether it leaves rubble when shot down (a mine gives its deposit back instead).
+	leaves_rubble = True
+	# A health bar is shown over a damaged building while it is selected, and over any
+	# building for HEALTH_SHOWN_AFTER_HIT seconds (real time) after a hit.
+	HEALTH_SHOWN_AFTER_HIT = 10
 
 	"""
 	@param x, y: int position of the building.
@@ -124,6 +135,7 @@ class BasicBuilding(ComponentHolder, ConcreteObject):
 	def start_repairs(self):
 		"""Called by HealthComponent.deal_damage when the building was hit and still stands."""
 		self._tell_owner('BUILDING_SHELLED')
+		self._show_health_after_hit()
 		if not getattr(self, '_repairing', False):
 			self._repairing = True
 			self._schedule_repair()
@@ -151,6 +163,58 @@ class BasicBuilding(ComponentHolder, ConcreteObject):
 		health = self.get_component(HealthComponent)
 		return health.health / health.max_health
 
+	def _show_health_after_hit(self):
+		self._hit_recently = True
+		ExtScheduler().rem_call(self, self._hide_health_after_hit)
+		ExtScheduler().add_new_object(self._hide_health_after_hit, self, self.HEALTH_SHOWN_AFTER_HIT)
+		self.draw_health()
+
+	def _hide_health_after_hit(self):
+		self._hit_recently = False
+		self.draw_health()
+
+	def draw_health(self, remove_only=False):
+		"""Draw the health bar over the building, or remove it (see HEALTH_SHOWN_AFTER_HIT).
+		Called on selection, on damage and repairs, and when the view changes (zoom)."""
+		if self._instance is None or not self.has_component(HealthComponent):
+			return
+		view = self.session.view
+		name = f'health_{self.worldid}'
+		renderer = view.renderer['GenericRenderer']
+		renderer.removeAll(name)
+		health = self.get_component(HealthComponent)
+		selectable = self.get_component(SelectableComponent)
+		selected = selectable is not None and selectable.selected
+		show = not remove_only and (getattr(self, '_hit_recently', False)
+		                            or (selected and health.health < health.max_health))
+		if show:
+			draw_health_bar(renderer, name, self._instance, health.health, health.max_health,
+			                self._health_bar_y(), view.zoom)
+			if not view.has_change_listener(self.draw_health):
+				view.add_change_listener(self.draw_health)
+		else:
+			view.discard_change_listener(self.draw_health)
+
+	_health_bar_ys = {} # action set: pixels from the map position to the top of the image
+
+	def _health_bar_y(self):
+		"""Just below the top of the building's image (see SQLiteAnimationLoader: the
+		image is shifted by width / 4 - height / 2 from the map position)."""
+		action_set = self._action_set_id
+		if action_set not in self._health_bar_ys:
+			y = -60
+			try:
+				import horizons.globals
+				actions = ActionSetLoader.get_set(action_set)
+				frames = actions.get('idle') or next(iter(actions.values()))
+				frame = next(iter(frames[min(frames)]))
+				image = horizons.globals.fife.imagemanager.load(frame)
+				y = image.getWidth() // 4 - image.getHeight() + 12
+			except Exception:
+				self.log.debug("no image size for the health bar of %s", action_set)
+			self._health_bar_ys[action_set] = y
+		return self._health_bar_ys[action_set]
+
 	def shot_down(self):
 		"""Called by HealthComponent when cannon balls took the last health: the building
 		goes, and rubble lies where it stood for a while (Rubble)."""
@@ -166,6 +230,8 @@ class BasicBuilding(ComponentHolder, ConcreteObject):
 		owner, island = self.owner, self.island
 		coords = sorted(self.position.tuple_iter())
 		self.remove()
+		if not self.leaves_rubble:
+			return
 		rubble_class = Entities.buildings[BUILDINGS.RUBBLE]
 		for x, y in coords:
 			tile = island.get_tile(Point(x, y))
@@ -203,6 +269,9 @@ class BasicBuilding(ComponentHolder, ConcreteObject):
 		self.log.debug("building: remove %s", self.worldid)
 		if hasattr(self, "disaster"):
 			self.disaster.recover(self)
+		if self.has_component(HealthComponent):
+			self.draw_health(remove_only=True)
+			ExtScheduler().rem_all_classinst_calls(self)
 		self.island.remove_building(self)
 		super().remove()
 		# NOTE: removing layers from the renderer here will affect others players too!
