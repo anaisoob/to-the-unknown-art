@@ -147,6 +147,10 @@ Linux tarball in `dist/`).
      counted once per 30 s, only where not guarded yet; not saved), sea only to tell similar
      places apart. Buildings in a tower's reach: 4.8 on average before, 12.9 after.
      tests/game/long/test_ai_towers.py.
+     Destruction in real time: `CombatEffects.collapse` (a building shot down) and the
+     sinking run at the normal speed whatever the game speed (instance time multiplier
+     undoes the map's; age counted in real time; nothing while paused). A setting to
+     slow the game down on losses was proposed (by GPT) and not wanted.
      `BasicBuilding.takes_cannon_fire` decides what balls damage and what the attack
      cursor accepts (not nature, roads, ruins, the main square). Shore guns
      (`battery.shore_guns`): stances do not pick targets under them, a place held under

@@ -21,6 +21,7 @@
 
 """Fighting at sea: the attack cursor, the health of an enemy ship, cannon shots."""
 
+import time
 from unittest import mock
 
 from fife import fife
@@ -37,6 +38,13 @@ from horizons.util.shapes import Point
 from horizons.world.units import weapon
 from tests.gui import gui_test
 from tests.gui.helper import get_player_ship
+
+
+def _run_real_seconds(gui, seconds):
+	"""Let *seconds* of real time pass (gui.run counts game time, faster in the tests)."""
+	end = time.monotonic() + seconds
+	while time.monotonic() < end:
+		gui.run(0.5)
 
 
 def _open_water(session):
@@ -195,7 +203,7 @@ def test_a_destroyed_ship_sinks(gui):
 	# the wreck is no game object: hovering it must not fail
 	assert wrecks[0].getName() not in [str(s.worldid) for s in session.world.ships]
 
-	gui.run(6)
+	_run_real_seconds(gui, 6) # the sinking plays in real time, whatever the game speed
 	assert not effects.effects
 	assert not _effects(session)
 
@@ -221,5 +229,5 @@ def test_sinking_outlives_ship_owned_graphics(gui):
 	wrecks = [i for i in _effects(session) if i.getName().startswith('combatfx_wreck_')]
 	assert len(wrecks) == 1
 	assert int(wrecks[0].getObject().this) == int(shared.this)
-	gui.run(6)
+	_run_real_seconds(gui, 6)
 	assert not session.combat_effects.effects

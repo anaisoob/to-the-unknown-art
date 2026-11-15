@@ -79,6 +79,9 @@ and its later development. The history of Unknown Horizons itself is in
   still or attacking by itself gives up, pulls back just out of reach and holds
   that place (it no longer sails back under the guns after a chase). A move or
   an attack you ordered goes on.
+- A building shot down falls in dust, smoke and splinters; that and a ship going
+  down play at the normal speed also when the game runs faster (a pause stops
+  them). Sounds of the fight were already limited in real time.
 - When your ship is attacked you get a message (a click on it looks at the
   ship), and a ship's bell rings when your ships or buildings come under attack,
   unlike the horn of your own attack order. A ship's health bar now pops up when

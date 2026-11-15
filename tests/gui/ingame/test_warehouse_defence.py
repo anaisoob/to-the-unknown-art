@@ -13,7 +13,7 @@ from horizons.component.healthcomponent import HealthComponent
 from horizons.component.namedcomponent import NamedComponent
 from horizons.component.selectablecomponent import SelectableComponent
 from horizons.component.stancecomponent import NoneStance
-from horizons.constants import BUILDINGS, UNITS, WEAPONS
+from horizons.constants import BUILDINGS, GAME_SPEED, UNITS, WEAPONS
 from horizons.util.shapes import Point
 from horizons.world.building.rubble import Rubble
 from horizons.world.units.weapon import Weapon
@@ -107,3 +107,33 @@ def test_an_attacked_ship_is_told_with_an_alarm(gui):
 	gui.run(1)
 	assert _message(session) == f'Your ship {name} is under attack!'
 	_shot('defence-ship-attacked.png')
+
+
+@gui_test(use_dev_map=True, timeout=120)
+def test_destruction_plays_at_the_normal_speed_in_a_fast_game(gui):
+	"""At 20x a ship sank and a building fell in a blink: these effects run in real
+	time (the rest of the fight with the game speed); a pause stops them."""
+	session = gui.session
+	settlement = found_settlement(gui, (11, 1), (11, 6))
+	island = session.world.get_island(Point(11, 6))
+	player = session.world.player
+	effects = session.combat_effects
+	centre = settlement.warehouse.position.center
+	session.view.center(centre.x, centre.y)
+	spot = next(Point(px, py) for (px, py) in sorted(settlement.ground_map, key=lambda c: (centre.distance(Point(*c)), c))
+	            if all((px + a, py + b) in island.ground_map and island.get_tile(Point(px + a, py + b)).object is None
+	                   and 'constructible' in island.get_tile(Point(px + a, py + b)).classes
+	                   for a in range(2) for b in range(2)))
+	jack = Build(BUILDINGS.LUMBERJACK, spot.x, spot.y, island, settlement=settlement)(player)
+	gui.run(1)
+
+	session.speed_set(GAME_SPEED.TICK_RATES[-1]) # 20x
+	gui.run(1)
+	effects.collapse(jack)
+	real = [e for e in effects.effects if e[4]]
+	assert real
+	assert abs(real[0][0].getTimeMultiplier() - 1 / 20) < 1e-6
+	gui.run(4) # 4 s of the game: 0.2 s of real time
+	assert [e for e in effects.effects if e[4]] # still showing
+	gui.run(100) # 5 s of real time
+	assert not [e for e in effects.effects if e[4]]

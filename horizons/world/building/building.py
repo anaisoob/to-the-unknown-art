@@ -251,6 +251,9 @@ class BasicBuilding(ComponentHolder, ConcreteObject):
 			return # hit again before it was removed
 		self._shot_down = True
 		self._tell_owner('BUILDING_SHOT_DOWN', force=True)
+		effects = getattr(self.session, 'combat_effects', None)
+		if effects is not None:
+			effects.collapse(self)
 		# not right now: the ball that did it may still be dealing out its damage
 		Scheduler().add_new_object(self._replace_by_rubble, self, run_in=0)
 

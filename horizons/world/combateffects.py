@@ -50,7 +50,7 @@ SOUNDS = {
 	'splash': 'content/audio/sounds/cannon_splash.ogg',
 	'sink': 'content/audio/sounds/ship_sinking.ogg',
 }
-# seconds of game time a destroyed ship takes to sink: the 'sink' action of the ship
+# seconds a destroyed ship takes to sink, in real time whatever the game speed: the 'sink' action of the ship
 # graphics (made by development/make_sink_frames.py) shows the sinking for 4 s, then
 # nothing for 1 s, in which the wreck is removed
 SINK_DURATION = 4.0
@@ -99,7 +99,9 @@ class CombatEffects:
 
 	def __init__(self, session):
 		self.session = session
-		self.effects = [] # [fife instance, age, lifetime, layer]
+		# [fife instance, age, lifetime, layer, real time]: a destruction (real time) plays
+		# at the normal speed also when the game runs faster, the rest with the game speed
+		self.effects = []
 		self._object = None
 		self._last_update = None
 		from horizons.view import View
@@ -122,7 +124,7 @@ class CombatEffects:
 
 	def end(self):
 		ExtScheduler().rem_all_classinst_calls(self)
-		for instance, _age, _lifetime, layer in self.effects:
+		for instance, _age, _lifetime, layer, _real in self.effects:
 			layer.deleteInstance(instance)
 		self.effects = []
 
@@ -220,15 +222,40 @@ class CombatEffects:
 		fife.InstanceVisual.create(wreck)
 		wreck.setLocation(location)
 		wreck.actOnce(f'sink_{action_set}', instance.getFacingLocation())
-		self.effects.append([wreck, 0.0, SINK_DURATION, layer])
+		self._play_in_real_time(wreck)
+		self.effects.append([wreck, 0.0, SINK_DURATION, layer, True])
 		for _ in range(4):
 			angle = random.uniform(0, 2 * math.pi)
 			spread = random.uniform(0.4, 1.4)
-			self.show('splash', pos.x + math.cos(angle) * spread, pos.y + math.sin(angle) * spread)
+			self.show('splash', pos.x + math.cos(angle) * spread, pos.y + math.sin(angle) * spread,
+			          real_time=True)
 		AmbientSoundComponent.play_ambient_once(SOUNDS['sink'], ship.position.center)
 
-	def show(self, action, x, y):
-		"""Play the effect *action* once at map position (x, y)."""
+	def collapse(self, building):
+		"""*building* was shot down (rubble takes its place right after): dust, smoke and
+		splinters over its ground, at the normal speed also when the game runs faster."""
+		if not self.active:
+			return
+		centre = building.position.center
+		if not self.near_view(centre.x, centre.y):
+			return
+		for x, y in sorted(building.position.tuple_iter()):
+			self.show('hit', x + random.uniform(-0.3, 0.3), y + random.uniform(-0.3, 0.3), real_time=True)
+			self.show('smoke', x + random.uniform(-0.4, 0.4), y + random.uniform(-0.4, 0.4), real_time=True)
+		AmbientSoundComponent.play_ambient_once(SOUNDS['hit'], centre)
+
+	def _real_time_multiplier(self):
+		"""Time multiplier that undoes the game speed for an instance (1 while paused:
+		the map stands still then anyway)."""
+		ticks = self.session.timer.ticks_per_second
+		return GAME_SPEED.TICKS_PER_SECOND / ticks if ticks > 0 else 1.0
+
+	def _play_in_real_time(self, instance):
+		instance.setTimeMultiplier(self._real_time_multiplier())
+
+	def show(self, action, x, y, real_time=False):
+		"""Play the effect *action* once at map position (x, y); with *real_time* at the
+		normal speed whatever the game speed (see collapse)."""
 		if len(self.effects) >= MAX_EFFECTS:
 			return
 		if self._object is None:
@@ -246,19 +273,26 @@ class CombatEffects:
 		facing.setExactLayerCoordinates(fife.ExactModelCoordinate(
 			x + math.cos(angle), y + math.sin(angle), 0))
 		instance.actOnce(f'{action}_{ACTION_SET}', facing)
-		self.effects.append([instance, 0.0, DURATIONS[action], layer])
+		if real_time:
+			self._play_in_real_time(instance)
+		self.effects.append([instance, 0.0, DURATIONS[action], layer, real_time])
 
 	def _update(self):
 		now = time.monotonic()
-		elapsed = 0.0 if self._last_update is None else min(0.25, now - self._last_update)
+		real = 0.0 if self._last_update is None else min(0.25, now - self._last_update)
 		self._last_update = now
-		# game time: faster with the game speed, nothing while paused
-		elapsed *= self.session.timer.ticks_per_second / GAME_SPEED.TICKS_PER_SECOND
-		if elapsed <= 0 or not self.effects:
+		speed = self.session.timer.ticks_per_second / GAME_SPEED.TICKS_PER_SECOND
+		# game time: faster with the game speed; nothing passes while paused, for the
+		# real-time effects (destruction) neither
+		elapsed = real * speed
+		if speed <= 0 or not self.effects:
 			return
+		multiplier = self._real_time_multiplier()
 		alive = []
 		for effect in self.effects:
-			effect[1] += elapsed
+			if effect[4]:
+				effect[0].setTimeMultiplier(multiplier) # the speed may have changed
+			effect[1] += real if effect[4] else elapsed
 			if effect[1] >= effect[2]:
 				effect[3].deleteInstance(effect[0])
 			else:
