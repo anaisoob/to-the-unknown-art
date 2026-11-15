@@ -4391,3 +4391,20 @@ msgstr "Dorcha"
 #: horizons/gui/modules/settings.py
 msgid "Preview a theme. Confirm to save it, or cancel to keep the previous theme."
 msgstr "Réamhamharc ar théama. Deimhnigh chun é a shábháil, nó cealaigh chun an téama roimhe a choinneáil."
+
+#. name of buildings:rubble
+#: horizons/i18n/objecttranslations.py
+msgid "Rubble"
+msgstr "Smionagar"
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "Enemy ships are firing at {settlement}!"
+msgstr "Tá longa namhaid ag lámhach ar {settlement}!"
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "A building in {settlement} was shot down."
+msgstr "Scriosadh foirgneamh in {settlement} le tine gunnaí móra."
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "The warehouse of {settlement} is badly damaged: its cannons have fallen silent until it is mended."
+msgstr "Tá stóras {settlement} damáistithe go dona: tá a ghunnaí móra ina dtost go dtí go ndeisítear é."

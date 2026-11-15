@@ -127,7 +127,7 @@ class VERSION:
 	REQUIRED_FIFE_VERSION = (REQUIRED_FIFE_MAJOR_VERSION, REQUIRED_FIFE_MINOR_VERSION, REQUIRED_FIFE_PATCH_VERSION)
 
 	## +=1 this if you changed the savegame "api"
-	SAVEGAMEREVISION = 79
+	SAVEGAMEREVISION = 80
 	SAVEGAME_LEAST_UPGRADABLE_REVISION = 76
 
 	@staticmethod
@@ -247,6 +247,7 @@ class BUILDINGS:
 	BARRIER          = 71
 
 	AMBIENT          = 72
+	RUBBLE           = 73 # what a building shot down by ships leaves for a while
 
 	SALINE           = 86
 	PUBLIC_BATH      = 87

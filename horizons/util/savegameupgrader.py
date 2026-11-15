@@ -77,6 +77,12 @@ class SavegameUpgrader:
 				if not db('SELECT 1 FROM diplomacy_enemies WHERE player1 = ? AND player2 = ?', a, b):
 					db('INSERT INTO diplomacy_enemies(player1, player2) VALUES(?, ?)', a, b)
 
+	def _upgrade_to_rev80(self, db):
+		# buildings take damage from the balls of their enemies: who fired is saved
+		db('ALTER TABLE "attacks" ADD COLUMN "owner_id" INT')
+		# buildings shot down leave rubble for a while
+		db('CREATE TABLE "rubble" ("rowid" INT, "remaining_ticks" INT)')
+
 	def _upgrade(self):
 		# fix import loop
 		from horizons.savegamemanager import SavegameManager
@@ -99,6 +105,8 @@ class SavegameUpgrader:
 				self._upgrade_to_rev78(db)
 			if rev < 79:
 				self._upgrade_to_rev79(db)
+			if rev < 80:
+				self._upgrade_to_rev80(db)
 
 			db('COMMIT')
 			db.close()

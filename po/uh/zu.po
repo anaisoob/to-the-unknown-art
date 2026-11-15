@@ -4389,3 +4389,20 @@ msgstr "Kumnyama"
 #: horizons/gui/modules/settings.py
 msgid "Preview a theme. Confirm to save it, or cancel to keep the previous theme."
 msgstr "Buka kuqala itimu. Qinisekisa ukuze uyigcine, noma ukhansele ukuze ugcine itimu yangaphambili."
+
+#. name of buildings:rubble
+#: horizons/i18n/objecttranslations.py
+msgid "Rubble"
+msgstr "Imfucumfucu"
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "Enemy ships are firing at {settlement}!"
+msgstr "Imikhumbi yesitha idubula i-{settlement}!"
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "A building in {settlement} was shot down."
+msgstr "Isakhiwo e-{settlement} sidutshulwe sawa."
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "The warehouse of {settlement} is badly damaged: its cannons have fallen silent until it is mended."
+msgstr "Inqolobane ye-{settlement} yonakele kakhulu: izibhamu zayo zithule ize ilungiswe."

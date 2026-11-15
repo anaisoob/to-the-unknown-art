@@ -1,0 +1,192 @@
+# ###################################################
+# Copyright (C) 2008-2017 The Unknown Horizons Team
+# team@unknown-horizons.org
+# This file is part of Unknown Horizons.
+#
+# Unknown Horizons is free software; you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation; either version 2 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program; if not, write to the
+# Free Software Foundation, Inc.,
+# 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
+# ###################################################
+
+"""The warehouse fires at hostile warships; enemy balls damage buildings, which mend
+themselves or are shot down and leave rubble for a while."""
+
+from horizons.command.building import Build
+from horizons.command.diplomacy import AddEnemyPair
+from horizons.command.unit import CreateUnit
+from horizons.component.healthcomponent import HealthComponent
+from horizons.component.stancecomponent import HoldGroundStance, NoneStance
+from horizons.constants import BUILDINGS, UNITS, WEAPONS
+from horizons.util.color import Color
+from horizons.util.shapes import Point
+from horizons.util.worldobject import WorldObject, WorldObjectNotFound
+from horizons.world.building.battery import Battery
+from horizons.world.building.building import BasicBuilding
+from horizons.world.building.rubble import Rubble
+from horizons.world.player import Player
+from horizons.world.units.weapon import Weapon
+from tests.game import game_test, saveload, settle
+
+# settle() puts the warehouse at (30, 20) (3x3, the middle at (31, 21)), the sea north of it
+NEAR = Point(31, 12) # 9 tiles from the middle: within the warehouse's range
+FAR = Point(31, 5) # 16 tiles: out of range
+
+
+def enemy(s, p, war=True):
+	other = Player(s, 10000000, 'enemy', Color.get(2))
+	other.initialize(None)
+	s.world.players.append(other)
+	if war:
+		AddEnemyPair(p, other).execute(s)
+	return other
+
+
+def frigate(owner, point):
+	ship = CreateUnit(owner.worldid, UNITS.FRIGATE, point.x, point.y)(issuer=owner)
+	ship.stance = NoneStance # it neither moves nor fires back by itself
+	return ship
+
+
+def health(thing):
+	return thing.get_component(HealthComponent)
+
+
+def gone(worldid):
+	try:
+		WorldObject.get_object_by_id(worldid)
+	except WorldObjectNotFound:
+		return True
+	return False
+
+
+@game_test()
+def test_warehouse_fires_at_hostile_warships_in_range(s, p):
+	settle(s)
+	other = enemy(s, p)
+	near, far = frigate(other, NEAR), frigate(other, FAR)
+	s.run(seconds=30)
+	assert health(near).health < health(near).max_health
+	assert health(far).health == health(far).max_health
+
+
+@game_test()
+def test_warehouse_spares_trading_ships_and_ships_not_at_war(s, p):
+	settle(s)
+	other = enemy(s, p)
+	trader = CreateUnit(other.worldid, UNITS.PLAYER_SHIP, NEAR.x, NEAR.y)(issuer=other)
+	neutral = frigate(enemy_player_not_at_war(s), Point(NEAR.x + 3, NEAR.y))
+	s.run(seconds=30)
+	assert health(trader).health == health(trader).max_health
+	assert health(neutral).health == health(neutral).max_health
+
+
+def enemy_player_not_at_war(s):
+	other = Player(s, 10000002, 'neutral', Color.get(3))
+	other.initialize(None)
+	s.world.players.append(other)
+	return other
+
+
+@game_test()
+def test_warehouse_is_damaged_but_not_destroyed_and_falls_silent(s, p):
+	settlement, island = settle(s)
+	warehouse = settlement.warehouse
+	other = enemy(s, p)
+	ship = frigate(other, NEAR)
+	health(warehouse).deal_damage(WEAPONS.CANNON, 5000)
+	assert health(warehouse).health == 1
+	assert not gone(warehouse.worldid)
+	assert warehouse.battery_silent and not warehouse.fires_at_ships()
+
+	s.run(seconds=BasicBuilding.REPAIR_AFTER - 2)
+	assert health(ship).health == health(ship).max_health # silent
+
+	# mended to SILENT_BELOW, it fires again
+	share = Battery.SILENT_BELOW / BasicBuilding.REPAIR_SHARE
+	s.run(seconds=int(share * BasicBuilding.REPAIR_INTERVAL) + 30)
+	assert not warehouse.battery_silent
+	assert health(ship).health < health(ship).max_health
+
+
+@game_test()
+def test_balls_damage_buildings_of_enemies_only(s, p):
+	settlement, island = settle(s)
+	warehouse = settlement.warehouse
+	other = enemy(s, p)
+	neutral = enemy_player_not_at_war(s)
+	whole = health(warehouse).max_health
+	centre = warehouse.position.center
+
+	for shooter in (None, p, neutral):
+		Weapon.on_impact(s, WEAPONS.CANNON, 10, centre, None if shooter is None else shooter.worldid)
+	assert health(warehouse).health == whole
+
+	Weapon.on_impact(s, WEAPONS.CANNON, 10, centre, other.worldid)
+	assert health(warehouse).health == whole - 10
+
+
+@game_test()
+def test_a_building_shot_down_leaves_rubble_for_a_while(s, p):
+	settlement, island = settle(s)
+	jack = Build(BUILDINGS.LUMBERJACK, 30, 25, island, settlement=settlement)(p)
+	assert jack
+	tiles = sorted(jack.position.tuple_iter())
+	other = enemy(s, p)
+	health(jack).deal_damage(WEAPONS.CANNON, 300)
+	s.run(seconds=1)
+	assert not gone(jack.worldid) # damaged only
+
+	Weapon.on_impact(s, WEAPONS.CANNON, 5000, jack.position.center, other.worldid)
+	s.run(seconds=1)
+	assert gone(jack.worldid)
+	rubble = [island.get_tile(Point(x, y)).object for x, y in tiles]
+	assert all(isinstance(r, Rubble) and r.owner is p for r in rubble)
+
+	s = saveload(s)
+	island = s.world.get_island(Point(30, 20))
+	assert all(isinstance(island.get_tile(Point(x, y)).object, Rubble) for x, y in tiles)
+	s.run(seconds=Rubble.LIFETIME)
+	assert all(island.get_tile(Point(x, y)).object is None for x, y in tiles)
+
+
+@game_test()
+def test_damaged_buildings_mend_themselves(s, p):
+	settlement, island = settle(s)
+	jack = Build(BUILDINGS.LUMBERJACK, 30, 25, island, settlement=settlement)(p)
+	health(jack).deal_damage(WEAPONS.CANNON, 100)
+	s.run(seconds=BasicBuilding.REPAIR_AFTER - 2)
+	assert health(jack).health == health(jack).max_health - 100
+
+	s = saveload(s) # the repairs go on after loading
+	jack = s.world.get_island(Point(30, 20)).get_tile(Point(30, 25)).object
+	s.run(seconds=BasicBuilding.REPAIR_AFTER + 60)
+	assert health(jack).health == health(jack).max_health
+
+
+@game_test()
+def test_a_warship_holding_ground_answers_the_warehouse_until_it_falls_silent(s, p):
+	settlement, island = settle(s)
+	warehouse = settlement.warehouse
+	for own in [ship for ship in s.world.ships if ship.owner is p]:
+		own.remove() # the ship of settle(): a unit, it would be the target
+	other = enemy(s, p)
+	ship = frigate(other, NEAR)
+	ship.stance = HoldGroundStance
+	s.run(seconds=20)
+	assert ship.get_attack_target() is warehouse
+	assert health(warehouse).health < health(warehouse).max_health
+
+	health(warehouse).deal_damage(WEAPONS.CANNON, 5000) # silenced
+	s.run(seconds=10)
+	assert ship.get_attack_target() is None

@@ -145,6 +145,23 @@ class CombatEffects:
 			self.show('smoke', pos.x + dx * 1.0 - dy * (along + jitter),
 			          pos.y + dy * 1.0 + dx * (along + jitter))
 
+	def battery(self, building, target):
+		"""Powder smoke on the side of *building* (its built-in cannons, see Battery) that
+		faces *target* (a Point)."""
+		if not self.active:
+			return
+		centre = building.position.center
+		if not self.near_view(centre.x, centre.y):
+			return
+		dx, dy = target.x - centre.x, target.y - centre.y
+		length = math.hypot(dx, dy) or 1
+		dx, dy = dx / length, dy / length
+		edge = max(building.position.width, building.position.height) / 2.0
+		for along in (-0.6, 0.6):
+			jitter = random.uniform(-0.15, 0.15)
+			self.show('smoke', centre.x + dx * edge - dy * (along + jitter),
+			          centre.y + dy * edge + dx * (along + jitter))
+
 	def impact(self, position, unit_hit):
 		"""A ball arrived at *position* (a Point); *unit_hit* took its whole damage, or None."""
 		if not self.active or not self.near_view(position.x, position.y):
@@ -154,6 +171,10 @@ class CombatEffects:
 			kind = 'hit'
 			x = centre.x + random.uniform(-0.4, 0.4)
 			y = centre.y + random.uniform(-0.4, 0.4)
+		elif not self._over_water(position):
+			# a ball falling on land throws up earth, not a column of water
+			kind = 'hit'
+			x, y = position.x, position.y
 		else:
 			# the balls of a broadside are aimed at the same points every time: scatter
 			# the splashes, so they do not rise at the same places again and again
@@ -164,6 +185,10 @@ class CombatEffects:
 			y = position.y + math.sin(angle) * spread
 		self.show(kind, x, y)
 		AmbientSoundComponent.play_ambient_once(SOUNDS[kind], position)
+
+	def _over_water(self, position):
+		tile = self.session.world.get_tile(position)
+		return tile is None or tile.is_water
 
 	def sink(self, ship):
 		"""*ship* was destroyed (and is removed right after this): let it go under where

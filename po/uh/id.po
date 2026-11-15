@@ -4552,3 +4552,20 @@ msgstr "Gelap"
 #: horizons/gui/modules/settings.py
 msgid "Preview a theme. Confirm to save it, or cancel to keep the previous theme."
 msgstr "Pratinjau tema. Konfirmasi untuk menyimpannya, atau batalkan untuk mempertahankan tema sebelumnya."
+
+#. name of buildings:rubble
+#: horizons/i18n/objecttranslations.py
+msgid "Rubble"
+msgstr "Puing"
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "Enemy ships are firing at {settlement}!"
+msgstr "Kapal musuh menembaki {settlement}!"
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "A building in {settlement} was shot down."
+msgstr "Sebuah bangunan di {settlement} hancur ditembak."
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "The warehouse of {settlement} is badly damaged: its cannons have fallen silent until it is mended."
+msgstr "Gudang {settlement} rusak berat: meriamnya diam sampai gudang itu diperbaiki."

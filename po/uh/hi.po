@@ -4535,3 +4535,20 @@ msgstr "गहरी"
 #: horizons/gui/modules/settings.py
 msgid "Preview a theme. Confirm to save it, or cancel to keep the previous theme."
 msgstr "थीम का पूर्वावलोकन करें। सहेजने के लिए पुष्टि करें, या पिछली थीम रखने के लिए रद्द करें।"
+
+#. name of buildings:rubble
+#: horizons/i18n/objecttranslations.py
+msgid "Rubble"
+msgstr "मलबा"
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "Enemy ships are firing at {settlement}!"
+msgstr "दुश्मन के जहाज़ {settlement} पर गोले दाग रहे हैं!"
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "A building in {settlement} was shot down."
+msgstr "{settlement} की एक इमारत तोप के गोलों से गिरा दी गई।"
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "The warehouse of {settlement} is badly damaged: its cannons have fallen silent until it is mended."
+msgstr "{settlement} का गोदाम बुरी तरह क्षतिग्रस्त है: मरम्मत होने तक उसकी तोपें शांत रहेंगी।"

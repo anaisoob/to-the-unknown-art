@@ -4387,3 +4387,20 @@ msgstr "Tối"
 #: horizons/gui/modules/settings.py
 msgid "Preview a theme. Confirm to save it, or cancel to keep the previous theme."
 msgstr "Xem trước một chủ đề. Xác nhận để lưu, hoặc hủy để giữ chủ đề trước đó."
+
+#. name of buildings:rubble
+#: horizons/i18n/objecttranslations.py
+msgid "Rubble"
+msgstr "Đống đổ nát"
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "Enemy ships are firing at {settlement}!"
+msgstr "Tàu địch đang bắn vào {settlement}!"
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "A building in {settlement} was shot down."
+msgstr "Một công trình ở {settlement} đã bị bắn sập."
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "The warehouse of {settlement} is badly damaged: its cannons have fallen silent until it is mended."
+msgstr "Nhà kho của {settlement} bị hư hại nặng: đại bác của nó im lặng cho đến khi được sửa chữa."

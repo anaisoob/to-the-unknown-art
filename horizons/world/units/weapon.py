@@ -28,7 +28,8 @@ from horizons.constants import GAME_SPEED, WEAPONS
 from horizons.scheduler import Scheduler
 from horizons.util.changelistener import metaChangeListenerDecorator
 from horizons.util.python.callback import Callback
-from horizons.util.shapes import Point
+from horizons.util.shapes import Circle, Point
+from horizons.util.worldobject import WorldObject, WorldObjectNotFound
 
 # the shots of cannons (development/make_cannon_sound.sh), heard when fired in view
 CANNON_SOUNDS = tuple(f'content/audio/sounds/cannon{i}.ogg' for i in range(3))
@@ -89,7 +90,7 @@ class Weapon:
 		return self.weapon_range[1]
 
 	@classmethod
-	def on_impact(cls, session, weapon_id, damage, position):
+	def on_impact(cls, session, weapon_id, damage, position, owner_id=None):
 		"""
 		Classmethod that deals damage to units at position, depending on weapon_id
 		Damage is done independent of the weapon instance, which may not exist at the time damage is done
@@ -97,12 +98,14 @@ class Weapon:
 		@param weapon_id : id of the weapon
 		@param damage : damage to be done
 		@param position : Point with position where damage needs to be done
+		@param owner_id : worldid of the player who fired, None if not known (older savegames)
 		"""
 		cls.log.debug("%s impact", cls)
 		# deal damage to units in position callback
 		attack_radius = session.db.get_weapon_attack_radius(weapon_id)
 
 		units = session.world.get_health_instances(position, attack_radius)
+		units.extend(cls._buildings_hit(session, position, attack_radius, owner_id))
 		# the unit that was hit takes the whole damage, the others around it only some:
 		# the one nearest to the point of impact (the target, unless it sailed away),
 		# by worldid if two are as near (the same in every multiplayer game)
@@ -122,15 +125,40 @@ class Weapon:
 			if under_fire is not None:
 				under_fire()
 
+	@classmethod
+	def _buildings_hit(cls, session, position, radius, owner_id):
+		"""Buildings within *radius* of *position* that a ball fired by *owner_id* damages:
+		those of players at war with the shooter, so that no player's balls hurt his own
+		buildings or those of a third. Not roads, fields and the like (walkable), nor
+		nature."""
+		if owner_id is None:
+			return []
+		try:
+			shooter = WorldObject.get_object_by_id(owner_id)
+		except WorldObjectNotFound:
+			return []
+		diplomacy = session.world.diplomacy
+		buildings = {}
+		for coords in Circle(position, radius).tuple_iter():
+			tile = session.world.get_tile(Point(*coords))
+			building = None if tile is None else tile.object
+			if (building is None or building.worldid in buildings or building.walkable
+			    or building.owner is None or not building.has_component(HealthComponent)
+			    or not diplomacy.are_enemies(shooter, building.owner)):
+				continue
+			buildings[building.worldid] = building
+		return [buildings[worldid] for worldid in sorted(buildings)]
+
 	def make_attack_ready(self):
 		self.attack_ready = True
 		self.on_attack_ready()
 
-	def fire(self, destination, position):
+	def fire(self, destination, position, owner=None):
 		"""
 		Fires the weapon at a certain destination
 		@param destination: Point with position where weapon will be fired
 		@param position: position where the weapon is fired from
+		@param owner: the player who fires (buildings take damage only from their enemies)
 		"""
 		self.log.debug("%s fire; ready: %s", self, self.attack_ready)
 		if not self.attack_ready:
@@ -147,8 +175,9 @@ class Weapon:
 		# Calculate the ticks until impact.
 		impact_ticks = int(GAME_SPEED.TICKS_PER_SECOND * distance / self.attack_speed)
 		# Deal damage when attack reaches target.
+		owner_id = None if owner is None else owner.worldid
 		Scheduler().add_new_object(Callback(Weapon.on_impact,
-			self.session, self.weapon_id, self.get_damage_modifier(), destination),
+			self.session, self.weapon_id, self.get_damage_modifier(), destination, owner_id),
 			Weapon, impact_ticks)
 
 		# Calculate the ticks until attack is ready again.
@@ -201,10 +230,10 @@ class Weapon:
 		Loads ongoing attacks from savegame database
 		Creates scheduled calls for on_impact
 		"""
-		attacks = db("SELECT remaining_ticks, weapon_id, damage, dest_x, dest_y FROM attacks")
-		for (ticks, weapon_id, damage, dx, dy) in attacks:
+		attacks = db("SELECT remaining_ticks, weapon_id, damage, dest_x, dest_y, owner_id FROM attacks")
+		for (ticks, weapon_id, damage, dx, dy, owner_id) in attacks:
 			Scheduler().add_new_object(Callback(Weapon.on_impact,
-				session, weapon_id, damage, Point(dx, dy)), Weapon, ticks)
+				session, weapon_id, damage, Point(dx, dy), owner_id), Weapon, ticks)
 
 	@classmethod
 	def save_attacks(cls, db):
@@ -218,9 +247,10 @@ class Weapon:
 			damage = callback.args[2]
 			dest_x = callback.args[3].x
 			dest_y = callback.args[3].y
+			owner_id = callback.args[4] if len(callback.args) > 4 else None
 			ticks = calls[call]
-			db("INSERT INTO attacks(remaining_ticks, weapon_id, damage, dest_x, dest_y) VALUES (?, ?, ?, ?, ?)",
-				ticks, weapon_id, damage, dest_x, dest_y)
+			db("INSERT INTO attacks(remaining_ticks, weapon_id, damage, dest_x, dest_y, owner_id) VALUES (?, ?, ?, ?, ?, ?)",
+				ticks, weapon_id, damage, dest_x, dest_y, owner_id)
 
 	def __str__(self):
 		return f"Weapon(id:{self.weapon_id};type:{self.weapon_type};rang:{self.weapon_range})"

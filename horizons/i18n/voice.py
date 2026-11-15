@@ -66,6 +66,9 @@ class Speech:
 	YOU_LOST = None # type: Optional[str]
 	BUILDING_ON_FIRE = None # type: Optional[str]
 	BUILDING_INFECTED_BY_BLACK_DEATH = None # type: Optional[str]
+	BUILDING_SHELLED = None # type: Optional[str]
+	BUILDING_SHOT_DOWN = None # type: Optional[str]
+	WAREHOUSE_SILENCED = None # type: Optional[str]
 
 
 DEFAULT_LANG = "en"

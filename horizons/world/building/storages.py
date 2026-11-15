@@ -21,6 +21,7 @@
 
 from horizons.component.collectingcomponent import CollectingComponent
 from horizons.component.storagecomponent import StorageComponent
+from horizons.world.building.battery import Battery
 from horizons.world.building.buildable import BuildableSingle, BuildableSingleFromShip
 from horizons.world.building.building import BasicBuilding
 from horizons.world.building.buildingresourcehandler import BuildingResourceHandler
@@ -74,14 +75,25 @@ class StorageTent(StorageBuilding, BuildableSingle):
 	pass
 
 
-class Warehouse(StorageBuilding, BuildableSingleFromShip):
+class Warehouse(Battery, StorageBuilding, BuildableSingleFromShip):
 	tearable = False
+	# ships can damage it, but not destroy it: it holds the settlement (see Battery)
+	health_floor = 1
 
 	def __init__(self, *args, **kwargs):
 		super().__init__(*args, **kwargs)
 		self.settlement.warehouse = self
 		# we never need to unset this since warehouses are indestructible
 		# settlement warehouse setting is done at the settlement for loading
+		self.init_battery()
+
+	def load(self, db, worldid):
+		super().load(db, worldid)
+		self.init_battery()
+
+	def remove(self):
+		self.remove_battery()
+		super().remove()
 
 	def get_status_icons(self):
 		banned_classes = (InventoryFullStatus,)

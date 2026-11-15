@@ -4698,3 +4698,20 @@ msgstr "Koyu"
 #: horizons/gui/modules/settings.py
 msgid "Preview a theme. Confirm to save it, or cancel to keep the previous theme."
 msgstr "Bir temayı önizleyin. Kaydetmek için onaylayın veya önceki temayı korumak için iptal edin."
+
+#. name of buildings:rubble
+#: horizons/i18n/objecttranslations.py
+msgid "Rubble"
+msgstr "Enkaz"
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "Enemy ships are firing at {settlement}!"
+msgstr "Düşman gemileri {settlement} yerleşimine ateş ediyor!"
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "A building in {settlement} was shot down."
+msgstr "{settlement} yerleşimindeki bir bina topla yıkıldı."
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "The warehouse of {settlement} is badly damaged: its cannons have fallen silent until it is mended."
+msgstr "{settlement} deposu ağır hasar gördü: onarılana kadar topları sustu."

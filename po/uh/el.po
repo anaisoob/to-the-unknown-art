@@ -4429,3 +4429,20 @@ msgstr "Σκούρο"
 #: horizons/gui/modules/settings.py
 msgid "Preview a theme. Confirm to save it, or cancel to keep the previous theme."
 msgstr "Προεπισκόπηση θέματος. Επιβεβαιώστε για αποθήκευση ή ακυρώστε για να κρατήσετε το προηγούμενο θέμα."
+
+#. name of buildings:rubble
+#: horizons/i18n/objecttranslations.py
+msgid "Rubble"
+msgstr "Ερείπια"
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "Enemy ships are firing at {settlement}!"
+msgstr "Εχθρικά πλοία βάλλουν κατά του οικισμού {settlement}!"
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "A building in {settlement} was shot down."
+msgstr "Ένα κτίριο στον οικισμό {settlement} καταστράφηκε από κανονιοβολισμούς."
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "The warehouse of {settlement} is badly damaged: its cannons have fallen silent until it is mended."
+msgstr "Η αποθήκη του οικισμού {settlement} έχει υποστεί σοβαρές ζημιές: τα κανόνια της σίγησαν μέχρι να επισκευαστεί."

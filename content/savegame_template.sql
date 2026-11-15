@@ -214,7 +214,13 @@ CREATE TABLE "attacks" (
 	"weapon_id" INT,
 	"damage" INT,
 	"dest_x" INT,
-	"dest_y" INT
+	"dest_y" INT,
+	"owner_id" INT
+);
+
+CREATE TABLE "rubble" (
+	"rowid" INT,
+	"remaining_ticks" INT
 );
 
 CREATE TABLE "target" (

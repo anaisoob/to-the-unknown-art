@@ -4399,3 +4399,20 @@ msgstr "Tamsi"
 #: horizons/gui/modules/settings.py
 msgid "Preview a theme. Confirm to save it, or cancel to keep the previous theme."
 msgstr "Temos peržiūra. Patvirtinkite, kad išsaugotumėte, arba atšaukite, kad liktų ankstesnė tema."
+
+#. name of buildings:rubble
+#: horizons/i18n/objecttranslations.py
+msgid "Rubble"
+msgstr "Griuvėsiai"
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "Enemy ships are firing at {settlement}!"
+msgstr "Priešo laivai apšaudo {settlement}!"
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "A building in {settlement} was shot down."
+msgstr "Pastatas gyvenvietėje {settlement} buvo sugriautas šūviais."
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "The warehouse of {settlement} is badly damaged: its cannons have fallen silent until it is mended."
+msgstr "Gyvenvietės {settlement} sandėlis smarkiai apgadintas: jo patrankos nutilo, kol jis bus pataisytas."

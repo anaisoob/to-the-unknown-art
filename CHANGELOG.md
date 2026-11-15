@@ -56,6 +56,18 @@ and its later development. The history of Unknown Horizons itself is in
   guards, after a minute of chasing, or when he is badly damaged; then he sails
   home to mend. He does not attack warships, but answers one that attacks him
   while he is in good health. The pirate no longer has a Diplomacy tab.
+- The warehouse defends itself: two built-in cannons (no cannons in stock needed)
+  fire at warships at war with its owner, the pirate too, within about 12 tiles.
+  Ships can damage it but not destroy it; badly damaged it falls silent until it
+  is mended. Trading ships and ships not at war are left alone.
+- Cannon balls damage the buildings of enemies (before, buildings could not be
+  hit at all), never your own or those of a third player. A damaged building
+  mends itself once it is no longer under fire; one shot down leaves rubble for
+  five minutes, which can be built over or torn down. You are told when your
+  buildings come under fire, when one is shot down and when a warehouse falls
+  silent.
+- A warship holding its ground answers the fire of an enemy warehouse or tower,
+  and leaves a warehouse alone once it has fallen silent.
 - Fixed: a ship repaired a second time could crash the game.
 
 ### Animals

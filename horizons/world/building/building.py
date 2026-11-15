@@ -26,8 +26,10 @@ from fife import fife
 from horizons.command.building import Build
 from horizons.component.collectingcomponent import CollectingComponent
 from horizons.component.componentholder import ComponentHolder
+from horizons.component.healthcomponent import HealthComponent
+from horizons.component.namedcomponent import NamedComponent
 from horizons.component.storagecomponent import StorageComponent
-from horizons.constants import GAME, LAYERS, RES
+from horizons.constants import BUILDINGS, GAME, GAME_SPEED, LAYERS, RES
 from horizons.i18n import disable_translations
 from horizons.scheduler import Scheduler
 from horizons.util.loaders.actionsetloader import ActionSetLoader
@@ -49,6 +51,16 @@ class BasicBuilding(ComponentHolder, ConcreteObject):
 	layer = LAYERS.OBJECTS
 
 	log = logging.getLogger("world.building")
+
+	# A building hit by cannon balls (Weapon._buildings_hit) mends itself: REPAIR_SHARE of
+	# its health every REPAIR_INTERVAL seconds, once it was not hit for REPAIR_AFTER
+	# seconds (from nothing to whole in under 4 minutes). Without health it is shot down
+	# and leaves rubble (shot_down). The owner hears of a shelling at most once per
+	# SHELLING_MESSAGE_INTERVAL seconds per settlement.
+	REPAIR_INTERVAL = 2
+	REPAIR_SHARE = 0.01
+	REPAIR_AFTER = 15
+	SHELLING_MESSAGE_INTERVAL = 60
 
 	"""
 	@param x, y: int position of the building.
@@ -109,6 +121,79 @@ class BasicBuilding(ComponentHolder, ConcreteObject):
 		"""Returns whether the building currently pays the running costs for status 'active'"""
 		return (self.running_costs > self.running_costs_inactive)
 
+	def start_repairs(self):
+		"""Called by HealthComponent.deal_damage when the building was hit and still stands."""
+		self._tell_owner('BUILDING_SHELLED')
+		if not getattr(self, '_repairing', False):
+			self._repairing = True
+			self._schedule_repair()
+
+	def _schedule_repair(self):
+		# one call at a time, each scheduling the next (see Ship._schedule_repair)
+		Scheduler().add_new_object(self._repair_tick, self,
+		                           run_in=GAME_SPEED.TICKS_PER_SECOND * self.REPAIR_INTERVAL)
+
+	def _repair_tick(self):
+		health = self.get_component(HealthComponent)
+		if health.health >= health.max_health:
+			self._repairing = False
+			return
+		self._schedule_repair()
+		hit = health.last_damage_tick
+		if hit is not None and Scheduler().cur_tick - hit < GAME_SPEED.TICKS_PER_SECOND * self.REPAIR_AFTER:
+			return # still under fire
+		health.repair(health.max_health * self.REPAIR_SHARE)
+
+	def health_share(self):
+		"""Health left, from 0 to 1 (1 for buildings without health)."""
+		if not self.has_component(HealthComponent):
+			return 1.0
+		health = self.get_component(HealthComponent)
+		return health.health / health.max_health
+
+	def shot_down(self):
+		"""Called by HealthComponent when cannon balls took the last health: the building
+		goes, and rubble lies where it stood for a while (Rubble)."""
+		if getattr(self, '_shot_down', False):
+			return # hit again before it was removed
+		self._shot_down = True
+		self._tell_owner('BUILDING_SHOT_DOWN', force=True)
+		# not right now: the ball that did it may still be dealing out its damage
+		Scheduler().add_new_object(self._replace_by_rubble, self, run_in=0)
+
+	def _replace_by_rubble(self):
+		from horizons.entities import Entities
+		owner, island = self.owner, self.island
+		coords = sorted(self.position.tuple_iter())
+		self.remove()
+		rubble_class = Entities.buildings[BUILDINGS.RUBBLE]
+		for x, y in coords:
+			tile = island.get_tile(Point(x, y))
+			if tile is None or tile.object is not None:
+				continue
+			rubble = rubble_class(session=self.session, x=x, y=y, rotation=45, island=island,
+			                      action_set_id=None, instance=None, owner=owner)
+			rubble.initialize()
+			island.add_building(rubble, owner)
+			rubble.start()
+
+	def _tell_owner(self, string_id, force=False):
+		"""A message for the owner, if it is the local player: his building was hit, or shot
+		down. Hits are told once per SHELLING_MESSAGE_INTERVAL seconds per settlement."""
+		owner = self.owner
+		if owner is None or not owner.is_local_player or self.settlement is None:
+			return
+		settlement = self.settlement
+		now = Scheduler().cur_tick
+		last = getattr(settlement, '_last_shelling_message', None)
+		if not force and last is not None and \
+		   now - last < GAME_SPEED.TICKS_PER_SECOND * self.SHELLING_MESSAGE_INTERVAL:
+			return
+		settlement._last_shelling_message = now
+		self.session.ingame_gui.message_widget.add(
+			string_id=string_id, point=self.position.center,
+			message_dict={'settlement': settlement.get_component(NamedComponent).name})
+
 	def get_payout(self):
 		"""Gets the payout from the settlement in form of its running costs"""
 		self.owner.get_component(StorageComponent).inventory.alter(RES.GOLD, -self.running_costs)
@@ -161,6 +246,10 @@ class BasicBuilding(ComponentHolder, ConcreteObject):
 
 		# island.add_building handles registration of building for island and settlement
 		self.island.add_building(self, self.owner, load=True)
+
+		if self.health_share() < 1:
+			self._repairing = True
+			self._schedule_repair()
 
 	def load_location(self, db, worldid):
 		"""

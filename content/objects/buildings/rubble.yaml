@@ -1,0 +1,19 @@
+id: BUILDINGS.RUBBLE
+name: _ Rubble
+baseclass: rubble.Rubble
+radius: 0
+cost: 0
+cost_inactive: 0
+size_x: 1
+size_y: 1
+inhabitants: 0
+tooltip_text: null
+tier: TIER.NATURE
+buildingcosts: {}
+components: []
+actionsets:
+  TIER.NATURE:
+    as_rubble0:
+    as_rubble1:
+    as_rubble2:
+    as_rubble3:

@@ -345,7 +345,7 @@ class WeaponHolder:
 
 		if not rotated:
 			for weapon in self._fireable:
-				weapon.fire(dest, self.position.center)
+				weapon.fire(dest, self.position.center, self.owner)
 		else:
 			angle = (math.pi / 60) * (-len(self._fireable) / 2)
 			cos = math.cos(angle)
@@ -366,7 +366,7 @@ class WeaponHolder:
 
 			for weapon in self._fireable:
 				destination = Point(dest_x, dest_y)
-				weapon.fire(destination, self.position.center)
+				weapon.fire(destination, self.position.center, self.owner)
 				dest_x = (dest_x - x) * cos - (dest_y - y) * sin + x
 				dest_y = (dest_x - x) * sin + (dest_y - y) * cos + y
 

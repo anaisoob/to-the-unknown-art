@@ -4448,3 +4448,20 @@ msgstr "داكن"
 #: horizons/gui/modules/settings.py
 msgid "Preview a theme. Confirm to save it, or cancel to keep the previous theme."
 msgstr "عاين سمة. أكّد لحفظها، أو ألغِ للإبقاء على السمة السابقة."
+
+#. name of buildings:rubble
+#: horizons/i18n/objecttranslations.py
+msgid "Rubble"
+msgstr "أنقاض"
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "Enemy ships are firing at {settlement}!"
+msgstr "سفن العدو تطلق النار على {settlement}!"
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "A building in {settlement} was shot down."
+msgstr "دُمّر مبنى في {settlement} بنيران المدافع."
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "The warehouse of {settlement} is badly damaged: its cannons have fallen silent until it is mended."
+msgstr "المستودع في {settlement} متضرر بشدة: صمتت مدافعه حتى يتم إصلاحه."

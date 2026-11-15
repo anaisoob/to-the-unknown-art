@@ -5575,3 +5575,20 @@ msgstr "Tumma"
 #: horizons/gui/modules/settings.py
 msgid "Preview a theme. Confirm to save it, or cancel to keep the previous theme."
 msgstr "Esikatsele teemaa. Vahvista tallentaaksesi sen tai peru säilyttääksesi edellisen teeman."
+
+#. name of buildings:rubble
+#: horizons/i18n/objecttranslations.py
+msgid "Rubble"
+msgstr "Rauniot"
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "Enemy ships are firing at {settlement}!"
+msgstr "Vihollisen laivat ampuvat kohdetta {settlement}!"
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "A building in {settlement} was shot down."
+msgstr "Rakennus kohteessa {settlement} ammuttiin raunioiksi."
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "The warehouse of {settlement} is badly damaged: its cannons have fallen silent until it is mended."
+msgstr "Kohteen {settlement} varasto on pahoin vaurioitunut: sen tykit ovat vaienneet, kunnes se on korjattu."

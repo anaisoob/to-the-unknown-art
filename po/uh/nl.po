@@ -5839,3 +5839,20 @@ msgstr "Donker"
 #: horizons/gui/modules/settings.py
 msgid "Preview a theme. Confirm to save it, or cancel to keep the previous theme."
 msgstr "Bekijk een thema. Bevestig om het op te slaan, of annuleer om het vorige thema te houden."
+
+#. name of buildings:rubble
+#: horizons/i18n/objecttranslations.py
+msgid "Rubble"
+msgstr "Puin"
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "Enemy ships are firing at {settlement}!"
+msgstr "Vijandelijke schepen beschieten {settlement}!"
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "A building in {settlement} was shot down."
+msgstr "Een gebouw in {settlement} is kapotgeschoten."
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "The warehouse of {settlement} is badly damaged: its cannons have fallen silent until it is mended."
+msgstr "Het pakhuis van {settlement} is zwaar beschadigd: zijn kanonnen zwijgen tot het hersteld is."

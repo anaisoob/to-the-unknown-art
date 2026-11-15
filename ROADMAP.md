@@ -117,13 +117,23 @@ Linux tarball in `dist/`).
        `maintain_ship_count`). Instead: a new pirate ship now and then (a few
        minutes after the last one sank), and a few of them at the same time on
        bigger maps or later in the game, but never too many (e.g. at most 3).
-   - Warehouse defence, proposed 2026-11-15 (not built yet; with the coastal ruins, in a new
-     branch): the warehouse fires at warships at war with its owner (the pirate too) within
-     about 12 tiles, two built-in cannons that need no cannons in stock; ships can damage it
-     but not destroy it (it holds the settlement), badly damaged it falls silent until
-     repaired. Other coastal buildings can be shot down and leave ruins for a while. Later a
-     coastal fort (from the citizens) for a stronger defence. Now a warehouse has 1000
-     health and nothing defends it: one frigate wears it down in about 5 minutes.
+   - Done (branch feature/warehouse-defence, 2026-11-15): the warehouse fires at warships
+     at war with its owner (the pirate too) within 12 tiles of its middle, two built-in
+     cannons that need no cannons in stock (`Battery`, horizons/world/building/battery.py);
+     ships can damage it but not destroy it (`health_floor`), below 30 % health it falls
+     silent until mended. Before, cannon balls did not damage buildings at all
+     (`get_health_instances` has only units); now a ball damages the buildings of the
+     shooter's enemies within its attack radius (`Weapon._buildings_hit`, not roads,
+     fields and nature; who fired is saved with the balls in flight, savegame rev 80).
+     Damaged buildings mend 1 % every 2 s after 15 s without a hit; a building shot down
+     leaves rubble on each of its tiles for 5 minutes (`Rubble`, graphics from
+     development/make_rubble.py). Messages: under fire (once a minute per settlement),
+     shot down, warehouse silent. Warships holding their ground answer the fire of enemy
+     warehouses and towers (`StanceComponent.get_target`).
+     Open: a coastal fort (from the citizens) for a stronger defence; the AI does not
+     shell settlements on purpose yet (its warships answer the fire only); repairs of
+     buildings are free (like those of ships, see "repair at the warehouse costs
+     boards" above).
    - Pirate ambushes, agreed 2026-11-15 (not built yet). Now he hunts lone trading
      ships (PirateCombatManager) but roams to random points away from settlements,
      so he finds them by chance. Plan:

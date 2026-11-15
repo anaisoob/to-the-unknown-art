@@ -75,7 +75,8 @@ class HealthComponent(Component):
 		scheduler = Scheduler()
 		if scheduler is not None: # None outside of a game (unit tests)
 			self.last_damage_tick = scheduler.cur_tick
-		self.health = max(self.health, 0.0) # don't go below 0
+		# don't go below 0, nor below the floor of what can not be destroyed (the warehouse)
+		self.health = max(self.health, float(getattr(type(self.instance), 'health_floor', 0.0)))
 		self.log.debug(
 			"dealing damage %s to %s; new health: %s",
 			scaling_factor * damage,
@@ -96,7 +97,12 @@ class HealthComponent(Component):
 	def check_if_alive(self, caller=None) -> None:
 		if self.health <= 0:
 			self.log.debug("Unit %s dies, health: %s", self.instance, self.health)
-			self.instance.remove()
+			# buildings leave rubble (BasicBuilding.shot_down), units just go
+			shot_down = getattr(type(self.instance), 'shot_down', None)
+			if shot_down is not None:
+				shot_down(self.instance)
+			else:
+				self.instance.remove()
 
 	def redraw_health(self, caller=None) -> None:
 		if not self.instance:

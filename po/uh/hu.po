@@ -5379,3 +5379,20 @@ msgstr "Sötét"
 #: horizons/gui/modules/settings.py
 msgid "Preview a theme. Confirm to save it, or cancel to keep the previous theme."
 msgstr "Téma előnézete. Erősítsd meg a mentéshez, vagy vond vissza az előző téma megtartásához."
+
+#. name of buildings:rubble
+#: horizons/i18n/objecttranslations.py
+msgid "Rubble"
+msgstr "Romok"
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "Enemy ships are firing at {settlement}!"
+msgstr "Ellenséges hajók lövik {settlement} települést!"
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "A building in {settlement} was shot down."
+msgstr "{settlement} egyik épületét szétlőtték."
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "The warehouse of {settlement} is badly damaged: its cannons have fallen silent until it is mended."
+msgstr "{settlement} raktára súlyosan megrongálódott: ágyúi elhallgattak, amíg ki nem javítják."

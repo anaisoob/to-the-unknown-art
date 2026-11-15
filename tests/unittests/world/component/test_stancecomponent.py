@@ -28,6 +28,7 @@ from horizons.component.stancecomponent import (
     FleeStance,
     StanceComponent,
 )
+from horizons.constants import BUILDINGS
 from horizons.util.shapes import Circle, Point
 from horizons.world.units.unitexeptions import MoveNotPossible
 
@@ -153,6 +154,7 @@ def test_get_target_returns_none_without_enemies(limited_stance):
     component, instance = limited_stance
     instance.session = Mock()
     instance.session.world.get_health_instances.return_value = []
+    instance.session.world.settlements = []
     assert component.get_target(10) is None
 
 
@@ -164,8 +166,30 @@ def test_get_target_ignores_non_enemies(limited_stance):
     instance.session = Mock()
     instance.session.world.get_health_instances.return_value = [enemy]
     instance.session.world.diplomacy.are_enemies.return_value = False
+    instance.session.world.settlements = [Mock()]
 
     assert component.get_target(10) is None
+
+
+def test_get_target_answers_firing_buildings_without_enemy_units(limited_stance):
+    component, instance = limited_stance
+    silent, firing, far = Mock(), Mock(), Mock()
+    silent.fires_at_ships.return_value = False
+    firing.fires_at_ships.return_value = True
+    far.fires_at_ships.return_value = True
+    silent.position.distance.return_value = 3
+    firing.position.distance.return_value = 6
+    far.position.distance.return_value = 30
+    settlement = Mock()
+    settlement.buildings_by_id = {BUILDINGS.WAREHOUSE: [silent, firing, far]}
+    instance.position = Mock()
+    instance.position.distance.return_value = 6
+    instance.session = Mock()
+    instance.session.world.get_health_instances.return_value = []
+    instance.session.world.diplomacy.are_enemies.return_value = True
+    instance.session.world.settlements = [settlement]
+
+    assert component.get_target(10) is firing
 
 
 def test_get_target_returns_closest_enemy(limited_stance):

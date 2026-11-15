@@ -6485,3 +6485,20 @@ msgstr "Temna"
 #: horizons/gui/modules/settings.py
 msgid "Preview a theme. Confirm to save it, or cancel to keep the previous theme."
 msgstr "Predogled teme. Potrdite, da jo shranite, ali prekličite, da ohranite prejšnjo temo."
+
+#. name of buildings:rubble
+#: horizons/i18n/objecttranslations.py
+msgid "Rubble"
+msgstr "Ruševine"
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "Enemy ships are firing at {settlement}!"
+msgstr "Sovražne ladje streljajo na {settlement}!"
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "A building in {settlement} was shot down."
+msgstr "Stavba v {settlement} je bila razstreljena."
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "The warehouse of {settlement} is badly damaged: its cannons have fallen silent until it is mended."
+msgstr "Skladišče v {settlement} je hudo poškodovano: njegovi topovi so utihnili, dokler ga ne popravijo."

@@ -4475,3 +4475,20 @@ msgstr "มืด"
 #: horizons/gui/modules/settings.py
 msgid "Preview a theme. Confirm to save it, or cancel to keep the previous theme."
 msgstr "ดูตัวอย่างธีม ยืนยันเพื่อบันทึก หรือยกเลิกเพื่อใช้ธีมเดิม"
+
+#. name of buildings:rubble
+#: horizons/i18n/objecttranslations.py
+msgid "Rubble"
+msgstr "ซากปรักหักพัง"
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "Enemy ships are firing at {settlement}!"
+msgstr "เรือข้าศึกกำลังยิงใส่ {settlement}!"
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "A building in {settlement} was shot down."
+msgstr "อาคารใน {settlement} ถูกยิงพังทลาย"
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "The warehouse of {settlement} is badly damaged: its cannons have fallen silent until it is mended."
+msgstr "โกดังของ {settlement} เสียหายหนัก: ปืนใหญ่ของมันเงียบลงจนกว่าจะได้รับการซ่อมแซม"

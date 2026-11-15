@@ -274,6 +274,10 @@ T("Pavilion")
 # tooltip_text of buildings:pavilion
 T("Fulfills religious needs of sailors.")
 
+"""content/objects/buildings/rubble.yaml"""
+# name of buildings:rubble
+T("Rubble")
+
 """content/objects/buildings/ruinedtent.yaml"""
 # name of buildings:ruinedtent
 T("Ruined Tent")

@@ -5612,3 +5612,20 @@ msgstr "Escuro"
 #: horizons/gui/modules/settings.py
 msgid "Preview a theme. Confirm to save it, or cancel to keep the previous theme."
 msgstr "Pré-visualize um tema. Confirme para o guardar ou cancele para manter o tema anterior."
+
+#. name of buildings:rubble
+#: horizons/i18n/objecttranslations.py
+msgid "Rubble"
+msgstr "Escombros"
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "Enemy ships are firing at {settlement}!"
+msgstr "Navios inimigos estão a disparar contra {settlement}!"
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "A building in {settlement} was shot down."
+msgstr "Um edifício em {settlement} foi destruído a tiro de canhão."
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "The warehouse of {settlement} is badly damaged: its cannons have fallen silent until it is mended."
+msgstr "O armazém de {settlement} está muito danificado: os seus canhões calaram-se até ser reparado."

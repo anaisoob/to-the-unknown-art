@@ -4390,3 +4390,20 @@ msgstr "Malhela"
 #: horizons/gui/modules/settings.py
 msgid "Preview a theme. Confirm to save it, or cancel to keep the previous theme."
 msgstr "Antaŭrigardu etoson. Konfirmu por konservi ĝin, aŭ nuligu por teni la antaŭan etoson."
+
+#. name of buildings:rubble
+#: horizons/i18n/objecttranslations.py
+msgid "Rubble"
+msgstr "Ruboj"
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "Enemy ships are firing at {settlement}!"
+msgstr "Malamikaj ŝipoj pafas al {settlement}!"
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "A building in {settlement} was shot down."
+msgstr "Konstruaĵo en {settlement} estis detruita per pafado."
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "The warehouse of {settlement} is badly damaged: its cannons have fallen silent until it is mended."
+msgstr "La magazeno de {settlement} estas forte difektita: ĝiaj kanonoj silentas ĝis ĝi estos riparita."

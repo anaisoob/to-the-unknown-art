@@ -87,6 +87,9 @@ CREATE TABLE "message" (
 ); -- When you add new message groups, remember to update  horizons/i18n/voice.py !
 INSERT INTO "message" VALUES('AUTOSAVE',         3, 15.0, NULL);
 INSERT INTO "message" VALUES('BUILDING_ON_FIRE', 6, 30.0, NULL);
+INSERT INTO "message" VALUES('BUILDING_SHELLED', 6, 20.0, NULL);
+INSERT INTO "message" VALUES('BUILDING_SHOT_DOWN', 6, 30.0, NULL);
+INSERT INTO "message" VALUES('WAREHOUSE_SILENCED', 6, 30.0, NULL);
 INSERT INTO "message" VALUES('CHAT',             1, 30.0, NULL);
 INSERT INTO "message" VALUES('DIPLOMACY_STATUS_ALLY_ENEMY',    1, 10.0, NULL);
 INSERT INTO "message" VALUES('DIPLOMACY_STATUS_ALLY_NEUTRAL',  1, 10.0, NULL);
@@ -124,6 +127,9 @@ CREATE TABLE "message_text" (
 );
 INSERT INTO "message_text" VALUES('AUTOSAVE',         'Your game has been autosaved.');
 INSERT INTO "message_text" VALUES('BUILDING_ON_FIRE', 'Your building has caught fire!');
+INSERT INTO "message_text" VALUES('BUILDING_SHELLED', 'Enemy ships are firing at {settlement}!');
+INSERT INTO "message_text" VALUES('BUILDING_SHOT_DOWN', 'A building in {settlement} was shot down.');
+INSERT INTO "message_text" VALUES('WAREHOUSE_SILENCED', 'The warehouse of {settlement} is badly damaged: its cannons have fallen silent until it is mended.');
 INSERT INTO "message_text" VALUES('CHAT',             '{player}: {message}');
 INSERT INTO "message_text" VALUES('DIPLOMACY_STATUS_ALLY_ENEMY',    '{player1} and {player2} have ended their alliance and are now in a state of war.');
 INSERT INTO "message_text" VALUES('DIPLOMACY_STATUS_ALLY_NEUTRAL',  '{player1} and {player2} have terminated their alliance.');

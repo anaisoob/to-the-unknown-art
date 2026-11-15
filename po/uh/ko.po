@@ -4483,3 +4483,20 @@ msgstr "어둡게"
 #: horizons/gui/modules/settings.py
 msgid "Preview a theme. Confirm to save it, or cancel to keep the previous theme."
 msgstr "테마를 미리 봅니다. 확인하면 저장되고, 취소하면 이전 테마가 유지됩니다."
+
+#. name of buildings:rubble
+#: horizons/i18n/objecttranslations.py
+msgid "Rubble"
+msgstr "잔해"
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "Enemy ships are firing at {settlement}!"
+msgstr "적 함선이 {settlement}에 포격하고 있습니다!"
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "A building in {settlement} was shot down."
+msgstr "{settlement}의 건물이 포격으로 파괴되었습니다."
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "The warehouse of {settlement} is badly damaged: its cannons have fallen silent until it is mended."
+msgstr "{settlement}의 창고가 심하게 손상되었습니다. 수리될 때까지 대포가 침묵합니다."

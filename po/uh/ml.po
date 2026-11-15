@@ -4392,3 +4392,20 @@ msgstr "ഇരുണ്ട"
 #: horizons/gui/modules/settings.py
 msgid "Preview a theme. Confirm to save it, or cancel to keep the previous theme."
 msgstr "ഒരു തീം മുൻകൂട്ടി കാണുക. സംരക്ഷിക്കാൻ സ്ഥിരീകരിക്കുക, അല്ലെങ്കിൽ മുമ്പത്തെ തീം നിലനിർത്താൻ റദ്ദാക്കുക."
+
+#. name of buildings:rubble
+#: horizons/i18n/objecttranslations.py
+msgid "Rubble"
+msgstr "അവശിഷ്ടങ്ങൾ"
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "Enemy ships are firing at {settlement}!"
+msgstr "ശത്രു കപ്പലുകൾ {settlement}-ലേക്ക് വെടിവയ്ക്കുന്നു!"
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "A building in {settlement} was shot down."
+msgstr "{settlement}-ലെ ഒരു കെട്ടിടം പീരങ്കിവെടിയിൽ തകർന്നു."
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "The warehouse of {settlement} is badly damaged: its cannons have fallen silent until it is mended."
+msgstr "{settlement}-ലെ സംഭരണശാലയ്ക്ക് ഗുരുതരമായ കേടുപാടുണ്ട്: നന്നാക്കുന്നതുവരെ അതിന്റെ പീരങ്കികൾ നിശ്ശബ്ദമാണ്."
