@@ -1,0 +1,67 @@
+From 8ab7ce9314f684490acdd41ddcef17aa361e5d4f Mon Sep 17 00:00:00 2001
+From: anaisoob <anaisoob@tutamail.com>
+Date: Sun, 15 Nov 2026 17:35:06 +0100
+Subject: [PATCH] fix(time): walk the time events by index, not by iterator
+
+TimeManager::update walked its event list with a range-for, although the comment
+above it says not to use iterators there. An event that runs a nested main loop
+(a modal dialog opened from a pychan event) adds and removes events in the list;
+once the dialog closed, the outer walk went on through freed memory and crashed
+(escape in the load dialog of To The Unknown's pause menu). Walk it by index,
+checking the size each time.
+---
+ FORK.md                            | 7 +++++++
+ src/fife/util/time/timemanager.cpp | 8 +++++++-
+ 2 files changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/FORK.md b/FORK.md
+index bd8c30b9e..e6c891024 100644
+--- a/FORK.md
++++ b/FORK.md
+@@ -48,4 +48,11 @@ fifengine: LGPL-2.1-or-later (see LICENSE.md).
+   drawn on the border; the caret is two pixels wide and blinks, lit again after
+   typing or clicking (`src/widgets/textfield.cpp`).
+ 
++- 2026-11-15, `util/time/timemanager.cpp`: the time events are walked by index
++  again, as the comment there asks. A range-for kept iterators into the event list
++  while an event ran a nested main loop (a modal dialog opened from a pychan
++  event) that added and removed events in it; once the dialog closed, the walk
++  went on through freed memory and the game crashed (escape in the load dialog
++  of the pause menu).
++
+ The full list is `git log 1f4f20235..HEAD` (plus the shipped patches).
+diff --git a/src/fife/util/time/timemanager.cpp b/src/fife/util/time/timemanager.cpp
+index 0cf761565..1039c9776 100644
+--- a/src/fife/util/time/timemanager.cpp
++++ b/src/fife/util/time/timemanager.cpp
+@@ -1,5 +1,6 @@
+ // SPDX-License-Identifier: LGPL-2.1-or-later
+ // SPDX-FileCopyrightText: 2005 - 2026 Fifengine contributors
++// Modified 2026-11-15 for To The Unknown: walk the events by index, not by iterator (see FORK.md).
+ 
+ // Corresponding header include
+ #include "timemanager.h"
+@@ -7,6 +8,7 @@
+ // Standard C++ library includes
+ #include <algorithm>
+ #include <cassert>
++#include <cstddef>
+ #include <format>
+ #include <limits>
+ #include <vector>
+@@ -59,7 +61,11 @@ namespace FIFE
+         // It is very important to NOT use iterators (over a vector)
+         // here, as an event might add enough events to resize the vector.
+         // -> Ugly segfault
+-        for (auto* event : m_events_list) {
++        // An event may also run a nested main loop (a modal dialog opened from a
++        // pychan event), whose update removes dead events from this same vector.
++        // So walk it by index, checking the size each time.
++        for (std::size_t i = 0; i < m_events_list.size(); ++i) {
++            TimeEvent* event = m_events_list[i];
+             if (event != nullptr) {
+                 event->managerUpdateEvent64(m_current_time);
+             }
+-- 
+2.47.3
+

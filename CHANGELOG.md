@@ -115,6 +115,8 @@ and its later development. The history of Unknown Horizons itself is in
 
 ### Fixes
 
+- The game crashed when a dialog opened from the pause menu was closed, e.g.
+  Escape in the load game dialog (a bug in the engine: FIFE fork patch 0014).
 - A screenshot (S) is no longer sometimes an empty image: it is taken from the
   finished frame (FIFE patch 0012).
 - Open Unknown Horizons issues: unhappy settlers no longer collect upgrade
