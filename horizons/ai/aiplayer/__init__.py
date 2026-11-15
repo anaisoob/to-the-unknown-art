@@ -395,6 +395,8 @@ class AIPlayer(GenericAI):
 
 		if unit in self.ships:
 			del self.ships[unit]
+			if getattr(self, 'navy_planner', None) is not None:
+				self.navy_planner.ship_removed(unit)
 		self.combat_manager.remove_unit(unit)
 		self.unit_manager.remove_unit(unit)
 

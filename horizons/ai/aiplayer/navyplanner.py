@@ -64,7 +64,8 @@ class NavyPlanner:
 		self._sightings = {} # {player: {warship: tick last seen}}
 		self._alarm_until = -1 # tick
 		self._alarm_ships = 0
-		self._health = {} # {ship: (health, position) at the last tick}
+		self._health = {} # {ship: health at the last tick}
+		self._sunk_under_fire = False # a ship of it was removed near a hostile warship
 		self._warships = set() # its warships at the last tick
 		self.wanted = 0
 		Scheduler().add_new_object(Callback(self.tick), self, run_in=1)
@@ -147,15 +148,13 @@ class NavyPlanner:
 		for ship in self.owner.ships:
 			if not ship.has_component(HealthComponent):
 				continue
-			health[ship] = (ship.get_component(HealthComponent).health, ship.position.copy())
-			before = self._health.get(ship, health[ship])[0]
-			if health[ship][0] < before and self._hostile_warship_near(ship.position):
-				damaged = True
-		for ship, (_health, position) in self._health.items():
-			# sunk since the last tick, too fast to see it lose health
-			if ship not in health and self._hostile_warship_near(position):
+			health[ship] = ship.get_component(HealthComponent).health
+			if health[ship] < self._health.get(ship, health[ship]) and self._hostile_warship_near(ship.position):
 				damaged = True
 		self._health = health
+		if self._sunk_under_fire:
+			damaged = True
+			self._sunk_under_fire = False
 		warships = set(self.warships())
 		lost = bool(self._warships - warships)
 		self._warships = warships
@@ -171,6 +170,12 @@ class NavyPlanner:
 			self._alarm_ships = max(self._alarm_ships, alarm_ships)
 			self._alarm_until = now + self.personality.alarm_minutes * 60 * GAME_SPEED.TICKS_PER_SECOND
 			self.log.info('%s is attacked: alarm for %d more warships', self.owner, self._alarm_ships)
+
+	def ship_removed(self, ship):
+		"""AIPlayer.remove_unit: a ship sunk since the last tick did not lose health the
+		planner could see, so it looks where it went down, when it went down."""
+		if ship.has_component(HealthComponent) and self._hostile_warship_near(ship.position):
+			self._sunk_under_fire = True
 
 	def cannons_wanted(self):
 		"""Cannons to keep in stock: those of the warships still wanted, or of one."""

@@ -31,6 +31,7 @@ from horizons.component.healthcomponent import HealthComponent
 from horizons.component.stancecomponent import NoneStance
 from horizons.constants import UNITS, WEAPONS
 from horizons.util.color import Color
+from horizons.util.shapes import Point
 from horizons.world.player import Player
 from tests.game import game_test
 
@@ -41,6 +42,9 @@ class AIOwner(Player):
 	@property
 	def ships(self):
 		return [ship for ship in self.session.world.ships if ship.owner is self]
+
+	def remove_unit(self, unit):
+		self.navy_planner.ship_removed(unit)
 
 
 def setup(s):
@@ -56,7 +60,8 @@ def setup(s):
 	ai.settlement_managers = []
 	ai.unit_builder = mock.Mock(num_combat_ships_being_built=0)
 	ai._enabled = False # no ticks of its own; the test calls update()
-	return ai, enemy, huker, NavyPlanner(ai)
+	ai.navy_planner = NavyPlanner(ai)
+	return ai, enemy, huker, ai.navy_planner
 
 
 def frigate(s, owner, x, y):
@@ -101,5 +106,19 @@ def test_a_ship_sunk_between_two_looks_alarms(s, p):
 	assert not planner.alarmed
 	huker.get_component(HealthComponent).deal_damage(WEAPONS.CANNON, 10000) # sunk at once
 	assert huker not in ai.ships
+	planner.update()
+	assert planner.alarmed
+
+
+@game_test()
+def test_a_ship_that_sailed_off_and_sank_alarms(s, p):
+	"""Seen far from any warship, then it sails 30 tiles and sinks next to one."""
+	ai, enemy, huker, planner = setup(s)
+	planner.update()
+	frigate(s, enemy, 40, 0)
+	huker.teleport((38, 0))
+	s.run(seconds=1)
+	assert huker.position.distance(Point(38, 0)) <= 1
+	huker.get_component(HealthComponent).deal_damage(WEAPONS.CANNON, 10000)
 	planner.update()
 	assert planner.alarmed
