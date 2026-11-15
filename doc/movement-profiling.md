@@ -37,10 +37,13 @@ Modes:
 - `offscreen`: explicitly skip position sync, route/animation/follow updates and
   standing animations for units outside a conservative camera margin. Logical
   steps, velocities, scheduling, callbacks and collision/path checks continue.
+- `offscreen-light`: the same experiment without per-unit timing wrappers; compare
+  this against frames-only to avoid counting instrumentation savings as an optimization.
 - `frames-only`: timer and frame timing without per-unit wrappers. Use a separate
   output directory to estimate instrumentation overhead.
 
-`--cprofile` produces a separate `.prof`/`.calls.txt` run. Do not mix that run into
+`--cprofile` profiles each actual timer callback on its executing stack, avoiding
+cross-greenlet call-stack distortion. It produces a separate `.prof`/`.calls.txt` run. Do not mix that run into
 clean frame comparisons. `--repeats 3` alternates the mode order on each repeat.
 Existing completed JSON samples are retained; use a fresh directory after code
 changes. The CLI requires a virtual X11 display (`xvfb-run`) and forces software

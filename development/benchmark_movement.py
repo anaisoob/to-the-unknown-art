@@ -20,7 +20,7 @@ def main():
 	parser.add_argument('--output', type=Path, required=True)
 	parser.add_argument('--speeds', nargs='+', type=int, choices=[1,6,20], default=[1,6,20])
 	parser.add_argument('--scenes', nargs='+', choices=['city','sea'], default=['city','sea'])
-	parser.add_argument('--modes', nargs='+', choices=['baseline','offscreen','frames-only'], default=['baseline','offscreen'])
+	parser.add_argument('--modes', nargs='+', choices=['baseline','offscreen','offscreen-light','frames-only'], default=['baseline','offscreen'])
 	parser.add_argument('--seconds', type=int, default=60, help='simulation seconds per sample')
 	parser.add_argument('--repeats', type=int, default=1)
 	parser.add_argument('--cprofile', action='store_true', help='separate diagnostic; not clean frame measurements')

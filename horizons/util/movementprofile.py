@@ -26,15 +26,16 @@ def distribution(values):
 
 
 class MovementProfile:
-	MODES = ('baseline', 'offscreen', 'frames-only')
+	MODES = ('baseline', 'offscreen', 'offscreen-light', 'frames-only')
 
-	def __init__(self, session, fife_wrapper, mode='baseline', allow_experiment=False):
+	def __init__(self, session, fife_wrapper, mode='baseline', allow_experiment=False, cpu_profile=None):
 		if mode not in self.MODES:
 			raise ValueError(mode)
-		if mode == 'offscreen' and not allow_experiment:
+		if mode.startswith('offscreen') and not allow_experiment:
 			raise ValueError('offscreen counterfactual requires explicit opt-in')
 		self.session, self.fife, self.mode = session, fife_wrapper, mode
 		self.active = False
+		self.cpu_profile = cpu_profile
 		self._patches = []
 		self._tick_hooks = {}
 		self._contexts = {}
@@ -74,13 +75,15 @@ class MovementProfile:
 				return original(unit, *args, **kwargs)
 			kind, visible = profiler._context(unit)
 			key = (name, kind, 'visible' if visible else 'offscreen')
-			if graphical and profiler.mode == 'offscreen' and not visible:
+			if graphical and profiler.mode.startswith('offscreen') and not visible:
 				profiler._skipped.add(unit)
 				profiler.groups[key][0] += 1
 				profiler.groups[key][3] += 1
 				if method == '_update_graphics_movement':
 					return unit._next_target.x != unit.position.x and unit._next_target.y != unit.position.y
 				return None
+			if profiler.mode == 'offscreen-light':
+				return original(unit, *args, **kwargs)
 			wall, cpu = perf_counter_ns(), thread_time_ns()
 			previous = profiler._contexts.get(id(unit))
 			if method == '_move_tick':
@@ -113,6 +116,8 @@ class MovementProfile:
 					return original(tick_id)
 				wall, cpu = perf_counter_ns(), thread_time_ns()
 				try:
+					if self.cpu_profile is not None:
+						return self.cpu_profile.runcall(original, tick_id)
 					return original(tick_id)
 				finally:
 					self._record(('simulation_tick', 'all', 'all'), wall, cpu)
@@ -128,8 +133,10 @@ class MovementProfile:
 				('_create_graphics_route', 'route_creation', False),
 				('_follow_graphics_route', 'follow', False),
 				('_stand_still', 'stand_still', True)):
-				self._watch(MovingObject, method, name, graphical)
-			self._watch(ConcreteObject, 'act', 'animation', False)
+				if self.mode != 'offscreen-light' or graphical:
+					self._watch(MovingObject, method, name, graphical)
+			if self.mode != 'offscreen-light':
+				self._watch(ConcreteObject, 'act', 'animation', False)
 
 	def _frame_head(self):
 		if not self.active:

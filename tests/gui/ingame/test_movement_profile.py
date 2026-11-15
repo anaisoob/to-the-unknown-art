@@ -80,8 +80,8 @@ def test_real_engine_movement_profile(gui):
 	camera = city.warehouse.position.center if scene == 'city' else ship.position
 	session.view.center(camera.x, camera.y)
 	session.view.zoom = 1.0
-	profile = MovementProfile(session, horizons.globals.fife, mode, allow_experiment=True)
 	cpu_profile = cProfile.Profile() if os.environ.get('UH_MOVEMENT_CPROFILE') else None
+	profile = MovementProfile(session, horizons.globals.fife, mode, allow_experiment=True, cpu_profile=cpu_profile)
 	result = dict(speed=speed, scene=scene, seconds=seconds, mode=mode, order=order,
 	              camera=(camera.x, camera.y), initial_tick=Scheduler().cur_tick,
 	              software_rendering=os.environ.get('LIBGL_ALWAYS_SOFTWARE')=='1',
@@ -90,8 +90,6 @@ def test_real_engine_movement_profile(gui):
 	finished = []
 	def end():
 		profile.stop()
-		if cpu_profile:
-			cpu_profile.disable()
 		session.speed_set(0)
 		result['end_tick'] = Scheduler().cur_tick
 		record_snapshot(session, result, 'end', output)
@@ -100,8 +98,6 @@ def test_real_engine_movement_profile(gui):
 		result['start_tick'] = Scheduler().cur_tick
 		record_snapshot(session, result, 'start', output)
 		profile.start()
-		if cpu_profile:
-			cpu_profile.enable()
 		Scheduler().add_new_object(end, profile, run_in=seconds*GAME_SPEED.TICKS_PER_SECOND)
 	warmed = []
 	def warmup_done():
