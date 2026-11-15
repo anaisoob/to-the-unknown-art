@@ -236,6 +236,25 @@ Linux tarball in `dist/`).
      48-54 % / 27-32 % open sea; 200, 65 %, islands 70 ~11 700 in 4-5 islands,
      60-64 % / 40-45 %. About 35 000 sea tiles instead of 19 000: long ship path
      searches take about twice as long.
+   - Cliff coasts, proposed 2026-11-15 (not built; a bigger step of its own). Part of
+     each island's coast (e.g. 30-50 %) is high cliffs instead of beach, so the coast
+     itself defends a settlement: nothing is built on the cliffs, no ship lands there,
+     and a ball flies straight from the ship to its target and hits the cliff when it
+     passes over one, so buildings behind cliffs are safe from ships low on the sea;
+     a ship has to find a gap to fire through. Beaches stay where the warehouse and the
+     fishermen are (ships must land). The random map generator places the cliffs;
+     the AI prefers such coasts for settlements and puts its towers at the gaps
+     (TowerEvaluator). Work, largest first: cliff tiles in 4 rotations with straight
+     pieces, outer and inner corners and joins with beaches (Blender, as the animals,
+     or a script, as the waves and foam); the generator; the rules (a line-of-fire check
+     in Weapon.fire / on_impact, buildability, landing); the AI. Plan: the rules and
+     the generator first with plain stand-in tiles (e.g. darker rock) to see whether
+     it makes the game better; the art only when it does. Old savegames and maps keep
+     their coasts; only new random maps get cliffs.
+     Cheaper alternative with a similar effect: reefs, shallow water with rocks along
+     part of the coast that ships cannot enter, so they cannot come near enough to
+     reach the buildings behind. Only water art is needed, but there is no line of
+     fire to play with.
 
 ## Upstream issues
 
