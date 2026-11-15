@@ -18,7 +18,7 @@ def main():
 	parser.add_argument('--lib', type=Path, required=True, help='matching native library directory')
 	parser.add_argument('--test-site', type=Path, required=True, help='site-packages providing pytest and greenlet')
 	parser.add_argument('--output', type=Path, required=True)
-	parser.add_argument('--speeds', nargs='+', type=int, default=[1,5,20])
+	parser.add_argument('--speeds', nargs='+', type=int, choices=[1,6,20], default=[1,6,20])
 	parser.add_argument('--scenes', nargs='+', choices=['city','sea'], default=['city','sea'])
 	parser.add_argument('--modes', nargs='+', choices=['baseline','offscreen','frames-only'], default=['baseline','offscreen'])
 	parser.add_argument('--seconds', type=int, default=60, help='simulation seconds per sample')

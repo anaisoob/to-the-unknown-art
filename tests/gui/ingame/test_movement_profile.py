@@ -67,7 +67,7 @@ def test_real_engine_movement_profile(gui):
 	seconds = int(os.environ.get('UH_MOVEMENT_SECONDS', '60'))
 	output = Path(os.environ['UH_MOVEMENT_OUTPUT'])
 	output.parent.mkdir(parents=True, exist_ok=True)
-	assert speed in (1, 5, 20) and scene in ('city', 'sea') and seconds > 0
+	assert speed in (1, 6, 20) and scene in ('city', 'sea') and seconds > 0
 	gui.select([])
 	own = sorted((s for s in session.world.ships if s.owner is session.world.player), key=lambda s:s.worldid)
 	assert own
