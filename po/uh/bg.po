@@ -4417,3 +4417,23 @@ msgstr "Урок 1: Основи"
 #: horizons/gui/modules/singleplayermenu.py
 msgid "Tutorial 2: At sea"
 msgstr "Урок 2: В морето"
+
+#: horizons/gui/modules/settings.py
+msgid "Appearance"
+msgstr "Облик"
+
+#: horizons/gui/modules/settings.py
+msgid "Menu theme:"
+msgstr "Тема на менюто:"
+
+#: horizons/gui/modules/settings.py
+msgid "Light"
+msgstr "Светла"
+
+#: horizons/gui/modules/settings.py
+msgid "Dark"
+msgstr "Тъмна"
+
+#: horizons/gui/modules/settings.py
+msgid "Preview a theme. Confirm to save it, or cancel to keep the previous theme."
+msgstr "Преглед на тема. Потвърдете, за да я запазите, или откажете, за да остане предишната."

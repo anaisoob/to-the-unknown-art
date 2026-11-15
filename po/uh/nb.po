@@ -5171,3 +5171,23 @@ msgstr "Opplæring 1: Grunnlag"
 #: horizons/gui/modules/singleplayermenu.py
 msgid "Tutorial 2: At sea"
 msgstr "Opplæring 2: På havet"
+
+#: horizons/gui/modules/settings.py
+msgid "Appearance"
+msgstr "Utseende"
+
+#: horizons/gui/modules/settings.py
+msgid "Menu theme:"
+msgstr "Menytema:"
+
+#: horizons/gui/modules/settings.py
+msgid "Light"
+msgstr "Lyst"
+
+#: horizons/gui/modules/settings.py
+msgid "Dark"
+msgstr "Mørkt"
+
+#: horizons/gui/modules/settings.py
+msgid "Preview a theme. Confirm to save it, or cancel to keep the previous theme."
+msgstr "Forhåndsvis et tema. Bekreft for å lagre det, eller avbryt for å beholde det forrige temaet."

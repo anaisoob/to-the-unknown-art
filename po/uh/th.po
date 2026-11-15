@@ -4455,3 +4455,23 @@ msgstr "บทช่วยสอน 1: พื้นฐาน"
 #: horizons/gui/modules/singleplayermenu.py
 msgid "Tutorial 2: At sea"
 msgstr "บทช่วยสอน 2: กลางทะเล"
+
+#: horizons/gui/modules/settings.py
+msgid "Appearance"
+msgstr "รูปลักษณ์"
+
+#: horizons/gui/modules/settings.py
+msgid "Menu theme:"
+msgstr "ธีมเมนู:"
+
+#: horizons/gui/modules/settings.py
+msgid "Light"
+msgstr "สว่าง"
+
+#: horizons/gui/modules/settings.py
+msgid "Dark"
+msgstr "มืด"
+
+#: horizons/gui/modules/settings.py
+msgid "Preview a theme. Confirm to save it, or cancel to keep the previous theme."
+msgstr "ดูตัวอย่างธีม ยืนยันเพื่อบันทึก หรือยกเลิกเพื่อใช้ธีมเดิม"

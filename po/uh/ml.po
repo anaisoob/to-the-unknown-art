@@ -4372,3 +4372,23 @@ msgstr "ട്യൂട്ടോറിയൽ 1: അടിസ്ഥാനം"
 #: horizons/gui/modules/singleplayermenu.py
 msgid "Tutorial 2: At sea"
 msgstr "ട്യൂട്ടോറിയൽ 2: കടലിൽ"
+
+#: horizons/gui/modules/settings.py
+msgid "Appearance"
+msgstr "രൂപം"
+
+#: horizons/gui/modules/settings.py
+msgid "Menu theme:"
+msgstr "മെനു തീം:"
+
+#: horizons/gui/modules/settings.py
+msgid "Light"
+msgstr "ഇളം"
+
+#: horizons/gui/modules/settings.py
+msgid "Dark"
+msgstr "ഇരുണ്ട"
+
+#: horizons/gui/modules/settings.py
+msgid "Preview a theme. Confirm to save it, or cancel to keep the previous theme."
+msgstr "ഒരു തീം മുൻകൂട്ടി കാണുക. സംരക്ഷിക്കാൻ സ്ഥിരീകരിക്കുക, അല്ലെങ്കിൽ മുമ്പത്തെ തീം നിലനിർത്താൻ റദ്ദാക്കുക."

@@ -4463,3 +4463,23 @@ msgstr "튜토리얼 1: 기초"
 #: horizons/gui/modules/singleplayermenu.py
 msgid "Tutorial 2: At sea"
 msgstr "튜토리얼 2: 바다에서"
+
+#: horizons/gui/modules/settings.py
+msgid "Appearance"
+msgstr "모양"
+
+#: horizons/gui/modules/settings.py
+msgid "Menu theme:"
+msgstr "메뉴 테마:"
+
+#: horizons/gui/modules/settings.py
+msgid "Light"
+msgstr "밝게"
+
+#: horizons/gui/modules/settings.py
+msgid "Dark"
+msgstr "어둡게"
+
+#: horizons/gui/modules/settings.py
+msgid "Preview a theme. Confirm to save it, or cancel to keep the previous theme."
+msgstr "테마를 미리 봅니다. 확인하면 저장되고, 취소하면 이전 테마가 유지됩니다."

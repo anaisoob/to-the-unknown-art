@@ -4409,3 +4409,23 @@ msgstr "Εκμάθηση 1: Βασικά"
 #: horizons/gui/modules/singleplayermenu.py
 msgid "Tutorial 2: At sea"
 msgstr "Εκμάθηση 2: Στη θάλασσα"
+
+#: horizons/gui/modules/settings.py
+msgid "Appearance"
+msgstr "Εμφάνιση"
+
+#: horizons/gui/modules/settings.py
+msgid "Menu theme:"
+msgstr "Θέμα μενού:"
+
+#: horizons/gui/modules/settings.py
+msgid "Light"
+msgstr "Ανοιχτό"
+
+#: horizons/gui/modules/settings.py
+msgid "Dark"
+msgstr "Σκούρο"
+
+#: horizons/gui/modules/settings.py
+msgid "Preview a theme. Confirm to save it, or cancel to keep the previous theme."
+msgstr "Προεπισκόπηση θέματος. Επιβεβαιώστε για αποθήκευση ή ακυρώστε για να κρατήσετε το προηγούμενο θέμα."

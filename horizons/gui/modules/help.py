@@ -21,8 +21,8 @@
 
 from fife.extensions.pychan.widgets import Label
 
-from horizons.gui.style import apply_menu_theme
 from horizons.gui.modules.loadingscreen import GAMEPLAY_TIPS
+from horizons.gui.style import apply_menu_theme
 from horizons.gui.util import load_uh_widget
 from horizons.gui.widgets.imagebutton import OkButton
 from horizons.gui.windows import Window

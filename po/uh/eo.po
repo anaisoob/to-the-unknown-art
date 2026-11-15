@@ -4370,3 +4370,23 @@ msgstr "Lernilo 1: Bazoj"
 #: horizons/gui/modules/singleplayermenu.py
 msgid "Tutorial 2: At sea"
 msgstr "Lernilo 2: Sur la maro"
+
+#: horizons/gui/modules/settings.py
+msgid "Appearance"
+msgstr "Aspekto"
+
+#: horizons/gui/modules/settings.py
+msgid "Menu theme:"
+msgstr "Menua etoso:"
+
+#: horizons/gui/modules/settings.py
+msgid "Light"
+msgstr "Hela"
+
+#: horizons/gui/modules/settings.py
+msgid "Dark"
+msgstr "Malhela"
+
+#: horizons/gui/modules/settings.py
+msgid "Preview a theme. Confirm to save it, or cancel to keep the previous theme."
+msgstr "Antaŭrigardu etoson. Konfirmu por konservi ĝin, aŭ nuligu por teni la antaŭan etoson."

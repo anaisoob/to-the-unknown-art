@@ -5873,3 +5873,23 @@ msgstr "Samouczek 1: Podstawy"
 #: horizons/gui/modules/singleplayermenu.py
 msgid "Tutorial 2: At sea"
 msgstr "Samouczek 2: Na morzu"
+
+#: horizons/gui/modules/settings.py
+msgid "Appearance"
+msgstr "Wygląd"
+
+#: horizons/gui/modules/settings.py
+msgid "Menu theme:"
+msgstr "Motyw menu:"
+
+#: horizons/gui/modules/settings.py
+msgid "Light"
+msgstr "Jasny"
+
+#: horizons/gui/modules/settings.py
+msgid "Dark"
+msgstr "Ciemny"
+
+#: horizons/gui/modules/settings.py
+msgid "Preview a theme. Confirm to save it, or cancel to keep the previous theme."
+msgstr "Podgląd motywu. Potwierdź, aby go zapisać, lub anuluj, aby zachować poprzedni motyw."

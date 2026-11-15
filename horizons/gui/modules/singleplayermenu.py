@@ -32,9 +32,9 @@ from typing import Optional
 import horizons.globals
 from horizons.constants import LANGUAGENAMES, PATHS, VERSION
 from horizons.extscheduler import ExtScheduler
-from horizons.gui.style import apply_menu_theme
 from horizons.gui.modules.aidataselection import AIDataSelection
 from horizons.gui.modules.playerdataselection import PlayerDataSelection
+from horizons.gui.style import apply_menu_theme
 from horizons.gui.util import load_uh_widget, show_too_many_players
 from horizons.gui.widgets.minimap import Minimap, iter_minimap_points_colors
 from horizons.gui.windows import Window

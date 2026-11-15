@@ -4394,3 +4394,23 @@ msgstr "Tutorial 1: Bazele"
 #: horizons/gui/modules/singleplayermenu.py
 msgid "Tutorial 2: At sea"
 msgstr "Tutorial 2: Pe mare"
+
+#: horizons/gui/modules/settings.py
+msgid "Appearance"
+msgstr "Aspect"
+
+#: horizons/gui/modules/settings.py
+msgid "Menu theme:"
+msgstr "Tema meniului:"
+
+#: horizons/gui/modules/settings.py
+msgid "Light"
+msgstr "Luminoasă"
+
+#: horizons/gui/modules/settings.py
+msgid "Dark"
+msgstr "Întunecată"
+
+#: horizons/gui/modules/settings.py
+msgid "Preview a theme. Confirm to save it, or cancel to keep the previous theme."
+msgstr "Previzualizați o temă. Confirmați pentru a o salva sau anulați pentru a păstra tema anterioară."

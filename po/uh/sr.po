@@ -4388,3 +4388,23 @@ msgstr "Водич 1: Основе"
 #: horizons/gui/modules/singleplayermenu.py
 msgid "Tutorial 2: At sea"
 msgstr "Водич 2: На мору"
+
+#: horizons/gui/modules/settings.py
+msgid "Appearance"
+msgstr "Изглед"
+
+#: horizons/gui/modules/settings.py
+msgid "Menu theme:"
+msgstr "Тема менија:"
+
+#: horizons/gui/modules/settings.py
+msgid "Light"
+msgstr "Светла"
+
+#: horizons/gui/modules/settings.py
+msgid "Dark"
+msgstr "Тамна"
+
+#: horizons/gui/modules/settings.py
+msgid "Preview a theme. Confirm to save it, or cancel to keep the previous theme."
+msgstr "Преглед теме. Потврдите да је сачувате или откажите да задржите претходну тему."

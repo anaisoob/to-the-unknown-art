@@ -4371,3 +4371,23 @@ msgstr "Teagaisc 1: Bunús"
 #: horizons/gui/modules/singleplayermenu.py
 msgid "Tutorial 2: At sea"
 msgstr "Teagaisc 2: Ar muir"
+
+#: horizons/gui/modules/settings.py
+msgid "Appearance"
+msgstr "Cuma"
+
+#: horizons/gui/modules/settings.py
+msgid "Menu theme:"
+msgstr "Téama an roghchláir:"
+
+#: horizons/gui/modules/settings.py
+msgid "Light"
+msgstr "Geal"
+
+#: horizons/gui/modules/settings.py
+msgid "Dark"
+msgstr "Dorcha"
+
+#: horizons/gui/modules/settings.py
+msgid "Preview a theme. Confirm to save it, or cancel to keep the previous theme."
+msgstr "Réamhamharc ar théama. Deimhnigh chun é a shábháil, nó cealaigh chun an téama roimhe a choinneáil."
