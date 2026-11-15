@@ -117,6 +117,13 @@ Linux tarball in `dist/`).
        `maintain_ship_count`). Instead: a new pirate ship now and then (a few
        minutes after the last one sank), and a few of them at the same time on
        bigger maps or later in the game, but never too many (e.g. at most 3).
+   - Warehouse defence, proposed 2026-11-15 (not built yet; with the coastal ruins, in a new
+     branch): the warehouse fires at warships at war with its owner (the pirate too) within
+     about 12 tiles, two built-in cannons that need no cannons in stock; ships can damage it
+     but not destroy it (it holds the settlement), badly damaged it falls silent until
+     repaired. Other coastal buildings can be shot down and leave ruins for a while. Later a
+     coastal fort (from the citizens) for a stronger defence. Now a warehouse has 1000
+     health and nothing defends it: one frigate wears it down in about 5 minutes.
    - Pirate ambushes, agreed 2026-11-15 (not built yet). Now he hunts lone trading
      ships (PirateCombatManager) but roams to random points away from settlements,
      so he finds them by chance. Plan:
