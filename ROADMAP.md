@@ -103,7 +103,7 @@ Linux tarball in `dist/`).
      - the pirate ship has no fire animation (only idle and move; its powder smoke
        comes from horizons/world/combateffects.py): render fire_left/fire_right with
        cannons run out, maybe cannons on its deck at all;
-     - Done (feature/warehouse-defence): a message when an own ship is attacked
+     - Done (merged 2026-11-15): a message when an own ship is attacked
        (once a minute per ship; a click looks at where it was hit) and an alarm bell
        (development/make_alarm_sound.py, at most every 20 s) for attacked ships and
        shelled buildings; the horn stays the sound of an own attack order. Fixed on
@@ -121,7 +121,7 @@ Linux tarball in `dist/`).
        `maintain_ship_count`). Instead: a new pirate ship now and then (a few
        minutes after the last one sank), and a few of them at the same time on
        bigger maps or later in the game, but never too many (e.g. at most 3).
-   - Done (branch feature/warehouse-defence, 2026-11-15): the warehouse fires at warships
+   - Done (feature/warehouse-defence, merged 2026-11-15): the warehouse fires at warships
      at war with its owner (the pirate too) within 12 tiles of its middle, two built-in
      cannons that need no cannons in stock (`Battery`, horizons/world/building/battery.py);
      ships can damage it but not destroy it (`health_floor`), below 30 % health it falls

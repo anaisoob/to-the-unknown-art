@@ -162,6 +162,35 @@ place), **passive** or **flee** (sails away from approaching enemies).
 A ship that loses all its health heels over and sinks, with everything it
 carries.
 
+A trading ship that is shot at flees, to one of your warehouses if it can, and
+takes up its trade route again once nobody chases it.
+
+### Coastal defence
+
+Your **warehouse** has two cannons of its own: it fires at warships of players
+at war with you (the pirate too) that come within about 12 tiles. Ships can
+damage it but not destroy it; badly damaged it falls silent until it has
+mended. A **wooden tower** (pioneers, needs two cannons) fires a little further,
+at warships and soldiers, and holds out for minutes.
+
+Warships can also shell your other buildings, and you theirs: right-click an
+enemy building with a frigate selected. Only buildings can be hit, not fields,
+trees, deposits, roads or the main square. A damaged building mends itself once
+it is no longer under fire. One that loses all its health falls in a cloud of
+dust and leaves rubble for five minutes; you can build over it or tear it down.
+A mine or pit gives its deposit back instead.
+
+A **ship's bell** rings and a message appears when your ships or buildings are
+attacked; click the message to look there. A health bar shows over your
+buildings after a hit, over a building your ship attacks, and over a damaged
+building you select.
+
+A warship without orders (in any stance but passive) keeps out of the reach of
+enemy warehouses and towers:
+it does not chase targets under their guns, and when they fire at it, it pulls
+back just out of reach. A move or an attack you order goes on regardless.
+Computer players at war build towers along their coasts.
+
 The **pirate** sails around the sea and attacks trade ships that come near. A
 huker can't defend itself: keep pirates away from your trade routes with a
 frigate. If you sink the pirate ship, another one appears soon somewhere at sea.

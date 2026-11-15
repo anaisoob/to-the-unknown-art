@@ -34,7 +34,14 @@ report problems here, not to Unknown Horizons:
   and a horn call when you order an attack; a sinking ship heels over and goes under
   a rippling waterline, leaving rings of foam. Damaged ships sail slower and are
   repaired at their own warehouses, pirate ships mend at sea; fights last longer,
-  so there is time to react.
+  so there is time to react. Trading ships flee from warships, the pirate hunts
+  lone traders, and computer players build and keep a navy.
+- **Coastal defence:** the warehouse fires at hostile warships with two built-in
+  cannons and can be silenced but not destroyed; wooden towers are tougher.
+  Ships can shell buildings: they mend themselves, or are shot down in a cloud
+  of dust and leave rubble for a while. A ship's bell and a message tell you
+  when you are attacked. Warships keep out of enemy shore guns unless ordered,
+  and computer players at war build towers on their coasts.
 - **Animals:** fox and rabbit live on the islands next to the deer, with their
   own offspring; animals grow old, and hunters bring in rabbits too.
 - **Sound:** all music tracks play equally loud, and tracks you don't like can
