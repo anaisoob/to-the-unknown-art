@@ -95,3 +95,53 @@ def test_decoration_is_no_world_object():
 		instance = mock.Mock()
 		instance.getName.return_value = name
 		assert WorldObject.of_fife_instance(instance) is None
+
+
+def test_collapse_fades_in_game_time_and_is_removed_on_exit(monkeypatch):
+	from types import SimpleNamespace
+	from unittest.mock import Mock
+
+	effects = object.__new__(combateffects.CombatEffects)
+	effects.session = SimpleNamespace(timer=SimpleNamespace(ticks_per_second=0))
+	effects.effects = []
+	instance, layer = Mock(), Mock()
+	effects.collapses = [[instance, 0.0, 0.75, layer]]
+	effects._last_update = 10.0
+	monkeypatch.setattr(combateffects.time, 'monotonic', lambda: 10.25)
+	effects._update()
+	assert effects.collapses[0][1] == 0 # paused, no fade or disappearance
+	instance.get2dGfxVisual.assert_not_called()
+	effects.session.timer.ticks_per_second = combateffects.GAME_SPEED.TICKS_PER_SECOND
+	for instant in (10.5, 10.75, 11.0):
+		monkeypatch.setattr(combateffects.time, 'monotonic', lambda instant=instant: instant)
+		effects._update()
+	assert not effects.collapses
+	layer.deleteInstance.assert_called_once_with(instance)
+	# Leaving a game during a collapse must also release the decorative copy.
+	effects.collapses = [[instance, 0.0, 0.75, layer]]
+	monkeypatch.setattr(combateffects, 'ExtScheduler', Mock())
+	effects.end()
+	assert not effects.collapses
+	assert layer.deleteInstance.call_count == 2
+
+
+@pytest.mark.parametrize('building,water,expected', [
+	(True, False, 'building_hit'), (False, False, 'ground_hit'), (False, True, 'splash'),
+])
+def test_land_hits_are_distinct_from_sea_hits(building, water, expected, monkeypatch):
+	from unittest.mock import Mock
+
+	from horizons.util.shapes import Point, Rect
+
+	effects = object.__new__(combateffects.CombatEffects)
+	effects.active = True
+	effects.near_view = lambda x, y: True
+	effects._over_water = lambda position: water
+	effects.show = Mock()
+	monkeypatch.setattr(combateffects.AmbientSoundComponent, 'play_ambient_once', Mock())
+	target = Mock(is_building=True, position=Rect(Point(10, 10), 2, 2)) if building else None
+	point = Point(10, 11)
+	effects.impact(point, target)
+	assert effects.show.call_args.args[0] == expected
+	if building:
+		assert effects.show.call_args.args[1:] == (10.5, 11) # near the wall hit, not snapped to the centre

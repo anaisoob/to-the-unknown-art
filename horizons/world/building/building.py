@@ -254,6 +254,9 @@ class BasicBuilding(ComponentHolder, ConcreteObject):
 		from horizons.entities import Entities
 		owner, island = self.owner, self.island
 		coords = sorted(self.position.tuple_iter())
+		effects = getattr(self.session, 'combat_effects', None)
+		if effects is not None:
+			effects.collapse(self)
 		self.remove()
 		if not self.leaves_rubble:
 			return

@@ -21,7 +21,8 @@
 
 """What sea combat looks and sounds like near the view: powder smoke at the side of a
 ship that fires (if its graphics have no fire animation), a flash and splinters where
-a ball hits a ship, a column of water where it falls into the sea.
+a ball hits a ship, a column of water where it falls into the sea, earth dust
+on land and debris at walls. A collapsing building fades beneath a dust cloud.
 
 Only decoration of the local view: the game is only looked at (the damage is dealt in
 Weapon.on_impact either way), python random, nothing saved, so a multiplayer game
@@ -44,11 +45,15 @@ from horizons.util.loaders.actionsetloader import ActionSetLoader
 
 ACTION_SET = 'as_combatfx0'
 # seconds of game time an effect is shown (its animation, see development/make_combat_fx.py)
-DURATIONS = {'smoke': 1.6, 'splash': 1.2, 'hit': 0.9}
+DURATIONS = {'smoke': 1.6, 'splash': 1.2, 'hit': 0.9,
+             'ground_hit': 0.8, 'building_hit': 1.0, 'collapse': 1.8}
 SOUNDS = {
 	'hit': 'content/audio/sounds/cannon_hit.ogg', # development/make_impact_sounds.sh
 	'splash': 'content/audio/sounds/cannon_splash.ogg',
 	'sink': 'content/audio/sounds/ship_sinking.ogg',
+	'ground_hit': 'content/audio/sounds/ground_hit.ogg',
+	'building_hit': 'content/audio/sounds/building_hit.ogg',
+	'collapse': 'content/audio/sounds/building_collapse.ogg',
 }
 # seconds of game time a destroyed ship takes to sink: the 'sink' action of the ship
 # graphics (made by development/make_sink_frames.py) shows the sinking for 4 s, then
@@ -99,6 +104,7 @@ class CombatEffects:
 	def __init__(self, session):
 		self.session = session
 		self.effects = [] # [fife instance, age, lifetime, layer]
+		self.collapses = [] # decorative building copies, faded under the dust
 		self._object = None
 		self._last_update = None
 		from horizons.view import View
@@ -121,9 +127,10 @@ class CombatEffects:
 
 	def end(self):
 		ExtScheduler().rem_all_classinst_calls(self)
-		for instance, _age, _lifetime, layer in self.effects:
+		for instance, _age, _lifetime, layer in self.effects + self.collapses:
 			layer.deleteInstance(instance)
 		self.effects = []
+		self.collapses = []
 
 	def near_view(self, x, y):
 		centre = self.session.view.cam.getLocation().getExactLayerCoordinates()
@@ -167,13 +174,22 @@ class CombatEffects:
 		if not self.active or not self.near_view(position.x, position.y):
 			return
 		if unit_hit is not None and unit_hit.position.distance(position) <= HIT_DISTANCE:
-			centre = unit_hit.position.center
-			kind = 'hit'
-			x = centre.x + random.uniform(-0.4, 0.4)
-			y = centre.y + random.uniform(-0.4, 0.4)
+			if getattr(unit_hit, 'is_building', False):
+				# Keep the side hit, drawing slightly inward onto the visible wall.
+				# Unlike Rect.center, the sprite centre includes half tiles.
+				kind = 'building_hit'
+				x = min(max(position.x, unit_hit.position.left), unit_hit.position.right)
+				y = min(max(position.y, unit_hit.position.top), unit_hit.position.bottom)
+				x = (x + (unit_hit.position.left + unit_hit.position.right) / 2) / 2
+				y = (y + (unit_hit.position.top + unit_hit.position.bottom) / 2) / 2
+			else:
+				centre = unit_hit.position.center
+				kind = 'hit'
+				x = centre.x + random.uniform(-0.4, 0.4)
+				y = centre.y + random.uniform(-0.4, 0.4)
 		elif not self._over_water(position):
 			# a ball falling on land throws up earth, not a column of water
-			kind = 'hit'
+			kind = 'ground_hit'
 			x, y = position.x, position.y
 		else:
 			# the balls of a broadside are aimed at the same points every time: scatter
@@ -189,6 +205,32 @@ class CombatEffects:
 	def _over_water(self, position):
 		tile = self.session.world.get_tile(position)
 		return tile is None or tile.is_water
+
+	def collapse(self, building):
+		"""Only scenery: the real building and its gameplay disappear immediately.
+
+		A model-owned copy of its current appearance fades under dust, revealing
+		the rubble. It has no world id, callbacks or saved state.
+		"""
+		centre = building.position.center
+		if not self.active or not self.near_view(centre.x, centre.y):
+			return
+		if len(self.effects) + len(self.collapses) >= MAX_EFFECTS:
+			return
+		instance, _ = building.__class__.getInstance(
+			self.session, building.position.origin.x, building.position.origin.y,
+			action=building._action, rotation=building.rotation,
+			action_set_id=building._action_set_id,
+			world_id=f'combatfx_building_{next(_names):d}')
+		layer = self.session.view.layers[building.layer]
+		self.collapses.append([instance, 0.0, 0.75, layer])
+		position = instance.getLocationRef().getExactLayerCoordinates()
+		self.show('collapse', position.x, position.y)
+		# Larger footprints need a cloud at the edges too; at most four extras.
+		if max(building.position.width, building.position.height) > 2:
+			for dx, dy in ((-0.8, 0), (0.8, 0), (0, -0.8), (0, 0.8)):
+				self.show('collapse', position.x + dx, position.y + dy)
+		AmbientSoundComponent.play_ambient_once(SOUNDS['collapse'], centre)
 
 	def sink(self, ship):
 		"""*ship* was destroyed (and is removed right after this): let it go under where
@@ -222,7 +264,7 @@ class CombatEffects:
 
 	def show(self, action, x, y):
 		"""Play the effect *action* once at map position (x, y)."""
-		if len(self.effects) >= MAX_EFFECTS:
+		if len(self.effects) + len(self.collapses) >= MAX_EFFECTS:
 			return
 		if self._object is None:
 			self._object = _fife_object()
@@ -247,7 +289,7 @@ class CombatEffects:
 		self._last_update = now
 		# game time: faster with the game speed, nothing while paused
 		elapsed *= self.session.timer.ticks_per_second / GAME_SPEED.TICKS_PER_SECOND
-		if elapsed <= 0 or not self.effects:
+		if elapsed <= 0:
 			return
 		alive = []
 		for effect in self.effects:
@@ -257,3 +299,14 @@ class CombatEffects:
 			else:
 				alive.append(effect)
 		self.effects = alive
+		alive = []
+		for effect in self.collapses:
+			effect[1] += elapsed
+			if effect[1] >= effect[2]:
+				effect[3].deleteInstance(effect[0])
+			else:
+				# Let the dust build first, then fade the silhouette inside it.
+				fade = max(0.0, min(1.0, (effect[1] - 0.15) / 0.5))
+				effect[0].get2dGfxVisual().setTransparency(round(255 * fade))
+				alive.append(effect)
+		self.collapses = alive

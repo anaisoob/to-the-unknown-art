@@ -23,6 +23,10 @@ and its later development. The history of Unknown Horizons itself is in
 
 ### Sea combat
 
+- Cannon balls hitting land throw up earth dust; wall hits scatter timber and stone.
+  Buildings fade beneath a brief collapse cloud, revealing broken beams and masonry
+  in the rubble, with separate impact and collapse sounds.
+
 - A flash with splinters where a ball hits, a column of water where it falls into the sea, rising early and
   leaving ripples, with hit and splash sounds; powder smoke at the side of the
   pirate ship when it fires (it has no firing animation); a horn call when you
