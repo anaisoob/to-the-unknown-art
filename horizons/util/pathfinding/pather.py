@@ -240,6 +240,27 @@ class ShipPather(AbstractPather):
 		reach = range(-self.clearance, self.clearance + 1)
 		return {(x + dx, y + dy) for (x, y) in taken for dx in reach for dy in reach}
 
+	def _find_water_path(self, source, destination, blocked):
+		"""Open sea needs no A* frontier: its uniform-cost greedy route is the
+		same diagonal-first route A* selects. Any obstruction uses normal A*.
+		"""
+		nodes = self._get_path_nodes()
+		start = getattr(source, 'position', source)
+		target = getattr(destination, 'position', destination)
+		if self.move_diagonal and type(start) is Point and type(target) is Point:
+			x, y = start.to_tuple()
+			tx, ty = target.to_tuple()
+			if all(type(value) is int for value in (x, y, tx, ty)):
+				path = []
+				while (x, y) in nodes and (x, y) not in blocked:
+					path.append((x, y))
+					if x == tx and y == ty:
+						return path
+					x += (tx > x) - (tx < x)
+					y += (ty > y) - (ty < y)
+		return FindPath()(source, destination, nodes, blocked,
+		                  self.move_diagonal, self.make_target_walkable)
+
 	def _find_path(self, source, destination):
 		"""Prefer a path that keeps clear of other ships. Where there is none (a narrow
 		channel, a crowded harbour, a destination next to another ship), only the tiles
@@ -255,12 +276,11 @@ class ShipPather(AbstractPather):
 			target = getattr(destination, 'position', destination)
 			crowded.difference_update(target.tuple_iter())
 			crowded |= self._other_ships_coords()
-			path = FindPath()(source, destination, self._get_path_nodes(), crowded,
-			                  self.move_diagonal, self.make_target_walkable)
+			path = self._find_water_path(source, destination, crowded)
 			if path is not None:
 				self._clear_path = path
 				return path
-		path = super()._find_path(source, destination)
+		path = self._find_water_path(source, destination, self._get_blocked_coords())
 		if path is None and not self.unit.is_moving():
 			# e.g. a ship lies in the only way out of a bay: set out through it anyway;
 			# there, the ship waits for it to move away (see patience), then passes.
@@ -268,8 +288,7 @@ class ShipPather(AbstractPather):
 			# then try the tiles around it).
 			target = getattr(destination, 'position', destination)
 			taken = self._other_ships_coords().intersection(target.tuple_iter())
-			path = FindPath()(source, destination, self._get_path_nodes(), taken,
-			                  self.move_diagonal, self.make_target_walkable)
+			path = self._find_water_path(source, destination, taken)
 		return path
 
 	def move_on_path(self, path, source=None, destination_in_building=False):
@@ -358,7 +377,12 @@ class RoadPather(AbstractPather):
 			nodes.road_cache_hits += 1
 			cache.move_to_end(key)
 			path = cache[key]
-			return None if path is None else list(path)
+			if path is None:
+				return None
+			# Even a reused path must still belong to the current road graph.
+			if all(c in nodes.road_nodes or c in key[1] or c in key[3] for c in path):
+				return list(path)
+			del cache[key]
 		nodes.road_cache_misses += 1
 		path = super()._find_path(source, destination)
 		cache[key] = None if path is None else tuple(path)
