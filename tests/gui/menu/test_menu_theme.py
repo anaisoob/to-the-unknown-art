@@ -152,3 +152,20 @@ def test_confirmation_actions_in_both_themes(gui):
 		with gui.handler(popup):
 			assert not horizons.main.gui.windows.open_popup('Discard changes', 'Discard these changes?', show_cancel_button=True)
 	preview_menu_theme(None)
+
+
+@gui_test(timeout=60)
+def test_cancelling_the_reset_keeps_the_changes(gui):
+	gui.trigger('menu/settings_label')
+	gui.find('menu_theme').select('Dark')
+	assert current_menu_theme() == 'dark'
+
+	def cancel_reset():
+		gui.trigger('popup_window/cancelButton')
+
+	with gui.handler(cancel_reset):
+		gui.trigger('settings_window/defaultButton')
+	assert gui.find('menu_theme').getData() == 1
+	assert current_menu_theme() == 'dark'
+	gui.trigger('settings_window/okButton')
+	assert _saved_theme() == 'dark'

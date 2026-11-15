@@ -148,8 +148,10 @@ class SettingsDialog(PickBeltWidget, Window):
 	def open(self, **kwargs):
 		# Hotkey changes are written to the settings right away; remember the
 		# bindings to undo them on cancel. Not in show(): that also runs when a
-		# popup on top of the dialog (e.g. 'overwrite this key?') closes.
+		# popup on top of the dialog (e.g. 'overwrite this key?', a cancelled
+		# reset) closes, and must keep what the player changed so far.
 		self._saved_key_bindings = horizons.globals.fife.get_key_bindings()
+		self._init_settings()
 		return super().open(**kwargs)
 
 	def _cancel(self):
@@ -165,7 +167,6 @@ class SettingsDialog(PickBeltWidget, Window):
 		self._cancel()
 
 	def show(self):
-		self._init_settings()
 		apply_menu_theme(self.widget)
 		self.widget.show()
 
