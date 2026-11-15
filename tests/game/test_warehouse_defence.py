@@ -53,6 +53,12 @@ def enemy(s, p, war=True):
 	return other
 
 
+def without_own_ships(s, p):
+	"""Remove the ship of settle(): a unit, a hostile frigate would make it its target."""
+	for own in [ship for ship in s.world.ships if ship.owner is p]:
+		own.remove()
+
+
 def frigate(owner, point):
 	ship = CreateUnit(owner.worldid, UNITS.FRIGATE, point.x, point.y)(issuer=owner)
 	ship.stance = NoneStance # it neither moves nor fires back by itself
@@ -176,23 +182,6 @@ def test_damaged_buildings_mend_themselves(s, p):
 
 
 @game_test()
-def test_warships_attack_a_warehouse_only_when_ordered(s, p):
-	"""The warehouse defends itself: a warship holding its ground near it does not take it
-	for a target by itself, though it is shot at."""
-	settlement, island = settle(s)
-	warehouse = settlement.warehouse
-	for own in [ship for ship in s.world.ships if ship.owner is p]:
-		own.remove() # the ship of settle(): a unit, it would be the target
-	other = enemy(s, p)
-	ship = frigate(other, NEAR)
-	ship.stance = HoldGroundStance
-	s.run(seconds=20)
-	assert ship.get_attack_target() is None
-	assert health(warehouse).health == health(warehouse).max_health
-	assert health(ship).health < health(ship).max_health
-
-
-@game_test()
 def test_fields_and_deposits_are_not_shot_at(s, p):
 	"""Nature would be gone for good at the first hit (10 health)."""
 	settlement, island = settle(s)
@@ -264,3 +253,50 @@ def test_a_tower_fires_at_warships_but_not_at_trading_ships(s, p):
 	s.run(seconds=30)
 	assert health(ship).health < health(ship).max_health
 	assert health(trader).health == health(trader).max_health
+
+
+@game_test()
+def test_a_warship_without_orders_pulls_back_out_of_the_warehouses_reach(s, p):
+	settlement, island = settle(s)
+	home = settlement.warehouse.position.center
+	without_own_ships(s, p)
+	other = enemy(s, p)
+	idle = frigate(other, NEAR)
+	idle.stance = HoldGroundStance
+	s.run(seconds=40)
+	assert home.distance(idle.position) > Battery.RANGE
+	assert idle.get_attack_target() is None # it did not take the warehouse on
+	s.run(seconds=60)
+	assert home.distance(idle.position) > Battery.RANGE # and stays out
+
+
+@game_test()
+def test_a_warship_ordered_to_attack_the_warehouse_keeps_at_it(s, p):
+	settlement, island = settle(s)
+	warehouse = settlement.warehouse
+	without_own_ships(s, p)
+	other = enemy(s, p)
+	ship = frigate(other, NEAR)
+	ship.stance = HoldGroundStance
+	ship.attack(warehouse)
+	s.run(seconds=30)
+	assert ship.get_attack_target() is warehouse
+	assert health(warehouse).health < health(warehouse).max_health
+
+
+def test_what_takes_cannon_fire():
+	from unittest import mock
+
+	from horizons.world.building.nature import NatureBuilding
+	from horizons.world.building.storages import MainSquare
+	def takes(cls, **attrs):
+		building = mock.Mock(spec=cls)
+		building.shootable, building.walkable = cls.shootable, cls.walkable
+		building.owner = attrs.get('owner', object())
+		building.has_component.return_value = True
+		return BasicBuilding.takes_cannon_fire(building)
+	assert takes(BasicBuilding)
+	assert not takes(BasicBuilding, owner=None)
+	assert not takes(NatureBuilding) # fields, trees, deposits
+	assert not takes(MainSquare) # a square
+	assert not takes(Rubble)

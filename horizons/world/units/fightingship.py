@@ -19,8 +19,11 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+from horizons.component.stancecomponent import NoneStance
 from horizons.constants import GAME_SPEED, WEAPONS
+from horizons.util.shapes import Annulus
 from horizons.world.units.ship import Ship
+from horizons.world.units.unitexeptions import MoveNotPossible
 from horizons.world.units.weaponholder import MovingWeaponHolder
 
 
@@ -44,6 +47,29 @@ class FightingShip(MovingWeaponHolder, Ship):
 		# stance went back to the enemy as soon as the attack had stopped)
 		self.stop_attack()
 		super().go(x, y)
+
+	def shelled_from(self, centre, reach):
+		"""A warehouse or tower (at *centre*, cannons reaching *reach* tiles) fired at this
+		ship. Without an order (it lies still and attacks nothing) it pulls back just out
+		of reach, rather than lying there as a target or taking the building on by itself;
+		a move or an attack it was given goes on. Not with NoneStance (it does nothing by
+		itself: the pirate's ships, which the pirate steers)."""
+		if self.stance is NoneStance or self.is_moving() or self.is_attacking():
+			return
+		if self not in self.session.world.ships:
+			return
+		for destination in (Annulus(centre, reach + 2, reach + 4), Annulus(centre, reach + 2, reach + 8)):
+			try:
+				self.move(destination, callback=self._held_here)
+				return
+			except MoveNotPossible:
+				pass
+
+	def _held_here(self):
+		"""After pulling back: the stance holds the new place (it does not sail back)."""
+		stance = self.get_component(self.stance)
+		if hasattr(stance, 'return_position'):
+			stance.return_position = self.position.center.copy()
 
 	def fire_all_weapons(self, dest, rotate=True):
 		"""

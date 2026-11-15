@@ -69,6 +69,13 @@ and its later development. The history of Unknown Horizons itself is in
   damaged building is selected. You are told when your buildings come under
   fire, when one is shot down and when a warehouse falls silent. Warships
   attack buildings only when ordered to.
+- Only what cannon balls can damage can be attacked: no longer fields,
+  deposits, roads or the main square (an open square, which balls never
+  damaged; the health bars seen when attacking it were those of the buildings
+  around it).
+- A warship without orders that a warehouse or tower fires at pulls back just
+  out of its reach, instead of lying there as a target; one you sent or ordered
+  to attack goes on.
 - The wooden tower is tougher (3000 health instead of 1000) and, like the
   warehouse, fires at warships and soldiers only, not at trading ships.
 - Computer players at war (with another player, or just attacked, by the pirate

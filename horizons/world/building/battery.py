@@ -103,6 +103,9 @@ class Battery:
 		origin = self.position.center
 		for weapon in ready:
 			weapon.fire(dest, origin, self.owner)
+		shelled_from = getattr(target, 'shelled_from', None)
+		if shelled_from is not None:
+			shelled_from(origin, self.RANGE)
 		self.log.debug("%s fired at %s", self, target)
 		effects = getattr(self.session, 'combat_effects', None)
 		if effects is not None:

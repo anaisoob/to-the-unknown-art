@@ -138,6 +138,10 @@ Linux tarball in `dist/`).
      (`NavyPlanner.at_war`: war with a non-pirate player, or alarmed), only with the
      cannons in stock; `TowerEvaluator` prefers sea not yet covered and own buildings.
      tests/game/long/test_ai_towers.py.
+     `BasicBuilding.takes_cannon_fire` decides what balls damage and what the attack
+     cursor accepts (not nature, roads, ruins, the main square). A warship without
+     orders shelled by a warehouse or tower pulls back out of reach
+     (`FightingShip.shelled_from`, not with NoneStance).
      Open: a stone coastal fort for the citizens (new graphics; like the warehouse it
      would only fall silent); the AI does not shell settlements;
      repairs of buildings are free (like those of ships, see "repair at the warehouse

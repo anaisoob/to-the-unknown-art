@@ -132,6 +132,12 @@ class BasicBuilding(ComponentHolder, ConcreteObject):
 		"""Returns whether the building currently pays the running costs for status 'active'"""
 		return (self.running_costs > self.running_costs_inactive)
 
+	def takes_cannon_fire(self):
+		"""Whether cannon balls damage it (and it can be attacked): not nature (shootable),
+		roads, ruins and squares (walkable), nor what has no owner or no health."""
+		return (self.shootable and not self.walkable and self.owner is not None
+		        and self.has_component(HealthComponent))
+
 	def start_repairs(self):
 		"""Called by HealthComponent.deal_damage when the building was hit and still stands."""
 		self._tell_owner('BUILDING_SHELLED')

@@ -103,6 +103,9 @@ class AttackingTool(SelectionTool):
 			if not self.session.world.diplomacy.are_enemies(local_player, instance.owner) \
 				and not evt.isShiftPressed():
 				continue
+			takes_cannon_fire = getattr(instance, 'takes_cannon_fire', None)
+			if takes_cannon_fire is not None and not takes_cannon_fire():
+				continue # a building balls do not damage (a deposit, a field, the main square)
 			if instance.has_component(HealthComponent):
 				target = instance
 		return target

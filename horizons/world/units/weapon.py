@@ -129,8 +129,7 @@ class Weapon:
 	def _buildings_hit(cls, session, position, radius, owner_id):
 		"""Buildings within *radius* of *position* that a ball fired by *owner_id* damages:
 		those of players at war with the shooter, so that no player's balls hurt his own
-		buildings or those of a third. Not roads and ruins (walkable), nor nature: fields,
-		trees and deposits (BasicBuilding.shootable)."""
+		buildings or those of a third, and only what BasicBuilding.takes_cannon_fire."""
 		if owner_id is None:
 			return []
 		try:
@@ -142,9 +141,8 @@ class Weapon:
 		for coords in Circle(position, radius).tuple_iter():
 			tile = session.world.get_tile(Point(*coords))
 			building = None if tile is None else tile.object
-			if (building is None or building.worldid in buildings or building.walkable
-			    or not building.shootable or building.owner is None
-			    or not building.has_component(HealthComponent)
+			if (building is None or building.worldid in buildings
+			    or not building.takes_cannon_fire()
 			    or not diplomacy.are_enemies(shooter, building.owner)):
 				continue
 			buildings[building.worldid] = building

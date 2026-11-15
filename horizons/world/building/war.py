@@ -40,6 +40,9 @@ class Tower(BuildableSingle, StationaryWeaponHolder, BasicBuilding):
 
 	def fire_all_weapons(self, dest, rotate=True):
 		super().fire_all_weapons(dest, rotate)
+		shelled_from = getattr(self._target, 'shelled_from', None)
+		if shelled_from is not None and self._fired_weapons_number:
+			shelled_from(self.position.center, self._max_range)
 
 	def _stance_tick(self):
 		"""Fire at the nearest enemy in range: warships (the pirate too) and soldiers, not
