@@ -48,6 +48,11 @@ class NavyPlanner:
 	  and never more than max_ships.
 	The state is not saved: after loading, the AI looks around again (its memory of
 	sightings and attacks starts empty).
+
+	It also keeps a map of danger (danger_near), for where to put towers: cells of
+	DANGER_CELL tiles where it saw hostile warships near its settlements (danger_seen
+	each time) or where its buildings and ships were hit (danger_hit), fading out over
+	danger_minutes.
 	"""
 
 	log = logging.getLogger("ai.aiplayer.navy")
@@ -56,6 +61,7 @@ class NavyPlanner:
 	HOME_GUARD = 2
 	SIGHT = 30 # tiles around its warehouses and ships in which the AI sees warships
 	ATTACK_SIGHT = 20 # tiles: a hostile warship this close when a ship took damage
+	DANGER_CELL = 5 # tiles: the danger map is kept in cells of this size
 
 	def __init__(self, owner):
 		self.owner = owner
@@ -68,6 +74,7 @@ class NavyPlanner:
 		self._sunk_under_fire = False # a ship of it was removed near a hostile warship
 		self._warships = set() # its warships at the last tick
 		self.wanted = 0
+		self._danger = {} # {(cell x, cell y): (weight, tick of the last note)}
 		Scheduler().add_new_object(Callback(self.tick), self, run_in=1)
 
 	def end(self):
@@ -89,6 +96,35 @@ class NavyPlanner:
 			if world.diplomacy.are_enemies(self.owner, player):
 				return True
 		return False
+
+	def note_danger(self, position, weight):
+		"""Remember danger at *position* (a Point): a hostile warship there, or a hit."""
+		cell = (position.x // self.DANGER_CELL, position.y // self.DANGER_CELL)
+		now = Scheduler().cur_tick
+		self._danger[cell] = (self._danger_weight(cell, now) + weight, now)
+
+	def _danger_weight(self, cell, now):
+		"""The weight of *cell* now: it fades out over danger_minutes after the last note."""
+		if cell not in self._danger:
+			return 0.0
+		weight, tick = self._danger[cell]
+		fade = self.personality.danger_minutes * 60 * GAME_SPEED.TICKS_PER_SECOND
+		return weight * max(0.0, 1.0 - (now - tick) / fade)
+
+	def danger_near(self, point, radius):
+		"""The danger noted within *radius* tiles of *point* (cell centres)."""
+		now = Scheduler().cur_tick
+		size = self.DANGER_CELL
+		total = 0.0
+		for cell in self._danger:
+			cx, cy = cell[0] * size + size / 2, cell[1] * size + size / 2
+			if (cx - point.x) ** 2 + (cy - point.y) ** 2 <= radius * radius:
+				total += self._danger_weight(cell, now)
+		return total
+
+	def _forget_danger(self, now):
+		for cell in [cell for cell in self._danger if self._danger_weight(cell, now) <= 0]:
+			del self._danger[cell]
 
 	def warships(self):
 		return [ship for ship in self.owner.ships
@@ -127,6 +163,11 @@ class NavyPlanner:
 				points.append(warehouse.position.center)
 		return points
 
+	def _settlement_points(self):
+		return [warehouse.position.center
+		        for settlement_manager in self.owner.settlement_managers
+		        for warehouse in settlement_manager.settlement.buildings_by_id.get(BUILDINGS.WAREHOUSE, [])]
+
 	def _look_around(self, now):
 		points = self._lookout_points()
 		seen = {} # {player: {ship, ...}}
@@ -139,6 +180,11 @@ class NavyPlanner:
 			sightings = self._sightings.setdefault(player, {})
 			for ship in ships:
 				sightings[ship] = now
+			if self._is_hostile(player):
+				for ship in sorted(ships, key=lambda ship: ship.worldid):
+					if any(point.distance(ship.position) <= self.SIGHT for point in self._settlement_points()):
+						self.note_danger(ship.position, self.personality.danger_seen)
+		self._forget_danger(now)
 		# a warship counts until it was not seen for a while, or sank
 		forget = self.personality.forget_minutes * 60 * GAME_SPEED.TICKS_PER_SECOND
 		alive = set(self.session.world.ships)
@@ -164,6 +210,7 @@ class NavyPlanner:
 			health[ship] = ship.get_component(HealthComponent).health
 			if health[ship] < self._health.get(ship, health[ship]) and self._hostile_warship_near(ship.position):
 				damaged = True
+				self.note_danger(ship.position, self.personality.danger_hit)
 		self._health = health
 		if self._sunk_under_fire:
 			damaged = True

@@ -344,6 +344,9 @@ class DefaultPersonality:
 		alarm_minutes = 5
 		residences_per_ship = 15 # at most one warship per this many residences (at least one)
 		max_ships = 6
+		danger_seen = 1.0 # danger noted for a hostile warship seen near a settlement (every 30 s)
+		danger_hit = 3.0 # ... for a hit on one of its buildings or ships
+		danger_minutes = 20 # a note fades out over this time
 
 	class FaithGoal:
 		enabled = True
@@ -491,8 +494,9 @@ class DefaultPersonality:
 
 	class TowerEvaluator:
 		coast_distance = 3 # a tower stands at most this many tiles from the sea
-		new_sea_importance = 1.0 # per tile of sea in its range not yet covered by the warehouse or a tower
-		building_importance = 3.0 # per building of its own in its range
+		building_importance = 10.0 # per building in its reach not covered by the warehouse or a tower
+		danger_importance = 4.0 # per unit of danger (NavyPlanner.danger_near) in its reach
+		new_sea_importance = 0.1 # per tile of sea in its reach not yet covered (tells similar places apart)
 		alignment_importance = 0.5
 
 	class SignalFireEvaluator:

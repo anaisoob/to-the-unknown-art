@@ -27,9 +27,9 @@ from horizons.ai.aiplayer.constants import BUILDING_PURPOSE
 from horizons.constants import BUILDINGS
 from horizons.world.building.battery import Battery
 
-# tiles of sea the evaluator looks at around a tower (its cannons reach 15 from the middle;
-# the near sea is where ships shell the coast)
-COVER_RADIUS = 10
+# tiles a tower's cannons reach from its middle (the range of a cannon; Tower sets no less)
+TOWER_REACH = 15
+SEA_STEP = 2 # the sea in reach is counted on every SEA_STEP-th tile (fast enough, as exact)
 
 
 class AbstractTower(AbstractBuilding):
@@ -63,34 +63,53 @@ class AbstractTower(AbstractBuilding):
 
 
 class TowerEvaluator(BuildingEvaluator):
+	"""Where a tower defends most: its own buildings in its reach that the warehouse and
+	the other towers do not cover yet come first, then the danger noted there
+	(NavyPlanner.danger_near: hostile warships seen, hits taken), then sea not covered
+	yet, which only tells similar places apart."""
 	need_collector_connection = False
 
 	@classmethod
 	def create(cls, area_builder, x, y, orientation):
 		builder = BasicBuilder.create(BUILDINGS.WOODEN_TOWER, (x, y), orientation)
 		settlement = area_builder.settlement
+		owner = area_builder.owner
 		centre = builder.position.center
-		# what already covers the sea: the warehouse's cannons and the towers built
-		guards = [(warehouse.position.center, Battery.RANGE)
-		          for warehouse in settlement.buildings_by_id.get(BUILDINGS.WAREHOUSE, [])]
-		guards += [(tower.position.center, COVER_RADIUS)
-		           for tower in settlement.buildings_by_id.get(BUILDINGS.WOODEN_TOWER, [])]
+		reach2 = TOWER_REACH * TOWER_REACH
+
+		# what already guards: the warehouse's cannons and the towers built
+		guards = [(w.position.center, Battery.RANGE) for w in settlement.buildings_by_id.get(BUILDINGS.WAREHOUSE, [])]
+		guards += [(t.position.center, TOWER_REACH) for t in settlement.buildings_by_id.get(BUILDINGS.WOODEN_TOWER, [])]
 		guards = [(guard.x, guard.y, reach * reach) for guard, reach in guards]
+
+		def guarded(px, py):
+			return any((px - gx) ** 2 + (py - gy) ** 2 <= r2 for gx, gy, r2 in guards)
+
+		buildings = 0
+		for building in settlement.buildings:
+			if not building.takes_cannon_fire():
+				continue
+			bc = building.position.center
+			if (bc.x - centre.x) ** 2 + (bc.y - centre.y) ** 2 <= reach2 and not guarded(bc.x, bc.y):
+				buildings += 1
+
 		water = area_builder.session.world.water
 		new_sea = 0
-		for (x, y) in builder.position.get_radius_coordinates(COVER_RADIUS):
-			if (x, y) in water and not any((x - gx) ** 2 + (y - gy) ** 2 <= reach2
-			                               for gx, gy, reach2 in guards):
-				new_sea += 1
-		if not new_sea:
+		for px in range(centre.x - TOWER_REACH, centre.x + TOWER_REACH + 1, SEA_STEP):
+			for py in range(centre.y - TOWER_REACH, centre.y + TOWER_REACH + 1, SEA_STEP):
+				if (px - centre.x) ** 2 + (py - centre.y) ** 2 <= reach2 and (px, py) in water \
+				   and not guarded(px, py):
+					new_sea += 1
+		if not buildings and not new_sea:
 			return None # nothing to guard that is not guarded yet
-		buildings = sum(1 for building in settlement.buildings
-		                if not building.walkable and building.position.distance(centre) <= COVER_RADIUS)
 
-		personality = area_builder.owner.personality_manager.get('TowerEvaluator')
+		planner = getattr(owner, 'navy_planner', None)
+		danger = planner.danger_near(centre, TOWER_REACH) if planner is not None else 0.0
+
+		personality = owner.personality_manager.get('TowerEvaluator')
 		alignment = cls._get_alignment(area_builder, builder.position.tuple_iter())
-		value = (new_sea * personality.new_sea_importance + buildings * personality.building_importance
-		         + alignment * personality.alignment_importance)
+		value = (buildings * personality.building_importance + danger * personality.danger_importance
+		         + new_sea * personality.new_sea_importance + alignment * personality.alignment_importance)
 		return TowerEvaluator(area_builder, builder, value)
 
 	@property

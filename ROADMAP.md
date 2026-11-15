@@ -137,7 +137,10 @@ Linux tarball in `dist/`).
      Wooden tower: 3000 health, fires at warships and soldiers only (`Tower._stance_tick`).
      AI: `CoastalTowerGoal` builds 2 towers per settlement on the coast while at war
      (`NavyPlanner.at_war`: war with a non-pirate player, or alarmed), only with the
-     cannons in stock; `TowerEvaluator` prefers sea not yet covered and own buildings.
+     cannons in stock; `TowerEvaluator`: own buildings in reach (15) not guarded yet first,
+     then danger (`NavyPlanner.danger_near`: hostile warships seen near settlements, hits
+     on its buildings and ships, fading over 20 min, not saved), sea only to tell similar
+     places apart. Buildings in a tower's reach: 4.8 on average before, 12.9 after.
      tests/game/long/test_ai_towers.py.
      `BasicBuilding.takes_cannon_fire` decides what balls damage and what the attack
      cursor accepts (not nature, roads, ruins, the main square). A warship without
