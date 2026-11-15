@@ -82,9 +82,9 @@ def test_a_trading_ship_shot_at_flees_and_then_stays(s, p):
 	frigate.stance = NoneStance
 	s.run(seconds=ship_module.FLEE_CALM)
 	assert huker._flight is not None
-	# the frigate gives up: calm again, and as it was idle before, it stays
+	# the frigate gives up and sails off: calm again, and as it was idle before, it stays
 	frigate.stop_attack()
-	frigate.stop()
+	frigate.move(Point(45, 45))
 	s.run(seconds=ship_module.FLEE_CALM + 2 * ship_module.FLEE_CHECK)
 	assert huker._flight is None
 	s.run(seconds=10)
@@ -145,10 +145,32 @@ def test_a_fleeing_ship_takes_up_its_trade_route_again(s, p):
 	frigate.stance = NoneStance
 	huker = CreateUnit(p1.worldid, UNITS.PLAYER_SHIP, -8, 30)(issuer=p1)
 	huker.route = mock.Mock(enabled=True)
+	huker.route.get_next_destination.return_value = {'warehouse': mock.Mock(position=Point(-8, 0))}
 	huker.under_fire()
 	assert huker._flight['resume'] == 'route'
 	AddNeutralPair(p0, p1).execute(s)
 	s.run(seconds=2 * ship_module.FLEE_CHECK)
+	assert huker._flight is None
+	huker.route.move_to_next_route_warehouse.assert_called_once_with(advance_waypoint=False)
+
+
+@game_test()
+def test_a_fleeing_ship_waits_while_its_warehouse_is_attacked(s, p):
+	"""Shot at near its warehouse: it does not sail back while the warship lies there."""
+	p0, p1 = two_players(s)
+	frigate = CreateUnit(p0.worldid, UNITS.FRIGATE, -8, 45)(issuer=p0)
+	frigate.stance = NoneStance
+	huker = CreateUnit(p1.worldid, UNITS.PLAYER_SHIP, -8, 25)(issuer=p1)
+	huker.route = mock.Mock(enabled=True)
+	huker.route.get_next_destination.return_value = {'warehouse': mock.Mock(position=Point(-8, 40))}
+	huker.under_fire()
+	assert huker._flight is not None
+	s.run(seconds=ship_module.FLEE_CALM + 2 * ship_module.FLEE_CHECK)
+	assert huker.position.distance(frigate.position) > ship_module.FLEE_SAFE
+	assert huker._flight is not None, 'it sailed back to the warship'
+	huker.route.move_to_next_route_warehouse.assert_not_called()
+	frigate.move(Point(45, 0)) # the warship sails off
+	s.run(seconds=30)
 	assert huker._flight is None
 	huker.route.move_to_next_route_warehouse.assert_called_once_with(advance_waypoint=False)
 

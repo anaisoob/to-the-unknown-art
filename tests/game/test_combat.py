@@ -358,3 +358,17 @@ def test_the_attacker_sails_closer_before_the_first_shot(s, p):
 	assert frigate.position.distance(target.position.center) <= 10
 	s.run(seconds=10)
 	assert health(target) < max_health(target)
+
+
+@game_test()
+def test_balls_fired_from_further_away_miss_more_often(s, p):
+	cannon = Weapon(s, WEAPONS.CANNON)
+	target = Point(20, 20)
+
+	def hits(distance):
+		landed = [cannon._scatter(target, distance) for _ in range(400)]
+		return sum(1 for point in landed if point.distance(target) <= cannon.attack_radius) / len(landed)
+
+	assert hits(5) == 1
+	assert 0.6 < hits(9) < 0.9
+	assert hits(15) < 0.45

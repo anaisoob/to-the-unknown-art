@@ -58,14 +58,16 @@ PIRATE_REPAIR_SHARE = 0.01
 # FLEE_DISTANCE tiles further straight away from it. Every FLEE_CHECK seconds it looks again;
 # FLEE_CALM seconds after the last shot, if no hostile warship is nearer than FLEE_SAFE
 # or chases it, or with no hostile warship within FLEE_SIGHT at all, it takes up what it
-# was doing (its trade route, a move order, an AI mission). Being faster than a warship,
+# was doing (its trade route, a move order, an AI mission), but only once no hostile
+# warship lies within FLEE_SAFE of where that leads (its home warehouse under attack: it
+# waits where it is). Being faster than a warship,
 # a trading ship gets away from a chase. A flight is saved: after loading, the ship
 # flees on, and takes up its way afterwards (table ship_flight).
 FLEE_SIGHT = 25
 FLEE_DISTANCE = 25
 FLEE_CHECK = 2
-FLEE_CALM = 20
-FLEE_SAFE = 18 # tiles: calm again only with no hostile warship nearer, or chasing it
+FLEE_CALM = 30
+FLEE_SAFE = 25 # tiles: calm again only with no hostile warship nearer, or chasing it
 FLEE_WAREHOUSE_RANGE = 40
 # ship_flight.resume: what the ship takes up after its flight
 FLIGHT_RESUME_NONE = 0
@@ -316,12 +318,32 @@ class Ship(Unit):
 		chased = any(ship.position.distance(self.position) <= FLEE_SAFE
 		             or getattr(ship, 'get_attack_target', lambda: None)() is self
 		             for ship in self._hostile_warships(FLEE_SIGHT))
-		if (calm and not chased) or self._attacker() is None:
+		if ((calm and not chased) or self._attacker() is None) and self._way_back_is_safe():
 			self._end_flight(resume=True)
 			return
 		if not self.is_moving():
 			self._flee() # the attacker followed it
 		Scheduler().add_new_object(self._flight_check, self, run_in=GAME_SPEED.TICKS_PER_SECOND * FLEE_CHECK)
+
+	def _way_back_is_safe(self):
+		"""No hostile warship waits where the ship would sail after its flight."""
+		resume = self._flight['resume']
+		if resume == 'route':
+			route = getattr(self, 'route', None)
+			destination = route.get_next_destination(advance_waypoint=False) if route is not None else None
+			if destination is None:
+				return True
+			target = destination['warehouse'].position.center
+		elif isinstance(resume, tuple):
+			target = resume[0]
+			target = getattr(target, 'center', target)
+		else:
+			return True
+		world = self.session.world
+		return not any(ship.owner is not None and ship.owner is not self.owner
+		               and getattr(ship, '_max_range', 0) > 0
+		               and world.diplomacy.are_enemies(ship.owner, self.owner)
+		               for ship in world.get_ships(target, FLEE_SAFE))
 
 	def _end_flight(self, resume):
 		flight, self._flight = self._flight, None

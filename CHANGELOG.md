@@ -39,13 +39,16 @@ and its later development. The history of Unknown Horizons itself is in
   ships and the beach.
 - Warships sail up to about 9 tiles from their target before opening fire,
   instead of firing from the edge of the cannon range; quieter, fewer splashes.
+- Balls scatter more the further they fly: from close by every ball hits, from
+  the edge of the cannon range less than a third.
 - Computer players build warships: a small guard for their settlements, more
   when they see hostile warships near their islands, and in a hurry when they
   are attacked or lose a ship, as many as their settlements can support. From
   the citizens on they cast their own cannons.
 - Trading ships flee when shot at: to their own warehouse if it lies away from
   the attacker, else straight away from it, and take up their trade route or
-  order again once nobody chases them. The trading ship (huker) is a little
+  order again once nobody chases them, but do not sail back while a hostile
+  warship lies at the warehouse they are heading for. The trading ship (huker) is a little
   faster than a warship, so it can get away. A game saved during a flight goes
   on with it after loading.
 - The pirate is at war with everybody and hunts lone trading ships on the open

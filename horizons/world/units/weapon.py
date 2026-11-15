@@ -20,6 +20,7 @@
 # ###################################################
 
 import logging
+import math
 import random
 
 from horizons.component.healthcomponent import HealthComponent
@@ -34,6 +35,11 @@ CANNON_SOUNDS = tuple(f'content/audio/sounds/cannon{i}.ogg' for i in range(3))
 # share of the damage that units near the one hit take (within the attack radius)
 SPLASH_SHARE = 0.3
 NEAR_MISS = 4 # tiles: a ship this near a ball falling into the water knows it is shot at
+# A ball falls somewhere within SPREAD tiles per tile of distance around the point aimed
+# at (evenly over that disk). It hits what lies within the attack radius (2 for cannons)
+# of where it falls: every ball from 5 tiles, about 3 in 4 from 9 (where warships open
+# fire), less than half from 12, under a third from 15 (the longest range).
+SPREAD = 0.25
 
 
 @metaChangeListenerDecorator("attack_ready")
@@ -135,6 +141,9 @@ class Weapon:
 			self.log.debug("%s target not in range", self)
 			return
 
+		if self.weapon_type == 'ranged':
+			destination = self._scatter(destination, distance)
+
 		# Calculate the ticks until impact.
 		impact_ticks = int(GAME_SPEED.TICKS_PER_SECOND * distance / self.attack_speed)
 		# Deal damage when attack reaches target.
@@ -152,6 +161,15 @@ class Weapon:
 		self.on_weapon_fired()
 		if self.weapon_id == WEAPONS.CANNON:
 			self._play_shot(position)
+
+	def _scatter(self, destination, distance):
+		"""Where the ball falls; the session random keeps multiplayer games in sync."""
+		rand = self.session.random
+		radius = SPREAD * distance * math.sqrt(rand.random())
+		angle = 2 * math.pi * rand.random()
+		center = destination.center
+		return Point(int(round(center.x + radius * math.cos(angle))),
+		             int(round(center.y + radius * math.sin(angle))))
 
 	def _play_shot(self, position):
 		"""The sound of a cannon shot fired in view. Only for the local player's ears:

@@ -90,6 +90,8 @@ Linux tarball in `dist/`).
    - Sea combat (asked for 2026-11-14):
      - smarter defence: a ship under fire fires back if it is a warship, other
        ships flee (done for trading ships on feature/naval-war, also saved);
+     - done on feature/naval-war: balls scatter with distance (`SPREAD` in
+       horizons/world/units/weapon.py, session random);
      - the small fishing boats can be targeted too, and flee home to their
        fisherman when attacked;
      - smoke over a badly damaged ship while it is being fought, not later when it
@@ -103,8 +105,6 @@ Linux tarball in `dist/`).
        cannons run out, maybe cannons on its deck at all;
      - a message when an own ship is attacked out of view, with a button to look at
        it (ships are often far away, e.g. on a trade route);
-     - shots may miss, more often at long range (session random, so multiplayer
-       stays in sync);
      - repair at the warehouse costs boards (and tools for warships) instead of
        being free;
      - a sunk ship loses its cargo (floating goods to pick up?); sinking a pirate
