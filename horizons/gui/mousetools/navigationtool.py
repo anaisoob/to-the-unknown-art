@@ -191,12 +191,17 @@ class NavigationTool(CursorTool):
 
 	# move up mouse wheel = zoom in
 	def mouseWheelMovedUp(self, evt):
+		# Global listeners also receive wheel events already handled by the GUI.
+		if evt.isConsumedByWidgets() or self.session.ingame_gui.windows.visible:
+			return
 		track_cursor = horizons.globals.fife.get_uh_setting("CursorCenteredZoom")
 		self.session.view.zoom_in(track_cursor)
 		evt.consume()
 
 	# move down mouse wheel = zoom out
 	def mouseWheelMovedDown(self, evt):
+		if evt.isConsumedByWidgets() or self.session.ingame_gui.windows.visible:
+			return
 		track_cursor = horizons.globals.fife.get_uh_setting("CursorCenteredZoom")
 		self.session.view.zoom_out(track_cursor)
 		evt.consume()
