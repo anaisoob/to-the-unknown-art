@@ -143,7 +143,8 @@ Linux tarball in `dist/`).
      (`NavyPlanner.at_war`: war with a non-pirate player, or alarmed), only with the
      cannons in stock; `TowerEvaluator`: own buildings in reach (15) not guarded yet first,
      then danger (`NavyPlanner.danger_near`: hostile warships seen near settlements, hits
-     on its buildings and ships, fading over 20 min, not saved), sea only to tell similar
+     on its buildings and ships, fading over 20 min, at most 10 per cell, a building hit
+     counted once per 30 s, only where not guarded yet; not saved), sea only to tell similar
      places apart. Buildings in a tower's reach: 4.8 on average before, 12.9 after.
      tests/game/long/test_ai_towers.py.
      `BasicBuilding.takes_cannon_fire` decides what balls damage and what the attack

@@ -145,7 +145,11 @@ class BasicBuilding(ComponentHolder, ConcreteObject):
 		self._show_health_after_hit()
 		planner = getattr(self.owner, 'navy_planner', None)
 		if planner is not None: # an AI player: where to put its towers
-			planner.note_danger(self.position.center, planner.personality.danger_hit)
+			now = Scheduler().cur_tick
+			last = getattr(self, '_danger_noted', None)
+			if last is None or now - last >= planner.personality.danger_hit_seconds * GAME_SPEED.TICKS_PER_SECOND:
+				self._danger_noted = now # every ball of a bombardment would count
+				planner.note_danger(self.position.center, planner.personality.danger_hit)
 		if not getattr(self, '_repairing', False):
 			self._repairing = True
 			self._schedule_repair()

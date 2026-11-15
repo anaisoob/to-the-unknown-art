@@ -347,6 +347,8 @@ class DefaultPersonality:
 		danger_seen = 1.0 # danger noted for a hostile warship seen near a settlement (every 30 s)
 		danger_hit = 3.0 # ... for a hit on one of its buildings or ships
 		danger_minutes = 20 # a note fades out over this time
+		danger_cell_cap = 10.0 # most danger a cell of the map holds
+		danger_hit_seconds = 30 # a building hit again within this time is not noted again
 
 	class FaithGoal:
 		enabled = True

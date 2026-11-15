@@ -101,7 +101,9 @@ class NavyPlanner:
 		"""Remember danger at *position* (a Point): a hostile warship there, or a hit."""
 		cell = (position.x // self.DANGER_CELL, position.y // self.DANGER_CELL)
 		now = Scheduler().cur_tick
-		self._danger[cell] = (self._danger_weight(cell, now) + weight, now)
+		# a long bombardment of one place must not outweigh everything else
+		weight = min(self.personality.danger_cell_cap, self._danger_weight(cell, now) + weight)
+		self._danger[cell] = (weight, now)
 
 	def _danger_weight(self, cell, now):
 		"""The weight of *cell* now: it fades out over danger_minutes after the last note."""
@@ -111,14 +113,16 @@ class NavyPlanner:
 		fade = self.personality.danger_minutes * 60 * GAME_SPEED.TICKS_PER_SECOND
 		return weight * max(0.0, 1.0 - (now - tick) / fade)
 
-	def danger_near(self, point, radius):
-		"""The danger noted within *radius* tiles of *point* (cell centres)."""
+	def danger_near(self, point, radius, guarded=None):
+		"""The danger noted within *radius* tiles of *point* (cell centres), not counting
+		cells for which *guarded(x, y)* is true (already covered by guns)."""
 		now = Scheduler().cur_tick
 		size = self.DANGER_CELL
 		total = 0.0
 		for cell in self._danger:
 			cx, cy = cell[0] * size + size / 2, cell[1] * size + size / 2
-			if (cx - point.x) ** 2 + (cy - point.y) ** 2 <= radius * radius:
+			if (cx - point.x) ** 2 + (cy - point.y) ** 2 <= radius * radius \
+			   and (guarded is None or not guarded(cx, cy)):
 				total += self._danger_weight(cell, now)
 		return total
 

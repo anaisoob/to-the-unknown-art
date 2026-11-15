@@ -9,7 +9,8 @@ from horizons.ai.aiplayer.navyplanner import NavyPlanner
 from horizons.ai.aiplayer.personality.default import DefaultPersonality
 from horizons.command.building import Build
 from horizons.component.healthcomponent import HealthComponent
-from horizons.constants import BUILDINGS, GAME_SPEED, WEAPONS
+from horizons.component.storagecomponent import StorageComponent
+from horizons.constants import BUILDINGS, GAME_SPEED, RES, WEAPONS
 from horizons.util.shapes import Point
 from tests.game import game_test, settle
 
@@ -69,3 +70,36 @@ def test_a_tower_is_worth_more_by_buildings_not_yet_guarded_and_by_danger(s, p):
 
 	planner.note_danger(Point(x0, y0), 5)
 	assert value(s, p, settlement, x0, y0) > with_buildings
+
+
+@game_test()
+def test_danger_has_a_cap_and_a_bombardment_counts_once_per_half_minute(s, p):
+	settlement, island = settle(s)
+	planner = ai_like(s, p)
+	cap = DefaultPersonality.NavyPlanner.danger_cell_cap
+	for _ in range(50):
+		planner.note_danger(Point(5, 5), 5) # away from the buildings below
+	assert planner.danger_near(Point(5, 5), 4) == cap
+
+	jack = Build(BUILDINGS.LUMBERJACK, 30, 25, island, settlement=settlement)(p)
+	centre = jack.position.center
+	for _ in range(20): # a volley: many balls within a second
+		jack.get_component(HealthComponent).deal_damage(WEAPONS.CANNON, 1)
+	hit = DefaultPersonality.NavyPlanner.danger_hit
+	assert planner.danger_near(centre, 4) == hit
+
+
+@game_test()
+def test_danger_a_tower_already_guards_does_not_call_for_another_there(s, p):
+	settlement, island = settle(s)
+	planner = ai_like(s, p)
+	home = settlement.warehouse.position.center
+	x0, y0 = max(sorted(settlement.ground_map), key=lambda c: home.distance(Point(*c)))
+	planner.note_danger(Point(x0, y0), 10)
+	before = value(s, p, settlement, x0, y0)
+	settlement.get_component(StorageComponent).inventory.alter(RES.CANNON, 2)
+	tower = next(t for t in (Build(BUILDINGS.WOODEN_TOWER, x0 + dx, y0 + dy, island, settlement=settlement)(p)
+	                         for dx in range(-3, 4) for dy in range(-3, 4)) if t)
+	assert tower
+	# the place next to the tower: its danger is guarded now
+	assert value(s, p, settlement, x0, y0) < before - DefaultPersonality.TowerEvaluator.danger_importance * 5

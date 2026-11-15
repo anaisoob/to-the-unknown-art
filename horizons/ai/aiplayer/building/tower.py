@@ -104,7 +104,9 @@ class TowerEvaluator(BuildingEvaluator):
 			return None # nothing to guard that is not guarded yet
 
 		planner = getattr(owner, 'navy_planner', None)
-		danger = planner.danger_near(centre, TOWER_REACH) if planner is not None else 0.0
+		# danger where the warehouse or a tower already guards does not call for another
+		# tower there (else the second one went right next to the first)
+		danger = planner.danger_near(centre, TOWER_REACH, guarded) if planner is not None else 0.0
 
 		personality = owner.personality_manager.get('TowerEvaluator')
 		alignment = cls._get_alignment(area_builder, builder.position.tuple_iter())
