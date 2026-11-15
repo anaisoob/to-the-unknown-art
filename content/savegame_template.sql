@@ -252,6 +252,14 @@ CREATE TABLE "ship_route_current_transfer" (
 	"amount" INT
 );
 
+CREATE TABLE "ship_flight" (
+	"ship_id" INT,
+	"shot_ago" INT,
+	"resume" INT,
+	"resume_x" INT,
+	"resume_y" INT
+);
+
 CREATE TABLE "ai_builder" (
 	"building_type" INT NOT NULL,
 	"x" INT NOT NULL,

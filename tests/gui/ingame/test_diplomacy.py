@@ -22,7 +22,7 @@
 from tests.gui import gui_test
 
 
-@gui_test(use_dev_map=True, ai_players=1)
+@gui_test(use_dev_map=True, ai_players=2)
 def test_diplomacy(gui):
 	"""Test changing diplomacy status."""
 
@@ -32,22 +32,33 @@ def test_diplomacy(gui):
 	players.remove(human)
 
 	pirate = gui.session.world.pirate
-	ai = players[0]
+	ai1, ai2 = players
 
 	diplomacy = gui.session.world.diplomacy
 
-	# Make sure they are neutral at first
-	for p in (ai, pirate):
+	# Make sure they are neutral at first; the pirate is at war with everybody
+	for p in (ai1, ai2):
 		assert diplomacy.are_neutral(human, p)
+	assert diplomacy.are_enemies(human, pirate)
+	assert diplomacy.are_enemies(ai1, pirate)
 
 	# Ally with first player
 	gui.trigger('mainhud/diplomacyButton')
 	gui.trigger('tab0/ally_check_box')
 
-	assert diplomacy.are_allies(human, ai)
+	assert diplomacy.are_allies(human, ai1)
 
 	# Be enemy with second player
 	gui.trigger('tab_base/1')
 	gui.trigger('tab0/enemy_check_box')
 
-	assert diplomacy.are_enemies(human, pirate)
+	assert diplomacy.are_enemies(human, ai2)
+
+	# Be neutral with first player
+	gui.trigger('tab_base/0')
+	gui.trigger('tab0/neutral_check_box')
+
+	assert diplomacy.are_neutral(human, ai1)
+
+	# there is no tab for the pirate
+	assert gui.find('tab_base/2') is None

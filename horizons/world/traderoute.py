@@ -308,7 +308,11 @@ class TradeRoute(ChangeListener):
 			waiting = True
 			self.current_transfer[res] = amount
 
-		if waiting:
+		flight = getattr(self.ship, '_flight', None)
+		if enabled and flight is not None and flight['resume'] == 'route':
+			# the ship flees: it takes the route up again after the flight (Ship._end_flight)
+			self.enabled = True
+		elif waiting:
 			# the ship waits at a warehouse: try the transfer again (once for the
 			# route, not once per resource), the route stays enabled
 			self.enabled = bool(enabled)

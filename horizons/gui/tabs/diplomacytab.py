@@ -117,11 +117,8 @@ class DiplomacyTab(TabWidget):
 	name = "diplomacy_widget"
 
 	def __init__(self, ingame_gui, world):
-		players = list(world.players)
-		players.append(world.pirate)
-
-		# filter out local player and pirate (if it's disabled)
-		players = [p for p in players if p not in (world.player, None)]
+		# not the pirate: always at war, he does not deal
+		players = [p for p in world.players if p is not world.player]
 
 		tabs = [PlayerDiplomacyTab(p) for p in players]
 
@@ -130,6 +127,6 @@ class DiplomacyTab(TabWidget):
 	@classmethod
 	def is_useable(cls, world):
 		"""Diplomacy only makes sense if there is another player.
-		Pirates do not qualify as players: right now they're not interested in diplomacy.
+		Pirates do not qualify as players: they are at war with everybody.
 		"""
-		return not (len(world.players) == 1 and not world.pirate)
+		return len(world.players) > 1

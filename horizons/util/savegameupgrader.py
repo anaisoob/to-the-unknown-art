@@ -66,6 +66,17 @@ class SavegameUpgrader:
 		# wild animals age; NULL: the game gives them a random age on load
 		db('ALTER TABLE wildanimal ADD COLUMN lifetime_left INT')
 
+	def _upgrade_to_rev79(self, db):
+		# ships flee from warships, and the flight is saved
+		db('CREATE TABLE "ship_flight" ("ship_id" INT, "shot_ago" INT, "resume" INT, "resume_x" INT, "resume_y" INT)')
+		# the pirate is at war with every player (it was neutral until attacked)
+		for (pirate,) in db('SELECT rowid FROM player WHERE is_pirate = 1'):
+			for (player,) in db('SELECT rowid FROM player WHERE is_pirate = 0 AND is_trader = 0'):
+				a, b = min(pirate, player), max(pirate, player)
+				db('DELETE FROM diplomacy_allies WHERE player1 = ? AND player2 = ?', a, b)
+				if not db('SELECT 1 FROM diplomacy_enemies WHERE player1 = ? AND player2 = ?', a, b):
+					db('INSERT INTO diplomacy_enemies(player1, player2) VALUES(?, ?)', a, b)
+
 	def _upgrade(self):
 		# fix import loop
 		from horizons.savegamemanager import SavegameManager
@@ -86,6 +97,8 @@ class SavegameUpgrader:
 				self._upgrade_to_rev77(db)
 			if rev < 78:
 				self._upgrade_to_rev78(db)
+			if rev < 79:
+				self._upgrade_to_rev79(db)
 
 			db('COMMIT')
 			db.close()

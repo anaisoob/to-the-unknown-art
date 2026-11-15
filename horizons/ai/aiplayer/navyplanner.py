@@ -37,7 +37,7 @@ class NavyPlanner:
 	The AI does not copy the fleet of its strongest rival. It wants
 	* a small home guard: a frigate per settlement (not feeder islands), up to HOME_GUARD;
 	* a share (personality: threat_ratio) of the warships it has *seen* near its
-	  settlements and ships, counted fully for players at war with it and pirates,
+	  settlements and ships, counted fully for players at war with it (the pirate),
 	  a little (peace_weight) for the others. A sighting is forgotten after
 	  forget_minutes;
 	* when attacked (one of its ships took damage near a hostile warship), alarm_ships
@@ -95,8 +95,8 @@ class NavyPlanner:
 		self.log.debug('%s wants %d warships, has %d (alarmed: %s)', self.owner, self.wanted, have, self.alarmed)
 
 	def _is_hostile(self, player):
-		return player is self.session.world.pirate or \
-			self.session.world.diplomacy.are_enemies(self.owner, player)
+		# the pirate too, as he is at war with everybody
+		return self.session.world.diplomacy.are_enemies(self.owner, player)
 
 	def _weight(self, player):
 		if self._is_hostile(player):

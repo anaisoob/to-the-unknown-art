@@ -27,12 +27,20 @@ import horizons.globals
 from horizons.ai.aiplayer.behavior import BehaviorManager
 from horizons.ai.aiplayer.behavior.movecallbacks import BehaviorMoveCallback
 from horizons.ai.aiplayer.combat.unitmanager import UnitManager
+from horizons.component.healthcomponent import HealthComponent
 from horizons.component.namedcomponent import NamedComponent
-from horizons.constants import AI, LAYERS
+from horizons.component.selectablecomponent import SelectableComponent
+from horizons.constants import AI, GAME_SPEED, LAYERS
 from horizons.ext.enum import Enum
+from horizons.scheduler import Scheduler
 from horizons.util.python.callback import Callback
 from horizons.util.python.defaultweakkeydictionary import DefaultWeakKeyDictionary
+from horizons.util.shapes import Circle
 from horizons.util.worldobject import WorldObject
+from horizons.world.units.fightingship import FightingShip
+from horizons.world.units.pirateship import PirateShip
+from horizons.world.units.ship import TradeShip
+from horizons.world.units.unitexeptions import MoveNotPossible
 
 
 class CombatManager:
@@ -346,99 +354,196 @@ class CombatManager:
 
 class PirateCombatManager(CombatManager):
 	"""
-	Pirate player requires slightly different handling of combat, thus it gets his own CombatManager.
-	Pirate player is able to use standard BehaviorComponents in it's BehaviorManager.
+	The pirate hunts trading ships, and does not fight more than he has to.
+
+	* He is at war with every player (horizons/ai/pirate.py).
+	* Near a warehouse (any player's, SAFE_ZONE tiles) ships are safe: he does not start an
+	  attack there, and gives up a chase that gets there.
+	* He picks lone trading ships: none while a warship of another player is within GUARD
+	  tiles of it or of himself, and none while he is still mending (START_HEALTH).
+	* He gives up a chase after CHASE_SECONDS, then spares that ship for SPARE_SECONDS.
+	* Warships he does not attack, but answers one that attacks him, as long as he is in
+	  good health (FIGHT_HEALTH) and it is alone; else he flees home, where he mends.
+	His chases are not saved: after loading he looks around again.
 	"""
 	log = logging.getLogger("ai.aiplayer.piratecombatmanager")
 
 	shipStates = Enum.get_extended(CombatManager.shipStates, 'chasing_ship', 'going_home')
 
+	SAFE_ZONE = 15
+	GUARD = 15
+	CHASE_SECONDS = 60
+	SPARE_SECONDS = 120
+	START_HEALTH = 0.6
+	FIGHT_HEALTH = 0.5
+
+	# what the pirate does with a ship
+	FREE, CHASE, FIGHT, FLEE = 'free', 'chase', 'fight', 'flee'
+
 	def __init__(self, owner):
 		super().__init__(owner)
+		self.__init()
+
+	def __init(self):
+		self._chases = {} # {pirate ship: (target, tick the chase began)}
+		self._spared = {} # {target: tick until which it is spared}
+
+	def _load(self, db, owner):
+		super()._load(db, owner)
+		self.__init()
+
+	def remove_unit(self, ship):
+		super().remove_unit(ship)
+		self._chases.pop(ship, None)
+
+	# what the pirate sees
+
+	def _now(self):
+		return Scheduler().cur_tick
+
+	@classmethod
+	def _health_share(cls, ship):
+		health = ship.get_component(HealthComponent)
+		return health.health / health.max_health
+
+	def _hostile(self, ship):
+		return ship.owner is not None and ship.owner is not self.owner and \
+			self.session.world.diplomacy.are_enemies(self.owner, ship.owner)
+
+	def _warships_near(self, position, radius):
+		return [ship for ship in self.session.world.get_ships(position, radius)
+		        if isinstance(ship, FightingShip) and not isinstance(ship, PirateShip) and self._hostile(ship)]
+
+	def in_safe_zone(self, position):
+		return bool(self.session.world.get_warehouses(position, self.SAFE_ZONE))
+
+	def is_prey(self, pirate_ship, ship):
+		"""Whether the pirate would begin to chase *ship* now."""
+		if isinstance(ship, FightingShip) or isinstance(ship, TradeShip) or not ship.flees_when_attacked:
+			return False # warships, the free trader, fishers
+		if not ship.has_component(SelectableComponent) or not ship.has_component(HealthComponent):
+			return False
+		if not self._hostile(ship) or self._spared.get(ship, -1) > self._now():
+			return False
+		if self.in_safe_zone(ship.position) or self.in_safe_zone(pirate_ship.position):
+			return False
+		return not self._warships_near(ship.position, self.GUARD) and \
+			not self._warships_near(pirate_ship.position, self.GUARD)
+
+	def _give_up(self, pirate_ship, spare=True):
+		target, _began = self._chases.pop(pirate_ship, (None, None))
+		if target is not None and spare:
+			self._spared[target] = self._now() + self.SPARE_SECONDS * GAME_SPEED.TICKS_PER_SECOND
+		pirate_ship.stop_attack()
+		pirate_ship.stop()
+
+	def decide(self, pirate_ship):
+		"""What *pirate_ship* does now: (FREE | CHASE | FIGHT | FLEE, target)."""
+		now = self._now()
+		for target, until in list(self._spared.items()):
+			if until <= now or target not in self.session.world.ships:
+				del self._spared[target]
+
+		health = self._health_share(pirate_ship)
+		attackers = [ship for ship in self._warships_near(pirate_ship.position, self.combat_range)
+		             if ship.get_attack_target() is pirate_ship]
+		if attackers:
+			if pirate_ship in self._chases:
+				self._give_up(pirate_ship, spare=False)
+			if health >= self.FIGHT_HEALTH and len(attackers) == 1:
+				return self.FIGHT, attackers[0]
+			return self.FLEE, None
+		if pirate_ship not in self._chases and pirate_ship.get_attack_target() is not None:
+			# he answered an attack and the attacker stopped, or the game was loaded
+			# during a chase: let it go
+			pirate_ship.stop_attack()
+
+		if pirate_ship in self._chases:
+			target, began = self._chases[pirate_ship]
+			if target in self.session.world.ships and self._hostile(target) and \
+			   now - began <= self.CHASE_SECONDS * GAME_SPEED.TICKS_PER_SECOND and \
+			   not self.in_safe_zone(target.position) and health >= self.FIGHT_HEALTH and \
+			   not self._warships_near(target.position, self.GUARD) and \
+			   not self._warships_near(pirate_ship.position, self.GUARD):
+				return self.CHASE, target
+			self._give_up(pirate_ship, spare=target in self.session.world.ships)
+			return self.FREE, None
+
+		if health < self.START_HEALTH:
+			return self.FREE, None
+		prey = [ship for ship in self.session.world.get_ships(pirate_ship.position, self.combat_range)
+		        if self.is_prey(pirate_ship, ship)]
+		if not prey:
+			return self.FREE, None
+		target = min(prey, key=lambda ship: (ship.position.distance(pirate_ship.position), ship.worldid))
+		return self.CHASE, target
+
+	def _act(self, pirate_ship, action, target):
+		if action == self.CHASE:
+			if pirate_ship not in self._chases:
+				self._chases[pirate_ship] = (target, self._now())
+				self.log.debug("Pirate %s chases %s", pirate_ship, target)
+			if pirate_ship.get_attack_target() is not target:
+				pirate_ship.attack(target)
+		elif action == self.FIGHT:
+			if pirate_ship.get_attack_target() is not target:
+				pirate_ship.attack(target)
+
+	def _flee_home(self, pirate_ship):
+		pirate_ship.stop_attack()
+		try:
+			pirate_ship.move(Circle(self.owner.home_point, self.owner.home_radius))
+		except MoveNotPossible:
+			pass
+
+	# the hooks of CombatManager.lookout
 
 	def handle_mission_combat(self, mission):
-		"""
-		Routine for handling combat in mission that requests for it.
-		"""
-		filters = self.unit_manager.filtering_rules
-		fleet = mission.fleet
-
-		ship_group = fleet.get_ships()
-		ship_group = self.unit_manager.filter_ships(ship_group, (filters.ship_state(self.ships, self.shipStates.idle)))
-
-		if not ship_group:
-			mission.abort_mission()
-
-		ships_around = self.unit_manager.find_ships_near_group(ship_group, self.combat_range)
-		ships_around = self.unit_manager.filter_ships(ships_around, (filters.hostile(), ))
-		fighting_ships = self.unit_manager.filter_ships(ships_around, (filters.fighting(), ))
-		working_ships = self.unit_manager.filter_ships(ships_around, (filters.working(), ))
-
-		environment = {'ship_group': ship_group}
-
-		# begin combat if it's still unresolved
-		if fighting_ships:
-			environment['enemies'] = fighting_ships
-			environment['power_balance'] = UnitManager.calculate_power_balance(ship_group, fighting_ships)
-			self.log.debug("Player: %s vs Player: %s -> power_balance:%s", self.owner.name, fighting_ships[0].owner.name, environment['power_balance'])
-			self.owner.behavior_manager.request_action(BehaviorManager.action_types.offensive,
-				'fighting_ships_in_sight', **environment)
-		elif working_ships:
-			environment['enemies'] = working_ships
-			self.owner.behavior_manager.request_action(BehaviorManager.action_types.offensive,
-				'working_ships_in_sight', **environment)
-		else:
-			# no one else is around to fight -> continue mission
+		"""The mission was paused for a chase or a fight."""
+		ships = list(mission.fleet.get_ships())
+		if not ships:
+			return
+		actions = [self.decide(ship) for ship in ships]
+		if any(action == self.FLEE for action, _target in actions):
+			for ship in ships:
+				self._chases.pop(ship, None)
+				ship.stop_attack()
+			mission.abort_mission("The pirate flees home")
+			return
+		if all(action == self.FREE for action, _target in actions):
 			mission.continue_mission()
+			return
+		for ship, (action, target) in zip(ships, actions):
+			self._act(ship, action, target)
 
 	def handle_uncertain_combat(self, mission):
-		"""
-		Handles fleets that may way to be in combat.
-		"""
-		filters = self.unit_manager.filtering_rules
-
-		# test first whether requesting for combat is of any use (any ships nearby)
-		ship_group = mission.fleet.get_ships()
-		ship_group = self.unit_manager.filter_ships(ship_group, (filters.ship_state(self.ships, self.shipStates.idle)))
-		ships_around = self.unit_manager.find_ships_near_group(ship_group, self.combat_range)
-		ships_around = self.unit_manager.filter_ships(ships_around, (filters.hostile()))
-		fighting_ships = self.unit_manager.filter_ships(ships_around, (filters.fighting(), ))
-		working_ships = self.unit_manager.filter_ships(ships_around, (filters.working(), ))
-
-		if fighting_ships:
-			environment = {'enemies': fighting_ships}
-			if self.owner.strategy_manager.request_to_pause_mission(mission, **environment):
-				self.handle_mission_combat(mission)
-		elif working_ships:
-			environment = {'enemies': working_ships}
-			if self.owner.strategy_manager.request_to_pause_mission(mission, **environment):
-				self.handle_mission_combat(mission)
+		"""The mission goes on unless the pirate has found prey or is attacked."""
+		ships = list(mission.fleet.get_ships())
+		actions = [self.decide(ship) for ship in ships]
+		if all(action == self.FREE for action, _target in actions):
+			return
+		if self.owner.strategy_manager.request_to_pause_mission(mission):
+			if any(action == self.FLEE for action, _target in actions):
+				for ship in ships:
+					ship.stop_attack()
+				mission.abort_mission("The pirate flees home")
+				return
+			for ship, (action, target) in zip(ships, actions):
+				# pausing stopped the ships, and with them an attack begun off the mission
+				ship.stop_attack()
+				self._act(ship, action, target)
 
 	def handle_casual_combat(self):
-		"""
-		Combat with idle ships (not assigned to a mission)
-		"""
+		"""Pirate ships on no mission."""
 		filters = self.unit_manager.filtering_rules
-
 		rules = (filters.not_in_fleet, filters.pirate, filters.ship_state(self.ships, self.shipStates.idle))
 		for ship in self.unit_manager.get_ships(rules):
-			# Turn into one-ship group, since reasoning is based around groups of ships
-			ship_group = [ship, ]
-
-			ships_around = self.unit_manager.find_ships_near_group(ship_group, self.combat_range)
-			fighting_ships = self.unit_manager.filter_ships(ships_around, (filters.fighting(), ))
-			working_ships = self.unit_manager.filter_ships(ships_around, (filters.working(), ))
-			environment = {'ship_group': ship_group}
-			if fighting_ships:
-				environment['enemies'] = fighting_ships
-				environment['power_balance'] = UnitManager.calculate_power_balance(ship_group, fighting_ships)
-				self.log.debug("Player: %s vs Player: %s -> power_balance:%s", self.owner.name, fighting_ships[0].owner.name, environment['power_balance'])
-				self.owner.behavior_manager.request_action(BehaviorManager.action_types.offensive,
-					'fighting_ships_in_sight', **environment)
-			elif working_ships:
-				environment['enemies'] = working_ships
-				self.owner.behavior_manager.request_action(BehaviorManager.action_types.offensive,
-					'working_ships_in_sight', **environment)
+			action, target = self.decide(ship)
+			if action == self.FLEE:
+				self._flee_home(ship)
+			elif action == self.FREE:
+				if not ship.is_moving():
+					self.owner.behavior_manager.request_action(BehaviorManager.action_types.idle,
+						'no_one_in_sight', ship_group=[ship])
 			else:
-				self.owner.behavior_manager.request_action(BehaviorManager.action_types.idle,
-					'no_one_in_sight', **environment)
+				self._act(ship, action, target)

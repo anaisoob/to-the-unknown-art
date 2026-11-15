@@ -39,9 +39,24 @@ class PirateRoutine(FleetMission):
 	# range at which the ship is considered "caught"
 	caught_range = 5
 
+	# the random point to sail to is this far from every warehouse, if one is found
+	SETTLEMENT_DISTANCE = 25
+	TRIES = 20
+
 	def __init__(self, success_callback, failure_callback, ships):
 		super().__init__(success_callback, failure_callback, ships)
-		self.target_point = self.owner.session.world.get_random_possible_ship_position()
+		self.target_point = self._random_target(self.owner.session.world)
+
+	@classmethod
+	def _random_target(cls, world):
+		"""A random point at sea, away from the settlements: the pirate roams where the
+		ships are on their own, not in front of the ports."""
+		point = None
+		for _ in range(cls.TRIES):
+			point = world.get_random_possible_ship_position()
+			if not world.get_warehouses(point, cls.SETTLEMENT_DISTANCE):
+				break
+		return point
 
 	def _setup_state_callbacks(self):
 		self.combatIntermissions = {

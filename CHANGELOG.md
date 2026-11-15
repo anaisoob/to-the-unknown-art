@@ -46,7 +46,13 @@ and its later development. The history of Unknown Horizons itself is in
 - Trading ships flee when shot at: to their own warehouse if it lies away from
   the attacker, else straight away from it, and take up their trade route or
   order again once nobody chases them. The trading ship (huker) is a little
-  faster than a warship, so it can get away.
+  faster than a warship, so it can get away. A game saved during a flight goes
+  on with it after loading.
+- The pirate is at war with everybody and hunts lone trading ships on the open
+  sea. Near any warehouse ships are safe, and he lets a ship go that a warship
+  guards, after a minute of chasing, or when he is badly damaged; then he sails
+  home to mend. He does not attack warships, but answers one that attacks him
+  while he is in good health. The pirate no longer has a Diplomacy tab.
 - Fixed: a ship repaired a second time could crash the game.
 
 ### Animals

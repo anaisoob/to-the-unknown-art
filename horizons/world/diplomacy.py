@@ -53,14 +53,16 @@ class Diplomacy:
 		self.allies.add(tup)
 		self.on_diplomacy_status_changed(old_state=old_state, new_state='ally', a=a, b=b)
 
-	def add_enemy_pair(self, a, b):
+	def add_enemy_pair(self, a, b, notify=True):
+		"""@param notify: False when the world is set up: no message for it"""
 		tup = make_tup(a, b)
 		if tup is None or tup in self.enemies:
 			return
 		old_state = self._get_state_string(tup)
 		self.remove_ally_pair(a, b)
 		self.enemies.add(tup)
-		self.on_diplomacy_status_changed(old_state=old_state, new_state='enemy', a=a, b=b)
+		if notify:
+			self.on_diplomacy_status_changed(old_state=old_state, new_state='enemy', a=a, b=b)
 
 	def add_neutral_pair(self, a, b):
 		tup = make_tup(a, b)

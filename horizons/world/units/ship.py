@@ -34,6 +34,7 @@ from horizons.messaging import ShipDestroyed
 from horizons.scheduler import Scheduler
 from horizons.util.pathfinding import PathBlockedError
 from horizons.util.pathfinding.pather import FisherShipPather, ShipPather
+from horizons.util.python.weakmethodlist import WeakMethodList
 from horizons.util.shapes import Annulus, Circle, Point
 from horizons.world.traderoute import TradeRoute
 from horizons.world.units.collectors import FisherShipCollector
@@ -58,13 +59,18 @@ PIRATE_REPAIR_SHARE = 0.01
 # FLEE_CALM seconds after the last shot, if no hostile warship is nearer than FLEE_SAFE
 # or chases it, or with no hostile warship within FLEE_SIGHT at all, it takes up what it
 # was doing (its trade route, a move order, an AI mission). Being faster than a warship,
-# a trading ship gets away from a chase.
+# a trading ship gets away from a chase. A flight is saved: after loading, the ship
+# flees on, and takes up its way afterwards (table ship_flight).
 FLEE_SIGHT = 25
 FLEE_DISTANCE = 25
 FLEE_CHECK = 2
 FLEE_CALM = 20
 FLEE_SAFE = 18 # tiles: calm again only with no hostile warship nearer, or chasing it
 FLEE_WAREHOUSE_RANGE = 40
+# ship_flight.resume: what the ship takes up after its flight
+FLIGHT_RESUME_NONE = 0
+FLIGHT_RESUME_ROUTE = 1
+FLIGHT_RESUME_MOVE = 2
 
 
 class Ship(Unit):
@@ -87,6 +93,18 @@ class Ship(Unit):
 		super().save(db)
 		if hasattr(self, 'route'):
 			self.route.save(db)
+		if self._flight is not None:
+			resume = self._flight['resume']
+			x = y = None
+			if resume == 'route':
+				kind = FLIGHT_RESUME_ROUTE
+			elif resume is not None:
+				kind = FLIGHT_RESUME_MOVE
+				x, y = resume[0].x, resume[0].y
+			else:
+				kind = FLIGHT_RESUME_NONE
+			db("INSERT INTO ship_flight(ship_id, shot_ago, resume, resume_x, resume_y) VALUES(?, ?, ?, ?, ?)",
+			   self.worldid, Scheduler().cur_tick - self._flight['shot'], kind, x, y)
 
 	def load(self, db, worldid):
 		super().load(db, worldid)
@@ -94,6 +112,7 @@ class Ship(Unit):
 		health = self.get_component(HealthComponent)
 		if health is not None and health.health < health.max_health:
 			self.start_repairs()
+		self._load_flight(db, worldid) # before the route, which waits for the flight to end
 
 		# if ship did not have route configured, do not add attribute
 		if TradeRoute.has_route(db, worldid):
@@ -104,7 +123,8 @@ class Ship(Unit):
 		# register ship in world
 		self.session.world.ships.append(self)
 		self._repairing = False
-		self._flight = None # while fleeing: {'resume': (target, callbacks, blocked) or None, 'shot': tick}
+		# while fleeing: {'resume': 'route', (target, callbacks, blocked) or None, 'shot': tick}
+		self._flight = None
 		if self.in_ship_map:
 			self._claim(self.position)
 
@@ -184,12 +204,35 @@ class Ship(Unit):
 
 	# fleeing, see FLEE_SIGHT
 
+	def _load_flight(self, db, worldid):
+		rows = db("SELECT shot_ago, resume, resume_x, resume_y FROM ship_flight WHERE ship_id = ?", worldid)
+		if not rows:
+			return
+		shot_ago, kind, x, y = rows[0]
+		resume = None
+		if kind == FLIGHT_RESUME_ROUTE:
+			resume = 'route'
+		elif kind == FLIGHT_RESUME_MOVE:
+			# the callbacks of that move are not saved; who gave the order (an AI mission)
+			# adds them again while the game is loaded, see add_move_callback
+			resume = (Point(x, y), WeakMethodList(), WeakMethodList())
+		# the path of the flight itself was loaded with the unit (MovingObject.load)
+		self._flight = {'resume': resume, 'shot': Scheduler().cur_tick - shot_ago, 'loading': True}
+		Scheduler().add_new_object(self._flight_check, self, run_in=GAME_SPEED.TICKS_PER_SECOND * FLEE_CHECK)
+
+	def add_move_callback(self, callback):
+		if self._flight is not None and self._flight.get('loading') and isinstance(self._flight['resume'], tuple):
+			# loading: this belongs to the move the ship takes up after the flight
+			self._flight['resume'][1].append(callback)
+			return
+		super().add_move_callback(callback)
+
 	def _hostile_warships(self, radius):
 		world = self.session.world
 		return [ship for ship in world.get_ships(self.position, radius)
 		        if ship.owner is not None and ship.owner is not self.owner
 		        and getattr(ship, '_max_range', 0) > 0
-		        and (ship.owner is world.pirate or world.diplomacy.are_enemies(ship.owner, self.owner))]
+		        and world.diplomacy.are_enemies(ship.owner, self.owner)]
 
 	def _attacker(self):
 		warships = self._hostile_warships(FLEE_SIGHT)
@@ -209,7 +252,13 @@ class Ship(Unit):
 		if self._attacker() is None:
 			return
 		resume = None
-		if self.is_moving():
+		route = getattr(self, 'route', None)
+		if route is not None and route.enabled:
+			# the route goes on from where it was: to the warehouse it was sailing to, or
+			# back to the one it was loading at (its waiting and retries stop meanwhile)
+			resume = 'route'
+			Scheduler().rem_all_classinst_calls(route)
+		elif self.is_moving():
 			resume = (self.get_move_target(), self.move_callbacks, self.blocked_callbacks)
 		self._flight = {'resume': resume, 'shot': Scheduler().cur_tick}
 		self._flee()
@@ -224,7 +273,7 @@ class Ship(Unit):
 		                        key=lambda w: (w.position.distance(here), w.worldid)):
 			if warehouse.position.distance(there) > here.distance(there) + 3: # not towards the attacker
 				try:
-					self.move(Circle(warehouse.position.center, self.radius))
+					self._flee_move(Circle(warehouse.position.center, self.radius))
 					return
 				except MoveNotPossible:
 					pass
@@ -233,14 +282,22 @@ class Ship(Unit):
 		away = Point(int(round(here.x + dx / length * FLEE_DISTANCE)), int(round(here.y + dy / length * FLEE_DISTANCE)))
 		for destination in (Circle(away, 3), Annulus(there, FLEE_DISTANCE - 2, FLEE_DISTANCE + 2)):
 			try:
-				self.move(destination)
+				self._flee_move(destination)
 				return
 			except MoveNotPossible:
 				pass
 
+	def _flee_move(self, destination):
+		self._flight['fleeing'] = True # Ship.move: this move does not end the flight
+		try:
+			self.move(destination)
+		finally:
+			self._flight['fleeing'] = False
+
 	def _flight_check(self):
 		if self._flight is None or self not in self.session.world.ships:
 			return
+		self._flight['loading'] = False
 		calm = Scheduler().cur_tick - self._flight['shot'] > GAME_SPEED.TICKS_PER_SECOND * FLEE_CALM
 		chased = any(ship.position.distance(self.position) <= FLEE_SAFE
 		             or getattr(ship, 'get_attack_target', lambda: None)() is self
@@ -256,6 +313,11 @@ class Ship(Unit):
 		flight, self._flight = self._flight, None
 		Scheduler().rem_call(self, self._flight_check)
 		if not resume or flight is None or flight['resume'] is None:
+			return
+		if flight['resume'] == 'route':
+			route = getattr(self, 'route', None)
+			if route is not None and route.enabled:
+				route.move_to_next_route_warehouse(advance_waypoint=False)
 			return
 		target, callbacks, blocked = flight['resume']
 		try:
@@ -325,6 +387,10 @@ class Ship(Unit):
 			self._update_buoy()
 
 	def move(self, *args, **kwargs):
+		if self._flight is not None and not self._flight.get('fleeing'):
+			# a new order (an AI mission, the trade route changed): it knows better than
+			# the way the ship was on before it fled
+			self._end_flight(resume=False)
 		super().move(*args, **kwargs)
 		if self.has_component(SelectableComponent) and \
 		   self.get_component(SelectableComponent).selected and \

@@ -21,16 +21,20 @@
 
 """Ships that do not fight flee when they are shot at, and then take up their way again."""
 
+from unittest import mock
+
 from horizons.command.diplomacy import AddEnemyPair, AddNeutralPair
 from horizons.command.unit import Attack, CreateUnit
 from horizons.component.healthcomponent import HealthComponent
 from horizons.component.stancecomponent import NoneStance
 from horizons.constants import UNITS
+from horizons.scheduler import Scheduler
 from horizons.util.color import Color
 from horizons.util.shapes import Point
+from horizons.util.worldobject import WorldObject
 from horizons.world.player import Player
 from horizons.world.units import ship as ship_module
-from tests.game import game_test
+from tests.game import game_test, new_session, saveload
 
 
 def two_players(s):
@@ -132,3 +136,73 @@ def test_warships_do_not_flee(s, p):
 	huker = CreateUnit(p1.worldid, UNITS.PLAYER_SHIP, -8, 0)(issuer=p1)
 	huker.under_fire()
 	assert huker._flight is None
+
+
+@game_test()
+def test_a_fleeing_ship_takes_up_its_trade_route_again(s, p):
+	p0, p1 = two_players(s)
+	frigate = CreateUnit(p0.worldid, UNITS.FRIGATE, -8, 45)(issuer=p0)
+	frigate.stance = NoneStance
+	huker = CreateUnit(p1.worldid, UNITS.PLAYER_SHIP, -8, 30)(issuer=p1)
+	huker.route = mock.Mock(enabled=True)
+	huker.under_fire()
+	assert huker._flight['resume'] == 'route'
+	AddNeutralPair(p0, p1).execute(s)
+	s.run(seconds=2 * ship_module.FLEE_CHECK)
+	assert huker._flight is None
+	huker.route.move_to_next_route_warehouse.assert_called_once_with(advance_waypoint=False)
+
+
+@game_test()
+def test_a_new_order_ends_the_flight(s, p):
+	"""An AI mission or a changed trade route moves the ship: it does not go back to
+	the old way after the flight."""
+	p0, p1 = two_players(s)
+	frigate = CreateUnit(p0.worldid, UNITS.FRIGATE, -8, 45)(issuer=p0)
+	frigate.stance = NoneStance
+	huker = CreateUnit(p1.worldid, UNITS.PLAYER_SHIP, -8, 30)(issuer=p1)
+	huker.move(Point(-8, 0))
+	huker.under_fire()
+	assert huker._flight is not None
+	huker.move(Point(0, 0))
+	assert huker._flight is None
+	assert huker.get_move_target() == Point(0, 0)
+
+
+@game_test(manual_session=True)
+def test_a_flight_is_saved():
+	session, human = new_session()
+	enemy = Player(session, 10000000, "enemy", Color.get(2))
+	enemy.initialize(None)
+	session.world.players.append(enemy)
+	AddEnemyPair(enemy, human).execute(session)
+	frigate = CreateUnit(enemy.worldid, UNITS.FRIGATE, -8, 45)(issuer=enemy)
+	frigate.stance = NoneStance
+	huker = CreateUnit(human.worldid, UNITS.PLAYER_SHIP, -8, 30)(issuer=human)
+	destination = Point(-8, 0)
+	huker.move(destination)
+	session.run(seconds=1)
+	huker.under_fire()
+	flee_target = huker.get_move_target()
+	session.run(seconds=1)
+	worldid, shot_ago = huker.worldid, Scheduler().cur_tick - huker._flight['shot']
+
+	session = saveload(session)
+	huker = WorldObject.get_object_by_id(worldid)
+	assert huker._flight is not None
+	assert huker._flight['resume'][0] == destination
+	assert Scheduler().cur_tick - huker._flight['shot'] == shot_ago
+	assert huker.get_move_target() == flee_target # it flees on
+	arrived = []
+	huker.add_move_callback(lambda: arrived.append(True)) # an AI mission, loading
+	session.run(seconds=1)
+
+	enemy = WorldObject.get_object_by_id(enemy.worldid)
+	human = huker.owner
+	AddNeutralPair(enemy, human).execute(session)
+	session.run(seconds=2 * ship_module.FLEE_CHECK)
+	assert huker._flight is None
+	assert huker.get_move_target() == destination
+	session.run(seconds=60)
+	assert arrived, 'the callback added while loading belongs to the move after the flight'
+	session.end()
