@@ -340,6 +340,33 @@ class RoadPather(AbstractPather):
 		return self.island.path_nodes.road_nodes
 
 
+	ROAD_CACHE_SIZE = 256
+
+	def _find_path(self, source, destination):
+		# Road collectors ignore units. A subclass with transient blockers must
+		# bypass the static cache, including cached failures.
+		if self._get_blocked_coords():
+			return super()._find_path(source, destination)
+		source_shape = getattr(source, 'position', source)
+		target_shape = getattr(destination, 'position', destination)
+		key = (type(source_shape), tuple(source_shape.tuple_iter()),
+		       type(target_shape), tuple(target_shape.tuple_iter()),
+		       self.move_diagonal, self.make_target_walkable)
+		nodes = self.island.path_nodes
+		cache = nodes.road_paths
+		if key in cache:
+			nodes.road_cache_hits += 1
+			cache.move_to_end(key)
+			path = cache[key]
+			return None if path is None else list(path)
+		nodes.road_cache_misses += 1
+		path = super()._find_path(source, destination)
+		cache[key] = None if path is None else tuple(path)
+		if len(cache) > self.ROAD_CACHE_SIZE:
+			cache.popitem(last=False)
+		return path
+
+
 class SoldierPather(AbstractPather):
 	"""Pather for units, that move absolutely freely (such as soldiers)
 	Their path list is maintained by IslandPathNodes"""
