@@ -21,7 +21,7 @@
 
 from horizons.component.stancecomponent import NoneStance
 from horizons.constants import GAME_SPEED, WEAPONS
-from horizons.util.shapes import Annulus
+from horizons.util.shapes import Annulus, Circle
 from horizons.world.units.ship import Ship
 from horizons.world.units.unitexeptions import MoveNotPossible
 from horizons.world.units.weaponholder import MovingWeaponHolder
@@ -50,15 +50,28 @@ class FightingShip(MovingWeaponHolder, Ship):
 
 	def shelled_from(self, centre, reach):
 		"""A warehouse or tower (at *centre*, cannons reaching *reach* tiles) fired at this
-		ship. Without an order (it lies still and attacks nothing) it pulls back just out
-		of reach, rather than lying there as a target or taking the building on by itself;
-		a move or an attack it was given goes on. Not with NoneStance (it does nothing by
-		itself: the pirate's ships, which the pirate steers)."""
-		if self.stance is NoneStance or self.is_moving() or self.is_attacking():
+		ship. If it is not following an order (it lies still, or attacks or sails back by
+		its stance) it gives up what it does and pulls back just out of reach of all the
+		shore guns of its enemies, and holds that place; a move or an attack it was given
+		goes on. Not with NoneStance (it does nothing by itself: the pirate's ships, which
+		the pirate steers)."""
+		if self.stance is NoneStance or self not in self.session.world.ships:
 			return
-		if self not in self.session.world.ships:
+		stance = self.get_component(self.stance)
+		state = stance.get_state()
+		by_itself = state in ('auto_attack', 'move_back') or \
+			(state == 'idle' and not self.is_moving() and not self.is_attacking())
+		if not by_itself:
 			return
-		for destination in (Annulus(centre, reach + 2, reach + 4), Annulus(centre, reach + 2, reach + 8)):
+		from horizons.world.building.battery import out_of_reach, shore_guns
+		self.stop_attack()
+		stance.set_state('idle')
+		safe = out_of_reach(self.session, shore_guns(self.session, self.owner) or [(centre, reach)],
+		                    self.position)
+		destinations = [Annulus(centre, reach + 2, reach + 4), Annulus(centre, reach + 2, reach + 8)]
+		if safe is not None:
+			destinations.insert(0, Circle(safe, 1))
+		for destination in destinations:
 			try:
 				self.move(destination, callback=self._held_here)
 				return

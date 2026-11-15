@@ -373,3 +373,38 @@ def test_the_bar_of_an_attacked_building_follows_its_repairs(s, p):
 		s.run(seconds=BasicBuilding.REPAIR_AFTER + 2 * BasicBuilding.REPAIR_INTERVAL)
 	assert health(jack).health > health(jack).max_health - 100 # mended
 	assert draw.called
+
+
+@game_test()
+def test_a_warship_does_not_take_on_targets_under_shore_guns_by_itself(s, p):
+	settlement, island = settle(s)
+	without_own_ships(s, p)
+	home = settlement.warehouse.position.center
+	other = enemy(s, p)
+	guarded = frigate(p, NEAR) # under p's warehouse
+	hunter = frigate(other, FAR) # out of its reach
+	hunter.stance = HoldGroundStance
+	s.run(seconds=30)
+	assert hunter.get_attack_target() is None
+	assert home.distance(hunter.position) > Battery.RANGE
+	assert health(guarded).health == health(guarded).max_health
+
+
+@game_test()
+def test_shelled_while_attacking_by_itself_it_gives_up_and_holds_out_of_reach(s, p):
+	"""It attacks a ship out of the guns' reach from a place under them: shot at, it
+	pulls back and holds a place out of reach, and does not come back under the guns."""
+	settlement, island = settle(s)
+	without_own_ships(s, p)
+	home = settlement.warehouse.position.center
+	other = enemy(s, p)
+	target = frigate(p, Point(31, 3)) # 18 tiles from the warehouse's middle
+	hunter = frigate(other, Point(31, 10)) # 11: under the warehouse's guns
+	hunter.stance = HoldGroundStance
+	s.run(seconds=40)
+	assert home.distance(hunter.position) > Battery.RANGE
+	stance = hunter.get_component(HoldGroundStance)
+	assert home.distance(stance.return_position) > Battery.RANGE
+	for _ in range(6):
+		s.run(seconds=10)
+		assert home.distance(hunter.position) > Battery.RANGE - 1

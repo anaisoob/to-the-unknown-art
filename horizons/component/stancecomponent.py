@@ -197,11 +197,22 @@ class LimitedMoveStance(StanceComponent):
 			not self.instance.is_attacking():
 			# give the target up, or the chase (MovingWeaponHolder._check_pursuit) goes on
 			self.instance.stop_attack()
+			self._keep_out_of_shore_guns()
 			try:
 				self.instance.move(self.return_position)
 			except MoveNotPossible:
 				self.instance.move(Circle(self.return_position, self.stance_radius))
 			self.state = "move_back"
+
+	def _keep_out_of_shore_guns(self) -> None:
+		"""The place it holds lies under the guns of an enemy's warehouse or tower: hold
+		one just out of their reach instead (it would only be shot at there)."""
+		from horizons.world.building.battery import gun_covering, out_of_reach, shore_guns
+		guns = shore_guns(self.session, self.instance.owner)
+		if guns and gun_covering(guns, self.return_position) is not None:
+			safe = out_of_reach(self.session, guns, self.return_position)
+			if safe is not None:
+				self.return_position = safe
 
 	def get_target(self, radius: int | float, centre=None):
 		"""
@@ -211,6 +222,13 @@ class LimitedMoveStance(StanceComponent):
 			centre = self.instance.position.center
 		enemies = [u for u in self.session.world.get_health_instances(centre, radius)
 		           if self.session.world.diplomacy.are_enemies(u.owner, self.instance.owner)]
+		if enemies:
+			# not one under the guns of an enemy's warehouse or tower: by itself the unit
+			# does not sail in there (an attack the player orders does)
+			from horizons.world.building.battery import gun_covering, shore_guns
+			guns = shore_guns(self.session, self.instance.owner)
+			if guns:
+				enemies = [u for u in enemies if gun_covering(guns, u.position) is None]
 
 		if not enemies:
 			return None

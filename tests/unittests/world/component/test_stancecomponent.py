@@ -139,6 +139,7 @@ def limited_stance():
     component = AggressiveStance()
     instance = Mock()
     instance.position.center = Point(0, 0)
+    instance.session.world.settlements = [] # no shore guns
     component.instance = instance
     return component, instance
 
@@ -152,6 +153,7 @@ def test_get_instance_data(limited_stance):
 def test_get_target_returns_none_without_enemies(limited_stance):
     component, instance = limited_stance
     instance.session = Mock()
+    instance.session.world.settlements = [] # no shore guns
     instance.session.world.get_health_instances.return_value = []
     assert component.get_target(10) is None
 
@@ -162,6 +164,7 @@ def test_get_target_ignores_non_enemies(limited_stance):
     enemy = Mock()
 
     instance.session = Mock()
+    instance.session.world.settlements = [] # no shore guns
     instance.session.world.get_health_instances.return_value = [enemy]
     instance.session.world.diplomacy.are_enemies.return_value = False
 
@@ -175,6 +178,7 @@ def test_get_target_returns_closest_enemy(limited_stance):
     instance.position = Mock()
     instance.position.distance.side_effect = [20, 5]
     instance.session = Mock()
+    instance.session.world.settlements = [] # no shore guns
     instance.session.world.get_health_instances.return_value = [
         enemy1,
         enemy2,
@@ -265,6 +269,7 @@ def flee_stance():
 def test_get_approaching_unit_none(flee_stance):
     component, instance = flee_stance
     instance.session = Mock()
+    instance.session.world.settlements = [] # no shore guns
     instance.session.world.get_health_instances.return_value = []
     assert component.get_approaching_unit() is None
 
@@ -282,6 +287,7 @@ def test_get_approaching_unit_returns_closest_enemy(flee_stance):
     instance.position.distance.side_effect = [15, 3]
 
     instance.session = Mock()
+    instance.session.world.settlements = [] # no shore guns
     instance.session.world.get_health_instances.return_value = [
         enemy1,
         enemy2,

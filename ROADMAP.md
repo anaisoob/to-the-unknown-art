@@ -143,9 +143,11 @@ Linux tarball in `dist/`).
      places apart. Buildings in a tower's reach: 4.8 on average before, 12.9 after.
      tests/game/long/test_ai_towers.py.
      `BasicBuilding.takes_cannon_fire` decides what balls damage and what the attack
-     cursor accepts (not nature, roads, ruins, the main square). A warship without
-     orders shelled by a warehouse or tower pulls back out of reach
-     (`FightingShip.shelled_from`, not with NoneStance).
+     cursor accepts (not nature, roads, ruins, the main square). Shore guns
+     (`battery.shore_guns`): stances do not pick targets under them, a place held under
+     them moves to the edge (`_keep_out_of_shore_guns`), and a ship shelled while idle,
+     attacking or sailing back by its stance gives up and pulls back
+     (`FightingShip.shelled_from`, not with NoneStance); orders go on.
      Open: a stone coastal fort for the citizens (new graphics; like the warehouse it
      would only fall silent); the AI does not shell settlements;
      repairs of buildings are free (like those of ships, see "repair at the warehouse

@@ -74,9 +74,11 @@ and its later development. The history of Unknown Horizons itself is in
   deposits, roads or the main square (an open square, which balls never
   damaged; the health bars seen when attacking it were those of the buildings
   around it).
-- A warship without orders that a warehouse or tower fires at pulls back just
-  out of its reach, instead of lying there as a target; one you sent or ordered
-  to attack goes on.
+- Warships keep out of the reach of enemy warehouses and towers by themselves:
+  they do not take on targets under those guns, and one shot at while lying
+  still or attacking by itself gives up, pulls back just out of reach and holds
+  that place (it no longer sails back under the guns after a chase). A move or
+  an attack you ordered goes on.
 - The wooden tower is tougher (3000 health instead of 1000) and, like the
   warehouse, fires at warships and soldiers only, not at trading ships.
 - Computer players at war (with another player, or just attacked, by the pirate

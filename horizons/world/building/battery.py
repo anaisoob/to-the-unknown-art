@@ -21,10 +21,12 @@
 
 
 import logging
+import math
 
 from horizons.component.healthcomponent import HealthComponent
-from horizons.constants import GAME_SPEED, WEAPONS
+from horizons.constants import BUILDINGS, GAME_SPEED, WEAPONS
 from horizons.scheduler import Scheduler
+from horizons.util.shapes import Point
 from horizons.world.units.weapon import Weapon
 
 
@@ -110,3 +112,58 @@ class Battery:
 		effects = getattr(self.session, 'combat_effects', None)
 		if effects is not None:
 			effects.battery(self, dest)
+
+
+def shore_guns(session, player):
+	"""[(middle, reach)] of the guns that fire at warships of *player* now: the warehouses
+	(not silent) and wooden towers (with cannons) of the players at war with him."""
+	diplomacy = session.world.diplomacy
+	guns = []
+	for settlement in session.world.settlements:
+		if settlement.owner is None or not diplomacy.are_enemies(settlement.owner, player):
+			continue
+		for warehouse in settlement.buildings_by_id.get(BUILDINGS.WAREHOUSE, []):
+			if not warehouse.battery_silent:
+				guns.append((warehouse.position.center, Battery.RANGE))
+		for tower in settlement.buildings_by_id.get(BUILDINGS.WOODEN_TOWER, []):
+			if tower._weapon_storage:
+				guns.append((tower.position.center, tower._max_range))
+	return guns
+
+
+def gun_covering(guns, point):
+	"""The first of *guns* (see shore_guns) that reaches *point*, or None."""
+	for centre, reach in guns:
+		if centre.distance(point) <= reach:
+			return centre, reach
+	return None
+
+
+def out_of_reach(session, guns, point, margin=2):
+	"""A sea tile near *point* beyond the reach of all *guns*, *margin* tiles or a few more
+	past the edge, away from the gun that reaches *point*; *point* if none does; None if
+	no such tile is found."""
+	water = session.world.water
+	for _ in range(len(guns) + 1):
+		gun = gun_covering(guns, point)
+		if gun is None:
+			return point
+		centre, reach = gun
+		dx, dy = point.x - centre.x, point.y - centre.y
+		length = math.hypot(dx, dy) or 1.0
+		base = math.atan2(dy, dx) if (dx or dy) else 0.0
+		found = None
+		for extra in range(margin, margin + 6):
+			for turn in (0.0, 0.25, -0.25, 0.5, -0.5, 0.8, -0.8):
+				angle = base + turn
+				candidate = Point(int(round(centre.x + (reach + extra) * math.cos(angle))),
+				                  int(round(centre.y + (reach + extra) * math.sin(angle))))
+				if candidate.to_tuple() in water:
+					found = candidate
+					break
+			if found is not None:
+				break
+		if found is None:
+			return None
+		point = found
+	return point if gun_covering(guns, point) is None else None
