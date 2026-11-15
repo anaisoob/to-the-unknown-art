@@ -22,6 +22,7 @@
 import logging
 import os
 from io import BytesIO
+from xml.etree import ElementTree
 
 from fife import fife
 from fife.extensions.pychan import loadXML
@@ -102,6 +103,14 @@ def load_uh_widget(filename, style=None, center_widget=False):
 			w.font = 'unifont'
 		elif w.name.startswith("transparent_"):
 			w.stylize('transparent')
+	# Menu dialogs use the chosen palette; ingame panels retain their own style.
+	if 'mainmenu' in get_gui_files_map()[filename] or filename == 'editor_pause_menu.xml':
+		from horizons.gui.style import apply_menu_theme
+		widget._menu_theme = True
+		background = ElementTree.fromstring(get_widget_xml(filename)).get('background_image', '')
+		if '/cards/' in background:
+			widget._menu_background_image = background
+		apply_menu_theme(widget)
 	if center_widget:
 		widget.position_technique = "center:center"
 

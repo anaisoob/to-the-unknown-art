@@ -41,6 +41,7 @@
 		<Setting name="VolumeEffects" type="float">0.5</Setting>
 		<!-- music tracks the player switched off, ';'-separated names below content/audio/music -->
 		<Setting name="DisabledMusic" type="str"></Setting>
+		<Setting name="MenuTheme" type="str">light</Setting>
 		<Setting name="MuteUISounds" type="bool">False</Setting>
 		<Setting name="AutosaveInterval" type="float">10.0</Setting>
 		<Setting name="AutosaveMaxCount" type="float">10.0</Setting>

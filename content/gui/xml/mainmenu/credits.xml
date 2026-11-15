@@ -7,12 +7,13 @@ afterwards run development/generate_credits.py to refresh this file.
 -->
 
 <Container name="credits_window" size="1000,580">
-	<Icon image="content/gui/images/background/cards/card_book.png" position="100,0" />
+	<Icon name="menu_card" image="content/gui/images/background/cards/card_book.png" position="0,0" fixed_size="1000,580" scale="1" />
+	<Container position="173,40" size="1,440" base_color="123,104,70,100" background_color="123,104,70,100" />
 	<Container name="left_pickbelts" size="170,580" position="30,0" />
 
 <HBox name="credits_team_2016" position="185,45">
-	<ScrollArea name="uh-team-2016-2018" max_size="310,500" min_size="310,500">
-	<VBox min_size="310,500">
+	<ScrollArea name="uh-team-2016-2018" max_size="310,440" min_size="310,440">
+	<VBox min_size="310,440">
 		<Label text="UH-Team-2016-2018" name="headline" />
 		<hr />
 		<VBox> <Label text="Project Coordination" name="headline" />
@@ -53,15 +54,15 @@ afterwards run development/generate_credits.py to refresh this file.
 		</VBox>
 	</VBox>
 	</ScrollArea>
-	<ScrollArea name="uh-team-2016-2018" max_size="310,500" min_size="310,500">
-	<VBox min_size="310,500">
+	<ScrollArea name="uh-team-2016-2018" max_size="310,440" min_size="310,440">
+	<VBox min_size="310,440">
 	</VBox>
 	</ScrollArea>
 </HBox>
 
 <HBox name="credits_team_2015" position="185,45">
-	<ScrollArea name="uh-team-2015" max_size="310,500" min_size="310,500">
-	<VBox min_size="310,500">
+	<ScrollArea name="uh-team-2015" max_size="310,440" min_size="310,440">
+	<VBox min_size="310,440">
 		<Label text="UH-Team-2015" name="headline" />
 		<hr />
 		<VBox> <Label text="Project Coordination" name="headline" />
@@ -96,8 +97,8 @@ afterwards run development/generate_credits.py to refresh this file.
 		</VBox>
 	</VBox>
 	</ScrollArea>
-	<ScrollArea name="uh-team-2015" max_size="310,500" min_size="310,500">
-	<VBox min_size="310,500">
+	<ScrollArea name="uh-team-2015" max_size="310,440" min_size="310,440">
+	<VBox min_size="310,440">
 		<VBox> <Label text="Game-Play Design" name="headline" />
 			<VBox name="box">
 				<Label text="Andre (Andre Reichelt)" />
@@ -135,8 +136,8 @@ afterwards run development/generate_credits.py to refresh this file.
 </HBox>
 
 <HBox name="credits_patchers" position="185,45">
-	<ScrollArea name="patchers" max_size="310,500" min_size="310,500">
-	<VBox min_size="310,500">
+	<ScrollArea name="patchers" max_size="310,440" min_size="310,440">
+	<VBox min_size="310,440">
 		<Label text="Patchers" name="headline" />
 		<hr />
 		<VBox> <Label text="2009" name="headline" />
@@ -170,8 +171,8 @@ afterwards run development/generate_credits.py to refresh this file.
 		</VBox>
 	</VBox>
 	</ScrollArea>
-	<ScrollArea name="patchers" max_size="310,500" min_size="310,500">
-	<VBox min_size="310,500">
+	<ScrollArea name="patchers" max_size="310,440" min_size="310,440">
+	<VBox min_size="310,440">
 		<VBox> <Label text="2011.2" name="headline" />
 			<VBox name="box">
 				<Label text="mtfk (Voice internationalization)" />
@@ -227,8 +228,8 @@ afterwards run development/generate_credits.py to refresh this file.
 </HBox>
 
 <HBox name="credits_translators" position="185,45">
-	<ScrollArea name="translators" max_size="310,500" min_size="310,500">
-	<VBox min_size="310,500">
+	<ScrollArea name="translators" max_size="310,440" min_size="310,440">
+	<VBox min_size="310,440">
 		<Label text="Translators" name="headline" />
 		<hr />
 		<VBox> <Label text="Hosting Weblate" name="headline" />
@@ -525,8 +526,8 @@ afterwards run development/generate_credits.py to refresh this file.
 		</VBox>
 	</VBox>
 	</ScrollArea>
-	<ScrollArea name="translators" max_size="310,500" min_size="310,500">
-	<VBox min_size="310,500">
+	<ScrollArea name="translators" max_size="310,440" min_size="310,440">
+	<VBox min_size="310,440">
 		<VBox> <Label text="Norwegian" name="headline" />
 			<VBox name="box">
 				<Label text="Audun Pers (pers)" />
@@ -753,7 +754,7 @@ afterwards run development/generate_credits.py to refresh this file.
 </HBox>
 
 <HBox name="credits_packagers" position="185,45">
-	<VBox max_size="310,500" min_size="310,500">
+	<VBox max_size="310,440" min_size="310,440">
 		<Label text="Packagers" name="headline" />
 		<hr />
 		<VBox> <Label text="Debian" name="headline" />
@@ -781,7 +782,7 @@ afterwards run development/generate_credits.py to refresh this file.
 </HBox>
 
 <HBox name="credits_thanks" position="185,45">
-	<VBox max_size="310,500" min_size="310,500">
+	<VBox max_size="310,440" min_size="310,440">
 		<Label text="Special Thanks" name="headline" />
 		<hr />
 		<VBox> <Label text="Thanks, all of you are awesome!" name="headline" />
@@ -807,7 +808,7 @@ afterwards run development/generate_credits.py to refresh this file.
 			</VBox>
 		</VBox>
 	</VBox>
-	<VBox max_size="310,500" min_size="310,500">
+	<VBox max_size="310,440" min_size="310,440">
 		<VBox> <Label text="Portfolio Sites" name="headline" />
 			<VBox name="box">
 				<Label text="Matthew Pablo: http://matthewpablo.com/" />
@@ -817,7 +818,11 @@ afterwards run development/generate_credits.py to refresh this file.
 	</VBox>
 </HBox>
 
-<OkButton position="800,500" helptext="Exit to main menu" />
+<Container name="menu_footer" position="32,508" fixed_size="936,40" opaque="0" padding="0" margins="0">
+		<Container name="primary_actions" opaque="0" padding="0" margins="0">
+			<OkButton helptext="Exit to main menu" />
+		</Container>
+	</Container>
 
 <Container name="right_pickbelts" position="835,0" size="170,580" />
 

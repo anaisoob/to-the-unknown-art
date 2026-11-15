@@ -32,6 +32,7 @@ from typing import Optional
 import horizons.globals
 from horizons.constants import LANGUAGENAMES, PATHS, VERSION
 from horizons.extscheduler import ExtScheduler
+from horizons.gui.style import apply_menu_theme
 from horizons.gui.modules.aidataselection import AIDataSelection
 from horizons.gui.modules.playerdataselection import PlayerDataSelection
 from horizons.gui.util import load_uh_widget, show_too_many_players
@@ -106,6 +107,7 @@ class SingleplayerMenu(Window):
 		self._mode.show()
 
 		self._gui.findChild(name="right_side_box").addChild(self._mode.get_widget())
+		apply_menu_theme(self._gui)
 		self._gui.show()
 
 	def act(self):

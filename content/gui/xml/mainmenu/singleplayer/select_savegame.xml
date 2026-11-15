@@ -3,12 +3,12 @@
 <Container name="load_game_window" size="800,580" position_technique="center:center"
 	 background_image="content/gui/images/background/cards/card_book.png">
 
-	<VBox name="left_page" fixed_size="335,495" position="85,45">
+	<VBox name="left_page" fixed_size="335,440" position="85,45">
 		<Label name="headline" wrap_text="1" />
 		<hr />
 		<Label text="Your saved games:" name="headline_saved_games_label" wrap_text="1" />
 
-		<ScrollArea max_size="300,400">
+		<ScrollArea max_size="300,280">
 			<ListBox name="savegamelist" is_focusable="0" />
 		</ScrollArea>
 	<Spacer fixed_size="20,0" />
@@ -24,15 +24,9 @@
 				<TextField name="gamepassword" max_size="250,20" min_size="150,20" />
 			</HBox>
 		</VBox>
-
-	<Spacer fixed_size="30,0" />
-		<HBox max_size="40,40">
-			<!-- if no max_size is set, button reaction area expands to whole page -->
-			<CancelButton helptext="Cancel" />
-		</HBox>>
 	</VBox> <!-- left_page -->
 
-	<VBox name="right_page" position="420,75" max_size="380,465" min_size="380,465">
+	<VBox name="right_page" position="420,75" max_size="380,410" min_size="380,410">
 		<VBox>
 			<HBox name="enter_filename">
 				<Label name="enter_filename_label" text="Enter filename:" />
@@ -48,11 +42,14 @@
 				</VBox>
 			</HBox>
 		</VBox>
-	<Spacer />
-		<HBox min_size="300,40">
-			<DeleteButton helptext="Delete selected savegame" />
-			<Spacer fixed_size="200,0" />
-			<OkButton />
-		</HBox>
 	</VBox>
+	<Container name="menu_footer" position="32,508" fixed_size="736,40" opaque="0" padding="0" margins="0">
+		<Container name="secondary_actions" opaque="0" padding="0" margins="0">
+			<DeleteButton helptext="Delete selected savegame" />
+		</Container>
+		<Container name="primary_actions" opaque="0" padding="0" margins="0">
+			<CancelButton helptext="Cancel" />
+			<OkButton />
+		</Container>
+	</Container>
 </Container>

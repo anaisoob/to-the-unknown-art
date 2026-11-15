@@ -29,6 +29,7 @@ import horizons.globals
 from horizons.constants import LANGUAGENAMES, SETTINGS
 from horizons.gui.modules.hotkeys_settings import HotkeyConfiguration
 from horizons.gui.modules.loadingscreen import QUOTES_SETTINGS
+from horizons.gui.style import apply_menu_theme, preview_menu_theme
 from horizons.gui.widgets.pickbeltwidget import PickBeltWidget
 from horizons.gui.windows import Window
 from horizons.i18n import (
@@ -80,6 +81,10 @@ class SettingsDialog(PickBeltWidget, Window):
 
 	def _init_settings(self):
 		"""Init the settings with the stored values."""
+		self.widget.findChild(name='headline_appearance').text = T('Appearance')
+		self.widget.findChild(name='menu_theme_label').text = T('Menu theme:')
+		self.widget.findChild(name='menu_theme').helptext = T(
+			'Preview a theme. Confirm to save it, or cancel to keep the previous theme.')
 		languages = list(find_available_languages().keys())
 		language_names = [LANGUAGENAMES[x] for x in sorted(languages)]
 
@@ -94,6 +99,8 @@ class SettingsDialog(PickBeltWidget, Window):
 		self._options = [
 			# Graphics/Sound/Input
 			Setting(FIFE, 'ScreenResolution', 'screen_resolution', get_resolutions, restart=True),
+			Setting(UH, 'MenuTheme', 'menu_theme', {'light': LazyT('Light'), 'dark': LazyT('Dark')},
+				on_change=self._on_MenuTheme_changed),
 			Setting(FIFE, 'FullScreen', 'enable_fullscreen', restart=True),
 			Setting(FIFE, 'FrameLimit', 'fps_rate', fps, restart=True, callback=self._apply_FrameLimit),
 
@@ -130,6 +137,10 @@ class SettingsDialog(PickBeltWidget, Window):
 
 		# key configuration
 		self.hotkey_interface = HotkeyConfiguration()
+		# The embedded page uses the Settings footer, not its standalone actions.
+		for name in ('okButton', 'reset_to_default'):
+			button = self.hotkey_interface.widget.findChild(name=name)
+			button.parent.removeChild(button)
 		number = self.sections.index(('hotkeys_settings', T('Hotkeys')))
 		self.page_widgets[number].removeAllChildren()
 		self.page_widgets[number].addChild(self.hotkey_interface.widget)
@@ -147,6 +158,7 @@ class SettingsDialog(PickBeltWidget, Window):
 		if saved is not None:
 			horizons.globals.fife.set_key_bindings(saved)
 			self._saved_key_bindings = None
+		preview_menu_theme(None)
 		self._windows.close()
 
 	def on_escape(self):
@@ -154,6 +166,7 @@ class SettingsDialog(PickBeltWidget, Window):
 
 	def show(self):
 		self._init_settings()
+		apply_menu_theme(self.widget)
 		self.widget.show()
 
 	def hide(self):
@@ -173,6 +186,7 @@ class SettingsDialog(PickBeltWidget, Window):
 		if self._windows.open_popup(title, msg, show_cancel_button=True):
 			self.hotkey_interface.reset_to_default()
 			self._settings.set_defaults()
+			preview_menu_theme(None)
 			horizons.globals.fife.sound.set_disabled_music(set())
 			self.restart_promt()
 			self._windows.close()
@@ -211,6 +225,7 @@ class SettingsDialog(PickBeltWidget, Window):
 		self._apply_music_tracks()
 		self._settings.apply()
 		self._settings.save()
+		preview_menu_theme(None)
 
 		if restart_required:
 			if self.restart_promt():
@@ -294,6 +309,9 @@ class SettingsDialog(PickBeltWidget, Window):
 			'scrollspeed': lambda x: f'{x:.1f}',
 		}[widget.name](widget.value)
 		value_label.text = value
+
+	def _on_MenuTheme_changed(self, widget):
+		preview_menu_theme(('light', 'dark')[widget.getData()])
 
 	# callbacks for changes of settings
 

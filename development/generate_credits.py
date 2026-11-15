@@ -45,10 +45,15 @@ afterwards run {} to refresh this file.
 -->
 
 <Container name="credits_window" size="1000,580">
-	<Icon image="content/gui/images/background/cards/card_book.png" position="100,0" />
+	<Icon name="menu_card" image="content/gui/images/background/cards/card_book.png" position="0,0" fixed_size="1000,580" scale="1" />
+	<Container position="173,40" size="1,440" base_color="123,104,70,100" background_color="123,104,70,100" />
 	<Container name="left_pickbelts" size="170,580" position="30,0" />'''.format(INPUT, INPUT, 'development/generate_credits.py')
 FOOTER = r'''
-<OkButton position="800,500" helptext="Exit to main menu" />
+<Container name="menu_footer" position="32,508" fixed_size="936,40" opaque="0" padding="0" margins="0">
+		<Container name="primary_actions" opaque="0" padding="0" margins="0">
+			<OkButton helptext="Exit to main menu" />
+		</Container>
+	</Container>
 
 <Container name="right_pickbelts" position="835,0" size="170,580" />
 
@@ -122,11 +127,11 @@ def write_page(heading, content):
 	def write_page_header():
 		if heading in huge_pages:
 			write(f, 1, '<ScrollArea name="{}" '
-			      'max_size="310,500" min_size="310,500">'.format(heading.lower()))
+			      'max_size="310,440" min_size="310,440">'.format(heading.lower()))
 			# Make sure there is no max_size set in this case!
-			write(f, 1, '<VBox min_size="310,500">')
+			write(f, 1, '<VBox min_size="310,440">')
 		else:
-			write(f, 1, '<VBox max_size="310,500" min_size="310,500">')
+			write(f, 1, '<VBox max_size="310,440" min_size="310,440">')
 
 	def write_page_footer():
 		close_vbox(1)

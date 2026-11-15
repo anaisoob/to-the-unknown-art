@@ -2,7 +2,8 @@
 <!-- Pychan is designed to overwrite style definitions like font="" by the style
      assigned to the settings in horizons.engine._setup_settings. -->
 <Container name="settings_window" size="1000,580">
-	<Icon image="content/gui/images/background/cards/card_book.png" position="100,0" />
+	<Icon name="menu_card" image="content/gui/images/background/cards/card_book.png" position="0,0" fixed_size="1000,580" scale="1" />
+	<Container position="173,40" size="1,440" base_color="123,104,70,100" background_color="123,104,70,100" />
 <!-- Pickbelts to the left -->
 	<Container name="left_pickbelts" size="170,580" position="30,0" />
 
@@ -38,6 +39,12 @@
 				</VBox>
 			</HBox>
 
+		</VBox>
+		<VBox name="appearance_settings" padding="12,0">
+			<Label name="headline_appearance" text="Appearance" font="headline" />
+			<Label name="menu_theme_label" text="Menu theme:" />
+			<ListBox name="menu_theme" fixed_size="200,40" is_focusable="0"
+				helptext="Preview a theme. Confirm to save it, or cancel to keep the previous theme." />
 		</VBox>
 	</VBox>
 	<!-- Right pane -->
@@ -250,8 +257,13 @@
 	<!-- Pickbelts to the right -->
 	<Container name="right_pickbelts" position="835,0" size="170,580" />
 
-	<CancelButton helptext="Discard current changes"  position="170,500"/>
-	<DeleteButton name="defaultButton" helptext="Reset to default settings" position="520,500"/>
-	<OkButton position="790, 500" helptext="Save changes"/>
-
+	<Container name="menu_footer" position="32,508" fixed_size="936,40" opaque="0" padding="0" margins="0">
+		<Container name="secondary_actions" opaque="0" padding="0" margins="0">
+			<DeleteButton name="defaultButton" helptext="Reset to default settings"/>
+		</Container>
+		<Container name="primary_actions" opaque="0" padding="0" margins="0">
+			<CancelButton helptext="Discard current changes" />
+			<OkButton helptext="Save changes"/>
+		</Container>
+	</Container>
 </Container>

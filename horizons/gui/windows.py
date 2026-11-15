@@ -27,6 +27,7 @@ from fife import fife
 from fife.extensions.pychan.widgets import Icon
 
 import horizons.globals
+from horizons.gui.style import apply_menu_theme
 from horizons.gui.util import load_uh_widget
 from horizons.gui.widgets.imagebutton import CancelButton, OkButton
 from horizons.i18n import gettext as T
@@ -166,6 +167,7 @@ class Dialog(Window):
 			self._windows.close()
 			return
 
+		apply_menu_theme(self._gui)
 		self._gui.capture(self._on_keypress, event_name="keyPressed")
 
 		if self.modal:

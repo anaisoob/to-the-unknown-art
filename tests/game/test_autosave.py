@@ -100,3 +100,49 @@ def test_autosave_failure_does_not_ask_for_a_name(s, p):
 	save_dialog.assert_not_called()
 	ingame_gui.open_error_popup.assert_called_once()
 	ingame_gui.message_widget.add.assert_not_called()
+
+
+@game_test()
+def test_paused_autosave_has_no_side_effects_and_resumes(s, p):
+	with mock.patch.object(s, '_do_save', return_value=True) as save, \
+	     mock.patch.object(s, 'ingame_gui') as gui, \
+	     mock.patch.object(SavegameManager, 'create_autosave_filename', return_value='test.sqlite') as filename, \
+	     mock.patch.object(SavegameManager, 'delete_dispensable_savegames') as cleanup:
+		s.speed_pause()
+		s.speed_pause()  # stacked dialogs keep the game paused
+		s.autosave()
+		s.speed_unpause()
+		s.autosave()
+		save.assert_not_called()
+		filename.assert_not_called()
+		cleanup.assert_not_called()
+		gui.message_widget.add.assert_not_called()
+		gui.open_error_popup.assert_not_called()
+
+		s.speed_unpause()
+		s.autosave()
+		save.assert_called_once_with('test.sqlite', interactive=False)
+		cleanup.assert_called_once_with(autosaves=True)
+		gui.message_widget.add.assert_called_once_with('AUTOSAVE')
+
+
+def test_paused_editor_autosave_does_not_write_map():
+	from horizons.editor.session import EditorSession
+
+	session = mock.Mock()
+	session.speed_is_paused.return_value = True
+	EditorSession.autosave(session)
+	session.world_editor.save_map.assert_not_called()
+	session.ingame_gui.message_widget.add.assert_not_called()
+
+
+def test_running_editor_autosave_writes_map():
+	from horizons.constants import PATHS
+	from horizons.editor.session import EditorSession
+
+	session = mock.Mock()
+	session.speed_is_paused.return_value = False
+	session.world_editor.save_map.return_value = True
+	EditorSession.autosave(session)
+	session.world_editor.save_map.assert_called_once_with(PATHS.USER_MAPS_DIR, 'autosave')
+	session.ingame_gui.message_widget.add.assert_called_once_with('AUTOSAVE')

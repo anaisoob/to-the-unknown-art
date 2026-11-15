@@ -2,7 +2,7 @@
 """Generate the modern dialog backgrounds (content/gui/images/background/cards/):
 same sizes as the old book and notice images, so the existing layouts fit.
 A dark frame with a thin gold line (like the main menu panel) around a flat,
-light body."""
+dark body."""
 
 import os
 import sys
@@ -12,8 +12,8 @@ from PIL import Image, ImageDraw, ImageFilter
 SS = 4                        # supersampling for smooth edges
 SHADOW = 6                    # transparent margin for the drop shadow
 FRAME = (18, 24, 33, 250)
-GOLD = (198, 160, 92, 255)
-BODY = (238, 233, 221, 255)
+GOLD = (123, 104, 70, 255)
+BODY = (17, 24, 29, 255)
 
 CARDS = {
 	'card_book.png': (800, 580),
@@ -52,4 +52,4 @@ def main(directory):
 
 
 if __name__ == '__main__':
-	main(sys.argv[1] if len(sys.argv) > 1 else 'content/gui/images/background/cards')
+	main(sys.argv[1] if len(sys.argv) > 1 else 'content/gui/images/background/cards/dark')

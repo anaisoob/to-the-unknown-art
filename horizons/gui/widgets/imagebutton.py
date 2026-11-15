@@ -139,56 +139,41 @@ class ImageButton(FifeImageButton):
 	path = property(_get_path, _set_path)
 
 
-class OkButton(ImageButton):
-	"""The OkButton is a shortcut for an ImageButton with our OK / apply icon.
-	Its default attributes are:
-	name="okButton" path="images/buttons/ok"
-	"""
+class ActionButton(ImageButton):
+	"""Themed action glyph in the original hitbox, shared across menus and tools."""
+	ACTION = ''
+
+	def __init__(self, name=None, **kwargs):
+		from horizons.gui.style import current_menu_theme, register_action_button
+
+		size = (34, 40)
+		super().__init__(name=name or self.DEFAULT_NAME, is_focusable=False,
+		                 max_size=size, min_size=size, size=size, **kwargs)
+		self.set_theme(current_menu_theme())
+		register_action_button(self)
+
+	def set_theme(self, theme):
+		# A theme switch must preserve a disabled button's disabled state.
+		was_active = self.is_active
+		self.state = self.ACTIVE
+		self.path = f'images/buttons/actions/{theme}/{self.ACTION}'
+		if not was_active:
+			self.set_inactive()
+
+
+class OkButton(ActionButton):
 	DEFAULT_NAME = 'okButton'
-
-	def __init__(self, name=None, **kwargs):
-		if name is None:
-			name = self.__class__.DEFAULT_NAME
-		size = (34, 40)
-		super().__init__(
-			name=name, is_focusable=False,
-			max_size=size, min_size=size, size=size, **kwargs)
-		self.path = "images/buttons/ok"
-		self.inactive_image = "content/gui/images/buttons/close.png"
+	ACTION = 'ok'
 
 
-class CancelButton(ImageButton):
-	"""The CancelButton is a shortcut for an ImageButton with our cancel / close
-	icon. Its default attributes are:
-	name="cancelButton" path="images/buttons/close"
-	"""
+class CancelButton(ActionButton):
 	DEFAULT_NAME = 'cancelButton'
-
-	def __init__(self, name=None, **kwargs):
-		if name is None:
-			name = self.__class__.DEFAULT_NAME
-		size = (34, 40)
-		super().__init__(
-			name=name, is_focusable=False,
-			max_size=size, min_size=size, size=size, **kwargs)
-		self.path = "images/buttons/close"
+	ACTION = 'close'
 
 
-class DeleteButton(ImageButton):
-	"""The DeleteButton is a shortcut for an ImageButton with our delete / tear
-	icon. Its default attributes are:
-	name="deleteButton" path="images/buttons/delete"
-	"""
+class DeleteButton(ActionButton):
 	DEFAULT_NAME = 'deleteButton'
-
-	def __init__(self, name=None, **kwargs):
-		if name is None:
-			name = self.__class__.DEFAULT_NAME
-		size = (34, 40)
-		super().__init__(
-			name=name, is_focusable=False,
-			max_size=size, min_size=size, size=size, **kwargs)
-		self.path = "images/buttons/delete"
+	ACTION = 'delete'
 
 
 class MainmenuButton(ImageButton):

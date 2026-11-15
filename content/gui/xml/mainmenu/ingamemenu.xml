@@ -1,33 +1,33 @@
 <?xml version="1.0"?>
-<Container name="menu" size="250,350" background_image="content/gui/images/background/mainmenu/ingame.png">
-
-<VBox name="button_backgrounds"  spacing="1,0"  position="15,15">
-	<Icon image="content/gui/images/buttons/msg_button.png" />
-	<Icon image="content/gui/images/buttons/msg_button.png" />
-	<Icon image="content/gui/images/buttons/msg_button.png" />
-	<Icon image="content/gui/images/buttons/msg_button.png" />
-	<Icon image="content/gui/images/buttons/msg_button.png" />
-	<Icon image="content/gui/images/buttons/msg_button.png" />
-</VBox>
-
-<!-- each label is 22 high: 22 + 31 = 32 + 21, the icon step of button_images.
-     The labels start 6 px (their padding, see PauseMenu) left of the text. -->
-<VBox name="button_labels" spacing="31,0" position="62,32" max_size="172,312" min_size="172,312">
-	<Label font="headline" fixed_size="172,22" name="start" text="Return to game" />
-	<Label font="headline" fixed_size="172,22" name="savegame" text="Save game" />
-	<Label font="headline" fixed_size="172,22" name="loadgame" text="Load game" />
-	<Label font="headline" fixed_size="172,22" name="settings" text="Settings" />
-	<Label font="headline" fixed_size="172,22" name="help" text="Help" />
-	<Label font="headline" fixed_size="172,22" name="quit" text="Cancel game" />
-</VBox>
-
-<VBox name="button_images"  spacing="21,0"  position="25,25">
-	<MainmenuButton name="startGame" icon="compass" max_size="32,32" />
-	<MainmenuButton name="savegameButton" icon="save" max_size="32,32" />
-	<MainmenuButton name="loadgameButton" icon="load" max_size="32,32" />
-	<MainmenuButton name="settingsLink" icon="gears" max_size="32,32" />
-	<MainmenuButton name="helpLink" icon="help" max_size="32,32" />
-	<MainmenuButton name="closeButton" icon="door" max_size="32,32" />
-</VBox>
-
+<!-- Pause card: full-width action rows, with shared icon/label hover. -->
+<Container name="menu" size="388,568" background_color="0,0,0,0" base_color="0,0,0,0">
+	<Container position="6,8" size="380,558" background_color="0,0,0,80" base_color="0,0,0,80" />
+	<Container name="pause_frame" position="0,0" size="380,558" background_color="123,104,70,255" base_color="123,104,70,255" />
+	<Container name="pause_surface" position="1,1" size="378,556" background_color="17,24,29,255" base_color="17,24,29,255" />
+	<Label name="pause_brand" position="32,25" text="TO THE UNKNOWN" font="pause_small" />
+	<Label name="pause_title" position="30,54" text="Game paused" font="pause_title" />
+	<Container position="32,108" size="40,2" background_color="198,160,92,255" base_color="198,160,92,255" />
+	<Container position="32,306" size="316,1" background_color="198,160,92,44" base_color="198,160,92,44" />
+	<Container position="32,434" size="316,1" background_color="198,160,92,44" base_color="198,160,92,44" />
+	<Label name="start" position="32,132" fixed_size="316,50" font="pause_entry" text="Return to game" />
+	<Container name="start_accent" position="32,142" size="2,30" background_color="0,0,0,0" base_color="0,0,0,0" />
+	<Label name="savegame" position="32,188" fixed_size="316,50" font="pause_entry" text="Save game" />
+	<Container name="savegame_accent" position="32,198" size="2,30" background_color="0,0,0,0" base_color="0,0,0,0" />
+	<Label name="loadgame" position="32,244" fixed_size="316,50" font="pause_entry" text="Load game" />
+	<Container name="loadgame_accent" position="32,254" size="2,30" background_color="0,0,0,0" base_color="0,0,0,0" />
+	<Label name="settings" position="32,316" fixed_size="316,50" font="pause_entry" text="Settings" />
+	<Container name="settings_accent" position="32,326" size="2,30" background_color="0,0,0,0" base_color="0,0,0,0" />
+	<Label name="help" position="32,372" fixed_size="316,50" font="pause_entry" text="Help" />
+	<Container name="help_accent" position="32,382" size="2,30" background_color="0,0,0,0" base_color="0,0,0,0" />
+	<Label name="quit" position="32,444" fixed_size="316,50" font="pause_entry" text="Cancel game" />
+	<Container name="quit_accent" position="32,454" size="2,30" background_color="0,0,0,0" base_color="0,0,0,0" />
+	<Label name="pause_hint" position="32,522" text="Esc  /  Return to game" font="pause_small" />
+	<Container name="button_images" position="46,141" size="32,344" opaque="0">
+		<MainmenuButton name="startGame" icon="compass" position="0,0" max_size="32,32" />
+		<MainmenuButton name="savegameButton" icon="save" position="0,56" max_size="32,32" />
+		<MainmenuButton name="loadgameButton" icon="load" position="0,112" max_size="32,32" />
+		<MainmenuButton name="settingsLink" icon="gears" position="0,184" max_size="32,32" />
+		<MainmenuButton name="helpLink" icon="help" position="0,240" max_size="32,32" />
+		<MainmenuButton name="closeButton" icon="door" position="0,312" max_size="32,32" />
+	</Container>
 </Container>
