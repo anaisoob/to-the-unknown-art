@@ -262,6 +262,10 @@ class BasicBuilding(ComponentHolder, ConcreteObject):
 			tile = island.get_tile(Point(x, y))
 			if tile is None or tile.object is not None:
 				continue
+			if tile.settlement is None or tile.settlement.owner is not owner:
+				# the land went with the building (a storage tent or lookout whose range
+				# held it): rubble there would found a new settlement without a warehouse
+				continue
 			rubble = rubble_class(session=self.session, x=x, y=y, rotation=45, island=island,
 			                      action_set_id=None, instance=None, owner=owner)
 			rubble.initialize()

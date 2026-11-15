@@ -22,6 +22,8 @@
 """The warehouse fires at hostile warships; enemy balls damage buildings, which mend
 themselves or are shot down and leave rubble for a while."""
 
+from unittest import mock
+
 from horizons.command.building import Build
 from horizons.command.diplomacy import AddEnemyPair
 from horizons.command.unit import CreateUnit
@@ -325,3 +327,49 @@ def test_health_bars_after_hits_only_for_own_buildings_and_the_target(s, p):
 	ship.stop_attack()
 	assert not warehouse.health_bar_shown()
 	s.world.player = p
+
+
+@game_test()
+def test_rubble_is_not_left_on_land_that_went_with_the_building(s, p):
+	"""A storage tent or lookout shot down takes the land only its range held (island
+	.remove_settlement). Rubble there, with the old owner, founded a new settlement
+	without a warehouse. The test map's island is covered by the warehouse, so the
+	loss of the land is simulated as the building goes."""
+	settlement, island = settle(s)
+	other = enemy(s, p)
+	jack = Build(BUILDINGS.LUMBERJACK, 30, 25, island, settlement=settlement)(p)
+	tiles = sorted(jack.position.tuple_iter())
+	lost = tiles[:2]
+	remove = type(jack).remove
+
+	def remove_with_land(building):
+		remove(building)
+		for coords in lost:
+			del settlement.ground_map[coords]
+			island.get_tile(Point(*coords)).settlement = None
+
+	settlements = len(island.settlements)
+	with mock.patch.object(type(jack), 'remove', remove_with_land):
+		Weapon.on_impact(s, WEAPONS.CANNON, 5000, jack.position.center, other.worldid)
+		s.run(seconds=1)
+	assert gone(jack.worldid)
+	assert len(island.settlements) == settlements
+	for coords in tiles:
+		obj = island.get_tile(Point(*coords)).object
+		if coords in lost:
+			assert obj is None
+		else:
+			assert isinstance(obj, Rubble)
+
+
+@game_test()
+def test_the_bar_of_an_attacked_building_follows_its_repairs(s, p):
+	"""Its health bar shows while it is attacked, also when not selected: the repairs
+	draw it again, not only hits and selection."""
+	settlement, island = settle(s)
+	jack = Build(BUILDINGS.LUMBERJACK, 30, 25, island, settlement=settlement)(p)
+	health(jack).deal_damage(WEAPONS.CANNON, 100)
+	with mock.patch.object(type(jack), 'draw_health') as draw:
+		s.run(seconds=BasicBuilding.REPAIR_AFTER + 2 * BasicBuilding.REPAIR_INTERVAL)
+	assert health(jack).health > health(jack).max_health - 100 # mended
+	assert draw.called

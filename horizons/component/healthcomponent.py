@@ -107,6 +107,11 @@ class HealthComponent(Component):
 	def redraw_health(self, caller=None) -> None:
 		if not self.instance:
 			return
+		if getattr(type(self.instance), 'is_building', False):
+			# a building decides itself whether its bar shows (BasicBuilding.health_bar_shown):
+			# also when not selected, e.g. as the target of an attack, while it is mended
+			self.instance.draw_health()
+			return
 		if self.instance in self.session.selected_instances:
 			if hasattr(self.instance, "draw_health"):
 				self.instance.draw_health()
