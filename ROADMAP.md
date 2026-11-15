@@ -117,8 +117,15 @@ Linux tarball in `dist/`).
        route again once mended. Ships are repaired at their own warehouses already
        (Ship.start_repairs); the nearest one could reuse the flight's search
        (`world.get_warehouses`), mind long ship paths (see Performance);
-     - repair at the warehouse costs boards (and tools for warships) instead of
-       being free;
+     - Repairs cost materials (to discuss, 2026-11-15): now ships mend at their own
+       warehouses and damaged buildings mend themselves, all for free. Instead each
+       repair step would take a little from the settlement's stock: boards for ships
+       and buildings, tools as well for warships (later bricks for brick buildings),
+       e.g. in proportion to the health given back. Without them the repair waits
+       (the ship or building shows why, like a production missing its inputs). The
+       AI would keep some boards and tools for it (ResourceManager requirements) and
+       buy them at war; the pirate's ships go on mending at sea for free. Mind that
+       the warehouse must not stay silent for good when a settlement runs out;
      - a sunk ship loses its cargo (floating goods to pick up?); sinking a pirate
        brings a reward in gold;
      - a warship can escort a trade ship (follow it, defend it); AI warships guard
@@ -169,8 +176,7 @@ Linux tarball in `dist/`).
      (`FightingShip.shelled_from`, not with NoneStance); orders go on.
      Open: a stone coastal fort for the citizens (new graphics; like the warehouse it
      would only fall silent); the AI does not shell settlements;
-     repairs of buildings are free (like those of ships, see "repair at the warehouse
-     costs boards" above).
+     repairs of buildings and ships are free (see "Repairs cost materials" above).
    - Pirate ambushes, agreed 2026-11-15 (not built yet). Now he hunts lone trading
      ships (PirateCombatManager) but roams to random points away from settlements,
      so he finds them by chance. Plan:
