@@ -150,3 +150,37 @@ def test_land_hits_are_distinct_from_sea_hits(building, water, expected, monkeyp
 	assert effects.show.call_args.args[0] == expected
 	if building:
 		assert effects.show.call_args.args[1:] == (10.5, 11) # near the wall hit, not snapped to the centre
+
+
+def test_sinking_respects_the_effect_limit(monkeypatch):
+	"""Found by review: a wreck was added beyond MAX_EFFECTS."""
+	from types import SimpleNamespace
+	from unittest.mock import Mock
+
+	from horizons.util.shapes import Point
+	from horizons.world.units import UnitClass
+
+	layer = Mock()
+	layer.createInstance.side_effect = lambda *args: Mock()
+	location = Mock()
+	location.getExactLayerCoordinates.return_value = SimpleNamespace(x=0, y=0)
+	location.getLayer.return_value = layer
+
+	class Ship:
+		_fife_object = object()
+		_action_set_id = 'as_test'
+		_instance = Mock()
+		position = Point(0, 0)
+	Ship._instance.getLocation.return_value = location
+	effects = object.__new__(combateffects.CombatEffects)
+	effects.active = True
+	effects.near_view = lambda x, y: True
+	effects.session = SimpleNamespace(timer=SimpleNamespace(ticks_per_second=16))
+	effects.effects = [[Mock(), 0, 4, layer, True] for _ in range(combateffects.MAX_EFFECTS)]
+	effects.collapses = []
+	effects.show = Mock()
+	monkeypatch.setattr(combateffects.ActionSetLoader, 'get_set', lambda action: {'sink': {}})
+	monkeypatch.setattr(UnitClass, 'ensure_action_loaded', Mock())
+	monkeypatch.setattr(combateffects.AmbientSoundComponent, 'play_ambient_once', Mock())
+	effects.sink(Ship())
+	assert len(effects.effects) <= combateffects.MAX_EFFECTS

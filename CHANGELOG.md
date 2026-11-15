@@ -93,6 +93,9 @@ and its later development. The history of Unknown Horizons itself is in
   it is hit, as intended.
 - Fixed: a tower stopped firing at a ship that had sailed out of its reach and
   came back (the warehouse did not have this problem).
+- Fixed: a tower kept firing at a ship after peace was made; a loaded warship
+  without a stance pulled back from shore guns by itself; many ships sinking at
+  once could pass the limit of effects shown.
 - The wooden tower is tougher (3000 health instead of 1000) and, like the
   warehouse, fires at warships and soldiers only, not at trading ships.
 - Computer players at war (with another player, or just attacked, by the pirate

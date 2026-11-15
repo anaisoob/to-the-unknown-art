@@ -25,7 +25,7 @@ themselves or are shot down and leave rubble for a while."""
 from unittest import mock
 
 from horizons.command.building import Build
-from horizons.command.diplomacy import AddEnemyPair
+from horizons.command.diplomacy import AddEnemyPair, AddNeutralPair
 from horizons.command.unit import CreateUnit
 from horizons.component.healthcomponent import HealthComponent
 from horizons.component.stancecomponent import HoldGroundStance, NoneStance
@@ -472,3 +472,38 @@ def test_a_tower_fires_again_at_a_ship_that_comes_back(s, p):
 	s.run(seconds=60)
 	assert centre.distance(ship.position) <= 15
 	assert health(ship).health < health(ship).max_health
+
+
+@game_test()
+def test_a_tower_stops_firing_when_peace_is_made(s, p):
+	"""Choosing a target looked at the diplomacy, the attack going on did not
+	(found by review)."""
+	settlement, island = settle(s)
+	tower = build_tower(s, p, settlement, island)
+	other = enemy(s, p)
+	point = next(Point(x, y) for x, y in sorted(s.world.water)
+	             if tower.position.center.distance(Point(x, y)) <= 12
+	             and settlement.warehouse.position.center.distance(Point(x, y)) > 13
+	             and s.world.get_island_tuple((x, y)) is None)
+	ship = frigate(other, point)
+	s.run(seconds=8)
+	assert tower.get_attack_target() is ship
+	AddNeutralPair(p, other).execute(s)
+	s.run(seconds=3) # balls already flying
+	left = health(ship).health
+	s.run(seconds=15)
+	assert health(ship).health == left
+
+
+@game_test()
+def test_a_loaded_ship_keeps_its_stance_as_a_class(s, p):
+	"""Loading kept the stance component instead of its class: a NoneStance ship then
+	pulled back when shelled (`stance is NoneStance` failed), found by review."""
+	settle(s)
+	ship = frigate(p, Point(31, 12))
+	ship_id = ship.worldid
+	s = saveload(s)
+	ship = WorldObject.get_object_by_id(ship_id)
+	assert ship.stance is NoneStance
+	ship.shelled_from(Point(31, 21), 12)
+	assert not ship.is_moving()

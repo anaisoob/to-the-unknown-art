@@ -641,8 +641,11 @@ class MovingWeaponHolder(WeaponHolder):
 		super().load(db, worldid)
 		self.__init()
 		stance, state = db("SELECT stance, state FROM stance WHERE worldid = ?", worldid)[0]
-		self.stance = self.get_component_by_name(stance)
-		self.stance.set_state(state)
+		component = self.get_component_by_name(stance)
+		component.set_state(state)
+		# the class, as everywhere else (set_stance, the AI, `stance is NoneStance`): the
+		# component itself was kept here, so a loaded ship compared unequal to others
+		self.stance = type(component)
 
 	def user_attack(self, targetid):
 		super().user_attack(targetid)
@@ -669,8 +672,11 @@ class StationaryWeaponHolder(WeaponHolder):
 	def try_attack_target(self):
 		"""A target out of reach is let go: it cannot be followed, and kept as the target
 		the tower took it, once back in reach, for one it was firing at already (attack()
-		does not start the firing again), so it never fired at it again."""
-		if self._target is not None and not self.attack_in_range():
+		does not start the firing again), so it never fired at it again. So is one of a
+		player no longer at war with the owner (peace made during the attack)."""
+		target = self._target
+		if target is not None and (not self.attack_in_range()
+		                           or not self.session.world.diplomacy.are_enemies(self.owner, target.owner)):
 			self.stop_attack()
 			return
 		super().try_attack_target()

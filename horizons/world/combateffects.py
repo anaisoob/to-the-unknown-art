@@ -253,6 +253,8 @@ class CombatEffects:
 		action_set = getattr(ship, '_action_set_id', None)
 		if instance is None or 'sink' not in (ActionSetLoader.get_set(action_set) or {}):
 			return
+		if len(self.effects) + len(self.collapses) >= MAX_EFFECTS:
+			return # as every effect: many sinking at once in a fast game must not pile up
 		location = instance.getLocation()
 		pos = location.getExactLayerCoordinates()
 		if not self.near_view(pos.x, pos.y):
