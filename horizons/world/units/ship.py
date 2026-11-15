@@ -110,9 +110,15 @@ class Ship(Unit):
 		"""Mend the ship every REPAIR_INTERVAL seconds until it is whole again."""
 		if not self._repairing:
 			self._repairing = True
-			Scheduler().add_new_object(self._repair_tick, self, loops=-1,
-			                           run_in=GAME_SPEED.TICKS_PER_SECOND * REPAIR_INTERVAL,
-			                           loop_interval=GAME_SPEED.TICKS_PER_SECOND * REPAIR_INTERVAL)
+			self._schedule_repair()
+
+	def _schedule_repair(self):
+		# one call at a time, each scheduling the next: a looping call that removed
+		# itself (rem_call) while it ran was added again by the scheduler, and the
+		# next damage started a second loop; when that ended, rem_call failed its
+		# assertion and the game crashed
+		Scheduler().add_new_object(self._repair_tick, self,
+		                           run_in=GAME_SPEED.TICKS_PER_SECOND * REPAIR_INTERVAL)
 
 	def _health_share(self):
 		"""Health left, from 0 to 1 (1 for ships without health)."""
@@ -132,9 +138,12 @@ class Ship(Unit):
 	def _repair_tick(self):
 		health = self.get_component(HealthComponent)
 		if health is None or health.health >= health.max_health:
-			Scheduler().rem_call(self, self._repair_tick)
 			self._repairing = False
 			return
+		self._schedule_repair()
+		self._repair_step(health)
+
+	def _repair_step(self, health):
 		hit = health.last_damage_tick
 		if hit is not None and Scheduler().cur_tick - hit < GAME_SPEED.TICKS_PER_SECOND * REPAIR_AFTER:
 			return # still under fire

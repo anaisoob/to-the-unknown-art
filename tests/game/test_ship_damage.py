@@ -24,6 +24,7 @@
 from horizons.command.unit import CreateUnit
 from horizons.component.healthcomponent import HealthComponent
 from horizons.constants import UNITS, WEAPONS
+from horizons.scheduler import Scheduler
 from horizons.util.color import Color
 from horizons.world.player import Player
 from horizons.world.units import ship as ship_module
@@ -68,6 +69,21 @@ def test_repaired_at_own_warehouse_when_not_under_fire(s, p):
 	s.run(seconds=120)
 	assert health.health == health.max_health
 	assert not ship._repairing # the repair loop ends with the repairs
+
+
+@game_test()
+def test_a_ship_repaired_twice(s, p):
+	"""Hit, repaired, hit again and repaired again: once ended the repairs left a
+	second repair loop behind, and the game crashed in Scheduler.rem_call."""
+	settle(s)
+	ship = CreateUnit(p.worldid, UNITS.PLAYER_SHIP, 30, 17)(issuer=p)
+	health = ship.get_component(HealthComponent)
+	for _ in range(3):
+		health.deal_damage(WEAPONS.CANNON, 50)
+		s.run(seconds=180)
+		assert health.health == health.max_health
+		assert not ship._repairing
+	assert not Scheduler().get_classinst_calls(ship, ship._repair_tick)
 
 
 @game_test()
