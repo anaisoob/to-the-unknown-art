@@ -20,7 +20,12 @@
 # ###################################################
 
 from horizons.ai.aiplayer.goal.settlementgoal import SettlementGoal
-from horizons.constants import BUILDINGS
+from horizons.component.storagecomponent import StorageComponent
+from horizons.constants import BUILDINGS, RES
+
+# the cannons of a frigate (content/objects/buildings/boatbuilder.yaml): without them its
+# production waits, and the boat builder builds nothing else meanwhile
+FRIGATE_CANNONS = 7
 
 
 class CombatShipGoal(SettlementGoal):
@@ -28,11 +33,23 @@ class CombatShipGoal(SettlementGoal):
 		return 'CombatShipGoal'
 
 	@property
+	def priority(self):
+		if self.owner.navy_planner.alarmed:
+			return self.personality.alarm_priority
+		return super().priority
+
+	def _has_cannons(self):
+		boat_builder = self.owner.unit_builder._get_boat_builders()[0]
+		inventory = boat_builder.settlement.get_component(StorageComponent).inventory
+		return inventory[RES.CANNON] >= FRIGATE_CANNONS
+
+	@property
 	def active(self):
 		return super().active \
 			and self.owner.count_buildings(BUILDINGS.BOAT_BUILDER) \
 			and self.owner.need_more_combat_ships \
-			and not self.owner.unit_builder.num_ships_being_built
+			and not self.owner.unit_builder.num_ships_being_built \
+			and self._has_cannons()
 
 	def execute(self):
 		self.settlement_manager.log.info('%s start building frigate', self)

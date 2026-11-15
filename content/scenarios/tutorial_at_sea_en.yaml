@@ -61,7 +61,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
   - A new settlement needs supplies until it can produce them itself. A trade route lets a ship do the sailing for you.
   - Select a ship and press 'Configure trade route' in its menu. Click your settlements on the map to add them as stops. For each stop, choose which goods the ship loads and which it unloads there.
   - Then press 'Start route'. The ship sails from stop to stop on its own until you stop the route again.
-  - Keep an eye on the pirate, he likes to chase trade ships.
+  - Keep an eye on the pirate, he likes to chase trade ships on the open sea. Near a Warehouse they are safe, and a trade ship that is shot at flees.
   - |
 
   - [BoldLabel, "Task: Start a trade route with two stops."]
@@ -81,7 +81,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
   - [Message, "Find the pirate ship and sink it with your Frigate."]
   - [Headline, "NEW TASK: THE PIRATE"]
   - [Image, "content/gui/images/background/hr.png"]
-  - The pirate sails the sea and attacks ships that come near. Select your Frigate and right-click the pirate ship to attack it. The Frigate sails into range by itself. Press 'K' to show the health of all ships.
+  - The pirate sails the sea and hunts trade ships that sail alone, away from the Warehouses. He does not attack a Frigate, but fights back. Select your Frigate and right-click the pirate ship to attack it. The Frigate sails into range by itself. Press 'K' to show the health of all ships.
   - Ships take damage on both sides. A damaged ship sails slower. Bring it to one of your Warehouses and it is repaired there, but not right after it was hit. The pirate mends his ship at sea while he doesn't fight, so don't give him time.
   - In the Frigate's menu you can set how it behaves on its own. Aggressive attacks enemies that come close, Hold ground stays where it is, Passive does not fight, Flee sails away.
   - [Pagebreak]
@@ -95,7 +95,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
   - [Headline, "NO TASKS LEFT"]
   - [Image, "content/gui/images/background/hr.png"]
   - The pirate ship went down. Another one will appear, as there is always a pirate at sea.
-  - In games with other players, the Diplomacy button below the mini-map shows them. You are an ally, neutral or at war with each of them, and only ships of players at war fight each other. Ordering an attack on a player you are not at war with declares war on that player.
+  - The pirate is at war with everybody. In games with other players, the Diplomacy button below the mini-map shows them. You are an ally, neutral or at war with each of them, and only ships of players at war fight each other. Ordering an attack on a player you are not at war with declares war on that player.
   - You have completed all tasks of this tutorial. Good luck on your voyages!
 
 events:

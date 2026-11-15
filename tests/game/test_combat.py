@@ -23,8 +23,9 @@ from horizons.command.diplomacy import AddAllyPair, AddEnemyPair, AddNeutralPair
 from horizons.command.uioptions import EquipWeaponFromInventory, UnequipWeaponToInventory
 from horizons.command.unit import Act, Attack, CreateUnit
 from horizons.component.healthcomponent import HealthComponent
+from horizons.component.stancecomponent import NoneStance
 from horizons.component.storagecomponent import StorageComponent
-from horizons.constants import UNITS, WEAPONS
+from horizons.constants import GAME_SPEED, UNITS, WEAPONS
 from horizons.util.color import Color
 from horizons.util.shapes import Point
 from horizons.util.worldobject import WorldObject, WorldObjectNotFound
@@ -329,3 +330,45 @@ def test_a_move_order_ends_the_attack(s, p):
 	assert s0.position.distance(Point(-8, 45)) <= 1
 	# the enemy held its ground: it chased a little and went back
 	assert s1.position.distance(Point(3, 3)) <= 15 + 1
+
+
+@game_test()
+def test_the_attacker_sails_closer_before_the_first_shot(s, p):
+	"""A frigate does not open fire at the edge of the cannon range (15 tiles), but
+	sails up to ENGAGE_RANGE first."""
+	worldid = 10000000
+	p0 = Player(s, worldid, "p1", Color.get(1))
+	p1 = Player(s, worldid + 1, "p2", Color.get(2))
+	for player in (p0, p1):
+		player.initialize(None)
+		s.world.players.append(player)
+	# open water, west of the island of the test map
+	frigate = CreateUnit(p0.worldid, UNITS.FRIGATE, -8, 45)(issuer=p0)
+	target = CreateUnit(p1.worldid, UNITS.FRIGATE, -8, 25)(issuer=p1)
+	target.stance = NoneStance # it must not sail off or fire back
+	AddEnemyPair(p0, p1).execute(s)
+
+	Attack(frigate, target)(issuer=p0)
+	for _ in range(60 * GAME_SPEED.TICKS_PER_SECOND):
+		s.run(ticks=1)
+		if frigate._engaged:
+			break
+	assert frigate._engaged, 'the frigate never fired'
+	# well inside the 5..15 tiles of the cannons, not at their edge
+	assert frigate.position.distance(target.position.center) <= 10
+	s.run(seconds=10)
+	assert health(target) < max_health(target)
+
+
+@game_test()
+def test_balls_fired_from_further_away_miss_more_often(s, p):
+	cannon = Weapon(s, WEAPONS.CANNON)
+	target = Point(20, 20)
+
+	def hits(distance):
+		landed = [cannon._scatter(target, distance) for _ in range(400)]
+		return sum(1 for point in landed if point.distance(target) <= cannon.attack_radius) / len(landed)
+
+	assert hits(5) == 1
+	assert 0.6 < hits(9) < 0.9
+	assert hits(15) < 0.45

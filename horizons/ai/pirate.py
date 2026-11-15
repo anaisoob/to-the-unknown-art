@@ -68,6 +68,10 @@ class Pirate(GenericAI):
 		self.log.debug("Pirate: home at (%d, %d), radius %d", self.home_point.x, self.home_point.y, self.home_radius)
 		self.__init()
 
+		# a pirate is at war with everybody, and does not talk about it
+		for player in self.session.world.players:
+			self.session.world.diplomacy.add_enemy_pair(self, player, notify=False)
+
 		# create a ship and place it randomly (temporary hack)
 		for i in range(self.ship_count):
 			self.create_ship_at_random_position()

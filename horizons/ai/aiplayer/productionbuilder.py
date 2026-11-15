@@ -27,7 +27,8 @@ from horizons.ai.aiplayer.basicbuilder import BasicBuilder
 from horizons.command.building import Tear
 from horizons.command.production import ToggleActive
 from horizons.component.namedcomponent import NamedComponent
-from horizons.constants import AI, BUILDINGS
+from horizons.component.storagecomponent import StorageComponent
+from horizons.constants import AI, BUILDINGS, RES
 from horizons.entities import Entities
 from horizons.scheduler import Scheduler
 from horizons.util.python.callback import Callback
@@ -365,7 +366,8 @@ class ProductionBuilder(AreaBuilder):
 	field_building_classes = [BUILDINGS.POTATO_FIELD, BUILDINGS.PASTURE, BUILDINGS.SUGARCANE_FIELD, BUILDINGS.TOBACCO_FIELD]
 	production_building_classes = {BUILDINGS.FISHER, BUILDINGS.LUMBERJACK, BUILDINGS.FARM, BUILDINGS.CLAY_PIT,
 		BUILDINGS.BRICKYARD, BUILDINGS.WEAVER, BUILDINGS.DISTILLERY, BUILDINGS.MINE, BUILDINGS.SMELTERY,
-		BUILDINGS.TOOLMAKER, BUILDINGS.CHARCOAL_BURNER, BUILDINGS.TOBACCONIST, BUILDINGS.SALT_PONDS}
+		BUILDINGS.TOOLMAKER, BUILDINGS.CHARCOAL_BURNER, BUILDINGS.TOBACCONIST, BUILDINGS.SALT_PONDS,
+		BUILDINGS.CANNON_FOUNDRY}
 
 	def add_building(self, building):
 		"""Called when a new building is added in the area (the building already exists during the call)."""
@@ -462,6 +464,9 @@ class ProductionBuilder(AreaBuilder):
 		"""Pauses and resumes production buildings when they have full input and output inventories."""
 		for building in self.production_buildings:
 			producer = building.get_component(Producer)
+			if building.id == BUILDINGS.CANNON_FOUNDRY:
+				self._manage_cannon_foundry(building, producer)
+				continue
 			for production in producer.get_productions():
 				if not production.get_produced_resources():
 					continue
@@ -488,6 +493,16 @@ class ProductionBuilder(AreaBuilder):
 					if production.is_paused():
 						ToggleActive(producer, production).execute(self.land_manager.session)
 						self.log.info('%s resumed a production at %s/%d', self, building.name, building.worldid)
+
+	def _manage_cannon_foundry(self, building, producer):
+		"""Cast cannons only while the settlement has fewer than the warships wanted need:
+		else they piled up and used the iron and boards the tools are made of."""
+		stock = building.settlement.get_component(StorageComponent).inventory[RES.CANNON]
+		run = stock < self.owner.navy_planner.cannons_wanted()
+		for production in producer.get_productions():
+			if production.is_paused() == run:
+				ToggleActive(producer, production).execute(self.land_manager.session)
+				self.log.info('%s %s the cannon foundry %d', self, 'resumed' if run else 'paused', building.worldid)
 
 	def handle_mine_empty(self, mine):
 		Tear(mine).execute(self.session)

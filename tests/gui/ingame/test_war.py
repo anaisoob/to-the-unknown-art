@@ -29,6 +29,7 @@ import horizons.globals
 from horizons.command.unit import CreateUnit
 from horizons.component.ambientsoundcomponent import AmbientSoundComponent
 from horizons.component.healthcomponent import HealthComponent
+from horizons.component.stancecomponent import NoneStance
 from horizons.constants import UNITS, WEAPONS
 from horizons.gui.mousetools import AttackingTool, SelectionTool
 from horizons.gui.mousetools.attackingtool import ATTACK_ORDER_SOUND
@@ -152,6 +153,7 @@ def test_shots_show_smoke_hits_and_splashes(gui):
 	pirate = session.world.pirate
 	x, y = _open_water(session)
 	frigate = CreateUnit(player.worldid, UNITS.FRIGATE, x, y)(player)
+	frigate.stance = NoneStance # at war with the pirate, it would start a fight of its own
 	enemy = CreateUnit(pirate.worldid, UNITS.PIRATE_SHIP, x + 8, y)(pirate)
 
 	# the pirate ship has no fire animation: powder smoke on its side

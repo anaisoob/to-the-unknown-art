@@ -76,6 +76,7 @@ class BUILDING_PURPOSE:
 	HERBARY = 33
 	STONE_PIT = 34
 	STONEMASON = 35
+	CANNON_FOUNDRY = 36
 
 	purpose_to_building = {} # type: dict[int, int]
 	building_to_purpose = {} # type: dict[int, int]
@@ -115,6 +116,7 @@ class BUILDING_PURPOSE:
 		cls.purpose_to_building[cls.HERBARY] = BUILDINGS.HERBARY
 		cls.purpose_to_building[cls.STONE_PIT] = BUILDINGS.STONE_PIT
 		cls.purpose_to_building[cls.STONEMASON] = BUILDINGS.STONEMASON
+		cls.purpose_to_building[cls.CANNON_FOUNDRY] = BUILDINGS.CANNON_FOUNDRY
 
 		for purpose, building_id in cls.purpose_to_building.items():
 			cls.building_to_purpose[building_id] = purpose

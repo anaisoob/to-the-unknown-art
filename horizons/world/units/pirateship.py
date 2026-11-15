@@ -19,9 +19,20 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+from horizons.component.stancecomponent import NoneStance
 from horizons.world.units.fightingship import FightingShip
 
 
 class PirateShip(FightingShip):
-	"""Represents a pirate ship."""
-	pass
+	"""Represents a pirate ship.
+
+	It attacks nobody by itself (stance): the pirate is at war with everybody, and
+	decides whom to chase and whom to spare (PirateCombatManager)."""
+
+	def __init__(self, x, y, **kwargs):
+		super().__init__(x=x, y=y, **kwargs)
+		self.stance = NoneStance
+
+	def load(self, db, worldid):
+		super().load(db, worldid)
+		self.stance = NoneStance

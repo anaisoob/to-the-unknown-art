@@ -44,6 +44,7 @@ from horizons.ai.aiplayer.goal.improvecollectorcoverage import ImproveCollectorC
 from horizons.ai.aiplayer.goal.productionchaingoal import (
 	BoardsGoal,
 	BricksGoal,
+	CannonGoal,
 	CommunityGoal,
 	EducationGoal,
 	FaithGoal,
@@ -127,7 +128,7 @@ class SettlementManager(WorldObject):
 		self.production_chain = {}
 		for resource_id in [RES.COMMUNITY, RES.BOARDS, RES.FOOD, RES.TEXTILE, RES.FAITH,
 						RES.EDUCATION, RES.GET_TOGETHER, RES.BRICKS, RES.TOOLS, RES.LIQUOR,
-						RES.TOBACCO_PRODUCTS, RES.SALT, RES.MEDICAL_HERBS]:
+						RES.TOBACCO_PRODUCTS, RES.SALT, RES.MEDICAL_HERBS, RES.CANNON]:
 			self.production_chain[resource_id] = ProductionChain.create(self, resource_id)
 
 		# initialize caches
@@ -167,6 +168,7 @@ class SettlementManager(WorldObject):
 			self._goals.append(TentGoal(self))
 			self._goals.append(TradingShipGoal(self))
 			self._goals.append(CombatShipGoal(self))
+			self._goals.append(CannonGoal(self))
 			self._goals.append(FireStationGoal(self))
 			self._goals.append(DoctorGoal(self))
 			self._goals.append(MedicalHerbsProductsGoal(self))
@@ -294,6 +296,8 @@ class SettlementManager(WorldObject):
 				total = self.personality.dummy_boards_requirement # dummy value to cause boards production to be built
 			elif resource_id == RES.TOOLS:
 				total = self.personality.dummy_tools_requirement if self.owner.settler_level > 1 else 0 # dummy value to cause tools production to be built
+			elif resource_id == RES.CANNON:
+				total = self.personality.dummy_cannon_requirement if self.owner.need_more_combat_ships else 0 # one cannon foundry
 			elif resource_id == RES.LIQUOR:
 				total = self.production_chain[RES.GET_TOGETHER].get_ratio(RES.LIQUOR) * self.get_resource_production_requirement(RES.GET_TOGETHER)
 			else:
