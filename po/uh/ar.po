@@ -4428,3 +4428,23 @@ msgstr "الدرس 1: الأساسيات"
 #: horizons/gui/modules/singleplayermenu.py
 msgid "Tutorial 2: At sea"
 msgstr "الدرس 2: في البحر"
+
+#: horizons/gui/modules/settings.py
+msgid "Appearance"
+msgstr "المظهر"
+
+#: horizons/gui/modules/settings.py
+msgid "Menu theme:"
+msgstr "سمة القائمة:"
+
+#: horizons/gui/modules/settings.py
+msgid "Light"
+msgstr "فاتح"
+
+#: horizons/gui/modules/settings.py
+msgid "Dark"
+msgstr "داكن"
+
+#: horizons/gui/modules/settings.py
+msgid "Preview a theme. Confirm to save it, or cancel to keep the previous theme."
+msgstr "عاين سمة. أكّد لحفظها، أو ألغِ للإبقاء على السمة السابقة."

@@ -4369,3 +4369,23 @@ msgstr "Isifundo 1: Izisekelo"
 #: horizons/gui/modules/singleplayermenu.py
 msgid "Tutorial 2: At sea"
 msgstr "Isifundo 2: Olwandle"
+
+#: horizons/gui/modules/settings.py
+msgid "Appearance"
+msgstr "Ukubukeka"
+
+#: horizons/gui/modules/settings.py
+msgid "Menu theme:"
+msgstr "Itimu yemenyu:"
+
+#: horizons/gui/modules/settings.py
+msgid "Light"
+msgstr "Kukhanyayo"
+
+#: horizons/gui/modules/settings.py
+msgid "Dark"
+msgstr "Kumnyama"
+
+#: horizons/gui/modules/settings.py
+msgid "Preview a theme. Confirm to save it, or cancel to keep the previous theme."
+msgstr "Buka kuqala itimu. Qinisekisa ukuze uyigcine, noma ukhansele ukuze ugcine itimu yangaphambili."

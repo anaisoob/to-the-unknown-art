@@ -4427,3 +4427,23 @@ msgstr "Apmācība 1: Pamati"
 #: horizons/gui/modules/singleplayermenu.py
 msgid "Tutorial 2: At sea"
 msgstr "Apmācība 2: Jūrā"
+
+#: horizons/gui/modules/settings.py
+msgid "Appearance"
+msgstr "Izskats"
+
+#: horizons/gui/modules/settings.py
+msgid "Menu theme:"
+msgstr "Izvēlnes motīvs:"
+
+#: horizons/gui/modules/settings.py
+msgid "Light"
+msgstr "Gaišs"
+
+#: horizons/gui/modules/settings.py
+msgid "Dark"
+msgstr "Tumšs"
+
+#: horizons/gui/modules/settings.py
+msgid "Preview a theme. Confirm to save it, or cancel to keep the previous theme."
+msgstr "Motīva priekšskatījums. Apstipriniet, lai to saglabātu, vai atceliet, lai paturētu iepriekšējo."

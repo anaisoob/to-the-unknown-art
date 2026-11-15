@@ -1,16 +1,17 @@
 <?xml version="1.0"?>
-<Container name="set_player_details_dialog_window" size="374,290" position="325,235"
+<Container name="set_player_details_dialog_window" size="472,290" position_technique="center:center"
 	background_image="content/gui/images/background/cards/card_290.png">
 
 <VBox position="50,30">
 	<Label name="headline_set_player_details" text="Change player details" />
 	<hr />
 	<VBox name="playerdataselectioncontainer"  position="0,60" />
-
-	<HBox>
-		<CancelButton />
-		<OkButton />
-	</HBox>
 </VBox>
 
+	<Container name="menu_footer" position="32,218" fixed_size="408,40" opaque="0" padding="0" margins="0">
+		<Container name="primary_actions" opaque="0" padding="0" margins="0">
+			<CancelButton />
+			<OkButton />
+		</Container>
+	</Container>
 </Container>

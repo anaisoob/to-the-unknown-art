@@ -6,11 +6,14 @@
 	<Label name="headline" />
 	<hr />
 
-	<ScrollArea name="help_box" max_size="310,470" min_size="310,470">
+	<ScrollArea name="help_box" max_size="310,424" min_size="310,424">
 		<VBox name="tip_box" padding="10" />
 	</ScrollArea>
 </VBox>
 
-<OkButton position="695,500"  helptext="Return" />
-
+	<Container name="menu_footer" position="32,508" fixed_size="736,40" opaque="0" padding="0" margins="0">
+		<Container name="primary_actions" opaque="0" padding="0" margins="0">
+			<OkButton  helptext="Return" />
+		</Container>
+	</Container>
 </Container>

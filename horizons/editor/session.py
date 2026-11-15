@@ -57,7 +57,9 @@ class EditorSession(Session):
 		self.start()
 
 	def autosave(self):
-		"""Called automatically in an interval"""
+		"""Save at the regular interval only while the simulation is running."""
+		if self.speed_is_paused():
+			return
 		self.log.debug("Session: autosaving map")
 		success = self.world_editor.save_map(PATHS.USER_MAPS_DIR, 'autosave')
 		if success:

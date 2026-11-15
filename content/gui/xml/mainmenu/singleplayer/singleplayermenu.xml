@@ -2,7 +2,7 @@
 <Container name="singleplayermenu"  size="800,580"  position_technique="center:center"
 	background_image="content/gui/images/background/cards/card_book.png">
 
-	<Container size="340,510"  position="60,32">
+	<Container size="340,456"  position="60,32">
 		<Label text="New game - Singleplayer" position="70,10"  name="headline" />
 		<hr position="52,30" />
 
@@ -23,11 +23,17 @@
 		<hr position="52,300" />
 		<VBox name="aidataselectioncontainer"  position="10,310" />
 
-		<CancelButton name="cancel"  helptext="Exit to main menu" position="10,470" />
+
 	</Container>
 
 	<!-- load the proper xml submenu template (scenario, random maps, free play, ..) -->
-	<VBox fixed_size="320,480"  position="415,52"  name="right_side_box" />
+	<VBox fixed_size="320,436"  position="415,52"  name="right_side_box" />
 
-	<OkButton name="okay"  helptext="Start game" position="695, 500"/>
+
+	<Container name="menu_footer" position="32,508" fixed_size="736,40" opaque="0" padding="0" margins="0">
+		<Container name="primary_actions" opaque="0" padding="0" margins="0">
+			<CancelButton name="cancel"  helptext="Exit to main menu" />
+			<OkButton name="okay"  helptext="Start game"/>
+		</Container>
+	</Container>
 </Container>

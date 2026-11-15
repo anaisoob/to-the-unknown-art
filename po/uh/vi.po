@@ -4367,3 +4367,23 @@ msgstr "Hướng dẫn 1: Cơ bản"
 #: horizons/gui/modules/singleplayermenu.py
 msgid "Tutorial 2: At sea"
 msgstr "Hướng dẫn 2: Trên biển"
+
+#: horizons/gui/modules/settings.py
+msgid "Appearance"
+msgstr "Giao diện"
+
+#: horizons/gui/modules/settings.py
+msgid "Menu theme:"
+msgstr "Chủ đề trình đơn:"
+
+#: horizons/gui/modules/settings.py
+msgid "Light"
+msgstr "Sáng"
+
+#: horizons/gui/modules/settings.py
+msgid "Dark"
+msgstr "Tối"
+
+#: horizons/gui/modules/settings.py
+msgid "Preview a theme. Confirm to save it, or cancel to keep the previous theme."
+msgstr "Xem trước một chủ đề. Xác nhận để lưu, hoặc hủy để giữ chủ đề trước đó."

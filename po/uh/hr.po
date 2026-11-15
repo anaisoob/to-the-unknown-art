@@ -4822,3 +4822,23 @@ msgstr "Vodič 1: Osnove"
 #: horizons/gui/modules/singleplayermenu.py
 msgid "Tutorial 2: At sea"
 msgstr "Vodič 2: Na moru"
+
+#: horizons/gui/modules/settings.py
+msgid "Appearance"
+msgstr "Izgled"
+
+#: horizons/gui/modules/settings.py
+msgid "Menu theme:"
+msgstr "Tema izbornika:"
+
+#: horizons/gui/modules/settings.py
+msgid "Light"
+msgstr "Svijetla"
+
+#: horizons/gui/modules/settings.py
+msgid "Dark"
+msgstr "Tamna"
+
+#: horizons/gui/modules/settings.py
+msgid "Preview a theme. Confirm to save it, or cancel to keep the previous theme."
+msgstr "Pregledaj temu. Potvrdi da je spremiš ili odustani da zadržiš prethodnu temu."

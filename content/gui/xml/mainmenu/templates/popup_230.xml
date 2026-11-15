@@ -5,10 +5,16 @@
 <VBox position="30,0"  name="message_box" padding="20,0">
 	<Label name="headline" />
 	<hr />
-	<Label name="popup_message" wrap_text="1" fixed_size="304,120" />
+	<Label name="popup_message" wrap_text="1" fixed_size="304,84" />
 </VBox>
 
-<CancelButton position="25,170" />
-<OkButton position="305,170" is_focusable="1" /> <!-- needed to be able to trigger this on enter -->
 
+ <!-- needed to be able to trigger this on enter -->
+
+	<Container name="menu_footer" position="32,158" fixed_size="310,40" opaque="0" padding="0" margins="0">
+		<Container name="primary_actions" opaque="0" padding="0" margins="0">
+			<CancelButton />
+			<OkButton is_focusable="1" />
+		</Container>
+	</Container>
 </Container>

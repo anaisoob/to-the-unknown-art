@@ -4460,3 +4460,23 @@ msgstr "Výučba 1: Základy"
 #: horizons/gui/modules/singleplayermenu.py
 msgid "Tutorial 2: At sea"
 msgstr "Výučba 2: Na mori"
+
+#: horizons/gui/modules/settings.py
+msgid "Appearance"
+msgstr "Vzhľad"
+
+#: horizons/gui/modules/settings.py
+msgid "Menu theme:"
+msgstr "Motív ponuky:"
+
+#: horizons/gui/modules/settings.py
+msgid "Light"
+msgstr "Svetlý"
+
+#: horizons/gui/modules/settings.py
+msgid "Dark"
+msgstr "Tmavý"
+
+#: horizons/gui/modules/settings.py
+msgid "Preview a theme. Confirm to save it, or cancel to keep the previous theme."
+msgstr "Náhľad motívu. Potvrďte na uloženie alebo zrušte na zachovanie predchádzajúceho motívu."

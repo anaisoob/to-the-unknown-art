@@ -4393,3 +4393,23 @@ msgstr "教程 1：基础"
 #: horizons/gui/modules/singleplayermenu.py
 msgid "Tutorial 2: At sea"
 msgstr "教程 2：出海"
+
+#: horizons/gui/modules/settings.py
+msgid "Appearance"
+msgstr "外观"
+
+#: horizons/gui/modules/settings.py
+msgid "Menu theme:"
+msgstr "菜单主题："
+
+#: horizons/gui/modules/settings.py
+msgid "Light"
+msgstr "浅色"
+
+#: horizons/gui/modules/settings.py
+msgid "Dark"
+msgstr "深色"
+
+#: horizons/gui/modules/settings.py
+msgid "Preview a theme. Confirm to save it, or cancel to keep the previous theme."
+msgstr "预览主题。确认以保存，或取消以保留之前的主题。"

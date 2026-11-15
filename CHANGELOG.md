@@ -93,6 +93,9 @@ and its later development. The history of Unknown Horizons itself is in
   it used to sit on the border (fifechan patch, FIFE patch 0013).
 - A modern main menu; "Continue" loads the newest savegame. Dialogs, tooltips
   and messages are flat cards sized to their text.
+- A light or dark look for the menus and dialogs (Settings, Appearance), shown
+  at once and kept only when confirmed; OK, cancel and reset buttons sit in the
+  same place in every dialog. The pause menu dims the game behind it.
 - The game asks to save before leaving a singleplayer game.
 - Clicking an input resource in a production overview leads to the buildings
   producing it, or starts building one.
@@ -123,7 +126,10 @@ and its later development. The history of Unknown Horizons itself is in
   zoomed, on HiDPI displays or with Intel graphics.
 - Animations with ten or more frames play in the right order; units show their
   idle animation after arriving.
-- Autosave never opens the save dialog and reports a failure only once.
+- Autosave never opens the save dialog and reports a failure only once, and
+  does not save while the game is paused.
+- The mouse wheel over a menu or dialog in the game scrolls it and no longer
+  zooms the map behind it.
 - A save that fails halfway keeps the previous savegame; a savegame whose map
   was deleted or renamed loads from the copy of the map it carries.
 - The tearing tool asks about buildings outside the range before tearing.

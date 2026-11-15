@@ -2,8 +2,8 @@
 <Container name="editor_start_menu" size="800,580" position_technique="center:center"
 	background_image="content/gui/images/background/cards/card_book.png">
 
-	<Container name="editor_start_menu_content" position="70,40" size="660,510">
-		<VBox name="left_side" size="320,465">
+	<Container name="editor_start_menu_content" position="70,40" size="660,440">
+		<VBox name="left_side" size="320,440">
 			<Container size="320,45">
 				<Label text="Select map source" position="70,0" name="headline" />
 				<hr position="50,30" />
@@ -16,12 +16,12 @@
 			</VBox>
 		</VBox>
 
-		<Container name="right_side" size="320,465" position="345,0" />
-
-		<HBox fixed_size="650,40" position="0,468">
+		<Container name="right_side" size="320,440" position="345,0" />
+	</Container>
+	<Container name="menu_footer" position="32,508" fixed_size="736,40" opaque="0" padding="0" margins="0">
+		<Container name="primary_actions" opaque="0" padding="0" margins="0">
 			<CancelButton name="cancel"  helptext="Exit to main menu" />
-			<Spacer />
 			<OkButton name="okay"  helptext="Start editor" />
-		</HBox>
+		</Container>
 	</Container>
 </Container>

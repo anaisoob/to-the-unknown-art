@@ -6134,3 +6134,23 @@ msgstr "Didacticiel 1 : Bases"
 #: horizons/gui/modules/singleplayermenu.py
 msgid "Tutorial 2: At sea"
 msgstr "Didacticiel 2 : En mer"
+
+#: horizons/gui/modules/settings.py
+msgid "Appearance"
+msgstr "Apparence"
+
+#: horizons/gui/modules/settings.py
+msgid "Menu theme:"
+msgstr "Thème du menu :"
+
+#: horizons/gui/modules/settings.py
+msgid "Light"
+msgstr "Clair"
+
+#: horizons/gui/modules/settings.py
+msgid "Dark"
+msgstr "Sombre"
+
+#: horizons/gui/modules/settings.py
+msgid "Preview a theme. Confirm to save it, or cancel to keep the previous theme."
+msgstr "Aperçu d'un thème. Confirmez pour l'enregistrer ou annulez pour garder le thème précédent."

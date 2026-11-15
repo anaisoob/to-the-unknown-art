@@ -5555,3 +5555,23 @@ msgstr "Harjoitus 1: Perusteet"
 #: horizons/gui/modules/singleplayermenu.py
 msgid "Tutorial 2: At sea"
 msgstr "Harjoitus 2: Merellä"
+
+#: horizons/gui/modules/settings.py
+msgid "Appearance"
+msgstr "Ulkoasu"
+
+#: horizons/gui/modules/settings.py
+msgid "Menu theme:"
+msgstr "Valikon teema:"
+
+#: horizons/gui/modules/settings.py
+msgid "Light"
+msgstr "Vaalea"
+
+#: horizons/gui/modules/settings.py
+msgid "Dark"
+msgstr "Tumma"
+
+#: horizons/gui/modules/settings.py
+msgid "Preview a theme. Confirm to save it, or cancel to keep the previous theme."
+msgstr "Esikatsele teemaa. Vahvista tallentaaksesi sen tai peru säilyttääksesi edellisen teeman."

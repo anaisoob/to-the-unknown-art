@@ -22,6 +22,7 @@
 from fife.extensions.pychan.widgets import Label
 
 from horizons.gui.modules.loadingscreen import GAMEPLAY_TIPS
+from horizons.gui.style import apply_menu_theme
 from horizons.gui.util import load_uh_widget
 from horizons.gui.widgets.imagebutton import OkButton
 from horizons.gui.windows import Window
@@ -42,6 +43,7 @@ class HelpDialog(Window):
 			tip_box.addChild(tip_label)
 
 	def show(self):
+		apply_menu_theme(self.widget)
 		self.widget.show()
 
 	def hide(self):

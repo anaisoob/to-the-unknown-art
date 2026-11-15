@@ -4678,3 +4678,23 @@ msgstr "Eğitim 1: Temeller"
 #: horizons/gui/modules/singleplayermenu.py
 msgid "Tutorial 2: At sea"
 msgstr "Eğitim 2: Denizde"
+
+#: horizons/gui/modules/settings.py
+msgid "Appearance"
+msgstr "Görünüm"
+
+#: horizons/gui/modules/settings.py
+msgid "Menu theme:"
+msgstr "Menü teması:"
+
+#: horizons/gui/modules/settings.py
+msgid "Light"
+msgstr "Açık"
+
+#: horizons/gui/modules/settings.py
+msgid "Dark"
+msgstr "Koyu"
+
+#: horizons/gui/modules/settings.py
+msgid "Preview a theme. Confirm to save it, or cancel to keep the previous theme."
+msgstr "Bir temayı önizleyin. Kaydetmek için onaylayın veya önceki temayı korumak için iptal edin."

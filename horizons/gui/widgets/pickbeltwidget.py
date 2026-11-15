@@ -19,9 +19,11 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
-from horizons.gui.style import NOTHING
+from fife.extensions.pychan.widgets import Button
+
+from horizons.gui.style import NOTHING, apply_menu_theme, current_menu_theme
 from horizons.gui.util import load_uh_widget
-from horizons.gui.widgets.imagebutton import ImageButton, OkButton
+from horizons.gui.widgets.imagebutton import OkButton
 from horizons.gui.windows import Window
 from horizons.util.python.callback import Callback
 
@@ -46,22 +48,22 @@ class PickBeltWidget:
 		# Create the required pickbelts
 		for i, (name, text) in enumerate(self.sections):
 			for side in self.buttons:
-				pickbelt = ImageButton(text=text)
+				pickbelt = Button(text=text, fixed_size=(132, 44))
 				pickbelt.name = f'{name}_{side}'
-				pickbelt.path = f'images/background/pickbelt_{side}'
-				pickbelt.font = "pickbelt"
+				pickbelt.font = "headline"
 				from fife.fifechan import Color
 				pickbelt.foreground_color = Color(255, 255, 255)
 
 				pickbelt.capture(Callback(self.update_view, i), event_name="mouseClicked")
 
 				start_x, start_y = self.pickbelt_start_pos
-				pickbelt.position = (start_x + 5 * i, start_y + 70 * i)
+				pickbelt.position = (start_x, start_y - 55 + 60 * i)
 
 				container = self.widget.findChild(name=f"{side}_pickbelts")
 				container.addChild(pickbelt)
 				self.buttons[side].append(pickbelt)
 
+		self.widget._menu_theme_callback = self._apply_tab_theme
 		self.widget.show() # Hack to initially setup the pickbelts properly
 		self.update_view()
 		self.widget.hide() # Hack to initially setup the pickbelts properly
@@ -70,6 +72,7 @@ class PickBeltWidget:
 		return self.widget
 
 	def update_view(self, number=0):
+		self._selected_section = number
 		for page in self.page_widgets.values():
 			page.hide()
 		self.page_widgets[number].show()
@@ -77,9 +80,20 @@ class PickBeltWidget:
 		for belts in self.buttons.values():
 			for belt in belts:
 				belt.show()
-		split = number + 1
-		for belt in self.buttons['left'][split:] + self.buttons['right'][:split]:
+		apply_menu_theme(self.widget)
+		for belt in self.buttons['right']:
 			belt.hide()
+
+	def _apply_tab_theme(self):
+		dark = current_menu_theme() == 'dark'
+		for belts in self.buttons.values():
+			for i, belt in enumerate(belts):
+				if dark:
+					color = (82, 68, 43, 255) if i == self._selected_section else (24, 32, 37, 255)
+				else:
+					color = (198, 160, 92, 100) if i == self._selected_section else (238, 233, 221, 255)
+				belt.base_color = belt.background_color = color
+
 
 
 class CreditsPickbeltWidget(PickBeltWidget, Window):
@@ -108,6 +122,7 @@ class CreditsPickbeltWidget(PickBeltWidget, Window):
 		self.widget.findChild(name=OkButton.DEFAULT_NAME).capture(self._windows.close)
 
 	def show(self):
+		apply_menu_theme(self.widget)
 		self.widget.show()
 
 	def hide(self):

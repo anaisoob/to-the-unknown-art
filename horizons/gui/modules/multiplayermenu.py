@@ -36,9 +36,11 @@ def _get_horizons_main():
 import horizons.globals
 from horizons.constants import MULTIPLAYER, NETWORK
 from horizons.extscheduler import ExtScheduler
+from horizons.gui.style import apply_menu_theme
 from horizons.gui.util import load_uh_widget, show_too_many_players
 from horizons.gui.widgets.icongroup import hr as HRule
 from horizons.gui.widgets.imagebutton import CancelButton, OkButton
+from horizons.gui.widgets.menufooter import layout_menu_footer
 from horizons.gui.widgets.minimap import Minimap
 from horizons.gui.windows import Dialog, Popup, Window
 from horizons.i18n import gettext as T
@@ -221,6 +223,7 @@ class MultiplayerMenu(Window):
 				ExtScheduler().add_new_object(Callback(self._act, action), self, run_in=0)
 			return
 
+		apply_menu_theme(self._gui)
 		self._gui.show()
 
 		# TODO: Remove once loading a game is implemented again
@@ -494,6 +497,7 @@ class CreateGame(Window):
 			if gamenametextfield.text == 'Unnamed Game':
 				gamenametextfield.text = ""
 		gamenametextfield.capture(gamename_clicked, event_name='mouseClicked')
+		apply_menu_theme(self._gui)
 		self._gui.show()
 
 	def act(self):
@@ -583,6 +587,7 @@ class GameLobby(Window):
 		else:
 			ready_label.text = T("Not ready") + ":"
 		ready_label.adaptLayout()
+		layout_menu_footer(self._gui)
 		NetworkInterface().toggle_ready()
 
 	def hide(self):
@@ -639,6 +644,7 @@ class GameLobby(Window):
 		self.show()
 
 	def show(self):
+		apply_menu_theme(self._gui)
 		self._gui.show()
 
 	def _on_error(self, error, fatal=True):
@@ -742,6 +748,7 @@ class GameLobby(Window):
 			CancelButton.DEFAULT_NAME: _cancel
 		})
 
+		apply_menu_theme(dialog)
 		dialog.show()
 
 	# Functions for handling events on the left side (chat)

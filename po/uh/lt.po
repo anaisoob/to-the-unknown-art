@@ -4379,3 +4379,23 @@ msgstr "Mokomoji 1: Pagrindai"
 #: horizons/gui/modules/singleplayermenu.py
 msgid "Tutorial 2: At sea"
 msgstr "Mokomoji 2: Jūroje"
+
+#: horizons/gui/modules/settings.py
+msgid "Appearance"
+msgstr "Išvaizda"
+
+#: horizons/gui/modules/settings.py
+msgid "Menu theme:"
+msgstr "Meniu tema:"
+
+#: horizons/gui/modules/settings.py
+msgid "Light"
+msgstr "Šviesi"
+
+#: horizons/gui/modules/settings.py
+msgid "Dark"
+msgstr "Tamsi"
+
+#: horizons/gui/modules/settings.py
+msgid "Preview a theme. Confirm to save it, or cancel to keep the previous theme."
+msgstr "Temos peržiūra. Patvirtinkite, kad išsaugotumėte, arba atšaukite, kad liktų ankstesnė tema."

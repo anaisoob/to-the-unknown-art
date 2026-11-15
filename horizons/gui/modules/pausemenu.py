@@ -19,11 +19,15 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+from fife.extensions.pychan.widgets import Container
+
+import horizons.globals
 from horizons.command.game import PauseCommand, UnPauseCommand
 from horizons.gui.modules.editorstartmenu import EditorStartMenu
 from horizons.gui.modules.quitsession import confirm_quit_session
 from horizons.gui.modules.select_savegame import SelectSavegameDialog
 from horizons.gui.modules.settings import SettingsDialog
+from horizons.gui.style import apply_menu_theme, current_menu_theme
 from horizons.gui.util import load_uh_widget
 from horizons.gui.windows import Window
 from horizons.i18n import gettext as T
@@ -49,9 +53,10 @@ class PauseMenu(Window):
 		('help', 'helpLink'),
 		('quit', 'closeButton'),
 	)
-	# normal, hovered and pressed; the hover color is the one of the main menu
+	# Normal, hover and press cover the entire action, including its icon.
 	ENTRY_BACKGROUND_COLOR = [(0, 0, 0, 0), (198, 160, 92, 90), (198, 160, 92, 170)]
-	ENTRY_PADDING = (0, 6)  # (top/bottom, left/right) of the highlight bar
+	DARK_ENTRY_BACKGROUND_COLOR = [(0, 0, 0, 0), (198, 160, 92, 34), (198, 160, 92, 65)]
+	ENTRY_PADDING = (11, 14, 11, 58)
 
 	def __init__(self, session, ingame_gui, windows, in_editor_mode=False):
 		super().__init__(windows)
@@ -65,6 +70,7 @@ class PauseMenu(Window):
 		name = 'editor_pause_menu.xml' if in_editor_mode else 'ingamemenu.xml'
 		self._gui = load_uh_widget(name)
 		self._gui.position_technique = 'center:center'
+		self._shade = Container(base_color=(5, 10, 15, 125), background_color=(5, 10, 15, 125))
 
 		events = {
 			'load': self._load_game,
@@ -99,18 +105,43 @@ class PauseMenu(Window):
 			entry.padding = self.ENTRY_PADDING
 			button = self._gui.findChildByName(icon)
 			button.normal_up_image = button.up_image
-			for name in (label, icon):
+			for name in (label, icon, label + '_accent'):
+				if name.endswith('_accent'):
+					highlight_events[name] = events[{'savegame': 'save', 'loadgame': 'load', 'settings': 'sett'}.get(label, label)]
 				highlight_events[name + '/mouseEntered'] = Callback(self._highlight, label, 1)
 				highlight_events[name + '/mouseExited'] = Callback(self._highlight, label, 0)
 				highlight_events[name + '/mousePressed'] = Callback(self._highlight, label, 2)
 				highlight_events[name + '/mouseReleased'] = Callback(self._highlight, label, 1)
 		self._gui.mapEvents(highlight_events)
 
+		self._gui._menu_theme_callback = self._apply_theme
+		apply_menu_theme(self._gui)
+
+	@classmethod
+	def entry_colors(cls):
+		return cls.DARK_ENTRY_BACKGROUND_COLOR if current_menu_theme() == 'dark' else cls.ENTRY_BACKGROUND_COLOR
+
+	def _apply_theme(self):
+		dark = current_menu_theme() == 'dark'
+		for name, color in (
+			('pause_frame', (123, 104, 70, 255) if dark else (198, 160, 92, 255)),
+			('pause_surface', (17, 24, 29, 255) if dark else (238, 233, 221, 255)),
+		):
+			child = self._gui.findChildByName(name)
+			child.base_color = child.background_color = color
+		self._clear_highlights()
+
 	def _highlight(self, label, state):
 		"""state: 0 normal, 1 hovered, 2 pressed."""
-		self._gui.findChildByName(label).background_color = self.ENTRY_BACKGROUND_COLOR[state]
+		if state:
+			for other, _icon in self.ENTRIES:
+				if other != label:
+					self._highlight(other, 0)
+		self._gui.findChildByName(label).background_color = self.entry_colors()[state]
 		button = self._gui.findChildByName(dict(self.ENTRIES)[label])
 		button.up_image = button.hover_image if state else button.normal_up_image
+		accent = self._gui.findChildByName(label + '_accent')
+		accent.base_color = accent.background_color = (198, 160, 92, 255) if state else (0, 0, 0, 0)
 
 	def _clear_highlights(self):
 		for label, _icon in self.ENTRIES:
@@ -121,13 +152,17 @@ class PauseMenu(Window):
 		PauseCommand(suggestion=True).execute(self._session)
 
 	def show(self):
+		apply_menu_theme(self._gui)
 		self._clear_highlights()
+		self._shade.size = horizons.globals.fife.get_screen_size()
+		self._shade.show()
 		self._gui.show()
 
 	def hide(self):
 		# the entry under the mouse gets no mouseExited once the menu is hidden
 		self._clear_highlights()
 		self._gui.hide()
+		self._shade.hide()
 
 	def close(self):
 		super().close()

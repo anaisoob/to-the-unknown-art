@@ -2,7 +2,7 @@
 <Container name="multiplayermenu"  size="800,580"  position_technique="center:center"
 	background_image="content/gui/images/background/cards/card_book.png">
 
-	<Container size="320,510"  position="75,32"  name="left_side">
+	<Container size="320,456"  position="75,32"  name="left_side">
 		<Label text="New game - Multiplayer"  position="70,10"  name="headline_left"
 			font="headline" />
 		<hr position="52,30" />
@@ -18,10 +18,10 @@
 			</HBox>
 
 		</VBox>
-		<CancelButton name="cancel"  helptext="Exit to main menu" position="00,460" />
+
 	</Container>
 
-	<VBox fixed_size="320,480"  position="420,50"  name="right_side">
+	<VBox fixed_size="320,436"  position="420,50"  name="right_side">
 
 		<HBox fixed_size="290,30">
 			<Label text="Active games:"  name="headline_active_games_lbl" />
@@ -48,9 +48,13 @@
 
 	</VBox>
 
-	<Label name="create_game_lbl" text="Create game:"  position="450, 500"/>
-	<OkButton name="create"  helptext="Create a new game"  position="540, 490"/>
-	<Label name="join_game_lbl" text="Join game:" position="590, 500"/>
-	<OkButton name="join"  helptext="Join the selected game" position="680, 490"/>
-
+	<Container name="menu_footer" position="32,508" fixed_size="736,40" opaque="0" padding="0" margins="0">
+		<Container name="primary_actions" opaque="0" padding="0" margins="0">
+			<CancelButton name="cancel"  helptext="Exit to main menu" />
+			<Label name="create_game_lbl" text="Create game:" />
+			<OkButton name="create"  helptext="Create a new game" />
+			<Label name="join_game_lbl" text="Join game:"/>
+			<OkButton name="join"  helptext="Join the selected game"/>
+		</Container>
+	</Container>
 </Container>

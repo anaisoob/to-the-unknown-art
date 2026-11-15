@@ -19,6 +19,7 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+from horizons.gui.style import apply_menu_theme
 from horizons.gui.util import load_uh_widget
 from horizons.gui.windows import Window
 from horizons.i18n import gettext as T
@@ -46,6 +47,7 @@ class EditorStartMenu(Window):
 	def show(self):
 		self._shown = True
 		self._right_side.show()
+		apply_menu_theme(self._gui)
 		self._gui.show()
 
 		events = {}
@@ -77,6 +79,7 @@ class EditorStartMenu(Window):
 		self._right_side = modes[mode](self._windows, self._gui.findChild(name='right_side'))
 		self._right_side.show()
 		if visible:
+			apply_menu_theme(self._gui)
 			self._gui.show()
 
 	def on_return(self):

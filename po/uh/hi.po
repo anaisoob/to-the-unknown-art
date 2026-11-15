@@ -4515,3 +4515,23 @@ msgstr "ट्यूटोरियल 1: मूल बातें"
 #: horizons/gui/modules/singleplayermenu.py
 msgid "Tutorial 2: At sea"
 msgstr "ट्यूटोरियल 2: समुद्र पर"
+
+#: horizons/gui/modules/settings.py
+msgid "Appearance"
+msgstr "रूप"
+
+#: horizons/gui/modules/settings.py
+msgid "Menu theme:"
+msgstr "मेनू थीम:"
+
+#: horizons/gui/modules/settings.py
+msgid "Light"
+msgstr "हल्की"
+
+#: horizons/gui/modules/settings.py
+msgid "Dark"
+msgstr "गहरी"
+
+#: horizons/gui/modules/settings.py
+msgid "Preview a theme. Confirm to save it, or cancel to keep the previous theme."
+msgstr "थीम का पूर्वावलोकन करें। सहेजने के लिए पुष्टि करें, या पिछली थीम रखने के लिए रद्द करें।"

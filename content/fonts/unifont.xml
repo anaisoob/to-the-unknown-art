@@ -1,16 +1,31 @@
 <fonts>
-	<font name="pickbelt" type="truetype" source="content/fonts/Unifont.ttf" size="13" antialias="1" color="255,255,255"/>
-	<font name="default" type="truetype" source="content/fonts/Unifont.ttf" size="15" antialias="1" color="68,42,2"/>
-	<font name="default_bold" type="truetype" source="content/fonts/Unifont.ttf" size="15" antialias="1" color="68,42,2"/>
-	<font name="default_load" type="truetype" source="content/fonts/Unifont.ttf" size="15" antialias="1" color="188,154,114"/>
-	<font name="message" type="truetype" source="content/fonts/Unifont.ttf" size="15" antialias="1" color="255,255,255"/>
-	<font name="resourcebar" type="truetype" source="content/fonts/Unifont.ttf" size="16" antialias="1" color="68,42,2"/>
-	<font name="unifont" type="truetype" source="content/fonts/Unifont.ttf" size="16" antialias="1" color="68,42,2"/>
-	<font name="headline" type="truetype" source="content/fonts/Unifont.ttf" size="18" antialias="1" color="68,42,2"/>
-	<font name="headline_light" type="truetype" source="content/fonts/Unifont.ttf" size="18" antialias="1" color="188,154,114"/>
-	<font name="mainmenu" type="truetype" source="content/fonts/Unifont.ttf" size="22" antialias="1" color="255,255,255"/>
-	<font name="mainmenu_entry" type="truetype" source="content/fonts/Unifont.ttf" size="26" antialias="1" color="238,229,208"/>
-	<font name="mainmenu_small" type="truetype" source="content/fonts/Unifont.ttf" size="15" antialias="1" color="190,180,160"/>
-	<font name="tooltip" type="truetype" source="content/fonts/Unifont.ttf" size="16" antialias="1" color="62,42,16"/>
-	<font name="large_load" type="truetype" source="content/fonts/Unifont.ttf" size="34" antialias="1" color="120,100,65"/>
+	<font name="pickbelt" type="truetype" source="content/fonts/Unifont.ttf" size="13" antialias="1" color="255,255,255" />
+	<font name="default" type="truetype" source="content/fonts/Unifont.ttf" size="15" antialias="1" color="68,42,2" />
+	<font name="default_bold" type="truetype" source="content/fonts/Unifont.ttf" size="15" antialias="1" color="68,42,2" />
+	<font name="default_load" type="truetype" source="content/fonts/Unifont.ttf" size="15" antialias="1" color="188,154,114" />
+	<font name="message" type="truetype" source="content/fonts/Unifont.ttf" size="15" antialias="1" color="255,255,255" />
+	<font name="resourcebar" type="truetype" source="content/fonts/Unifont.ttf" size="16" antialias="1" color="68,42,2" />
+	<font name="unifont" type="truetype" source="content/fonts/Unifont.ttf" size="16" antialias="1" color="68,42,2" />
+	<font name="headline" type="truetype" source="content/fonts/Unifont.ttf" size="18" antialias="1" color="68,42,2" />
+	<font name="headline_light" type="truetype" source="content/fonts/Unifont.ttf" size="18" antialias="1" color="188,154,114" />
+	<font name="mainmenu" type="truetype" source="content/fonts/Unifont.ttf" size="22" antialias="1" color="255,255,255" />
+	<font name="mainmenu_entry" type="truetype" source="content/fonts/Unifont.ttf" size="26" antialias="1" color="238,229,208" />
+	<font name="mainmenu_small" type="truetype" source="content/fonts/Unifont.ttf" size="15" antialias="1" color="190,180,160" />
+	<font name="tooltip" type="truetype" source="content/fonts/Unifont.ttf" size="16" antialias="1" color="62,42,16" />
+	<font name="large_load" type="truetype" source="content/fonts/Unifont.ttf" size="34" antialias="1" color="120,100,65" />
+	<font name="pause_entry" type="truetype" source="content/fonts/Unifont.ttf" size="22" antialias="1" color="68,42,2" />
+	<font name="pause_title" type="truetype" source="content/fonts/Unifont.ttf" size="34" antialias="1" color="68,42,2" />
+	<font name="dark_default" type="truetype" source="content/fonts/Unifont.ttf" size="15" antialias="1" color="238,229,208" />
+	<font name="dark_default_bold" type="truetype" source="content/fonts/Unifont.ttf" size="15" antialias="1" color="238,229,208" />
+	<font name="dark_default_load" type="truetype" source="content/fonts/Unifont.ttf" size="15" antialias="1" color="238,229,208" />
+	<font name="dark_resourcebar" type="truetype" source="content/fonts/Unifont.ttf" size="16" antialias="1" color="238,229,208" />
+	<font name="dark_unifont" type="truetype" source="content/fonts/Unifont.ttf" size="16" antialias="1" color="238,229,208" />
+	<font name="dark_headline" type="truetype" source="content/fonts/Unifont.ttf" size="18" antialias="1" color="198,160,92" />
+	<font name="dark_headline_light" type="truetype" source="content/fonts/Unifont.ttf" size="18" antialias="1" color="198,160,92" />
+	<font name="dark_tooltip" type="truetype" source="content/fonts/Unifont.ttf" size="16" antialias="1" color="238,229,208" />
+	<font name="dark_pause_entry" type="truetype" source="content/fonts/Unifont.ttf" size="22" antialias="1" color="238,229,208" />
+	<font name="dark_pause_title" type="truetype" source="content/fonts/Unifont.ttf" size="34" antialias="1" color="238,229,208" />
+	<font name="pause_small" type="truetype" source="content/fonts/Unifont.ttf" size="15" antialias="1" color="68,42,2" />
+	<font name="dark_pause_small" type="truetype" source="content/fonts/Unifont.ttf" size="15" antialias="1" color="190,180,160" />
+	<font name="light_default" type="truetype" source="content/fonts/Unifont.ttf" size="15" antialias="1" color="68,42,2" />
 </fonts>

@@ -34,6 +34,7 @@ from horizons.constants import LANGUAGENAMES, PATHS, VERSION
 from horizons.extscheduler import ExtScheduler
 from horizons.gui.modules.aidataselection import AIDataSelection
 from horizons.gui.modules.playerdataselection import PlayerDataSelection
+from horizons.gui.style import apply_menu_theme
 from horizons.gui.util import load_uh_widget, show_too_many_players
 from horizons.gui.widgets.minimap import Minimap, iter_minimap_points_colors
 from horizons.gui.windows import Window
@@ -106,6 +107,7 @@ class SingleplayerMenu(Window):
 		self._mode.show()
 
 		self._gui.findChild(name="right_side_box").addChild(self._mode.get_widget())
+		apply_menu_theme(self._gui)
 		self._gui.show()
 
 	def act(self):

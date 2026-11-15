@@ -5359,3 +5359,23 @@ msgstr "Oktatás 1: Alapok"
 #: horizons/gui/modules/singleplayermenu.py
 msgid "Tutorial 2: At sea"
 msgstr "Oktatás 2: A tengeren"
+
+#: horizons/gui/modules/settings.py
+msgid "Appearance"
+msgstr "Megjelenés"
+
+#: horizons/gui/modules/settings.py
+msgid "Menu theme:"
+msgstr "Menütéma:"
+
+#: horizons/gui/modules/settings.py
+msgid "Light"
+msgstr "Világos"
+
+#: horizons/gui/modules/settings.py
+msgid "Dark"
+msgstr "Sötét"
+
+#: horizons/gui/modules/settings.py
+msgid "Preview a theme. Confirm to save it, or cancel to keep the previous theme."
+msgstr "Téma előnézete. Erősítsd meg a mentéshez, vagy vond vissza az előző téma megtartásához."

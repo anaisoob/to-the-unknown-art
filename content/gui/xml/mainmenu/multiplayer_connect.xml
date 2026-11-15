@@ -16,8 +16,8 @@
 	base_color="150,115,55,55" border_size="0">
 	<VBox position="8,4" padding="4" fixed_size="226,104">
 		<Label name="host_headline" font="headline" />
-		<Label name="host_text" wrap_text="1" fixed_size="226,40" />
-		<Button name="host" border_size="2" fixed_size="226,26" />
+		<Label name="host_text" wrap_text="1" fixed_size="218,40" />
+		<Button name="host" border_size="1" fixed_size="214,26" margins="0" />
 	</VBox>
 </Container>
 
@@ -26,11 +26,14 @@
 	<VBox position="8,4" padding="4" fixed_size="226,104">
 		<Label name="join_headline" font="headline" />
 		<Label name="address_label" />
-		<TextField name="server_address" fixed_size="226,22" />
-		<Button name="join" border_size="2" fixed_size="226,26" />
+		<TextField name="server_address" fixed_size="214,24" border_size="1" padding="2,4" />
+		<Button name="join" border_size="1" fixed_size="214,26" margins="0" />
 	</VBox>
 </Container>
 
-<CancelButton position="25,290" />
-
+	<Container name="menu_footer" position="32,278" fixed_size="505,40" opaque="0" padding="0" margins="0">
+		<Container name="primary_actions" opaque="0" padding="0" margins="0">
+			<CancelButton />
+		</Container>
+	</Container>
 </Container>

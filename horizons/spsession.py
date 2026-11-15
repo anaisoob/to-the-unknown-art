@@ -49,7 +49,9 @@ class SPSession(Session):
 		self.start()
 
 	def autosave(self):
-		"""Called automatically in an interval"""
+		"""Save at the regular interval only while the simulation is running."""
+		if self.speed_is_paused():
+			return
 		self.log.debug("Session: autosaving")
 		success = self._do_save(SavegameManager.create_autosave_filename(), interactive=False)
 		if success:

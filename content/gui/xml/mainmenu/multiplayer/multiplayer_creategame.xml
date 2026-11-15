@@ -2,7 +2,7 @@
 <Container name="multiplayer_creategame" size="800,580" position_technique="center:center"
 	background_image="content/gui/images/background/cards/card_book.png">
 
-	<Container size="320,500"  position="55,32"  name="left_side">
+	<Container size="320,456"  position="55,32"  name="left_side">
 		<Label text="Create game - Multiplayer"  position="70,10" name="headline" />
 		<hr position="52,30" />
 		<Icon name="map_preview_minimap" fixed_size="128,128" position="50, 100" is_focusable="0" />
@@ -16,7 +16,7 @@
 			</HBox>
 		</VBox>
 
-		<CancelButton position="20,460"  name="cancel" helptext="Exit to multiplayer menu" />
+
 	</Container>
 
 	<!--
@@ -26,7 +26,7 @@
 	-->
 	<VBox name="playerdataselectioncontainer"  position="100,190" />
 
-	<VBox size="320,500"  position="420,32"  name="right_side">
+	<VBox size="320,456"  position="420,32"  name="right_side">
 		<Spacer fixed_size="50,0" />
 		<Label text="Choose a map:"  name="headline" />
 		<ScrollArea  name="map_list_area"  min_size="290,250">
@@ -48,5 +48,11 @@
 		</HBox>
 	</VBox>
 
-	<OkButton  name="create"  helptext="Create this new game" position="680, 490"/>
+
+	<Container name="menu_footer" position="32,508" fixed_size="736,40" opaque="0" padding="0" margins="0">
+		<Container name="primary_actions" opaque="0" padding="0" margins="0">
+			<CancelButton  name="cancel" helptext="Exit to multiplayer menu" />
+			<OkButton  name="create"  helptext="Create this new game"/>
+		</Container>
+	</Container>
 </Container>
