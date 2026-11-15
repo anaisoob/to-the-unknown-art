@@ -79,9 +79,14 @@ and its later development. The history of Unknown Horizons itself is in
   still or attacking by itself gives up, pulls back just out of reach and holds
   that place (it no longer sails back under the guns after a chase). A move or
   an attack you ordered goes on.
-- A building shot down falls in dust, smoke and splinters; that and a ship going
-  down play at the normal speed also when the game runs faster (a pause stops
-  them). Sounds of the fight were already limited in real time.
+- Cannon balls hitting land throw up earth dust; hits on a building scatter
+  timber and stone, with the sound of a hit on a ship (both are wood). A
+  building shot down fades beneath a cloud of dust, revealing broken beams and
+  masonry in the rubble, with a collapse sound. That and a ship going down play
+  at the normal speed also when the game runs faster (a pause stops them); the
+  sounds of a fight do not pile up in a fast game.
+- Computer players keep building after their settlement was shelled: blocked
+  road tiles and land lost with a shot-down storage tent no longer stop them.
 - When your ship is attacked you get a message (a click on it looks at the
   ship), and a ship's bell rings when your ships or buildings come under attack,
   unlike the horn of your own attack order. A ship's health bar now pops up when

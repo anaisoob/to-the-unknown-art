@@ -169,8 +169,8 @@ class BuildingEvaluator:
 			return (BUILD_RESULT.IMPOSSIBLE, None)
 		elif not resource_check:
 			return (BUILD_RESULT.NEED_RESOURCES, None)
-		if self.need_collector_connection:
-			assert self.area_builder.build_road_connection(self.builder)
+		if self.need_collector_connection and not self.area_builder.build_road_connection(self.builder):
+			return (BUILD_RESULT.IMPOSSIBLE, None)
 
 		building = self.builder.execute(self.area_builder.land_manager)
 		if not building:

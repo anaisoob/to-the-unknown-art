@@ -251,9 +251,6 @@ class BasicBuilding(ComponentHolder, ConcreteObject):
 			return # hit again before it was removed
 		self._shot_down = True
 		self._tell_owner('BUILDING_SHOT_DOWN', force=True)
-		effects = getattr(self.session, 'combat_effects', None)
-		if effects is not None:
-			effects.collapse(self)
 		# not right now: the ball that did it may still be dealing out its damage
 		Scheduler().add_new_object(self._replace_by_rubble, self, run_in=0)
 
@@ -261,6 +258,9 @@ class BasicBuilding(ComponentHolder, ConcreteObject):
 		from horizons.entities import Entities
 		owner, island = self.owner, self.island
 		coords = sorted(self.position.tuple_iter())
+		effects = getattr(self.session, 'combat_effects', None)
+		if effects is not None:
+			effects.collapse(self)
 		self.remove()
 		if not self.leaves_rubble:
 			return

@@ -58,6 +58,22 @@ def cut(source, offset, rand, mask):
 	tile = Image.merge('RGBA', (r, g, b, a))
 	soot = Image.new('RGBA', tile.size, ASH + (255,))
 	tile = Image.composite(soot, tile, ash(rand))
+	# Broken beams and pale masonry read as wreckage above the scorched earth.
+	debris = Image.new('RGBA', tile.size)
+	draw = ImageDraw.Draw(debris)
+	for _ in range(2):
+		x, y = rand.uniform(17, 43), rand.uniform(12, 21)
+		length = rand.uniform(9, 17)
+		slope = rand.choice((-0.45, 0.45))
+		draw.line((x - length / 2, y - length * slope / 2,
+		           x + length / 2, y + length * slope / 2), fill=(65, 48, 34, 255), width=4)
+		draw.line((x - length / 2, y - length * slope / 2 - 1,
+		           x + length / 2, y + length * slope / 2 - 1), fill=(127, 99, 66, 255), width=1)
+	for _ in range(3):
+		x, y = rand.uniform(20, 44), rand.uniform(10, 22)
+		draw.polygon([(x - 3, y), (x - 1, y - 3), (x + 3, y - 2), (x + 4, y + 1)],
+		             fill=(145, 135, 113, 255))
+	tile = Image.alpha_composite(tile, debris)
 	tile.putalpha(ImageChops.multiply(a, mask))
 	return tile
 

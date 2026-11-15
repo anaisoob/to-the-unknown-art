@@ -349,7 +349,9 @@ class Island(BuildingOwner, WorldObject):
 			radius = 0 if building.id not in BUILDINGS.EXPAND_RANGE else building.radius
 			self.assign_settlement(building.position, radius, building.settlement)
 
-		if building.settlement is not None:
+		# assign_settlement can already register this building when its own tile
+		# is newly claimed (e.g. reclaiming land after a storage was shelled).
+		if building.settlement is not None and building not in building.settlement.buildings:
 			building.settlement.add_building(building, load)
 		if building.id in self.building_indexers:
 			self.building_indexers[building.id].add(building)

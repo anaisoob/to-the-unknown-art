@@ -50,6 +50,10 @@ AMBIENT_SOUNDS = {
 	# about two per broadside (its balls arrive within a second)
 	'content/audio/sounds/cannon_splash.ogg': AmbientSound(gain=0.25, interval=(0, 0), min_gap=0.6),
 	'content/audio/sounds/ship_sinking.ogg': AmbientSound(gain=0.6, interval=(0, 0), min_gap=1),
+	# a ball falling on land, a building falling (horizons/world/combateffects.py): like
+	# the splash and the sinking, not piling up in a fast game
+	'content/audio/sounds/ground_hit.ogg': AmbientSound(gain=0.25, interval=(0, 0), min_gap=0.6),
+	'content/audio/sounds/building_collapse.ogg': AmbientSound(gain=0.6, interval=(0, 0), min_gap=1),
 	# the horn call of an attack order (horizons/gui/mousetools/attackingtool.py)
 	'content/audio/sounds/attack_order.ogg': AmbientSound(gain=0.6, interval=(0, 0), min_gap=3),
 	# the alarm when the player is attacked (CombatEffects.alarm): not over and over in a fight
