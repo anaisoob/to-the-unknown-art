@@ -220,12 +220,26 @@ class Ship(Unit):
 		self._flight = {'resume': resume, 'shot': Scheduler().cur_tick - shot_ago, 'loading': True}
 		Scheduler().add_new_object(self._flight_check, self, run_in=GAME_SPEED.TICKS_PER_SECOND * FLEE_CHECK)
 
-	def add_move_callback(self, callback):
+	def _loading_resume(self):
+		"""The move to take up after a flight, while the game is loaded: who gave the
+		order adds its callbacks again then, and they belong to that move."""
 		if self._flight is not None and self._flight.get('loading') and isinstance(self._flight['resume'], tuple):
-			# loading: this belongs to the move the ship takes up after the flight
-			self._flight['resume'][1].append(callback)
+			return self._flight['resume']
+		return None
+
+	def add_move_callback(self, callback):
+		resume = self._loading_resume()
+		if resume is not None:
+			resume[1].append(callback)
 			return
 		super().add_move_callback(callback)
+
+	def add_blocked_callback(self, blocked_callback):
+		resume = self._loading_resume()
+		if resume is not None:
+			resume[2].append(blocked_callback)
+			return
+		super().add_blocked_callback(blocked_callback)
 
 	def _hostile_warships(self, radius):
 		world = self.session.world

@@ -193,8 +193,10 @@ def test_a_flight_is_saved():
 	assert huker._flight['resume'][0] == destination
 	assert Scheduler().cur_tick - huker._flight['shot'] == shot_ago
 	assert huker.get_move_target() == flee_target # it flees on
-	arrived = []
-	huker.add_move_callback(lambda: arrived.append(True)) # an AI mission, loading
+	arrived, blocked = [], []
+	# an AI mission, loading
+	huker.add_move_callback(lambda: arrived.append(True))
+	huker.add_blocked_callback(lambda: blocked.append(True))
 	session.run(seconds=1)
 
 	enemy = WorldObject.get_object_by_id(enemy.worldid)
@@ -203,6 +205,8 @@ def test_a_flight_is_saved():
 	session.run(seconds=2 * ship_module.FLEE_CHECK)
 	assert huker._flight is None
 	assert huker.get_move_target() == destination
+	huker.blocked_callbacks.execute() # what the ship does when that way is blocked
+	assert blocked, 'the blocked callback added while loading belongs to the move after the flight'
 	session.run(seconds=60)
 	assert arrived, 'the callback added while loading belongs to the move after the flight'
 	session.end()

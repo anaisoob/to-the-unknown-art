@@ -38,10 +38,11 @@ class NavyPlanner:
 	* a small home guard: a frigate per settlement (not feeder islands), up to HOME_GUARD;
 	* a share (personality: threat_ratio) of the warships it has *seen* near its
 	  settlements and ships, counted fully for players at war with it (the pirate),
-	  a little (peace_weight) for the others. A sighting is forgotten after
-	  forget_minutes;
-	* when attacked (one of its ships took damage near a hostile warship), alarm_ships
-	  more for alarm_minutes, and alarm_ships_after_loss more if it lost a warship.
+	  a little (peace_weight) for the others. Each warship counts until it was not seen
+	  for forget_minutes, or sank;
+	* when attacked (one of its ships took damage or sank near a hostile warship),
+	  alarm_ships more for alarm_minutes, and alarm_ships_after_loss more if it lost a
+	  warship.
 	  While alarmed, its combat ship and cannon goals get their alarm priority;
 	* never more than one warship per residences_per_ship residences (at least one),
 	  and never more than max_ships.
@@ -60,10 +61,10 @@ class NavyPlanner:
 		self.owner = owner
 		self.session = owner.session
 		self.personality = owner.personality_manager.get('NavyPlanner')
-		self._sightings = {} # {player: (number of warships, tick last seen)}
+		self._sightings = {} # {player: {warship: tick last seen}}
 		self._alarm_until = -1 # tick
 		self._alarm_ships = 0
-		self._health = {} # {ship: health at the last tick}
+		self._health = {} # {ship: (health, position) at the last tick}
 		self._warships = set() # its warships at the last tick
 		self.wanted = 0
 		Scheduler().add_new_object(Callback(self.tick), self, run_in=1)
@@ -121,12 +122,17 @@ class NavyPlanner:
 			if any(point.distance(ship.position) <= self.SIGHT for point in points):
 				seen.setdefault(ship.owner, set()).add(ship)
 		for player, ships in seen.items():
-			count, _ = self._sightings.get(player, (0, now))
-			# the most warships of this player seen at once, recently
-			self._sightings[player] = (max(count, len(ships)), now)
+			sightings = self._sightings.setdefault(player, {})
+			for ship in ships:
+				sightings[ship] = now
+		# a warship counts until it was not seen for a while, or sank
 		forget = self.personality.forget_minutes * 60 * GAME_SPEED.TICKS_PER_SECOND
-		for player, (_count, seen_at) in list(self._sightings.items()):
-			if now - seen_at > forget:
+		alive = set(self.session.world.ships)
+		for player, sightings in list(self._sightings.items()):
+			for ship, seen_at in list(sightings.items()):
+				if now - seen_at > forget or ship not in alive:
+					del sightings[ship]
+			if not sightings:
 				del self._sightings[player]
 
 	def _hostile_warship_near(self, position):
@@ -141,8 +147,13 @@ class NavyPlanner:
 		for ship in self.owner.ships:
 			if not ship.has_component(HealthComponent):
 				continue
-			health[ship] = ship.get_component(HealthComponent).health
-			if health[ship] < self._health.get(ship, health[ship]) and self._hostile_warship_near(ship.position):
+			health[ship] = (ship.get_component(HealthComponent).health, ship.position.copy())
+			before = self._health.get(ship, health[ship])[0]
+			if health[ship][0] < before and self._hostile_warship_near(ship.position):
+				damaged = True
+		for ship, (_health, position) in self._health.items():
+			# sunk since the last tick, too fast to see it lose health
+			if ship not in health and self._hostile_warship_near(position):
 				damaged = True
 		self._health = health
 		warships = set(self.warships())
@@ -167,7 +178,7 @@ class NavyPlanner:
 		return FRIGATE_CANNONS * max(1, missing)
 
 	def threat(self):
-		return sum(self._weight(player) * count for player, (count, _) in self._sightings.items())
+		return sum(self._weight(player) * len(ships) for player, ships in self._sightings.items())
 
 	def _wanted(self, now):
 		settlements = sum(1 for manager in self.owner.settlement_managers if not manager.feeder_island)
