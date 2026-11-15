@@ -42,9 +42,7 @@ Modes:
 - `frames-only`: timer and frame timing without per-unit wrappers. Use a separate
   output directory to estimate instrumentation overhead.
 
-`--cprofile` profiles each actual timer callback on its executing stack, avoiding
-cross-greenlet call-stack distortion. It produces a separate `.prof`/`.calls.txt` run. Do not mix that run into
-clean frame comparisons. `--repeats 3` alternates the mode order on each repeat.
+`--repeats 3` alternates the mode order on each repeat.
 Existing completed JSON samples are retained; use a fresh directory after code
 changes. The CLI requires a virtual X11 display (`xvfb-run`) and forces software
 OpenGL for reproducibility on the development host.

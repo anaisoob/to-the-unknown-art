@@ -87,24 +87,3 @@ def test_visible_actor_preserves_visual_operation_order(monkeypatch):
 def test_frame_percentiles_are_reported_in_milliseconds():
 	assert distribution([1_000_000,3_000_000,2_000_000]) == {
 		'count':3,'mean_ms':2,'p95_ms':3,'p99_ms':3,'max_ms':3}
-
-
-def test_tick_cprofile_captures_bound_callbacks():
-	import cProfile
-	import pstats
-	session, engine = setup()
-	seen = []
-	def callback(tick):
-		seen.append(tick)
-	session.timer.tick_func_call = [callback]
-	cpu = cProfile.Profile()
-	profile = MovementProfile(session, engine, mode='frames-only', cpu_profile=cpu)
-	profile.start()
-	try:
-		for tick in range(3):
-			session.timer.tick_func_call[0](tick)
-	finally:
-		profile.close(restore=False)
-	assert seen == [0,1,2]
-	stats = pstats.Stats(cpu).stats
-	assert next(v[1] for k,v in stats.items() if k[2]=='callback') == 3

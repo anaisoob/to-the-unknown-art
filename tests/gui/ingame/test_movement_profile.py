@@ -1,11 +1,9 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Explicit opt-in fixed-camera diagnostics on a disposable copy of a real save."""
-import cProfile
 import hashlib
 import json
 import os
 import platform
-import pstats
 import time
 from pathlib import Path
 
@@ -80,12 +78,11 @@ def test_real_engine_movement_profile(gui):
 	camera = city.warehouse.position.center if scene == 'city' else ship.position
 	session.view.center(camera.x, camera.y)
 	session.view.zoom = 1.0
-	cpu_profile = cProfile.Profile() if os.environ.get('UH_MOVEMENT_CPROFILE') else None
-	profile = MovementProfile(session, horizons.globals.fife, mode, allow_experiment=True, cpu_profile=cpu_profile)
+	profile = MovementProfile(session, horizons.globals.fife, mode, allow_experiment=True)
 	result = dict(speed=speed, scene=scene, seconds=seconds, mode=mode, order=order,
 	              camera=(camera.x, camera.y), initial_tick=Scheduler().cur_tick,
 	              software_rendering=os.environ.get('LIBGL_ALWAYS_SOFTWARE')=='1',
-	              python=platform.python_version(), profiling=bool(cpu_profile),
+	              python=platform.python_version(),
 	              frame_limit=horizons.globals.fife.get_fife_setting('FrameLimit'))
 	finished = []
 	def end():
@@ -119,10 +116,6 @@ def test_real_engine_movement_profile(gui):
 			cooperative.schedule()
 		result.update(profile.report())
 		output.write_text(json.dumps(result, indent=2)+'\n')
-		if cpu_profile:
-			cpu_profile.dump_stats(str(output.with_suffix('.prof')))
-			with output.with_suffix('.calls.txt').open('w') as stream:
-				pstats.Stats(cpu_profile, stream=stream).strip_dirs().sort_stats('cumulative').print_stats(60)
 		print('Movement profile:',output, 'frames:',result['frame_intervals']['count'], flush=True)
 	finally:
 		profile.close()

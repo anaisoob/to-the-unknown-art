@@ -28,14 +28,13 @@ def distribution(values):
 class MovementProfile:
 	MODES = ('baseline', 'offscreen', 'offscreen-light', 'frames-only')
 
-	def __init__(self, session, fife_wrapper, mode='baseline', allow_experiment=False, cpu_profile=None):
+	def __init__(self, session, fife_wrapper, mode='baseline', allow_experiment=False):
 		if mode not in self.MODES:
 			raise ValueError(mode)
 		if mode.startswith('offscreen') and not allow_experiment:
 			raise ValueError('offscreen counterfactual requires explicit opt-in')
 		self.session, self.fife, self.mode = session, fife_wrapper, mode
 		self.active = False
-		self.cpu_profile = cpu_profile
 		self._patches = []
 		self._tick_hooks = {}
 		self._contexts = {}
@@ -116,8 +115,6 @@ class MovementProfile:
 					return original(tick_id)
 				wall, cpu = perf_counter_ns(), thread_time_ns()
 				try:
-					if self.cpu_profile is not None:
-						return self.cpu_profile.runcall(original, tick_id)
 					return original(tick_id)
 				finally:
 					self._record(('simulation_tick', 'all', 'all'), wall, cpu)

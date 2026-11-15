@@ -23,7 +23,6 @@ def main():
 	parser.add_argument('--modes', nargs='+', choices=['baseline','offscreen','offscreen-light','frames-only'], default=['baseline','offscreen'])
 	parser.add_argument('--seconds', type=int, default=60, help='simulation seconds per sample')
 	parser.add_argument('--repeats', type=int, default=1)
-	parser.add_argument('--cprofile', action='store_true', help='separate diagnostic; not clean frame measurements')
 	args = parser.parse_args()
 	root = Path(__file__).resolve().parents[1]
 	source = args.save.resolve()
@@ -36,7 +35,7 @@ def main():
 				for speed in args.speeds:
 					modes = args.modes if repeat%2==0 else list(reversed(args.modes))
 					for mode in modes:
-						label = f'{scene}-{speed}x-{mode}-{repeat+1}' + ('-cprofile' if args.cprofile else '')
+						label = f'{scene}-{speed}x-{mode}-{repeat+1}'
 						output = args.output/f'{label}.json'
 						if output.exists():
 							print('Already completed:',label,flush=True)
@@ -53,10 +52,6 @@ def main():
 							           UH_MOVEMENT_DIAGNOSTICS='1',UH_MOVEMENT_MODE=mode,
 							           UH_MOVEMENT_SPEED=str(speed),UH_MOVEMENT_SCENE=scene,
 							           UH_MOVEMENT_SECONDS=str(args.seconds),UH_MOVEMENT_OUTPUT=str(output))
-							if args.cprofile:
-								env['UH_MOVEMENT_CPROFILE']='1'
-							else:
-								env.pop('UH_MOVEMENT_CPROFILE',None)
 							command=['xvfb-run','-a',str(args.python.resolve()),'-s','run_ttu.py','--sp-seed','42',
 							         '--load-game',str(copied),'--gui-test',
 							         'tests.gui.ingame.test_movement_profile.test_real_engine_movement_profile']
