@@ -43,6 +43,10 @@ and its later development. The history of Unknown Horizons itself is in
   when they see hostile warships near their islands, and in a hurry when they
   are attacked or lose a ship, as many as their settlements can support. From
   the citizens on they cast their own cannons.
+- Trading ships flee when shot at: to their own warehouse if it lies away from
+  the attacker, else straight away from it, and take up their trade route or
+  order again once nobody chases them. The trading ship (huker) is a little
+  faster than a warship, so it can get away.
 - Fixed: a ship repaired a second time could crash the game.
 
 ### Animals

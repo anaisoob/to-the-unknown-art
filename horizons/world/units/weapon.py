@@ -33,6 +33,7 @@ from horizons.util.shapes import Point
 CANNON_SOUNDS = tuple(f'content/audio/sounds/cannon{i}.ogg' for i in range(3))
 # share of the damage that units near the one hit take (within the attack radius)
 SPLASH_SHARE = 0.3
+NEAR_MISS = 4 # tiles: a ship this near a ball falling into the water knows it is shot at
 
 
 @metaChangeListenerDecorator("attack_ready")
@@ -108,6 +109,12 @@ class Weapon:
 			share = 1 if i == 0 else SPLASH_SHARE
 			cls.log.debug("dealing damage to %s", unit)
 			unit.get_component(HealthComponent).deal_damage(weapon_id, damage * share)
+
+		# ships hit, or near the point of impact, may flee (Ship.under_fire)
+		for ship in session.world.get_ships(position, NEAR_MISS):
+			under_fire = getattr(ship, 'under_fire', None)
+			if under_fire is not None:
+				under_fire()
 
 	def make_attack_ready(self):
 		self.attack_ready = True

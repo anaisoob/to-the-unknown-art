@@ -34,9 +34,11 @@ from horizons.messaging import ShipDestroyed
 from horizons.scheduler import Scheduler
 from horizons.util.pathfinding import PathBlockedError
 from horizons.util.pathfinding.pather import FisherShipPather, ShipPather
+from horizons.util.shapes import Annulus, Circle, Point
 from horizons.world.traderoute import TradeRoute
 from horizons.world.units.collectors import FisherShipCollector
 from horizons.world.units.unit import Unit
+from horizons.world.units.unitexeptions import MoveNotPossible
 
 # A damaged ship sails slower: with no health left at SLOWEST_SPEED of its normal speed,
 # in proportion in between.
@@ -49,6 +51,20 @@ REPAIR_AFTER = 10
 # Pirates have no warehouse: their ships mend themselves at sea, slower, while they do
 # not fight (no target and not hit for REPAIR_AFTER seconds).
 PIRATE_REPAIR_SHARE = 0.01
+# A ship that does not fight (flees_when_attacked) flees when a ball hits it or falls
+# near it (horizons/world/units/weapon.py), from the nearest hostile warship within
+# FLEE_SIGHT tiles: to a warehouse of its owner that lies away from the attacker, else
+# FLEE_DISTANCE tiles further straight away from it. Every FLEE_CHECK seconds it looks again;
+# FLEE_CALM seconds after the last shot, if no hostile warship is nearer than FLEE_SAFE
+# or chases it, or with no hostile warship within FLEE_SIGHT at all, it takes up what it
+# was doing (its trade route, a move order, an AI mission). Being faster than a warship,
+# a trading ship gets away from a chase.
+FLEE_SIGHT = 25
+FLEE_DISTANCE = 25
+FLEE_CHECK = 2
+FLEE_CALM = 20
+FLEE_SAFE = 18 # tiles: calm again only with no hostile warship nearer, or chasing it
+FLEE_WAREHOUSE_RANGE = 40
 
 
 class Ship(Unit):
@@ -61,6 +77,7 @@ class Ship(Unit):
 	is_ship = True
 
 	in_ship_map = True # (#1023)
+	flees_when_attacked = True # warships and fishing boats do not
 
 	def __init__(self, x, y, **kwargs):
 		super().__init__(x=x, y=y, **kwargs)
@@ -87,6 +104,7 @@ class Ship(Unit):
 		# register ship in world
 		self.session.world.ships.append(self)
 		self._repairing = False
+		self._flight = None # while fleeing: {'resume': (target, callbacks, blocked) or None, 'shot': tick}
 		if self.in_ship_map:
 			self._claim(self.position)
 
@@ -128,7 +146,13 @@ class Ship(Unit):
 		return health.health / health.max_health
 
 	def get_unit_velocity(self):
-		straight, diagonal = super().get_unit_velocity()
+		tile = self.session.world.get_tile(self.position)
+		straight = getattr(self.__class__, 'velocity', None)
+		if straight and not (tile is not None and self.id in tile.velocity):
+			# ticks per straight tile from the yaml file; the diagonal is sqrt(2) as long
+			straight, diagonal = int(straight), int(round(straight * 17 / 12))
+		else:
+			straight, diagonal = super().get_unit_velocity()
 		share = self._health_share()
 		if share >= 1:
 			return straight, diagonal
@@ -157,6 +181,90 @@ class Ship(Unit):
 		if not self.session.world.get_warehouses(self.position, self.radius, self.owner):
 			return
 		health.repair(REPAIR_SHARE * health.max_health)
+
+	# fleeing, see FLEE_SIGHT
+
+	def _hostile_warships(self, radius):
+		world = self.session.world
+		return [ship for ship in world.get_ships(self.position, radius)
+		        if ship.owner is not None and ship.owner is not self.owner
+		        and getattr(ship, '_max_range', 0) > 0
+		        and (ship.owner is world.pirate or world.diplomacy.are_enemies(ship.owner, self.owner))]
+
+	def _attacker(self):
+		warships = self._hostile_warships(FLEE_SIGHT)
+		if not warships:
+			return None
+		return min(warships, key=lambda ship: (ship.position.distance(self.position), ship.worldid))
+
+	def under_fire(self):
+		"""A ball hit this ship or fell near it."""
+		if not self.flees_when_attacked or self.owner is None or self not in self.session.world.ships:
+			return
+		if self._flight is not None:
+			self._flight['shot'] = Scheduler().cur_tick
+			if not self.is_moving():
+				self._flee()
+			return
+		if self._attacker() is None:
+			return
+		resume = None
+		if self.is_moving():
+			resume = (self.get_move_target(), self.move_callbacks, self.blocked_callbacks)
+		self._flight = {'resume': resume, 'shot': Scheduler().cur_tick}
+		self._flee()
+		Scheduler().add_new_object(self._flight_check, self, run_in=GAME_SPEED.TICKS_PER_SECOND * FLEE_CHECK)
+
+	def _flee(self):
+		attacker = self._attacker()
+		if attacker is None:
+			return
+		here, there = self.position, attacker.position
+		for warehouse in sorted(self.session.world.get_warehouses(here, FLEE_WAREHOUSE_RANGE, self.owner),
+		                        key=lambda w: (w.position.distance(here), w.worldid)):
+			if warehouse.position.distance(there) > here.distance(there) + 3: # not towards the attacker
+				try:
+					self.move(Circle(warehouse.position.center, self.radius))
+					return
+				except MoveNotPossible:
+					pass
+		dx, dy = here.x - there.x, here.y - there.y
+		length = (dx * dx + dy * dy) ** 0.5 or 1
+		away = Point(int(round(here.x + dx / length * FLEE_DISTANCE)), int(round(here.y + dy / length * FLEE_DISTANCE)))
+		for destination in (Circle(away, 3), Annulus(there, FLEE_DISTANCE - 2, FLEE_DISTANCE + 2)):
+			try:
+				self.move(destination)
+				return
+			except MoveNotPossible:
+				pass
+
+	def _flight_check(self):
+		if self._flight is None or self not in self.session.world.ships:
+			return
+		calm = Scheduler().cur_tick - self._flight['shot'] > GAME_SPEED.TICKS_PER_SECOND * FLEE_CALM
+		chased = any(ship.position.distance(self.position) <= FLEE_SAFE
+		             or getattr(ship, 'get_attack_target', lambda: None)() is self
+		             for ship in self._hostile_warships(FLEE_SIGHT))
+		if (calm and not chased) or self._attacker() is None:
+			self._end_flight(resume=True)
+			return
+		if not self.is_moving():
+			self._flee() # the attacker followed it
+		Scheduler().add_new_object(self._flight_check, self, run_in=GAME_SPEED.TICKS_PER_SECOND * FLEE_CHECK)
+
+	def _end_flight(self, resume):
+		flight, self._flight = self._flight, None
+		Scheduler().rem_call(self, self._flight_check)
+		if not resume or flight is None or flight['resume'] is None:
+			return
+		target, callbacks, blocked = flight['resume']
+		try:
+			self.move(target)
+		except MoveNotPossible:
+			blocked.execute()
+			return
+		self.move_callbacks = callbacks
+		self.blocked_callbacks = blocked
 
 	def set_name(self, name):
 		self.get_component(ShipNameComponent).set_name(name)
@@ -209,6 +317,7 @@ class Ship(Unit):
 		super()._movement_finished()
 
 	def go(self, x, y):
+		self._end_flight(resume=False) # the player knows better
 		# Disable trade route, direct commands overwrite automated ones.
 		if hasattr(self, 'route'):
 			self.route.disable()
@@ -309,6 +418,7 @@ class TradeShip(Ship):
 
 
 class FisherShip(FisherShipCollector, Ship):
+	flees_when_attacked = False # a collector: its job would not go on
 	"""Represents a fisher ship."""
 	pather_class = FisherShipPather
 	health_bar_y = -50

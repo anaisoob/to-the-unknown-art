@@ -30,6 +30,7 @@ class FightingShip(MovingWeaponHolder, Ship):
 	@param y: int y position
 	"""
 	health_bar_y = -190
+	flees_when_attacked = False
 
 	def __init__(self, x, y, **kwargs):
 		super().__init__(x=x, y=y, **kwargs)

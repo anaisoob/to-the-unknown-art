@@ -2,7 +2,7 @@ baseclass: ship.Ship
 id: UNITS.HUKER_SHIP
 name: Huker
 radius: 5
-velocity: 12.0
+velocity: 10.0 # ticks per tile (12 for the other ships): it can outrun a warship
 components:
 - SelectableComponent:
     type: ship
