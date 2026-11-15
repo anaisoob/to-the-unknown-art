@@ -69,8 +69,9 @@ class BasicBuilding(ComponentHolder, ConcreteObject):
 	shootable = True
 	# Whether it leaves rubble when shot down (a mine gives its deposit back instead).
 	leaves_rubble = True
-	# A health bar is shown over a damaged building while it is selected, and over any
-	# building for HEALTH_SHOWN_AFTER_HIT seconds (real time) after a hit.
+	# A health bar is shown over a damaged building while it is selected, over one of the
+	# local player for HEALTH_SHOWN_AFTER_HIT seconds (real time) after a hit, and over
+	# one his ships attack, as long as they do.
 	HEALTH_SHOWN_AFTER_HIT = 10
 
 	"""
@@ -189,17 +190,32 @@ class BasicBuilding(ComponentHolder, ConcreteObject):
 		renderer = view.renderer['GenericRenderer']
 		renderer.removeAll(name)
 		health = self.get_component(HealthComponent)
-		selectable = self.get_component(SelectableComponent)
-		selected = selectable is not None and selectable.selected
-		show = not remove_only and (getattr(self, '_hit_recently', False)
-		                            or (selected and health.health < health.max_health))
-		if show:
+		if not remove_only and self.health_bar_shown():
 			draw_health_bar(renderer, name, self._instance, health.health, health.max_health,
 			                self._health_bar_y(), view.zoom)
 			if not view.has_change_listener(self.draw_health):
 				view.add_change_listener(self.draw_health)
 		else:
 			view.discard_change_listener(self.draw_health)
+
+	def health_bar_shown(self):
+		"""Whether the health bar shows now (see HEALTH_SHOWN_AFTER_HIT)."""
+		health = self.get_component(HealthComponent)
+		selectable = self.get_component(SelectableComponent)
+		selected = selectable is not None and selectable.selected
+		local = self.session.world.player
+		# after a hit only the local player's buildings: misses hitting the buildings around
+		# a target would show a bar each (the target shows its own)
+		return ((getattr(self, '_hit_recently', False) and self.owner is local)
+		        or (selected and health.health < health.max_health)
+		        or self._attacked_by(local))
+
+	def _attacked_by(self, player):
+		"""Whether a ship of *player* has this building as its target (its bar shows)."""
+		if player is None:
+			return False
+		return any(ship.owner is player and getattr(ship, 'get_attack_target', lambda: None)() is self
+		           for ship in self.session.world.ships)
 
 	_health_bar_ys = {} # action set: pixels from the map position to the top of the image
 

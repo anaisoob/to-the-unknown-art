@@ -300,3 +300,28 @@ def test_what_takes_cannon_fire():
 	assert not takes(NatureBuilding) # fields, trees, deposits
 	assert not takes(MainSquare) # a square
 	assert not takes(Rubble)
+
+
+@game_test()
+def test_health_bars_after_hits_only_for_own_buildings_and_the_target(s, p):
+	"""Misses hit the buildings around a target: only the local player's own buildings
+	and the building his ship attacks show their health, not every enemy building hit."""
+	settlement, island = settle(s)
+	without_own_ships(s, p)
+	other = enemy(s, p)
+	own = Build(BUILDINGS.LUMBERJACK, 30, 25, island, settlement=settlement)(p)
+	health(own).deal_damage(WEAPONS.CANNON, 50)
+	assert own.health_bar_shown()
+
+	# p attacks the enemy's warehouse: other.settle is not available, so swap the roles
+	warehouse = settlement.warehouse
+	ship = frigate(other, NEAR)
+	health(warehouse).deal_damage(WEAPONS.CANNON, 50) # hit, but p's own: shown
+	assert warehouse.health_bar_shown()
+	s.world.player = other # now the warehouse is an enemy building of the local player
+	assert not warehouse.health_bar_shown() # hit, but not attacked by the local player
+	ship.attack(warehouse)
+	assert warehouse.health_bar_shown() # the target of a ship of the local player
+	ship.stop_attack()
+	assert not warehouse.health_bar_shown()
+	s.world.player = p

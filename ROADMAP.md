@@ -129,7 +129,8 @@ Linux tarball in `dist/`).
      leaves rubble on each of its tiles for 5 minutes (`Rubble`, graphics from
      development/make_rubble.py; a mine gives its deposit back instead). Not shootable:
      fields, trees, deposits, fish (`BasicBuilding.shootable`). A health bar over a
-     building after a hit (10 s) and while a damaged one is selected. Messages: under fire
+     building of the local player after a hit (10 s), over the target of his ships while
+     they attack it, and while a damaged one is selected (`health_bar_shown`). Messages: under fire
      (once a minute per settlement), shot down, warehouse silent. Warships attack
      buildings only when ordered (an automatic answer to a warehouse's fire was tried and
      dropped: the user's ship sailed off to shell a port).

@@ -65,8 +65,9 @@ and its later development. The history of Unknown Horizons itself is in
   trees or resource deposits. A damaged building mends itself once it is no
   longer under fire; one shot down leaves rubble for five minutes, which can be
   built over or torn down (a mine or pit gives its deposit back instead). A
-  health bar shows over a building for a few seconds after a hit, and while a
-  damaged building is selected. You are told when your buildings come under
+  health bar shows over your own buildings for a few seconds after a hit, over
+  a building your ship attacks for as long as it does, and over a damaged
+  building while it is selected; enemy buildings hit by misses show none. You are told when your buildings come under
   fire, when one is shot down and when a warehouse falls silent. Warships
   attack buildings only when ordered to.
 - Only what cannon balls can damage can be attacked: no longer fields,

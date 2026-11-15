@@ -295,7 +295,9 @@ class WeaponHolder:
 				return
 		if not target.has_remove_listener(self.remove_target):
 			target.add_remove_listener(self.remove_target)
-		self._target = target
+		previous, self._target = self._target, target
+		self._show_target_health(previous) # its bar goes, unless others attack it
+		self._show_target_health(target)
 
 		self.try_attack_target()
 
@@ -320,7 +322,17 @@ class WeaponHolder:
 		either way the refs are checked using gc module
 		this is used because after unit death it's possbile that it still has refs
 		"""
-		self._target = None
+		target, self._target = self._target, None
+		self._show_target_health(target)
+
+	def _show_target_health(self, target):
+		"""The health bar of a building the local player attacks shows while he does
+		(BasicBuilding.draw_health): drawn when the attack starts, removed when it ends."""
+		if target is None or not getattr(target, 'is_building', False) or self.owner is None \
+		   or not self.owner.is_local_player:
+			return
+		if getattr(target, '_instance', None) is not None:
+			target.draw_health()
 
 	def stop_attack(self):
 		# When the ship is told to move, the target is None and the listeners in target removed
