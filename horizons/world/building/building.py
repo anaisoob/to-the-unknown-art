@@ -288,6 +288,9 @@ class BasicBuilding(ComponentHolder, ConcreteObject):
 		self.session.ingame_gui.message_widget.add(
 			string_id=string_id, point=self.position.center,
 			message_dict={'settlement': settlement.get_component(NamedComponent).name})
+		effects = getattr(self.session, 'combat_effects', None)
+		if string_id == 'BUILDING_SHELLED' and effects is not None:
+			effects.alarm()
 
 	def get_payout(self):
 		"""Gets the payout from the settlement in form of its running costs"""

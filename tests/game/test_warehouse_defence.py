@@ -408,3 +408,40 @@ def test_shelled_while_attacking_by_itself_it_gives_up_and_holds_out_of_reach(s,
 	for _ in range(6):
 		s.run(seconds=10)
 		assert home.distance(hunter.position) > Battery.RANGE - 1
+
+
+def messages(s, string_id):
+	return [c for c in s.ingame_gui.message_widget.add.call_args_list if c.kwargs.get('string_id') == string_id]
+
+
+@game_test()
+def test_an_attacked_ship_of_the_player_raises_the_alarm_once_a_minute(s, p):
+	s.combat_effects = mock.Mock()
+	s.ingame_gui = mock.Mock() # records the messages (a Dummy in game tests)
+	ship = CreateUnit(p.worldid, UNITS.PLAYER_SHIP, 5, 5)(issuer=p)
+	health(ship).deal_damage(WEAPONS.CANNON, 5)
+	assert len(messages(s, 'SHIP_ATTACKED')) == 1
+	assert s.combat_effects.alarm.call_count == 1
+	s.run(seconds=30)
+	health(ship).deal_damage(WEAPONS.CANNON, 5)
+	assert len(messages(s, 'SHIP_ATTACKED')) == 1 # not again within a minute
+	s.run(seconds=31)
+	health(ship).deal_damage(WEAPONS.CANNON, 5)
+	assert len(messages(s, 'SHIP_ATTACKED')) == 2
+	# not for the ships of others
+	other = enemy(s, p)
+	theirs = CreateUnit(other.worldid, UNITS.PLAYER_SHIP, 8, 5)(issuer=other)
+	health(theirs).deal_damage(WEAPONS.CANNON, 5)
+	assert len(messages(s, 'SHIP_ATTACKED')) == 2
+
+
+@game_test()
+def test_a_shelled_building_of_the_player_raises_the_alarm(s, p):
+	settlement, island = settle(s)
+	s.combat_effects = mock.Mock()
+	s.ingame_gui = mock.Mock() # records the messages (a Dummy in game tests)
+	without_own_ships(s, p) # its ship by the warehouse would be hit too
+	other = enemy(s, p)
+	Weapon.on_impact(s, WEAPONS.CANNON, 10, settlement.warehouse.position.center, other.worldid)
+	assert len(messages(s, 'BUILDING_SHELLED')) == 1
+	assert s.combat_effects.alarm.call_count == 1

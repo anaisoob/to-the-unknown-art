@@ -4464,3 +4464,7 @@ msgstr "Ēka apmetnē {settlement} tika sašauta."
 #. This is a database entry: a messagewidget message (left part of the screen)
 msgid "The warehouse of {settlement} is badly damaged: its cannons have fallen silent until it is mended."
 msgstr "Apmetnes {settlement} noliktava ir smagi bojāta: tās lielgabali apklusa, līdz tā tiks salabota."
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "Your ship {name} is under attack!"
+msgstr "Tavs kuģis {name} tiek uzbrukts!"

@@ -4404,3 +4404,7 @@ msgstr "Một công trình ở {settlement} đã bị bắn sập."
 #. This is a database entry: a messagewidget message (left part of the screen)
 msgid "The warehouse of {settlement} is badly damaged: its cannons have fallen silent until it is mended."
 msgstr "Nhà kho của {settlement} bị hư hại nặng: đại bác của nó im lặng cho đến khi được sửa chữa."
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "Your ship {name} is under attack!"
+msgstr "Tàu {name} của bạn đang bị tấn công!"

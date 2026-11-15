@@ -103,8 +103,12 @@ Linux tarball in `dist/`).
      - the pirate ship has no fire animation (only idle and move; its powder smoke
        comes from horizons/world/combateffects.py): render fire_left/fire_right with
        cannons run out, maybe cannons on its deck at all;
-     - a message when an own ship is attacked out of view, with a button to look at
-       it (ships are often far away, e.g. on a trade route);
+     - Done (feature/warehouse-defence): a message when an own ship is attacked
+       (once a minute per ship; a click looks at where it was hit) and an alarm bell
+       (development/make_alarm_sound.py, at most every 20 s) for attacked ships and
+       shelled buildings; the horn stays the sound of an own attack order. Fixed on
+       the way: a new unit never heard of its damage (Unit registered _on_damage
+       before it had components), so its health bar did not pop up when hit;
      - repair at the warehouse costs boards (and tools for warships) instead of
        being free;
      - a sunk ship loses its cargo (floating goods to pick up?); sinking a pirate

@@ -79,6 +79,10 @@ and its later development. The history of Unknown Horizons itself is in
   still or attacking by itself gives up, pulls back just out of reach and holds
   that place (it no longer sails back under the guns after a chase). A move or
   an attack you ordered goes on.
+- When your ship is attacked you get a message (a click on it looks at the
+  ship), and a ship's bell rings when your ships or buildings come under attack,
+  unlike the horn of your own attack order. A ship's health bar now pops up when
+  it is hit, as intended.
 - The wooden tower is tougher (3000 health instead of 1000) and, like the
   warehouse, fires at warships and soldiers only, not at trading ships.
 - Computer players at war (with another player, or just attacked, by the pirate

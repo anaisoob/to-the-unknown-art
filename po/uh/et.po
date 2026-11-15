@@ -5449,3 +5449,7 @@ msgstr "Hoone asulas {settlement} lasti puruks."
 #. This is a database entry: a messagewidget message (left part of the screen)
 msgid "The warehouse of {settlement} is badly damaged: its cannons have fallen silent until it is mended."
 msgstr "Asula {settlement} ladu on raskelt kahjustatud: selle kahurid vaikivad, kuni see on parandatud."
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "Your ship {name} is under attack!"
+msgstr "Sinu laeva {name} rünnatakse!"

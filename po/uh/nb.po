@@ -5208,3 +5208,7 @@ msgstr "En bygning i {settlement} ble skutt i grus."
 #. This is a database entry: a messagewidget message (left part of the screen)
 msgid "The warehouse of {settlement} is badly damaged: its cannons have fallen silent until it is mended."
 msgstr "Lageret i {settlement} er hardt skadet: kanonene tier til det er reparert."
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "Your ship {name} is under attack!"
+msgstr "Skipet ditt {name} blir angrepet!"

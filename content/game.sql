@@ -90,6 +90,7 @@ INSERT INTO "message" VALUES('BUILDING_ON_FIRE', 6, 30.0, NULL);
 INSERT INTO "message" VALUES('BUILDING_SHELLED', 6, 20.0, NULL);
 INSERT INTO "message" VALUES('BUILDING_SHOT_DOWN', 6, 30.0, NULL);
 INSERT INTO "message" VALUES('WAREHOUSE_SILENCED', 6, 30.0, NULL);
+INSERT INTO "message" VALUES('SHIP_ATTACKED', 4, 20.0, NULL);
 INSERT INTO "message" VALUES('CHAT',             1, 30.0, NULL);
 INSERT INTO "message" VALUES('DIPLOMACY_STATUS_ALLY_ENEMY',    1, 10.0, NULL);
 INSERT INTO "message" VALUES('DIPLOMACY_STATUS_ALLY_NEUTRAL',  1, 10.0, NULL);
@@ -129,6 +130,7 @@ INSERT INTO "message_text" VALUES('AUTOSAVE',         'Your game has been autosa
 INSERT INTO "message_text" VALUES('BUILDING_ON_FIRE', 'Your building has caught fire!');
 INSERT INTO "message_text" VALUES('BUILDING_SHELLED', 'Enemy ships are firing at {settlement}!');
 INSERT INTO "message_text" VALUES('BUILDING_SHOT_DOWN', 'A building in {settlement} was shot down.');
+INSERT INTO "message_text" VALUES('SHIP_ATTACKED', 'Your ship {name} is under attack!');
 INSERT INTO "message_text" VALUES('WAREHOUSE_SILENCED', 'The warehouse of {settlement} is badly damaged: its cannons have fallen silent until it is mended.');
 INSERT INTO "message_text" VALUES('CHAT',             '{player}: {message}');
 INSERT INTO "message_text" VALUES('DIPLOMACY_STATUS_ALLY_ENEMY',    '{player1} and {player2} have ended their alliance and are now in a state of war.');

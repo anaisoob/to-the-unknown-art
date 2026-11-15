@@ -5396,3 +5396,7 @@ msgstr "{settlement} egyik épületét szétlőtték."
 #. This is a database entry: a messagewidget message (left part of the screen)
 msgid "The warehouse of {settlement} is badly damaged: its cannons have fallen silent until it is mended."
 msgstr "{settlement} raktára súlyosan megrongálódott: ágyúi elhallgattak, amíg ki nem javítják."
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "Your ship {name} is under attack!"
+msgstr "{name} nevű hajódat megtámadták!"

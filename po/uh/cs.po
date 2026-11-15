@@ -5382,3 +5382,7 @@ msgstr "Budova v {settlement} byla rozstřílena."
 #. This is a database entry: a messagewidget message (left part of the screen)
 msgid "The warehouse of {settlement} is badly damaged: its cannons have fallen silent until it is mended."
 msgstr "Sklad v {settlement} je těžce poškozen: jeho děla umlkla, dokud nebude opraven."
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "Your ship {name} is under attack!"
+msgstr "Tvoje loď {name} je napadena!"

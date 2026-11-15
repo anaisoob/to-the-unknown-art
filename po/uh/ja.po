@@ -4651,3 +4651,7 @@ msgstr "{settlement}の建物が砲撃で破壊されました。"
 #. This is a database entry: a messagewidget message (left part of the screen)
 msgid "The warehouse of {settlement} is badly damaged: its cannons have fallen silent until it is mended."
 msgstr "{settlement}の倉庫がひどく損傷しました。修理されるまで大砲は沈黙します。"
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "Your ship {name} is under attack!"
+msgstr "あなたの船{name}が攻撃を受けています！"

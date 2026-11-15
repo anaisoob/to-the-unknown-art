@@ -4406,3 +4406,7 @@ msgstr "Isakhiwo e-{settlement} sidutshulwe sawa."
 #. This is a database entry: a messagewidget message (left part of the screen)
 msgid "The warehouse of {settlement} is badly damaged: its cannons have fallen silent until it is mended."
 msgstr "Inqolobane ye-{settlement} yonakele kakhulu: izibhamu zayo zithule ize ilungiswe."
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "Your ship {name} is under attack!"
+msgstr "Umkhumbi wakho u-{name} uyahlaselwa!"

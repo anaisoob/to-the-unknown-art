@@ -54,6 +54,7 @@ SOUNDS = {
 # graphics (made by development/make_sink_frames.py) shows the sinking for 4 s, then
 # nothing for 1 s, in which the wreck is removed
 SINK_DURATION = 4.0
+ALARM_SOUND = 'content/audio/sounds/alarm_bell.ogg' # development/make_alarm_sound.py
 UPDATE_INTERVAL = 0.05 # seconds between two updates
 MAX_EFFECTS = 150
 HIT_DISTANCE = 1.0 # tiles: a ball arriving further from the ship it damaged is shown as a splash
@@ -144,6 +145,12 @@ class CombatEffects:
 			jitter = random.uniform(-0.15, 0.15)
 			self.show('smoke', pos.x + dx * 1.0 - dy * (along + jitter),
 			          pos.y + dy * 1.0 + dx * (along + jitter))
+
+	def alarm(self):
+		"""A ship's bell: a building or ship of the local player is attacked (not on the
+		map: heard wherever the player looks; at most every 20 s, see AMBIENT_SOUNDS)."""
+		if self.active:
+			AmbientSoundComponent.play_ambient_once(ALARM_SOUND)
 
 	def battery(self, building, target):
 		"""Powder smoke on the side of *building* (its built-in cannons, see Battery) that

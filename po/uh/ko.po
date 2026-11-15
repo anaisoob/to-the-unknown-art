@@ -4500,3 +4500,7 @@ msgstr "{settlement}의 건물이 포격으로 파괴되었습니다."
 #. This is a database entry: a messagewidget message (left part of the screen)
 msgid "The warehouse of {settlement} is badly damaged: its cannons have fallen silent until it is mended."
 msgstr "{settlement}의 창고가 심하게 손상되었습니다. 수리될 때까지 대포가 침묵합니다."
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "Your ship {name} is under attack!"
+msgstr "당신의 배 {name}이(가) 공격받고 있습니다!"

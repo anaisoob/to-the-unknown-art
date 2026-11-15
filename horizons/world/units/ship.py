@@ -364,6 +364,31 @@ class Ship(Unit):
 		self.move_callbacks = callbacks
 		self.blocked_callbacks = blocked
 
+	# the owner hears of an attack on a ship at most once per ATTACK_MESSAGE_INTERVAL seconds
+	ATTACK_MESSAGE_INTERVAL = 60
+
+	def _on_damage(self, caller=None):
+		super()._on_damage(caller)
+		if self._instance is not None: # not sunk by this hit
+			self._tell_owner_attacked()
+
+	def _tell_owner_attacked(self):
+		"""A message with an alarm bell for the local player: his ship is under attack.
+		A click on it looks at where the ship was hit."""
+		if self.owner is None or not self.owner.is_local_player:
+			return
+		now = Scheduler().cur_tick
+		last = getattr(self, '_last_attack_message', None)
+		if last is not None and now - last < GAME_SPEED.TICKS_PER_SECOND * self.ATTACK_MESSAGE_INTERVAL:
+			return
+		self._last_attack_message = now
+		self.session.ingame_gui.message_widget.add(
+			string_id='SHIP_ATTACKED', point=self.position,
+			message_dict={'name': self.get_component(ShipNameComponent).name})
+		effects = getattr(self.session, 'combat_effects', None)
+		if effects is not None:
+			effects.alarm()
+
 	def set_name(self, name):
 		self.get_component(ShipNameComponent).set_name(name)
 

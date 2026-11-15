@@ -5710,3 +5710,7 @@ msgstr "Un edificio di {settlement} è stato distrutto a cannonate."
 #. This is a database entry: a messagewidget message (left part of the screen)
 msgid "The warehouse of {settlement} is badly damaged: its cannons have fallen silent until it is mended."
 msgstr "Il magazzino di {settlement} è gravemente danneggiato: i suoi cannoni tacciono finché non sarà riparato."
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "Your ship {name} is under attack!"
+msgstr "La tua nave {name} è sotto attacco!"

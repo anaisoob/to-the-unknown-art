@@ -4431,3 +4431,7 @@ msgstr "O clădire din {settlement} a fost distrusă de tunuri."
 #. This is a database entry: a messagewidget message (left part of the screen)
 msgid "The warehouse of {settlement} is badly damaged: its cannons have fallen silent until it is mended."
 msgstr "Depozitul din {settlement} este grav avariat: tunurile sale au amuțit până va fi reparat."
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "Your ship {name} is under attack!"
+msgstr "Corabia ta {name} este atacată!"

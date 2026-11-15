@@ -95,3 +95,15 @@ def test_warehouse_fires_and_buildings_fall_to_rubble(gui):
 	gui.select([])
 	gui.run(0.2)
 	assert not session.view.has_change_listener(hut.draw_health)
+
+
+@gui_test(use_fixture='plain', timeout=60)
+def test_an_attacked_ship_is_told_with_an_alarm(gui):
+	session = gui.session
+	player = session.world.player
+	ship = next(s for s in session.world.ships if s.owner is player)
+	name = ship.get_component(NamedComponent).name
+	ship.get_component(HealthComponent).deal_damage(WEAPONS.CANNON, 5)
+	gui.run(1)
+	assert _message(session) == f'Your ship {name} is under attack!'
+	_shot('defence-ship-attacked.png')

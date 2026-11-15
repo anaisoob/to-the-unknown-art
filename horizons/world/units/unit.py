@@ -73,9 +73,19 @@ class Unit(MovingObject, ResourceTransferHandler):
 		self.loading_area = self.position
 
 		self._health_displayed = False
+		self._listen_for_damage() # when loaded; a new unit gets its components in initialize
 
+	def initialize(self, **kwargs):
+		super().initialize(**kwargs)
+		self._listen_for_damage()
+
+	def _listen_for_damage(self):
+		"""Hear of damage (_on_damage). Registered in __init only before, where a new unit
+		has no components yet: its health bar did not pop up when hit."""
 		if self.has_component(HealthComponent):
-			self.get_component(HealthComponent).add_damage_dealt_listener(self._on_damage)
+			health = self.get_component(HealthComponent)
+			if not health.has_damage_dealt_listener(self._on_damage):
+				health.add_damage_dealt_listener(self._on_damage)
 
 	def remove(self):
 		self.log.debug("Unit.remove for %s started", self)

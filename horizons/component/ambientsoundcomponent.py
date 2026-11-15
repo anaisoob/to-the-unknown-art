@@ -52,6 +52,8 @@ AMBIENT_SOUNDS = {
 	'content/audio/sounds/ship_sinking.ogg': AmbientSound(gain=0.6, interval=(0, 0), min_gap=1),
 	# the horn call of an attack order (horizons/gui/mousetools/attackingtool.py)
 	'content/audio/sounds/attack_order.ogg': AmbientSound(gain=0.6, interval=(0, 0), min_gap=3),
+	# the alarm when the player is attacked (CombatEffects.alarm): not over and over in a fight
+	'content/audio/sounds/alarm_bell.ogg': AmbientSound(gain=0.6, interval=(0, 0), min_gap=20),
 }
 
 

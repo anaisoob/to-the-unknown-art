@@ -4416,3 +4416,7 @@ msgstr "Pastatas gyvenvietėje {settlement} buvo sugriautas šūviais."
 #. This is a database entry: a messagewidget message (left part of the screen)
 msgid "The warehouse of {settlement} is badly damaged: its cannons have fallen silent until it is mended."
 msgstr "Gyvenvietės {settlement} sandėlis smarkiai apgadintas: jo patrankos nutilo, kol jis bus pataisytas."
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "Your ship {name} is under attack!"
+msgstr "Tavo laivas {name} užpultas!"

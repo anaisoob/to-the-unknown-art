@@ -5050,3 +5050,7 @@ msgstr "Un edifici de {settlement} ha estat destruït a canonades."
 #. This is a database entry: a messagewidget message (left part of the screen)
 msgid "The warehouse of {settlement} is badly damaged: its cannons have fallen silent until it is mended."
 msgstr "El magatzem de {settlement} està molt malmés: els seus canons han callat fins que el reparen."
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "Your ship {name} is under attack!"
+msgstr "El teu vaixell {name} està sent atacat!"

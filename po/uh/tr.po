@@ -4715,3 +4715,7 @@ msgstr "{settlement} yerleşimindeki bir bina topla yıkıldı."
 #. This is a database entry: a messagewidget message (left part of the screen)
 msgid "The warehouse of {settlement} is badly damaged: its cannons have fallen silent until it is mended."
 msgstr "{settlement} deposu ağır hasar gördü: onarılana kadar topları sustu."
+
+#. This is a database entry: a messagewidget message (left part of the screen)
+msgid "Your ship {name} is under attack!"
+msgstr "{name} adlı gemin saldırı altında!"
