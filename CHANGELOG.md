@@ -91,6 +91,8 @@ and its later development. The history of Unknown Horizons itself is in
   ship), and a ship's bell rings when your ships or buildings come under attack,
   unlike the horn of your own attack order. A ship's health bar now pops up when
   it is hit, as intended.
+- Fixed: a tower stopped firing at a ship that had sailed out of its reach and
+  came back (the warehouse did not have this problem).
 - The wooden tower is tougher (3000 health instead of 1000) and, like the
   warehouse, fires at warships and soldiers only, not at trading ships.
 - Computer players at war (with another player, or just attacked, by the pirate

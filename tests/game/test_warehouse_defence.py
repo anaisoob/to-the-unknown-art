@@ -445,3 +445,30 @@ def test_a_shelled_building_of_the_player_raises_the_alarm(s, p):
 	Weapon.on_impact(s, WEAPONS.CANNON, 10, settlement.warehouse.position.center, other.worldid)
 	assert len(messages(s, 'BUILDING_SHELLED')) == 1
 	assert s.combat_effects.alarm.call_count == 1
+
+
+@game_test()
+def test_a_tower_fires_again_at_a_ship_that_comes_back(s, p):
+	"""A target that left its reach stayed the tower's target; back in reach, the tower
+	took it for one it was already firing at and never fired again."""
+	settlement, island = settle(s)
+	tower = build_tower(s, p, settlement, island)
+	other = enemy(s, p)
+	centre, home = tower.position.center, settlement.warehouse.position.center
+	sea = sorted((x, y) for (x, y) in s.world.water
+	             if centre.distance(Point(x, y)) <= 13 and home.distance(Point(x, y)) > 13
+	             and s.world.get_island_tuple((x, y)) is None)
+	far = sorted((x, y) for (x, y) in s.world.water
+	             if centre.distance(Point(x, y)) > 20 and home.distance(Point(x, y)) > 20)
+	assert sea and far
+	ship = frigate(other, Point(*sea[0]))
+	s.run(seconds=30)
+	assert health(ship).health < health(ship).max_health
+	ship.move(Point(*far[0]))
+	s.run(seconds=60)
+	assert centre.distance(ship.position) > 15
+	health(ship).repair(health(ship).max_health) # whole again, to see new hits
+	ship.move(Point(*sea[0]))
+	s.run(seconds=60)
+	assert centre.distance(ship.position) <= 15
+	assert health(ship).health < health(ship).max_health

@@ -665,3 +665,12 @@ class StationaryWeaponHolder(WeaponHolder):
 	def load(self, db, worldid):
 		super().load(db, worldid)
 		self.__init()
+
+	def try_attack_target(self):
+		"""A target out of reach is let go: it cannot be followed, and kept as the target
+		the tower took it, once back in reach, for one it was firing at already (attack()
+		does not start the firing again), so it never fired at it again."""
+		if self._target is not None and not self.attack_in_range():
+			self.stop_attack()
+			return
+		super().try_attack_target()
