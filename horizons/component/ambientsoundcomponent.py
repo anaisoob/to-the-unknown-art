@@ -46,7 +46,9 @@ AMBIENT_SOUNDS = {
 	   for i in range(3)},
 	# a ball hitting a ship or falling into the water (horizons/world/combateffects.py)
 	'content/audio/sounds/cannon_hit.ogg': AmbientSound(gain=0.3, interval=(0, 0), min_gap=0.35),
-	'content/audio/sounds/cannon_splash.ogg': AmbientSound(gain=0.45, interval=(0, 0), min_gap=0.3),
+	# a splash per ball made a volley sound like a waterfall: quieter, and at most
+	# about two per broadside (its balls arrive within a second)
+	'content/audio/sounds/cannon_splash.ogg': AmbientSound(gain=0.25, interval=(0, 0), min_gap=0.6),
 	'content/audio/sounds/ship_sinking.ogg': AmbientSound(gain=0.6, interval=(0, 0), min_gap=1),
 	# the horn call of an attack order (horizons/gui/mousetools/attackingtool.py)
 	'content/audio/sounds/attack_order.ogg': AmbientSound(gain=0.6, interval=(0, 0), min_gap=3),

@@ -454,6 +454,10 @@ class MovingWeaponHolder(WeaponHolder):
 	# only there the unit noticed that the target had sailed off, maybe the other way.
 	PURSUIT_CHECK = 2
 	PURSUIT_DRIFT = 3
+	# An attack sails up to ENGAGE_RANGE tiles from the target before the first shot: at
+	# the edge of the range (15 tiles for cannons) the ships fired across half the screen.
+	# Once firing, the unit keeps firing while the target is in the whole weapon range.
+	ENGAGE_RANGE = 9
 
 	def __init__(self, **kwargs):
 		super().__init__(**kwargs)
@@ -461,6 +465,7 @@ class MovingWeaponHolder(WeaponHolder):
 
 	def __init(self):
 		self._chased_from = None # where the target was when the course was set
+		self._engaged = False # fired at the current target, see ENGAGE_RANGE
 		self.add_component(HoldGroundStance())
 		self.add_component(AggressiveStance())
 		self.add_component(NoneStance())
@@ -472,6 +477,40 @@ class MovingWeaponHolder(WeaponHolder):
 		Executes every few seconds, doing movement depending on the stance.
 		"""
 		self.get_component(self.stance).act()
+
+	def _engage_range(self):
+		"""Maximum distance to the target from which this unit (still) fires."""
+		if self._engaged:
+			return self._max_range
+		return min(self._max_range, max(self._min_range, self.ENGAGE_RANGE))
+
+	def attack_in_engage_range(self):
+		"""Returns True if the target is close enough to fire at, see ENGAGE_RANGE."""
+		if not self._target:
+			return False
+		distance = self.position.distance(self._target.position.center)
+		in_range = self._min_range <= distance <= self._engage_range()
+		if not in_range and distance > self._max_range:
+			self._engaged = False # the target got away: approach it again
+		return in_range
+
+	def _engage_from_here(self):
+		"""The target can not be approached (e.g. it lies close to a coast): fire from
+		here if it is in weapon range at all, else give up."""
+		if self.attack_in_range():
+			self._engaged = True
+			Scheduler().add_new_object(self.try_attack_target, self, GAME_SPEED.TICKS_PER_SECOND)
+		else:
+			self.stop_attack()
+
+	def attack(self, target):
+		if target is not self._target:
+			self._engaged = False
+		super().attack(target)
+
+	def stop_attack(self):
+		self._engaged = False
+		super().stop_attack()
 
 	def stop_for(self, ticks):
 		"""
@@ -497,7 +536,7 @@ class MovingWeaponHolder(WeaponHolder):
 			self.move(destination, callback=self.try_attack_target,
 				blocked_callback=self.try_attack_target)
 			if in_range_callback:
-				self.add_conditional_callback(self.attack_in_range, in_range_callback)
+				self.add_conditional_callback(self.attack_in_engage_range, in_range_callback)
 
 		except MoveNotPossible:
 			if not_possible_action:
@@ -510,9 +549,9 @@ class MovingWeaponHolder(WeaponHolder):
 		if self._target is None:
 			return
 
-		if not self.attack_in_range():
-			destination = Annulus(self._target.position.center, self._min_range, self._max_range)
-			not_possible_action = self.stop_attack
+		if not self.attack_in_engage_range():
+			destination = Annulus(self._target.position.center, self._min_range, self._engage_range())
+			not_possible_action = self._engage_from_here
 			# if target passes near self, attack!
 			in_range_callback = self.try_attack_target
 			# if executes attack action try to move in 1 second
@@ -537,6 +576,8 @@ class MovingWeaponHolder(WeaponHolder):
 
 			fireable_number = len(self._fireable)
 			self.fire_all_weapons(dest)
+			if self._fired_weapons_number:
+				self._engaged = True
 			move_closer = False
 			# if no weapon was fired, because of holder positioned in dead range, move closer
 			if self._fired_weapons_number == 0 and fireable_number != 0:
@@ -559,7 +600,7 @@ class MovingWeaponHolder(WeaponHolder):
 		"""Follow a target that sails away while we sail towards it (see PURSUIT_CHECK)."""
 		if self._target is None or self._chased_from is None or not self.is_moving():
 			return # the attack stopped, or the move ended and try_attack_target took over
-		if self.attack_in_range():
+		if self.attack_in_engage_range():
 			return # the conditional callback of _move_and_attack fires
 		if self._target.position.center.distance(self._chased_from) > self.PURSUIT_DRIFT:
 			self.try_attack_target() # a new course, and a new check
