@@ -224,6 +224,11 @@ Linux tarball in `dist/`).
      place more islands of the same size, not wider gaps. So more water, not a
      bigger map, gives open sea. Mind the long ship paths (see Performance) and
      the AI's settlement search on big maps.
+     Keeping the land: the default (150, 50 %, islands 50) has ~9 300 land tiles in
+     7-9 islands; 200 tiles, 60 % water, islands 70 has ~13 500 in 5-7 islands with
+     48-54 % / 27-32 % open sea; 200, 65 %, islands 70 ~11 700 in 4-5 islands,
+     60-64 % / 40-45 %. About 35 000 sea tiles instead of 19 000: long ship path
+     searches take about twice as long.
 
 ## Upstream issues
 
