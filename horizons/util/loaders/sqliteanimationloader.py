@@ -19,9 +19,24 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+import os
+
 import horizons.globals
 from horizons.util.loaders.actionsetloader import ActionSetLoader
 from horizons.util.loaders.tilesetloader import TileSetLoader
+
+HD_MARK = '@2x' # 0@2x.png: made at twice the resolution of the others
+
+
+def place_image(img, path):
+	"""Size factor and position of an action set image. An HD image (HD_MARK in its file
+	name) is drawn at half its pixels, so it covers the same area as the others and is
+	sharp when zoomed in (FIFE Image.setScale). The image is shifted by width / 4 -
+	height / 2 of its size on the map, so the map position is the middle of its footprint."""
+	scale = 0.5 if HD_MARK in os.path.basename(path) else 1.0
+	img.setScale(scale)
+	width, height = round(img.getWidth() * scale), round(img.getHeight() * scale)
+	img.setYShift(width // 4 - height // 2)
 
 
 class SQLiteAnimationLoader:
@@ -52,7 +67,7 @@ class SQLiteAnimationLoader:
 		# in the order of the frame end times: sorting the file names would put 10.png before 2.png
 		for f, frame_end in sorted(frames.items(), key=lambda item: float(item[1])):
 			img = horizons.globals.fife.imagemanager.load(f)
-			img.setYShift(img.getWidth() // 4 - img.getHeight() // 2)
+			place_image(img, f)
 			ani.addFrame(img, max(1, int((float(frame_end) - frame_start) * 1000)))
 			frame_start = float(frame_end)
 		# currently unused. would trigger onInstanceActionFrame of

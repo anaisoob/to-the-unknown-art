@@ -26,7 +26,9 @@ components:
       UNITS.STORAGE_COLLECTOR: 2
 actionsets:
   TIER.SAILORS:
-    as_storagetent0:
-    as_storagetent_new0: # rendered again (development/render_uh_building.py), for comparing
+    # rendered again in HD from its Unknown Horizons source (development/render_uh_building.py
+    # --look modern --hd); as_storagetent0 (the old image) and as_storagetent_new0 (the
+    # faithful look) are kept for comparing, e.g. when every building is HD
+    as_storagetent_modern0:
   TIER.PIONEERS:
     as_storagetent1:

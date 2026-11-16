@@ -140,8 +140,9 @@ From the same author's CC0 pack "battle at sea", "cannon_hit_ship_short" and
 content/audio/sounds/attack_order.ogg (development/make_attack_sound.sh).
 Source: https://opengameart.org/content/war-horns
 
-The sailors' storage tent content/gfx/buildings/sailors/storagetent/as_storagetent_new0/
-is rendered again by development/render_uh_building.py from its Unknown Horizons source,
+The sailors' storage tents content/gfx/buildings/sailors/storagetent/as_storagetent_new0/
+and as_storagetent_modern0/ (HD, the one in use) are rendered again by
+development/render_uh_building.py from their Unknown Horizons source,
 dauerflucher/buildings/storage_tent-BLENDER_v247.blend in
 https://github.com/unknown-horizons/gfx (as the old as_storagetent0), with new materials
 from the CC0 1.0 Poly Haven textures (https://polyhaven.com) "Rough Linen",

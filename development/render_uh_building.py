@@ -9,15 +9,23 @@ Runs inside Blender 4.5 LTS:
 
   external/blender-4.5.16-linux-x64/blender -b --factory-startup --disable-autoexec \\
       external/uh-gfx/storagetent/storage_tent-BLENDER_v247.blend \\
-      --python development/render_uh_building.py -- --building storagetent [--hd DIR]
+      --python development/render_uh_building.py -- --building storagetent \
+      [--look modern] [--hd] [--preview DIR]
 
 The old files use Blender Internal materials, which Blender 4.5 cannot show (their
 procedural textures are lost): BUILDINGS maps each old material name to a new one, an
 image texture (box projected in object space, with its normal and roughness map) and a
 tint. Camera, sun and shadow catcher are those of development/render_tree.py, so
 buildings and trees share one light. Images: the game's size (tile centre at
-(width / 2, height - width / 4)), rendered 4x larger and scaled down; --hd also writes
-2x images for a look at a sharper game.
+(width / 2, height - width / 4)), rendered 4x larger and scaled down.
+
+--look faithful (default) stays close to the old image; --look modern adds what a
+modern render has: a warmer sun and more contrast (AgX "Punchy"), wrinkles on cloth
+(the objects in 'wrinkles') and grime towards the ground (the materials in 'grime').
+Each look has its own action set ('out'). --hd writes the images at twice the size as
+0@2x.png, which the game draws at half their pixels (horizons/util/loaders/
+sqliteanimationloader.py place_image), sharp when zoomed in; --preview DIR also writes
+the 2x images there.
 """
 
 import argparse
@@ -40,7 +48,12 @@ TEXTURES = 'external/polyhaven'
 # of the texture before the tint (1 keeps its colours)); None hides the objects using it
 BUILDINGS = {
 	'storagetent': {
-		'out': 'content/gfx/buildings/sailors/storagetent/as_storagetent_new0/idle',
+		'out': {
+			'faithful': 'content/gfx/buildings/sailors/storagetent/as_storagetent_new0/idle',
+			'modern': 'content/gfx/buildings/sailors/storagetent/as_storagetent_modern0/idle',
+		},
+		'wrinkles': ('Cube',), # the tent
+		'grime': ('sail',),
 		'image': (128, 128),
 		'unit': 3.0, # Blender units of our scene per unit of the old file (a tile was 2)
 		'skip_collections': ('Collection 3',),
@@ -65,10 +78,12 @@ def parse_args():
 	argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 	parser = argparse.ArgumentParser(prog='render_uh_building.py')
 	parser.add_argument('--building', required=True, choices=sorted(BUILDINGS))
-	parser.add_argument('--hd', help='also write 2x images into this directory')
+	parser.add_argument('--look', choices=('faithful', 'modern'), default='faithful')
+	parser.add_argument('--hd', action='store_true', help='write 2x images (0@2x.png) for the game')
+	parser.add_argument('--preview', help='also write 2x images into this directory')
 	parser.add_argument('--samples', type=int, default=24)
-	parser.add_argument('--sun', type=float, default=4.0)
-	parser.add_argument('--sky', type=float, default=0.35)
+	parser.add_argument('--sun', type=float, help='sun strength (faithful 4, modern 4.5)')
+	parser.add_argument('--sky', type=float, help='sky strength (faithful 0.35, modern 0.3)')
 	parser.add_argument('--turn', type=float, default=0.0, help='turn of rotation 45, degrees')
 	return parser.parse_args(argv)
 
@@ -244,6 +259,46 @@ def prepare_building(config):
 	return pivot
 
 
+def modernise(config):
+	"""The modern look: warmer light, more contrast, cloth wrinkles, grime."""
+	scene = bpy.context.scene
+	scene.view_settings.view_transform = 'AgX'
+	scene.view_settings.look = 'AgX - Punchy'
+	bpy.data.objects['sun'].data.color = (1.0, 0.92, 0.8)
+	texture = bpy.data.textures.new('wrinkles', 'CLOUDS')
+	texture.noise_scale = 0.35
+	for name in config.get('wrinkles', ()):
+		obj = bpy.data.objects[name]
+		subsurf = obj.modifiers.new('subdivide', 'SUBSURF')
+		subsurf.levels = subsurf.render_levels = 2
+		displace = obj.modifiers.new('wrinkles', 'DISPLACE')
+		displace.texture = texture
+		displace.strength = 0.06
+		displace.mid_level = 0.5
+	for name in config.get('grime', ()):
+		material = bpy.data.materials[f'new_{name}']
+		nodes, links = material.node_tree.nodes, material.node_tree.links
+		bsdf = nodes['Principled BSDF']
+		colour = bsdf.inputs['Base Color'].links[0].from_socket
+		height = nodes.new('ShaderNodeSeparateXYZ')
+		links.new(nodes.new('ShaderNodeNewGeometry').outputs['Position'], height.inputs[0])
+		low = nodes.new('ShaderNodeMapRange') # 1 at the ground, 0 from 0.85 * 2.5 units up
+		low.inputs['From Min'].default_value = 0.0
+		low.inputs['From Max'].default_value = 2.5
+		links.new(height.outputs['Z'], low.inputs['Value'])
+		amount = nodes.new('ShaderNodeMath')
+		amount.operation = 'SUBTRACT'
+		amount.use_clamp = True
+		amount.inputs[0].default_value = 0.85
+		links.new(low.outputs['Result'], amount.inputs[1])
+		dirty = nodes.new('ShaderNodeMix')
+		dirty.data_type = 'RGBA'
+		dirty.inputs[7].default_value = (0.42, 0.34, 0.24, 1)
+		links.new(colour, dirty.inputs[6])
+		links.new(amount.outputs['Value'], dirty.inputs['Factor'])
+		links.new(dirty.outputs[2], bsdf.inputs['Base Color'])
+
+
 def save(scene, path, sizes):
 	"""Render once, write the image scaled to each (path, width, height) of sizes."""
 	tmp = os.path.join(bpy.app.tempdir, 'render.png')
@@ -264,13 +319,24 @@ def main():
 	config = BUILDINGS[args.building]
 	width, height = config['image']
 	scene = bpy.context.scene
+	modern = args.look == 'modern'
+	if args.sun is None:
+		args.sun = 4.5 if modern else 4.0
+	if args.sky is None:
+		args.sky = 0.3 if modern else 0.35
 	setup_scene(args, width, height)
 	pivot = prepare_building(config)
+	if modern:
+		modernise(config)
+	out = config['out'][args.look]
 	for index, rotation in enumerate(ROTATIONS):
 		pivot.rotation_euler = (0, 0, math.radians(args.turn + 90 * index))
-		sizes = [(os.path.join(config['out'], str(rotation), '0.png'), width, height)]
 		if args.hd:
-			sizes.append((os.path.join(args.hd, str(rotation), '0.png'), 2 * width, 2 * height))
+			sizes = [(os.path.join(out, str(rotation), '0@2x.png'), 2 * width, 2 * height)]
+		else:
+			sizes = [(os.path.join(out, str(rotation), '0.png'), width, height)]
+		if args.preview:
+			sizes.append((os.path.join(args.preview, str(rotation), '0.png'), 2 * width, 2 * height))
 		save(scene, sizes[0][0], sizes)
 
 
