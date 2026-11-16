@@ -195,6 +195,15 @@ Linux tarball in `dist/`).
      - later maybe: a message "rumour has it the pirate lurks between X and Y".
 
 4. **Quality of life**
+   - Idea (2026-11-16, later): quick build menu on right click. A right click on land
+     of an own settlement while nothing is selected (today it does nothing there) opens a
+     small row of icons at the cursor: the last 4-6 buildings built (kept in the player's
+     settings, not in the savegame), road, tear, the full build menu. An icon starts the
+     building tool as the build menu does (`_build`, `TearingTool`, buildings of the
+     current tier from `BuildTab`); a click elsewhere, Esc or another right click close
+     it; elsewhere a right click stays as it is (ships move). Keep it inside the window
+     and off the HUD (check with real mouse clicks, see the minimap buttons), tooltips
+     in every language. About 1-1.5 days; a radial menu later if it proves useful.
    - Done: input resources in the production overview lead to their producers
      (select the nearest own one, cycling; or start building one), tooltip says how.
    - Done: mines off their deposit name the deposit they need; a build dropped when
