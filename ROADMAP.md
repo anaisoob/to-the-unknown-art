@@ -280,6 +280,16 @@ Linux tarball in `dist/`).
      the same everywhere: replace all grass tiles at once (the new ones are flat, the old
      ones have an earth rim), transitions to the beach generated from the pack's tiles
      with soft edges. The pack also has cliffs and rocks (see cliff coasts below).
+   - Proposal (2026-11-16): sharper buildings rendered again from their Blender sources.
+     github.com/unknown-horizons/gfx holds 310 .blend files (CC-BY-SA 3.0 per artist
+     folder; some folders have no licence file: check first) for nearly every building of
+     every tier, ships and people. They open in Blender 4.5 with intact geometry and the
+     game's camera, but the materials are Blender Internal: textures are lost, a re-render
+     looks like clay. Per building: new node materials (e.g. CC0 Poly Haven wood, plaster,
+     roof textures), one light and shadow for all, render at 2x. The engine must then show
+     2x images (scaled down at zoom 1, sharp when zoomed in; likely a FIFE patch). Weeks
+     of work in all (1-3 hours per building, 80-100 buildings and variants): a pilot with
+     one simple building first, then tier by tier (sailors and pioneers first).
    - Idea (later): trees swaying in the wind. A loop of 8-12 frames (2-3 s) of the
      grown tree rendered by `render_tree.py` (the leaf clusters are separate objects:
      swing each with its own phase, bend the trunk a little); random start and speed
