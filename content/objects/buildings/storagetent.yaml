@@ -27,5 +27,6 @@ components:
 actionsets:
   TIER.SAILORS:
     as_storagetent0:
+    as_storagetent_new0: # rendered again (development/render_uh_building.py), for comparing
   TIER.PIONEERS:
     as_storagetent1:

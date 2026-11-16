@@ -40,7 +40,7 @@ TEXTURES = 'external/polyhaven'
 # of the texture before the tint (1 keeps its colours)); None hides the objects using it
 BUILDINGS = {
 	'storagetent': {
-		'out': 'content/gfx/buildings/sailors/storagetent/as_storagetent0/idle',
+		'out': 'content/gfx/buildings/sailors/storagetent/as_storagetent_new0/idle',
 		'image': (128, 128),
 		'unit': 3.0, # Blender units of our scene per unit of the old file (a tile was 2)
 		'skip_collections': ('Collection 3',),
