@@ -1,0 +1,226 @@
+From 6d4bc80027b419a698593b585ac8edb209d7f21e Mon Sep 17 00:00:00 2001
+From: anaisoob <anaisoob@tutamail.com>
+Date: Mon, 16 Nov 2026 22:17:32 +0100
+Subject: [PATCH] feat(video): Image::setScale, images drawn smaller than their
+ pixels (HD images)
+
+An image made at twice the resolution of the others gets scale 0.5: LayerCache
+places and sizes instances at width * scale, height * scale (shifts in those
+pixels), so it covers the same area and stays sharp when the camera zooms in.
+Camera picking maps the mouse into the image's pixels whenever the drawn size
+differs from them, not only when zoomed; the selection outline of a scaled
+image is 1 / scale times as wide, so it looks as wide on screen.
+---
+ FORK.md                                      |  8 ++++++++
+ src/fife/video/image.h                       | 19 +++++++++++++++++++
+ src/fife/video/video.i                       |  3 +++
+ src/fife/view/camera.cpp                     |  8 ++++++--
+ src/fife/view/layercache.cpp                 | 10 +++++++---
+ src/fife/view/renderers/instancerenderer.cpp | 12 ++++++++----
+ 6 files changed, 51 insertions(+), 9 deletions(-)
+
+diff --git a/FORK.md b/FORK.md
+index e6c891024..eb461c091 100644
+--- a/FORK.md
++++ b/FORK.md
+@@ -55,4 +55,12 @@ fifengine: LGPL-2.1-or-later (see LICENSE.md).
+   went on through freed memory and the game crashed (escape in the load dialog
+   of the pause menu).
+ 
++- 2026-11-16, `video/image.h`, `video/video.i`, `view/layercache.cpp`, `view/camera.cpp`,
++  `view/renderers/instancerenderer.cpp`: `Image::setScale()`, the size factor of an image
++  on the map. An image made at twice the resolution of the others gets 0.5: instances
++  are placed and drawn at width * scale, height * scale (shifts in those pixels), so it
++  covers the same area and is sharp when the camera zooms in. Picking maps the mouse
++  into the image's pixels also when it is drawn smaller unzoomed, and the selection
++  outline of such an image is drawn with 1 / scale times the width, as wide on screen.
++
+ The full list is `git log 1f4f20235..HEAD` (plus the shipped patches).
+diff --git a/src/fife/video/image.h b/src/fife/video/image.h
+index 0cb4d875f..892440c6f 100644
+--- a/src/fife/video/image.h
++++ b/src/fife/video/image.h
+@@ -1,5 +1,6 @@
+ // SPDX-License-Identifier: LGPL-2.1-or-later
+ // SPDX-FileCopyrightText: 2005 - 2026 Fifengine contributors
++// Modified 2026-11-16 in the To The Unknown fork (see FORK.md): image scale for HD images (Image::setScale)
+ // Modified 2026-11-10 in the To The Unknown fork (see FORK.md): nearest scaling for images (no dark lines between ground tiles when zoomed)
+ 
+ #ifndef FIFE_VIDEO_IMAGE_H
+@@ -194,6 +195,21 @@ namespace FIFE
+                 return m_nearestScaling;
+             }
+ 
++            /** Size factor of this image on the map: an image made at twice the
++             * resolution of the others gets 0.5, so it covers the same area and is
++             * sharp when the camera zooms in. Instances are placed, drawn and picked
++             * at width * scale, height * scale; the x and y shifts are in those
++             * scaled pixels.
++             */
++            void setScale(float scale)
++            {
++                m_scale = scale;
++            }
++            float getScale() const
++            {
++                return m_scale;
++            }
++
+             void getPixelRGBA(int32_t x, int32_t y, uint8_t* r, uint8_t* g, uint8_t* b, uint8_t* a);
+ 
+             size_t getSize() override;
+@@ -250,6 +266,9 @@ namespace FIFE
+             // Scale without filtering (see setNearestScaling)
+             bool m_nearestScaling;
+ 
++            // Size factor on the map (see setScale)
++            float m_scale{1.0F};
++
+         private:
+             std::string createUniqueImageName();
+     };
+diff --git a/src/fife/video/video.i b/src/fife/video/video.i
+index e3d841c9c..819fca32b 100644
+--- a/src/fife/video/video.i
++++ b/src/fife/video/video.i
+@@ -1,5 +1,6 @@
+ // SPDX-License-Identifier: LGPL-2.1-or-later
+ // SPDX-FileCopyrightText: 2005 - 2026 Fifengine contributors
++// Modified 2026-11-16 in the To The Unknown fork (see FORK.md): image scale for HD images (Image::setScale)
+ // Modified 2026-11-14 for To The Unknown: capture queued screenshots before presentation (see FORK.md).
+ // Modified 2026-11-10 in the To The Unknown fork (see FORK.md): nearest scaling for images (no dark lines between ground tiles when zoomed)
+ 
+@@ -56,6 +57,8 @@ namespace FIFE {
+ 		inline int32_t getYShift() const;
+ 		void setNearestScaling(bool nearest);
+ 		bool isNearestScaling() const;
++		void setScale(float scale);
++		float getScale() const;
+ 		void getPixelRGBA(int32_t x, int32_t y, uint8_t* r, uint8_t* g, uint8_t* b, uint8_t* a);
+ 		void saveImage(const std::string& filename);
+ 
+diff --git a/src/fife/view/camera.cpp b/src/fife/view/camera.cpp
+index b064371e2..6f4695e83 100644
+--- a/src/fife/view/camera.cpp
++++ b/src/fife/view/camera.cpp
+@@ -1,5 +1,6 @@
+ // SPDX-License-Identifier: LGPL-2.1-or-later
+ // SPDX-FileCopyrightText: 2005 - 2026 Fifengine contributors
++// Modified 2026-11-16 in the To The Unknown fork (see FORK.md): image scale for HD images (Image::setScale)
+ 
+ // Corresponding header include
+ #include "camera.h"
+@@ -597,7 +598,9 @@ namespace FIFE
+                 uint8_t a = 0;
+                 int32_t x = screen_coords.x - vc.dimensions.x;
+                 int32_t y = screen_coords.y - vc.dimensions.y;
+-                if (zoomed) {
++                // zoomed, or an image drawn smaller than its pixels (Image::setScale)
++                if (zoomed || vc.dimensions.w != static_cast<int32_t>(vc.image->getWidth()) ||
++                    vc.dimensions.h != static_cast<int32_t>(vc.image->getHeight())) {
+                     auto fx  = static_cast<double>(x);
+                     auto fy  = static_cast<double>(y);
+                     auto fow = static_cast<double>(vc.image->getWidth());
+@@ -665,7 +668,8 @@ namespace FIFE
+                     for (int32_t yy = intersection_top; yy < intersection_bottom; yy++) {
+                         int32_t x = xx - vc.dimensions.x;
+                         int32_t y = yy - vc.dimensions.y;
+-                        if (zoomed) {
++                        if (zoomed || vc.dimensions.w != static_cast<int32_t>(vc.image->getWidth()) ||
++                            vc.dimensions.h != static_cast<int32_t>(vc.image->getHeight())) {
+                             auto fx  = static_cast<double>(x);
+                             auto fy  = static_cast<double>(y);
+                             auto fow = static_cast<double>(vc.image->getWidth());
+diff --git a/src/fife/view/layercache.cpp b/src/fife/view/layercache.cpp
+index 25b9ea60a..ebd6bb108 100644
+--- a/src/fife/view/layercache.cpp
++++ b/src/fife/view/layercache.cpp
+@@ -1,5 +1,6 @@
+ // SPDX-License-Identifier: LGPL-2.1-or-later
+ // SPDX-FileCopyrightText: 2005 - 2026 Fifengine contributors
++// Modified 2026-11-16 in the To The Unknown fork (see FORK.md): image scale for HD images (Image::setScale)
+ 
+ // Corresponding header include
+ #include "layercache.h"
+@@ -8,6 +9,7 @@
+ #include <algorithm>
+ #include <cassert>
+ #include <cfloat>
++#include <cmath>
+ #include <format>
+ #include <limits>
+ #include <map>
+@@ -702,7 +704,8 @@ namespace FIFE
+             newPosition = !item->image || !image || image->getWidth() != item->image->getWidth() ||
+                           image->getHeight() != item->image->getHeight() ||
+                           image->getXShift() != item->image->getXShift() ||
+-                          image->getYShift() != item->image->getYShift();
++                          image->getYShift() != item->image->getYShift() ||
++                          image->getScale() != item->image->getScale();
+             item->image = image;
+         }
+         return newPosition;
+@@ -717,8 +720,9 @@ namespace FIFE
+         ImagePtr const image                 = item->image;
+ 
+         if (image) {
+-            int32_t const w  = static_cast<int32_t>(image->getWidth());
+-            int32_t const h  = static_cast<int32_t>(image->getHeight());
++            // the size on the map: an image made at twice the resolution has scale 0.5
++            auto const w = static_cast<int32_t>(lround(static_cast<double>(image->getWidth()) * image->getScale()));
++            auto const h = static_cast<int32_t>(lround(static_cast<double>(image->getHeight()) * image->getScale()));
+             screenPosition.x = (screenPosition.x - (w / 2.0)) + image->getXShift();
+             screenPosition.y = (screenPosition.y - (h / 2.0)) + image->getYShift();
+             item->bbox.w     = w;
+diff --git a/src/fife/view/renderers/instancerenderer.cpp b/src/fife/view/renderers/instancerenderer.cpp
+index 83952362d..cac113adb 100644
+--- a/src/fife/view/renderers/instancerenderer.cpp
++++ b/src/fife/view/renderers/instancerenderer.cpp
+@@ -1,5 +1,6 @@
+ // SPDX-License-Identifier: LGPL-2.1-or-later
+ // SPDX-FileCopyrightText: 2005 - 2026 Fifengine contributors
++// Modified 2026-11-16 in the To The Unknown fork (see FORK.md): image scale for HD images (Image::setScale)
+ 
+ // Corresponding header include
+ #include "instancerenderer.h"
+@@ -823,6 +824,9 @@ namespace FIFE
+         int32_t const imageWidth     = toInt32Dimension(vc.image->getWidth());
+         int32_t const imageHeight    = toInt32Dimension(vc.image->getHeight());
+         SDL_Surface* outline_surface = SDL_CreateSurface(imageWidth, imageHeight, SDL_PIXELFORMAT_RGBA8888);
++        // the outline is drawn as wide on screen for images drawn smaller (Image::setScale)
++        int32_t const lineWidth =
++            std::max(1, static_cast<int32_t>(lround(info.width / static_cast<double>(vc.image->getScale()))));
+ 
+         // TODO: optimize...
+         uint8_t r = 0;
+@@ -837,11 +841,11 @@ namespace FIFE
+                 vc.image->getPixelRGBA(x, y, &r, &g, &b, &a);
+                 if (aboveThreshold(info.threshold, static_cast<int32_t>(a), prev_a)) {
+                     if (std::cmp_less(a, prev_a)) {
+-                        for (int32_t yy = y; yy < y + info.width; yy++) {
++                        for (int32_t yy = y; yy < y + lineWidth; yy++) {
+                             Image::putPixel(outline_surface, x, yy, info.r, info.g, info.b);
+                         }
+                     } else {
+-                        for (int32_t yy = y - info.width; yy < y; yy++) {
++                        for (int32_t yy = y - lineWidth; yy < y; yy++) {
+                             Image::putPixel(outline_surface, x, yy, info.r, info.g, info.b);
+                         }
+                     }
+@@ -856,11 +860,11 @@ namespace FIFE
+                 vc.image->getPixelRGBA(x, y, &r, &g, &b, &a);
+                 if (aboveThreshold(info.threshold, static_cast<int32_t>(a), prev_a)) {
+                     if (std::cmp_less(a, prev_a)) {
+-                        for (int32_t xx = x; xx < x + info.width; xx++) {
++                        for (int32_t xx = x; xx < x + lineWidth; xx++) {
+                             Image::putPixel(outline_surface, xx, y, info.r, info.g, info.b);
+                         }
+                     } else {
+-                        for (int32_t xx = x - info.width; xx < x; xx++) {
++                        for (int32_t xx = x - lineWidth; xx < x; xx++) {
+                             Image::putPixel(outline_surface, xx, y, info.r, info.g, info.b);
+                         }
+                     }
+-- 
+2.47.3
+
