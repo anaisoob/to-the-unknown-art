@@ -238,7 +238,8 @@ class BasicBuilding(ComponentHolder, ConcreteObject):
 				frames = actions.get('idle') or next(iter(actions.values()))
 				frame = next(iter(frames[min(frames)]))
 				image = horizons.globals.fife.imagemanager.load(frame)
-				scale = image.getScale() # HD images are drawn at half their pixels
+				from horizons.util.loaders.sqliteanimationloader import image_scale
+				scale = image_scale(frame) # HD images are drawn at half their pixels
 				y = round(image.getWidth() * scale) // 4 - round(image.getHeight() * scale) + 12
 			except Exception:
 				self.log.debug("no image size for the health bar of %s", action_set)

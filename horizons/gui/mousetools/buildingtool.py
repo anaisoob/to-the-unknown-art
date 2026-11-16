@@ -43,6 +43,7 @@ from horizons.messaging import (
 	WorldObjectDeleted,
 )
 from horizons.util.loaders.actionsetloader import ActionSetLoader
+from horizons.util.loaders.sqliteanimationloader import image_scale
 from horizons.util.shapes import Point
 from horizons.util.worldobject import WorldObject
 
@@ -271,8 +272,10 @@ class BuildingTool(NavigationTool):
 		building_icon = self.gui.findChild(name='building')
 		loaded_image = horizons.globals.fife.imagemanager.load(image)
 		building_icon.image = fife.GuiImage(loaded_image)
-		width = loaded_image.getWidth()
-		height = loaded_image.getHeight()
+		# an HD image (0@2x.png) is shown at the size of the others
+		scale = image_scale(image)
+		width = round(loaded_image.getWidth() * scale)
+		height = round(loaded_image.getHeight() * scale)
 		# TODO: Remove hardcoded 220
 		max_width = 220
 		size = (max_width, (height * max_width) // width) if width > max_width else (width, height)
