@@ -263,6 +263,27 @@ Linux tarball in `dist/`).
    - To discuss: maybe too many animals on an island now (45/40/15 % of the room;
      the user is not sure yet). Look at a played island and the population test before
      changing the numbers.
+   - Trying (branch new-trees, 2026-11-16, priority): new trees and grass from two CC0
+     packs by the same author on OpenGameArt, "Isometric Trees" and "Stylized Grassland
+     Tileset" (same 2:1 camera, one tile = 6x6 Blender units). Trees rendered from the
+     pack's .blend by `development/render_tree.py` (unzipped to external/oga-trees/,
+     not in git), at first next to the old trees. Then the grass, as the old grass looks
+     the same everywhere: replace all grass tiles at once (the new ones are flat, the old
+     ones have an earth rim), transitions to the beach generated from the pack's tiles
+     with soft edges. The pack also has cliffs and rocks (see cliff coasts below).
+   - Idea (later): trees swaying in the wind. A loop of 8-12 frames (2-3 s) of the
+     grown tree rendered by `render_tree.py` (the leaf clusters are separate objects:
+     swing each with its own phase, bend the trunk a little); random start and speed
+     per tree like the fish. Risks: 1-2 px look like wind, more looks like jitter; about
+     800 images (~40 MB of video memory) and thousands of animated instances on a big
+     map (measure). Growth stages can stay still.
+   - Idea (later, own branch after the trees): light clouds when zoomed out. Generated
+     cloud images (noise) drifting on the SKY layer, opacity rising as the zoom goes
+     from ~0.5 to 0.25 (at most 30-40 %), none when zoomed in. Clicks must go through
+     them (check picking skips the SKY layer, as for the seagulls); overlapping
+     translucent sprites may need the ShadeRenderer (see deep water). Start with cloud
+     shadows on the ground (dark patches moving over the islands, at every zoom),
+     then add the clouds themselves on the same system.
 
 6. **Balance and content**
    - Prices, production rates, inhabitant needs.
