@@ -57,6 +57,11 @@ class Pirate(GenericAI):
 	tick_interval = 32
 	tick_long_interval = 128
 
+	# a new pirate ship appears at least this many tiles away from the players' ships and
+	# warehouses, if the map has such a spot (else at the farthest of the spots it tried)
+	spawn_distance = 30
+	spawn_tries = 50
+
 	def __init__(self, session, id, name, color, **kwargs):
 		super().__init__(session, id, name, color, **kwargs)
 
@@ -111,8 +116,28 @@ class Pirate(GenericAI):
 	def get_random_profile(self, token):
 		return BehaviorProfileManager.get_random_pirate_profile(self, token)
 
+	def _distance_to_players(self, point):
+		"""Distance from *point* to the nearest ship or warehouse of a player."""
+		world = self.session.world
+		things = [ship for ship in world.ships
+		          if ship.owner is not None and ship.owner is not self and not isinstance(ship, TradeShip)]
+		things += world.get_warehouses()
+		return min((point.distance(thing.position) for thing in things), default=None)
+
+	def get_spawn_position(self):
+		"""A random sea position, away from the players."""
+		best, best_distance = None, -1
+		for _ in range(self.spawn_tries):
+			point = self.session.world.get_random_possible_ship_position()
+			distance = self._distance_to_players(point)
+			if distance is None or distance >= self.spawn_distance:
+				return point
+			if distance > best_distance:
+				best, best_distance = point, distance
+		return best
+
 	def create_ship_at_random_position(self):
-		point = self.session.world.get_random_possible_ship_position()
+		point = self.get_spawn_position()
 		ship = CreateUnit(self.worldid, UNITS.PIRATE_SHIP, point.x, point.y)(issuer=self.session.world.player)
 		self.ships[ship] = self.shipStates.idle
 		self.combat_manager.add_new_unit(ship)

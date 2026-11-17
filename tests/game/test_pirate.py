@@ -82,6 +82,18 @@ def test_the_pirate_leaves_everybody_alone_at_the_start(s, p):
 
 
 @game_test()
+def test_a_pirate_ship_appears_away_from_the_players(s, p):
+	pirate, _ship = pirate_at(s, -5, 5)
+	CreateUnit(p.worldid, UNITS.PLAYER_SHIP, -5, 15)(issuer=p)
+	near, far = Point(-5, 10), Point(45, 45)
+	with mock.patch.object(s.world, 'get_random_possible_ship_position', side_effect=[near, far]):
+		assert pirate.get_spawn_position() == far
+	# a map without such a spot: the farthest spot it tried
+	with mock.patch.object(s.world, 'get_random_possible_ship_position', side_effect=[near, Point(-5, -5)] * 25):
+		assert pirate.get_spawn_position() == Point(-5, -5)
+
+
+@game_test()
 def test_ships_near_a_warehouse_are_safe(s, p):
 	settle(s) # a warehouse at (30, 20)
 	pirate, ship = pirate_at(s, 30, -5)
