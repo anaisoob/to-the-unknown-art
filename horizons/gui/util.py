@@ -79,6 +79,13 @@ def get_widget_xml(filename):
 		return open_file.read()
 
 
+# ingame windows without a dialog card that follow the menu theme
+THEMED_WIDGETS = {
+	'editor_pause_menu.xml',
+	'captains_log.xml', 'players_overview.xml', 'players_settlements.xml', 'ships_list.xml',
+}
+
+
 def load_uh_widget(filename, style=None, center_widget=False):
 	"""Loads a pychan widget from an xml file and applies uh-specific modifications
 	"""
@@ -103,11 +110,12 @@ def load_uh_widget(filename, style=None, center_widget=False):
 			w.font = 'unifont'
 		elif w.name.startswith("transparent_"):
 			w.stylize('transparent')
-	# Menu dialogs use the chosen palette; ingame panels retain their own style.
-	if 'mainmenu' in get_gui_files_map()[filename] or filename == 'editor_pause_menu.xml':
+	# Menu dialogs, the ingame dialog cards and the logbook use the chosen palette;
+	# ingame panels (HUD, tabs) keep their own light style.
+	background = ElementTree.fromstring(get_widget_xml(filename)).get('background_image', '')
+	if 'mainmenu' in get_gui_files_map()[filename] or filename in THEMED_WIDGETS or '/cards/' in background:
 		from horizons.gui.style import apply_menu_theme
 		widget._menu_theme = True
-		background = ElementTree.fromstring(get_widget_xml(filename)).get('background_image', '')
 		if '/cards/' in background:
 			widget._menu_background_image = background
 		apply_menu_theme(widget)

@@ -32,6 +32,7 @@ import horizons.i18n
 from horizons.command.game import UnPauseCommand
 from horizons.command.misc import Chat
 from horizons.component.ambientsoundcomponent import AmbientSoundComponent
+from horizons.gui.style import apply_menu_theme
 from horizons.gui.widgets.imagebutton import OkButton
 from horizons.gui.widgets.pickbeltwidget import PickBeltWidget
 from horizons.gui.windows import Window
@@ -200,6 +201,7 @@ class LogBook(PickBeltWidget, Window):
 			self.backward_button.set_inactive()
 		if not self._parameters or self._cur_entry >= len(self._parameters) - 2:
 			self.forward_button.set_inactive()
+		apply_menu_theme(self._gui) # the new entries
 		self._gui.adaptLayout()
 
 ########
