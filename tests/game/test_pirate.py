@@ -45,6 +45,7 @@ def pirate_at(s, x, y):
 	with mock.patch.object(s.world, 'get_random_possible_ship_position', return_value=Point(x, y)):
 		pirate = Pirate(s, 99998, "Pirate", Color())
 	s.world.pirate = pirate
+	pirate.combat_manager.PEACE_SECONDS = 0 # the tests begin at the start of a game
 	ship, = pirate.ships
 	return pirate, ship
 
@@ -66,6 +67,18 @@ def test_the_pirate_chases_a_lone_trading_ship(s, p):
 			break
 	assert ship.get_attack_target() is huker
 	assert huker._flight is not None, 'the huker flees when shot at'
+
+
+@game_test()
+def test_the_pirate_leaves_everybody_alone_at_the_start(s, p):
+	pirate, ship = pirate_at(s, -5, 5)
+	huker = CreateUnit(p.worldid, UNITS.PLAYER_SHIP, -5, 15)(issuer=p)
+	hunt = pirate.combat_manager
+	hunt.PEACE_SECONDS = Hunt.PEACE_SECONDS
+	assert hunt.in_peace_time()
+	assert hunt.decide(ship) == (Hunt.FREE, None)
+	with mock.patch.object(hunt, '_now', return_value=Hunt.PEACE_SECONDS * GAME_SPEED.TICKS_PER_SECOND):
+		assert hunt.decide(ship) == (Hunt.CHASE, huker)
 
 
 @game_test()
