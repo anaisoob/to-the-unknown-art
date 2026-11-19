@@ -389,10 +389,22 @@ class PirateCombatManager(CombatManager):
 	def __init(self):
 		self._chases = {} # {pirate ship: (target, tick the chase began)}
 		self._spared = {} # {target: tick until which it is spared}
+		self._peace_until = self.PEACE_SECONDS * GAME_SPEED.TICKS_PER_SECOND
+
+	def save(self, db):
+		super().save(db)
+		remaining = max(0, self._peace_until - self._now()) if self.PEACE_SECONDS > 0 else 0
+		db("INSERT INTO metadata(name, value) VALUES(?, ?)",
+		   f'pirate_peace_remaining_{self.owner.worldid}', remaining)
 
 	def _load(self, db, owner):
 		super()._load(db, owner)
 		self.__init()
+		remaining = db("SELECT value FROM metadata WHERE name = ?",
+		               f'pirate_peace_remaining_{owner.worldid}')
+		# Scheduler ticks restart after loading. Preserve only the remaining grace;
+		# older saves have no counter, so loading them must not grant a new grace.
+		self._peace_until = self._now() + (int(remaining[0][0]) if remaining else 0)
 
 	def remove_unit(self, ship):
 		super().remove_unit(ship)
@@ -418,7 +430,7 @@ class PirateCombatManager(CombatManager):
 
 	def in_peace_time(self):
 		"""Whether the game is still in its first PEACE_SECONDS (game time)."""
-		return self.PEACE_SECONDS > 0 and self._now() < self.PEACE_SECONDS * GAME_SPEED.TICKS_PER_SECOND
+		return self.PEACE_SECONDS > 0 and self._now() < self._peace_until
 
 	def in_safe_zone(self, position):
 		return bool(self.session.world.get_warehouses(position, self.SAFE_ZONE))

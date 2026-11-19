@@ -34,7 +34,7 @@ from horizons.constants import GAME_SPEED, UNITS
 from horizons.scheduler import Scheduler
 from horizons.util.color import Color
 from horizons.util.shapes import Point
-from tests.game import game_test, settle
+from tests.game import game_test, saveload, settle
 
 
 def pirate_at(s, x, y):
@@ -133,6 +133,7 @@ def test_the_pirate_gives_up_a_long_chase(s, p):
 @game_test()
 def test_the_pirate_answers_an_attack_or_flees(s, p):
 	pirate, ship = pirate_at(s, -5, 5)
+	pirate.combat_manager.PEACE_SECONDS = Hunt.PEACE_SECONDS
 	frigate = CreateUnit(p.worldid, UNITS.FRIGATE, -5, 15)(issuer=p)
 	frigate.stance = NoneStance
 	frigate.attack(ship)
@@ -167,3 +168,47 @@ def test_an_old_savegame_is_at_war_with_the_pirate():
 		db.close()
 	finally:
 		upgrader.close()
+
+
+@game_test()
+def test_pirate_grace_remaining_time_survives_save_load(s, p):
+	pirate, _ship = pirate_at(s, -5, 5)
+	hunt = pirate.combat_manager
+	hunt.PEACE_SECONDS = Hunt.PEACE_SECONDS
+	# Save partway through grace without simulating unrelated AI decisions.
+	hunt._peace_until = hunt._now() + 37 * GAME_SPEED.TICKS_PER_SECOND
+	loaded = saveload(s)
+	try:
+		hunt = loaded.world.pirate.combat_manager
+		assert hunt.in_peace_time()
+		assert hunt._peace_until - hunt._now() == 37 * GAME_SPEED.TICKS_PER_SECOND
+		with mock.patch.object(hunt, '_now', return_value=hunt._peace_until):
+			assert not hunt.in_peace_time()
+		# Saving an expired grace must not restart it on the next load.
+		hunt._peace_until = hunt._now()
+		loaded = saveload(loaded)
+		assert not loaded.world.pirate.combat_manager.in_peace_time()
+	finally:
+		loaded.end()
+
+
+@game_test()
+def test_legacy_pirate_save_does_not_grant_another_grace(s, p):
+	import sqlite3
+	import tempfile
+
+	from tests.game import load_session
+
+	pirate, _ship = pirate_at(s, -5, 5)
+	pirate.combat_manager.PEACE_SECONDS = Hunt.PEACE_SECONDS
+	with tempfile.TemporaryDirectory() as directory:
+		path = os.path.join(directory, 'legacy.sqlite')
+		assert s.save(savegamename=path)
+		with sqlite3.connect(path) as db:
+			db.execute("DELETE FROM metadata WHERE name LIKE 'pirate_peace_remaining_%'")
+		s.end(keep_map=True)
+		loaded = load_session(path)
+		try:
+			assert not loaded.world.pirate.combat_manager.in_peace_time()
+		finally:
+			loaded.end()
