@@ -362,6 +362,7 @@ class PirateCombatManager(CombatManager):
 	* He picks lone trading ships: none while a warship of another player is within GUARD
 	  tiles of it or of himself, and none while he is still mending (START_HEALTH).
 	* He gives up a chase after CHASE_SECONDS, then spares that ship for SPARE_SECONDS.
+	* For the first PEACE_SECONDS of a game he starts no chase, so players can settle first.
 	* Warships he does not attack, but answers one that attacks him, as long as he is in
 	  good health (FIGHT_HEALTH) and it is alone; else he flees home, where he mends.
 	His chases are not saved: after loading he looks around again.
@@ -374,6 +375,7 @@ class PirateCombatManager(CombatManager):
 	GUARD = 15
 	CHASE_SECONDS = 60
 	SPARE_SECONDS = 120
+	PEACE_SECONDS = 10 * 60
 	START_HEALTH = 0.6
 	FIGHT_HEALTH = 0.5
 
@@ -387,10 +389,22 @@ class PirateCombatManager(CombatManager):
 	def __init(self):
 		self._chases = {} # {pirate ship: (target, tick the chase began)}
 		self._spared = {} # {target: tick until which it is spared}
+		self._peace_until = self.PEACE_SECONDS * GAME_SPEED.TICKS_PER_SECOND
+
+	def save(self, db):
+		super().save(db)
+		remaining = max(0, self._peace_until - self._now()) if self.PEACE_SECONDS > 0 else 0
+		db("INSERT INTO metadata(name, value) VALUES(?, ?)",
+		   f'pirate_peace_remaining_{self.owner.worldid}', remaining)
 
 	def _load(self, db, owner):
 		super()._load(db, owner)
 		self.__init()
+		remaining = db("SELECT value FROM metadata WHERE name = ?",
+		               f'pirate_peace_remaining_{owner.worldid}')
+		# Scheduler ticks restart after loading. Preserve only the remaining grace;
+		# older saves have no counter, so loading them must not grant a new grace.
+		self._peace_until = self._now() + (int(remaining[0][0]) if remaining else 0)
 
 	def remove_unit(self, ship):
 		super().remove_unit(ship)
@@ -413,6 +427,10 @@ class PirateCombatManager(CombatManager):
 	def _warships_near(self, position, radius):
 		return [ship for ship in self.session.world.get_ships(position, radius)
 		        if isinstance(ship, FightingShip) and not isinstance(ship, PirateShip) and self._hostile(ship)]
+
+	def in_peace_time(self):
+		"""Whether the game is still in its first PEACE_SECONDS (game time)."""
+		return self.PEACE_SECONDS > 0 and self._now() < self._peace_until
 
 	def in_safe_zone(self, position):
 		return bool(self.session.world.get_warehouses(position, self.SAFE_ZONE))
@@ -469,7 +487,7 @@ class PirateCombatManager(CombatManager):
 			self._give_up(pirate_ship, spare=target in self.session.world.ships)
 			return self.FREE, None
 
-		if health < self.START_HEALTH:
+		if health < self.START_HEALTH or self.in_peace_time():
 			return self.FREE, None
 		prey = [ship for ship in self.session.world.get_ships(pirate_ship.position, self.combat_range)
 		        if self.is_prey(pirate_ship, ship)]

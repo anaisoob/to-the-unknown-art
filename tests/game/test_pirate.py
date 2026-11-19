@@ -34,7 +34,7 @@ from horizons.constants import GAME_SPEED, UNITS
 from horizons.scheduler import Scheduler
 from horizons.util.color import Color
 from horizons.util.shapes import Point
-from tests.game import game_test, settle
+from tests.game import game_test, saveload, settle
 
 
 def pirate_at(s, x, y):
@@ -45,6 +45,7 @@ def pirate_at(s, x, y):
 	with mock.patch.object(s.world, 'get_random_possible_ship_position', return_value=Point(x, y)):
 		pirate = Pirate(s, 99998, "Pirate", Color())
 	s.world.pirate = pirate
+	pirate.combat_manager.PEACE_SECONDS = 0 # the tests begin at the start of a game
 	ship, = pirate.ships
 	return pirate, ship
 
@@ -66,6 +67,30 @@ def test_the_pirate_chases_a_lone_trading_ship(s, p):
 			break
 	assert ship.get_attack_target() is huker
 	assert huker._flight is not None, 'the huker flees when shot at'
+
+
+@game_test()
+def test_the_pirate_leaves_everybody_alone_at_the_start(s, p):
+	pirate, ship = pirate_at(s, -5, 5)
+	huker = CreateUnit(p.worldid, UNITS.PLAYER_SHIP, -5, 15)(issuer=p)
+	hunt = pirate.combat_manager
+	hunt.PEACE_SECONDS = Hunt.PEACE_SECONDS
+	assert hunt.in_peace_time()
+	assert hunt.decide(ship) == (Hunt.FREE, None)
+	with mock.patch.object(hunt, '_now', return_value=Hunt.PEACE_SECONDS * GAME_SPEED.TICKS_PER_SECOND):
+		assert hunt.decide(ship) == (Hunt.CHASE, huker)
+
+
+@game_test()
+def test_a_pirate_ship_appears_away_from_the_players(s, p):
+	pirate, _ship = pirate_at(s, -5, 5)
+	CreateUnit(p.worldid, UNITS.PLAYER_SHIP, -5, 15)(issuer=p)
+	near, far = Point(-5, 10), Point(45, 45)
+	with mock.patch.object(s.world, 'get_random_possible_ship_position', side_effect=[near, far]):
+		assert pirate.get_spawn_position() == far
+	# a map without such a spot: the farthest spot it tried
+	with mock.patch.object(s.world, 'get_random_possible_ship_position', side_effect=[near, Point(-5, -5)] * 25):
+		assert pirate.get_spawn_position() == Point(-5, -5)
 
 
 @game_test()
@@ -108,6 +133,7 @@ def test_the_pirate_gives_up_a_long_chase(s, p):
 @game_test()
 def test_the_pirate_answers_an_attack_or_flees(s, p):
 	pirate, ship = pirate_at(s, -5, 5)
+	pirate.combat_manager.PEACE_SECONDS = Hunt.PEACE_SECONDS
 	frigate = CreateUnit(p.worldid, UNITS.FRIGATE, -5, 15)(issuer=p)
 	frigate.stance = NoneStance
 	frigate.attack(ship)
@@ -142,3 +168,47 @@ def test_an_old_savegame_is_at_war_with_the_pirate():
 		db.close()
 	finally:
 		upgrader.close()
+
+
+@game_test()
+def test_pirate_grace_remaining_time_survives_save_load(s, p):
+	pirate, _ship = pirate_at(s, -5, 5)
+	hunt = pirate.combat_manager
+	hunt.PEACE_SECONDS = Hunt.PEACE_SECONDS
+	# Save partway through grace without simulating unrelated AI decisions.
+	hunt._peace_until = hunt._now() + 37 * GAME_SPEED.TICKS_PER_SECOND
+	loaded = saveload(s)
+	try:
+		hunt = loaded.world.pirate.combat_manager
+		assert hunt.in_peace_time()
+		assert hunt._peace_until - hunt._now() == 37 * GAME_SPEED.TICKS_PER_SECOND
+		with mock.patch.object(hunt, '_now', return_value=hunt._peace_until):
+			assert not hunt.in_peace_time()
+		# Saving an expired grace must not restart it on the next load.
+		hunt._peace_until = hunt._now()
+		loaded = saveload(loaded)
+		assert not loaded.world.pirate.combat_manager.in_peace_time()
+	finally:
+		loaded.end()
+
+
+@game_test()
+def test_legacy_pirate_save_does_not_grant_another_grace(s, p):
+	import sqlite3
+	import tempfile
+
+	from tests.game import load_session
+
+	pirate, _ship = pirate_at(s, -5, 5)
+	pirate.combat_manager.PEACE_SECONDS = Hunt.PEACE_SECONDS
+	with tempfile.TemporaryDirectory() as directory:
+		path = os.path.join(directory, 'legacy.sqlite')
+		assert s.save(savegamename=path)
+		with sqlite3.connect(path) as db:
+			db.execute("DELETE FROM metadata WHERE name LIKE 'pirate_peace_remaining_%'")
+		s.end(keep_map=True)
+		loaded = load_session(path)
+		try:
+			assert not loaded.world.pirate.combat_manager.in_peace_time()
+		finally:
+			loaded.end()
