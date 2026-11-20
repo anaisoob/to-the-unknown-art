@@ -63,6 +63,12 @@ Linux tarball in `dist/`).
    - AI soak games (random maps, AI players, fast-forwarded) and the long tutorial
      tests; fix every crash or hang they find.
    - Collect logs from real games (`~/.local/share/to-the-unknown/log/`).
+   - Known bug: the doctor does not heal the black death. Its herb carrier
+     (BuildingCollector) also picks `RES.BLACKDEATH` up from infected houses (settlers
+     provide it via `additional_provided_resources`) without calling `recover()`, so
+     the house stays infected, the DisasterRecoveryCollector finds nothing to collect
+     and the residents keep dying. Fix: only DisasterRecoveryCollector may take
+     `RES.FIRE` / `RES.BLACKDEATH` (fixed this way in the Godot port).
 
 3. **Military and combat**
    - Barracks: more than the swordsman (the scout production line is an empty
