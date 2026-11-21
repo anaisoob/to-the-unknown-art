@@ -69,6 +69,13 @@ Linux tarball in `dist/`).
      the house stays infected, the DisasterRecoveryCollector finds nothing to collect
      and the residents keep dying. Fix: only DisasterRecoveryCollector may take
      `RES.FIRE` / `RES.BLACKDEATH` (fixed this way in the Godot port).
+   - Known bug: a ship that does not fight flees from its own side's balls. Every ball
+     falling within `NEAR_MISS` (weapon.py) calls `Ship.under_fire`, so the warehouse
+     battery firing at a pirate makes the player's own ship beside it flee. And an idle
+     ship has no move to resume, so after the flight it stays where it fled to. Fix (done
+     this way in the Godot port): only balls of an enemy of the ship's owner scare it;
+     after the flight an idle ship sails back to where it was, a damaged one to the
+     nearest own warehouse for repairs.
 
 3. **Military and combat**
    - Barracks: more than the swordsman (the scout production line is an empty
