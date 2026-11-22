@@ -1,0 +1,346 @@
+From f37e4838d65b01041861903128a504491301e03a Mon Sep 17 00:00:00 2001
+From: anaisoob <anaisoob@tutamail.com>
+Date: Sun, 22 Nov 2026 08:43:38 +0100
+Subject: [PATCH] fix(video): tessellate translucent terrain with shared
+ vertices
+
+---
+ FORK.md                                      |   8 ++
+ src/fife/video/image.h                       |  16 +++
+ src/fife/video/sdl/sdlimage.cpp              | 118 ++++++++++++++++++-
+ src/fife/video/sdl/sdlimage.h                |  11 ++
+ src/fife/video/video.i                       |   3 +
+ src/fife/view/renderers/instancerenderer.cpp |  24 ++++
+ 6 files changed, 179 insertions(+), 1 deletion(-)
+
+diff --git a/FORK.md b/FORK.md
+index eb461c091..b68c978d8 100644
+--- a/FORK.md
++++ b/FORK.md
+@@ -8,6 +8,14 @@ fifengine: LGPL-2.1-or-later (see LICENSE.md).
+ 
+ ## Changes
+ 
++- 2026-11-22, `src/fife/video/{image.h,video.i,sdl/sdlimage.{h,cpp}}` and
++  `src/fife/view/renderers/instancerenderer.cpp`: expose `Image::setTileOverlap`,
++  defaulting to true. Translucent square terrain sprites opt out of opaque-ground
++  enlargement and use shared camera-projected cell vertices. Cached edge-extended
++  material textures prevent empty nearest samples; an opaque-only pass retains
++  painted dry-sand overhangs. This removes both double-blended bright seams and
++  raster gaps through fractional zoom/HiDPI scaling. Existing opaque terrain and
++  other images retain their previous renderer path.
+ - 2026-11-08, `src/fife/video/sdl/renderbackendsdl.{h,cpp}`: on HiDPI windows
+   (e.g. Wayland with display scaling) the SDL renderer output is in pixels
+   while FIFE draws and gets mouse events in points; `startFrame()` scales the
+diff --git a/src/fife/video/image.h b/src/fife/video/image.h
+index 892440c6f..1071a62fc 100644
+--- a/src/fife/video/image.h
++++ b/src/fife/video/image.h
+@@ -1,4 +1,5 @@
+ // SPDX-License-Identifier: LGPL-2.1-or-later
++// Modified 2026-11-22: optional exact tile bounds for translucent nearest-scaled terrain.
+ // SPDX-FileCopyrightText: 2005 - 2026 Fifengine contributors
+ // Modified 2026-11-16 in the To The Unknown fork (see FORK.md): image scale for HD images (Image::setScale)
+ // Modified 2026-11-10 in the To The Unknown fork (see FORK.md): nearest scaling for images (no dark lines between ground tiles when zoomed)
+@@ -195,6 +196,19 @@ namespace FIFE
+                 return m_nearestScaling;
+             }
+ 
++            /** Opaque ground can overlap to hide raster gaps. Translucent tiles
++             * must not overlap: blending twice reveals their shared edges.
++             * Independent of the nearest/linear texture sampling mode.
++             */
++            void setTileOverlap(bool overlap)
++            {
++                m_tileOverlap = overlap;
++            }
++            bool isTileOverlap() const
++            {
++                return m_tileOverlap;
++            }
++
+             /** Size factor of this image on the map: an image made at twice the
+              * resolution of the others gets 0.5, so it covers the same area and is
+              * sharp when the camera zooms in. Instances are placed, drawn and picked
+@@ -266,6 +280,8 @@ namespace FIFE
+             // Scale without filtering (see setNearestScaling)
+             bool m_nearestScaling;
+ 
++            bool m_tileOverlap{true};
++
+             // Size factor on the map (see setScale)
+             float m_scale{1.0F};
+ 
+diff --git a/src/fife/video/sdl/sdlimage.cpp b/src/fife/video/sdl/sdlimage.cpp
+index 89579eaaf..37efc36ae 100644
+--- a/src/fife/video/sdl/sdlimage.cpp
++++ b/src/fife/video/sdl/sdlimage.cpp
+@@ -1,4 +1,5 @@
+ // SPDX-License-Identifier: LGPL-2.1-or-later
++// Modified 2026-11-22: optional exact tile bounds for translucent nearest-scaled terrain.
+ // SPDX-FileCopyrightText: 2005 - 2026 Fifengine contributors
+ // Modified 2026-11-10 in the To The Unknown fork (see FORK.md): nearest scaling for images (no dark lines between ground tiles when zoomed)
+ 
+@@ -6,11 +7,13 @@
+ #include "sdlimage.h"
+ 
+ // Standard C++ library includes
++#include <algorithm>
+ #include <array>
+ #include <cassert>
+ #include <cstring>
+ #include <iostream>
+ #include <string>
++#include <vector>
+ 
+ // 3rd party library includes
+ 
+@@ -77,6 +80,14 @@ namespace FIFE
+ 
+     void SDLImage::invalidate()
+     {
++        if (m_tileTexture != nullptr) {
++            SDL_DestroyTexture(m_tileTexture);
++        }
++        if (m_opaqueTileTexture != nullptr) {
++            SDL_DestroyTexture(m_opaqueTileTexture);
++        }
++        m_tileTexture = nullptr;
++        m_opaqueTileTexture = nullptr;
+         if ((m_texture != nullptr) && !m_shared) {
+             SDL_DestroyTexture(m_texture);
+         }
+@@ -123,7 +134,7 @@ namespace FIFE
+         }
+         SDL_Renderer* renderer = backend->getRenderer();
+ 
+-        if (m_nearestScaling) {
++        if (m_nearestScaling && m_tileOverlap) {
+             // Scaled (zoom or HiDPI render scale), the edges of neighbouring flat tiles
+             // land between pixels and single pixels may belong to none of them: thin
+             // lines flicker while the camera moves. Draw one pixel larger on every
+@@ -165,11 +176,116 @@ namespace FIFE
+         // set render color
+         SDL_SetRenderDrawColor(renderer, 255, 255, 255, alpha);
+ 
++        if (!m_tileOverlap) {
++            renderTile(renderer, tarRect, alpha, rgb);
++            return;
++        }
++
+         if (!SDL_RenderTexture(renderer, m_texture, &srcRect, &tarRect)) {
+             throw SDLException(SDL_GetError());
+         }
+     }
+ 
++    void SDLImage::prepareTileTextures(SDL_Renderer* renderer)
++    {
++        if (m_tileTexture != nullptr) {
++            return;
++        }
++        Rect const region = m_shared ? getSubImageRect() : getArea();
++        int const width = region.w;
++        int const height = region.h;
++        std::vector<uint8_t> pixels(static_cast<size_t>(width * height * 4));
++        for (int y = 0; y < height; ++y) {
++            for (int x = 0; x < width; ++x) {
++                size_t const i = static_cast<size_t>((y * width + x) * 4);
++                if (!SDL_ReadSurfacePixel(m_surface, region.x + x, region.y + y,
++                                          &pixels[i], &pixels[i + 1], &pixels[i + 2], &pixels[i + 3])) {
++                    throw SDLException(SDL_GetError());
++                }
++            }
++        }
++        // Keep painted opaque overhangs (dry sand) in their original sprite
++        // rectangle. Only translucent material needs the shared terrain mesh.
++        auto opaque = pixels;
++        bool hasOpaque = false;
++        for (size_t i = 3; i < opaque.size(); i += 4) {
++            hasOpaque = hasOpaque || opaque[i] == 255;
++            if (opaque[i] != 255) {
++                opaque[i] = 0;
++            }
++        }
++        // The diamond mesh supplies coverage. Extend the raster mask outwards
++        // so nearest sampling at a shared edge cannot select an empty texel.
++        // RGB/alpha remain unchanged inside the original painted silhouette.
++        for (int pass = 0; pass < 3; ++pass) {
++            auto previous = pixels;
++            for (int y = 0; y < height; ++y) {
++                for (int x = 0; x < width; ++x) {
++                    size_t const i = static_cast<size_t>((y * width + x) * 4);
++                    if (previous[i + 3] != 0) {
++                        continue;
++                    }
++                    for (auto const & step : std::array<Point, 4>{Point(-1, 0), Point(1, 0), Point(0, -1), Point(0, 1)}) {
++                        int const nx = x + step.x;
++                        int const ny = y + step.y;
++                        if (nx < 0 || nx >= width || ny < 0 || ny >= height) {
++                            continue;
++                        }
++                        size_t const j = static_cast<size_t>((ny * width + nx) * 4);
++                        if (previous[j + 3] != 0) {
++                            std::copy_n(previous.data() + j, 4, pixels.data() + i);
++                            break;
++                        }
++                    }
++                }
++            }
++        }
++        auto texture = [&](std::vector<uint8_t> const & data) {
++            auto* result = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_RGBA32, SDL_TEXTUREACCESS_STATIC, width, height);
++            if (result == nullptr || !SDL_UpdateTexture(result, nullptr, data.data(), width * 4)) {
++                if (result != nullptr) {
++                    SDL_DestroyTexture(result);
++                }
++                throw SDLException(SDL_GetError());
++            }
++            SDL_SetTextureBlendMode(result, SDL_BLENDMODE_BLEND);
++            SDL_SetTextureScaleMode(result, SDL_SCALEMODE_NEAREST);
++            return result;
++        };
++        m_tileTexture = texture(pixels);
++        if (hasOpaque) {
++            m_opaqueTileTexture = texture(opaque);
++        }
++    }
++
++    void SDLImage::renderTile(SDL_Renderer* renderer, SDL_FRect const & rect, uint8_t alpha, uint8_t const * rgb)
++    {
++        prepareTileTextures(renderer);
++        SDL_FColor const color = rgb == nullptr
++            ? SDL_FColor{1, 1, 1, alpha / 255.0F}
++            : SDL_FColor{rgb[0] / 255.0F, rgb[1] / 255.0F, rgb[2] / 255.0F, alpha * rgb[3] / 65025.0F};
++        // Native ground sprites are square canvases; their isometric footprint
++        // occupies the lower half. Camera-projected vertices are shared exactly
++        // by neighbours, including fractional zooms and HiDPI renderer scaling.
++        std::array<SDL_FPoint, 4> const uv{{{.5F, .5F}, {1, .75F}, {.5F, 1}, {0, .75F}}};
++        std::array<SDL_Vertex, 4> vertices{};
++        for (size_t i = 0; i < vertices.size(); ++i) {
++            vertices[i] = {{static_cast<float>(m_tileCorners[i].x), static_cast<float>(m_tileCorners[i].y)}, color, uv[i]};
++        }
++        std::array<int, 6> const indices{0, 1, 2, 0, 2, 3};
++        if (!SDL_RenderGeometry(renderer, m_tileTexture, vertices.data(), 4, indices.data(), 6)) {
++            throw SDLException(SDL_GetError());
++        }
++        if (m_opaqueTileTexture != nullptr) {
++            SDL_SetTextureColorMod(m_opaqueTileTexture, rgb == nullptr ? 255 : rgb[0],
++                                   rgb == nullptr ? 255 : rgb[1], rgb == nullptr ? 255 : rgb[2]);
++            SDL_SetTextureAlphaMod(m_opaqueTileTexture, static_cast<uint8_t>(color.a * 255));
++            if (!SDL_RenderTexture(renderer, m_opaqueTileTexture, nullptr, &rect)) {
++                throw SDLException(SDL_GetError());
++            }
++        }
++    }
++
+     size_t SDLImage::getSize()
+     {
+         size_t size = 0;
+diff --git a/src/fife/video/sdl/sdlimage.h b/src/fife/video/sdl/sdlimage.h
+index be23a994b..09345818e 100644
+--- a/src/fife/video/sdl/sdlimage.h
++++ b/src/fife/video/sdl/sdlimage.h
+@@ -1,4 +1,5 @@
+ // SPDX-License-Identifier: LGPL-2.1-or-later
++// Modified 2026-11-22: shared terrain vertices and cached translucent tile textures.
+ // SPDX-FileCopyrightText: 2005 - 2026 Fifengine contributors
+ 
+ #ifndef FIFE_VIDEO_RENDERBACKENDS_SDL_SDLIMAGE_H
+@@ -8,6 +9,7 @@
+ #include "platform.h"
+ 
+ // Standard C++ library includes
++#include <array>
+ #include <string>
+ 
+ // 3rd party library includes
+@@ -35,6 +37,10 @@ namespace FIFE
+             void invalidate() override;
+             void setSurface(SDL_Surface* surface) override;
+             void render(Rect const & rect, uint8_t alpha = 255, uint8_t const * rgb = nullptr) override;
++            void setTileCorners(std::array<Point, 4> const & corners)
++            {
++                m_tileCorners = corners;
++            }
+             size_t getSize() override;
+             void useSharedImage(ImagePtr const & shared, Rect const & region) override;
+             void forceLoadInternal() override;
+@@ -57,11 +63,16 @@ namespace FIFE
+         private:
+             void resetSdlimage();
+             void validateShared();
++            void prepareTileTextures(SDL_Renderer* renderer);
++            void renderTile(SDL_Renderer* renderer, SDL_FRect const & rect, uint8_t alpha, uint8_t const * rgb);
+ 
+             // colorkey for the image
+             SDL_Color m_colorkey{};
+             // texture of image
+             SDL_Texture* m_texture{nullptr};
++            SDL_Texture* m_tileTexture{nullptr};
++            SDL_Texture* m_opaqueTileTexture{nullptr};
++            std::array<Point, 4> m_tileCorners{Point(), Point(), Point(), Point()};
+ 
+             // Holds Atlas ImagePtr if this is a shared image
+             ImagePtr m_atlas_img;
+diff --git a/src/fife/video/video.i b/src/fife/video/video.i
+index 819fca32b..a6e757f5d 100644
+--- a/src/fife/video/video.i
++++ b/src/fife/video/video.i
+@@ -1,4 +1,5 @@
+ // SPDX-License-Identifier: LGPL-2.1-or-later
++// Modified 2026-11-22: optional exact tile bounds for translucent nearest-scaled terrain.
+ // SPDX-FileCopyrightText: 2005 - 2026 Fifengine contributors
+ // Modified 2026-11-16 in the To The Unknown fork (see FORK.md): image scale for HD images (Image::setScale)
+ // Modified 2026-11-14 for To The Unknown: capture queued screenshots before presentation (see FORK.md).
+@@ -57,6 +58,8 @@ namespace FIFE {
+ 		inline int32_t getYShift() const;
+ 		void setNearestScaling(bool nearest);
+ 		bool isNearestScaling() const;
++		void setTileOverlap(bool overlap);
++		bool isTileOverlap() const;
+ 		void setScale(float scale);
+ 		float getScale() const;
+ 		void getPixelRGBA(int32_t x, int32_t y, uint8_t* r, uint8_t* g, uint8_t* b, uint8_t* a);
+diff --git a/src/fife/view/renderers/instancerenderer.cpp b/src/fife/view/renderers/instancerenderer.cpp
+index cac113adb..371a591f4 100644
+--- a/src/fife/view/renderers/instancerenderer.cpp
++++ b/src/fife/view/renderers/instancerenderer.cpp
+@@ -1,4 +1,5 @@
+ // SPDX-License-Identifier: LGPL-2.1-or-later
++// Modified 2026-11-22: project shared terrain corners for translucent SDL tiles.
+ // SPDX-FileCopyrightText: 2005 - 2026 Fifengine contributors
+ // Modified 2026-11-16 in the To The Unknown fork (see FORK.md): image scale for HD images (Image::setScale)
+ 
+@@ -417,6 +418,29 @@ namespace FIFE
+             Instance* instance = (*instance_it)->instance;
+             RenderItem& vc     = **instance_it;
+ 
++            if (!vc.image->isTileOverlap()) {
++                if (auto* tileImage = dynamic_cast<SDLImage*>(vc.image.get())) {
++                    auto* grid = layer->getCellGrid();
++                    std::vector<ExactModelCoordinate> worldCorners;
++                    grid->getVertices(worldCorners, instance->getLocationRef().getLayerCoordinates());
++                    std::array<Point, 4> corners{Point(), Point(), Point(), Point()};
++                    bool first = true;
++                    for (auto const & corner : worldCorners) {
++                        auto const screen = cam->toScreenCoordinates(grid->toMapCoordinates(corner));
++                        Point const point(screen.x, screen.y);
++                        if (first) {
++                            corners.fill(point);
++                            first = false;
++                        }
++                        if (point.y < corners[0].y) corners[0] = point;
++                        if (point.x > corners[1].x) corners[1] = point;
++                        if (point.y > corners[2].y) corners[2] = point;
++                        if (point.x < corners[3].x) corners[3] = point;
++                    }
++                    tileImage->setTileCorners(corners);
++                }
++            }
++
+             if (m_area_layer) {
+                 auto areas_it = m_instance_areas.begin();
+                 for (; areas_it != m_instance_areas.end(); areas_it++) {
+-- 
+2.47.3
+
