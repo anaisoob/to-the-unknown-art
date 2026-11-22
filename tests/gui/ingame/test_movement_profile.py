@@ -7,6 +7,8 @@ import platform
 import time
 from pathlib import Path
 
+import pytest
+
 from horizons.component.collectingcomponent import CollectingComponent
 from horizons.component.healthcomponent import HealthComponent
 from horizons.component.storagecomponent import StorageComponent
@@ -15,6 +17,11 @@ from horizons.scheduler import Scheduler
 from horizons.util.movementprofile import MovementProfile
 from horizons.util.shapes import Point
 from tests.gui import cooperative, gui_test
+
+# A developer measurement on a copied save (doc/movement-profiling.md), not a check:
+# normal GUI test runs skip it.
+pytestmark = pytest.mark.skipif(os.environ.get('UH_MOVEMENT_DIAGNOSTICS') != '1',
+                                reason='opt-in: UH_MOVEMENT_DIAGNOSTICS=1 and a copied save')
 
 
 def logical_snapshot(session):
