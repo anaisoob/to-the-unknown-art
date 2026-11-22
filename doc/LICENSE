@@ -199,6 +199,26 @@ calm CC0 ground materials blended with native grass tufts from Jana Weigel /
 Unknownscribe's CC BY-SA 3.0 source credited below. These combined terrain images
 are CC BY-SA 3.0. Sparse and denser habitats mix continuously in world space.
 
+HD trees rendered by development/render_polyhaven_tree.py
+use Poly Haven's CC0 "Fir Tree 01", "Pine Tree 01" and "Island Tree 02"
+(Rob Tuytel and Rico Cilliers), with "Fir Sapling", "Fir Sapling Medium",
+"Pine Sapling Small" and "Pine Sapling Medium" for conifer growth.
+Game assets: content/gfx/terrain/trees/as_fir_ph_a_hd/, as_pine_ph_a_hd/ and
+as_broadleaf_ph1_hd/ . Source: https://polyhaven.com .
+
+The seven classic tree action sets as_birch0, as_maple0..3 and as_spruce0..1
+are rendered at native HD resolution by
+development/render_hd_legacy_trees.py from Fabian Riedel / Kaschte's original
+Blender models in kaschte/trees/trees.zip in https://github.com/unknown-horizons/gfx .
+They retain Blender Internal materials and the five growth meshes. The green
+maple is a material variation of maple 1. Rejected development previews of three
+tupelo crowns are mesh adaptations of maple 3; the original
+SD tupelo art is retained in the backup because the historical tupelo sources were not found.
+The active legacy tupelo IDs now use the CC0 broadleaf trial models credited below.
+These model adaptations and derived images retain the project's audiovisual
+CC BY-SA 3.0 licence. Original SD images are preserved with the development
+comparison artifacts. Installation: development/install_hd_legacy_trees.py.
+
 The HD lumberjack tent as_lumberjack0 and hut as_lumberjack_barrack0, including
 inventory logs and planks, are native re-renders of Fabian Riedel / Kaschte's
 kaschte/buildings/uh_sailor_lumberjack-BLENDER_v248.blend and
@@ -218,6 +238,23 @@ in dist/previews/natural-grass combine the CC0 grass/soil materials credited abo
 with recoloured, softly masked native-resolution tufts from these classic renders.
 These derived preview images are licensed CC BY-SA 3.0. The selected B/C mixture is installed
 by development/make_natural_grass.py as described above.
+Additional HD tree previews in dist/previews/hd-trees-next use Poly Haven's CC0
+Fir Tree 01 (variants B/C), Pine Tree 01 (variant B), Island Tree 01 and Tree Small 02
+(Rob Tuytel / Rico Cilliers), retaining their original meshes and materials.
+The optional fuller-crown fir preview adds two rotated copies of only the source
+twig/needle geometry; its single trunk and original CC0 materials are retained.
+The selected fuller fir is installed as as_fir_ph_b_fuller_hd with four growth
+stages, using the existing CC0 Fir Sapling and Fir Sapling Medium models.
+
+HD mushrooms as_mushroom0 .. as_mushroom5 are native 128x128 re-renders from
+Jana Weigel's janexx/terrain/ambient_graphics/mushrooms/mushrooms-BLENDER_278.blend
+in https://github.com/unknown-horizons/gfx , licensed CC BY-SA 3.0. This source
+includes the CC BY 3.0 "Low-poly mushrooms" models/textures from Yo Frankie!,
+copyright Blender Foundation / apricot.blender.org, submitted by Lamoot:
+https://opengameart.org/content/low-poly-mushrooms-0 .
+development/render_hd_mushrooms.py retains the packed textures and original
+Blender Internal materials. Images are CC BY-SA 3.0; action IDs and the selected
+smaller display size are retained, including for existing saves.
 
 
 Published under the terms of Creative Commons Attribution 3.0 Unported License
@@ -270,3 +307,15 @@ For more information visit  http://creativecommons.org/licenses/by-sa/3.0/legalc
 
 For further informations visit  http://unknown-horizons.org
 or contact us by sending a mail to  team@unknown-horizons.org .
+
+HD broadleaf trial trees rendered by development/render_hd_broadleaf.py use
+tevy.dev's CC0 1.0 European Beech, Horse Chestnut, Sugar Maple and Grey Alder
+models, version1. Sources: https://tevy.dev/models/european-beech ,
+https://tevy.dev/models/horse-chestnut , https://tevy.dev/models/sugar-maple and
+https://tevy.dev/models/grey-alder . Original published GLB hashes and licence
+metadata are kept under external/tevy/catalog-selected.json; meshopt geometry
+and KTX2 textures are decoded for Blender without changing the model design.
+Installed by development/install_hd_broadleaf.py: beech as_tupelo0, chestnut
+as_tupelo1, maple as_tupelo2 (legacy IDs retained for saved games), and alder
+as_alder_tevy_hd. They are alternative broadleaf species, not historical tupelo
+source models. Four native growth stages and mature views are supplied.

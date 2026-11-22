@@ -31,6 +31,7 @@ components:
         slot_sizes: {RES.TREES: 1, RES.WILDANIMALFOOD: 1}
 actionsets:
   TIER.NATURE:
+    # Legacy tupelo IDs now use the trial CC0 maple, beech and chestnut models.
     as_tupelo2:
     as_spruce1:
     as_spruce0:
@@ -41,3 +42,10 @@ actionsets:
     as_maple2:
     as_maple1:
     as_maple0:
+    # Fourth broadleaf trial candidate; all tree sets now have native HD frames.
+    as_alder_tevy_hd: 10
+    # Existing Poly Haven choices retain their weights.
+    as_fir_ph_a_hd: 6
+    as_pine_ph_a_hd: 6
+    as_broadleaf_ph1_hd: 6
+    as_fir_ph_b_fuller_hd: 6
