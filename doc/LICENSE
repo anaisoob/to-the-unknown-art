@@ -128,6 +128,24 @@ More details can be found at http://www.musopen.org/music/piece/1568
 development/models/fox.glb and rendered with development/render_unit.py into
 content/gfx/units/animals/as_fox0/ . Source: https://poly.pizza/m/Bc97C66HKi
 
+"Deer" and "Stag" by Quaternius, released under CC0 1.0, rendered at native
+2x resolution by development/render_hd_deer.py into
+content/gfx/units/animals/as_fallowdeer0/ and as_reddeer0/ respectively.
+The matte materials and calmer idle animation are adapted for To The Unknown.
+The historical action IDs are retained for saved games; these are replacement
+models, not the original Unknown Horizons deer sources.
+Sources: https://poly.pizza/m/T6Cs7tmMHJ (Deer),
+https://poly.pizza/m/tQdzbZ1Cmw (Stag),
+https://quaternius.com/packs/ultimateanimatedanimals.html .
+
+"Deer Female" and "Old Deer Male" by CDmir (collaborator TinyWorlds), released
+under CC0 1.0, rendered at native 2x resolution by development/render_hd_deer.py
+into content/gfx/units/animals/as_doe_cdmir_hd/ and as_stag_cdmir_hd/ . Original
+packed diffuse and normal maps are retained; legacy materials are rebuilt for
+Blender 4.5. A four-beat walking animation is added on the original rig. Sources:
+https://opengameart.org/content/deer-female
+https://opengameart.org/content/old-deer-male
+
 "cannon fire" by Thimras, released under CC0 1.0, made into
 content/audio/sounds/cannon0.ogg, cannon1.ogg and cannon2.ogg (mono, three pitches)
 by development/make_cannon_sound.sh . Source: https://opengameart.org/content/cannon-fire
@@ -279,8 +297,13 @@ Source: https://poly.pizza/m/6Tpj_vcWP3f
 Published under the terms of Creative Commons Attribution Sharealike 3.0
 Unported License (see CC-BY-SA) are:
 
-"Trout School Animation" by Lamoot used in content/gfx/terrain/resources/as_fish0/ .
-More details on the work can be found at  http://opengameart.org/content/trout-school-animation .
+"Trout School Animation" by Lamoot, based on "Rainbow Trout" by WeaponGuy,
+is used in content/gfx/terrain/resources/as_fish0/ . The native @2x school is
+rendered from the preserved textured trout mesh by development/render_hd_fish.py,
+with adapted schooling, tail flex and underwater tint/opacity. Original models
+are CC-BY 3.0; the rendered adaptations are distributed under CC-BY-SA 3.0.
+Sources: https://opengameart.org/content/trout-school-animation
+and https://opengameart.org/content/rainbow-trout .
 
 Old Pages/Flip with sound by yd: content/audio/sounds/flippage.ogg
 More details found here: http://opengameart.org/content/old-pagesflip-with-sound
