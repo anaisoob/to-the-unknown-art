@@ -33,7 +33,7 @@ components:
       UNITS.STORAGE_COLLECTOR: 3
 actionsets:
   TIER.SAILORS:
-    as_warehouse0:
+    as_warehouse_faithful0:
   TIER.PIONEERS:
     as_warehouse_pioneers0:
   TIER.SETTLERS:

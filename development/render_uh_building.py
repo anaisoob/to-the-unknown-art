@@ -47,6 +47,48 @@ TEXTURES = 'external/polyhaven'
 # material: (texture, scale (repeats per unit of the old file), tint (r, g, b), saturation
 # of the texture before the tint (1 keeps its colours)); None hides the objects using it
 BUILDINGS = {
+	'warehouse': {
+		# Faithful is selected for the game; modern remains a comparison render.
+		'out': {
+			'faithful': 'content/gfx/buildings/sailors/warehouse/as_warehouse_faithful0/idle',
+			'modern': 'dist/previews/warehouse/modern',
+		},
+		'image': (192, 192),
+		'unit': 9.0,
+		# The removed grass plane was at z=0.1002, above the shadow-catching floor.
+		# Keep dock cargo on its planks; only yard cargo needs snapping to that plane.
+		'ground_z': 0.1002,
+		'ground_groups': (
+			('Cylinder.026', 'Cylinder.027'),
+			('Cylinder.029', 'Cylinder.028'),
+			('Cylinder.033', 'Cylinder.032'),
+			*((name,) for name in ('Cube.222', 'Cube.223', 'Cube.224', 'Cube.225',
+			                       'Cube.241', 'Cube.242', 'Cube.246', 'Cube.261')),
+		),
+		'skip_collections': (),
+		'remove_particles': True,
+		'wrinkles': ('Plane.009', 'Cube.206'),
+		'grime': ('sail',),
+		'materials': {
+			**{name: ('weathered_planks', 2.0, (0.85, 0.66, 0.44), 0.65)
+			   for name in ('Holz1', 'Holz1.001', 'Holz2', 'Holz2.001', 'Material.004',
+			                'Material.008', 'Material.009', 'Material.010', 'Material.011',
+			                'Material.012', 'Material.013')},
+			**{name: ('medieval_wood', 2.0, (0.68, 0.49, 0.32), 0.65)
+			   for name in ('Holz3', 'Holz3.010', 'Material.015', 'Material.021',
+			                'Material.025', 'Material.027', 'Material.028', 'Material.031',
+			                'Material.032', 'Material.035')},
+			**{name: (None, 1.0, (0.23, 0.24, 0.25), 1.0)
+			   for name in ('Material.001', 'Material.017', 'Material.026', 'Material.029',
+			                'Material.030', 'Material.033', 'Material.034')},
+			'Material': ('hessian_230', 3.0, (0.92, 0.79, 0.57), 0.5),
+			'Material.020': ('rough_linen', 3.0, (0.9, 0.85, 0.72), 0.0),
+			'sail': ('rough_linen', 3.0, (0.86, 0.79, 0.65), 0.0),
+			'rope': ('hessian_230', 4.0, (0.53, 0.43, 0.28), 0.4),
+			'Grass': None,
+			'Material.002': None,
+		},
+	},
 	'storagetent': {
 		'out': {
 			'faithful': 'content/gfx/buildings/sailors/storagetent/as_storagetent_new0/idle',
@@ -81,6 +123,7 @@ def parse_args():
 	parser.add_argument('--look', choices=('faithful', 'modern'), default='faithful')
 	parser.add_argument('--hd', action='store_true', help='write 2x images (0@2x.png) for the game')
 	parser.add_argument('--preview', help='also write 2x images into this directory')
+	parser.add_argument('--output-dir', help='override output directory (e.g. for comparison renders)')
 	parser.add_argument('--samples', type=int, default=24)
 	parser.add_argument('--sun', type=float, help='sun strength (faithful 4, modern 4.5)')
 	parser.add_argument('--sky', type=float, help='sky strength (faithful 0.35, modern 0.3)')
@@ -116,6 +159,10 @@ def new_material(name, texture, scale, tint, saturation, kind='solid'):
 	material.use_nodes = True
 	nodes, links = material.node_tree.nodes, material.node_tree.links
 	bsdf = nodes['Principled BSDF']
+	if texture is None:
+		bsdf.inputs['Base Color'].default_value = (*tint, 1.0)
+		bsdf.inputs['Roughness'].default_value = 0.7
+		return material
 	coords = nodes.new('ShaderNodeTexCoord')
 	mapping = nodes.new('ShaderNodeMapping')
 	mapping.inputs['Scale'].default_value = (scale, scale, scale)
@@ -237,10 +284,24 @@ def prepare_building(config):
 	a pivot at the centre of the footprint."""
 	pivot = bpy.data.objects.new('pivot', None)
 	bpy.context.scene.collection.objects.link(pivot)
+	ground_z = config.get('ground_z', 0.0)
+	for names in config.get('ground_groups', ()):
+		# A barrel's hoops and body must move together. The first object is its base.
+		base = bpy.data.objects[names[0]]
+		bottom = min((base.matrix_world @ Vector(corner)).z for corner in base.bound_box)
+		for name in names:
+			obj = bpy.data.objects[name]
+			matrix = obj.matrix_world.copy()
+			matrix.translation.z += ground_z - bottom
+			obj.matrix_world = matrix
 	made = {}
 	for obj in bpy.data.objects:
 		if obj.type != 'MESH' or obj.is_shadow_catcher:
 			continue
+		if config.get('remove_particles'):
+			for modifier in list(obj.modifiers):
+				if modifier.type == 'PARTICLE_SYSTEM':
+					obj.modifiers.remove(modifier)
 		if any(c.name in config['skip_collections'] for c in obj.users_collection):
 			obj.hide_render = True
 			continue
@@ -256,6 +317,7 @@ def prepare_building(config):
 				slot.material = made[name]
 		obj.parent = pivot
 	pivot.scale = (config['unit'],) * 3
+	pivot.location.z = -ground_z * config['unit']
 	return pivot
 
 
@@ -328,7 +390,7 @@ def main():
 	pivot = prepare_building(config)
 	if modern:
 		modernise(config)
-	out = config['out'][args.look]
+	out = args.output_dir or config['out'][args.look]
 	for index, rotation in enumerate(ROTATIONS):
 		pivot.rotation_euler = (0, 0, math.radians(args.turn + 90 * index))
 		if args.hd:
@@ -340,4 +402,5 @@ def main():
 		save(scene, sizes[0][0], sizes)
 
 
-main()
+if __name__ == '__main__':
+	main()

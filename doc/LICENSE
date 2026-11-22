@@ -140,6 +140,24 @@ From the same author's CC0 pack "battle at sea", "cannon_hit_ship_short" and
 content/audio/sounds/attack_order.ogg (development/make_attack_sound.sh).
 Source: https://opengameart.org/content/war-horns
 
+The sailors' residential tents content/gfx/buildings/sailors/residential/as_tent0/
+and as_tent1/ are native faithful rerenders of Fabian Riedel / Kaschte's original
+uh_sailor_tent_01/02-BLENDER-v257.blend models from
+https://github.com/unknown-horizons/gfx/tree/master/kaschte/buildings .
+Original packed textures, Blender Internal materials and particle fire are retained;
+broken grass hair is removed and the canvas padded. Rendered with
+ development/render_hd_residential.py; same CC BY-SA3.0 as the original UH art.
+
+The residential variants content/gfx/buildings/sailors/residential/as_tent2/
+through as_tent5/ are native faithful rerenders of riidom's original models:
+uh_sailor_tent_01_A/01_B/02_A/02_B.blend, retaining packed textures/materials.
+Original package: https://opengameart.org/sites/default/files/uh_contrib_20110620.7z
+Original contribution: http://opengameart.org/content/tents-and-a-house-unknown-horizons
+Licence CC BY-SA3.0 confirmed by the archived original contribution:
+https://web.archive.org/web/20120105123442/http://opengameart.org/content/tents-and-a-house-unknown-horizons
+Rendered with development/render_hd_residential.py, with broken grass hair removed
+and canvas padded; published under the same CC BY-SA3.0 terms.
+
 The sailors' storage tents content/gfx/buildings/sailors/storagetent/as_storagetent_new0/
 and as_storagetent_modern0/ (HD, the one in use) are rendered again by
 development/render_uh_building.py from their Unknown Horizons source,
@@ -147,6 +165,24 @@ dauerflucher/buildings/storage_tent-BLENDER_v247.blend in
 https://github.com/unknown-horizons/gfx (as the old as_storagetent0), with new materials
 from the CC0 1.0 Poly Haven textures (https://polyhaven.com) "Rough Linen",
 "Weathered Planks", "Medieval Wood" and "Hessian 230" and "Dirt Floor".
+
+The sailors' HD warehouse content/gfx/buildings/sailors/warehouse/as_warehouse_faithful0/
+is re-rendered by development/render_uh_building.py from Dauerflucher's
+dauerflucher/buildings/warehouse-BLENDER_v247.blend in
+https://github.com/unknown-horizons/gfx . The model and derived images are licensed
+under CC BY-SA 3.0, as the project's audiovisual content. New materials use the
+CC0 1.0 Poly Haven textures "Rough Linen", "Weathered Planks", "Medieval Wood"
+and "Hessian 230". The original as_warehouse0 sprites are retained.
+
+The HD lumberjack tent as_lumberjack0 and hut as_lumberjack_barrack0, including
+inventory logs and planks, are native re-renders of Fabian Riedel / Kaschte's
+kaschte/buildings/uh_sailor_lumberjack-BLENDER_v248.blend and
+uh_pioneer_lumberjack-BLENDER_v249.blend from https://github.com/unknown-horizons/gfx .
+The original geometry, Blender Internal materials and supplied textures are
+retained, with split plank meshes for inventory levels and symmetric transparent
+canvas padding. Source models and derived sprites retain the project's
+audiovisual CC BY-SA 3.0 licence. Render: development/render_hd_lumberjack.py.
+
 
 
 Published under the terms of Creative Commons Attribution 3.0 Unported License
