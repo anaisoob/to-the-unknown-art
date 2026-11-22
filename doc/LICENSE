@@ -181,6 +181,12 @@ https://web.archive.org/web/20120105123442/http://opengameart.org/content/tents-
 Rendered with development/render_hd_residential.py, with broken grass hair removed
 and canvas padded; published under the same CC BY-SA3.0 terms.
 
+The pioneer residential house content/gfx/buildings/pioneers/residential/as_hut2/
+is a native faithful rerender of riidom's uh_pioneer_house_01_A.blend from the
+same contribution and archive above (CC BY-SA 3.0). Original materials and packed
+textures are retained, the grass helper removed and the canvas padded.
+Rendered with development/render_hd_pioneer.py using Blender 2.79 Internal.
+
 The sailors' storage tents content/gfx/buildings/sailors/storagetent/as_storagetent_new0/
 and as_storagetent_modern0/ (HD, the one in use) are rendered again by
 development/render_uh_building.py from their Unknown Horizons source,
