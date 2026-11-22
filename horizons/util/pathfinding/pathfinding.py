@@ -21,6 +21,8 @@
 
 import logging
 
+from horizons.util.shapes import Point
+
 """
 This file contains only the pathfinding algorithm. It is implemented in a callable class
 called FindPath. You should never ever use this class directly, just through the Pather
@@ -86,7 +88,7 @@ class FindPath:
 		if hasattr(self.destination, 'position'):
 			self.destination = self.destination.position
 
-		if isinstance(self.path_nodes, list) or isinstance(self.path_nodes, set):
+		if isinstance(self.path_nodes, (list, set)):
 			self.path_nodes = dict.fromkeys(self.path_nodes, 1.0)
 
 		# check if target is blocked
@@ -112,145 +114,73 @@ class FindPath:
 		return True
 
 	def execute(self):
-		"""Executes algorithm"""
-		# nodes are the keys of the following dicts (x, y)
-		# the val of the keys are: (previous node, distance to here,
-		# distance to here + estimated distance to target)
-		# we use this data structure out of speed consideration,
-		# using a class would admittedly be more readable
+		"""A*: preserve heap tie-breaking and costs, without per-node generators.
 
-		# values of distance is usually measured in speed
-		# since you can't calculate the speed to the destination,
-		# these distances are measured in space
-		# this might become a problem, but this can just be fixed when
-		# the values of speed or slowness and such are defined
-
-		# nodes that weren't processed but will be processed:
-		to_check = {}
-		# nodes that have been processed:
-		checked = {}
+		Open nodes store (parent, distance, estimate); closed nodes only need their
+		parent for reconstruction. Check the goal before expanding its neighbours.
+		"""
+		from heapq import heappop, heappush
 
 		destination = self.destination
-		destination_to_tuple_distance_func = destination.get_distance_function((0, 0))
-
+		distance = destination.get_distance_function((0, 0))
+		point_target = (type(destination) is Point and type(destination.x) is int
+		                and type(destination.y) is int)
+		if point_target:
+			target_x, target_y = destination.x, destination.y
 		source_coords = self.source.get_coordinates()
-		for coords in source_coords:
-			to_check[coords] = (None, 0, destination_to_tuple_distance_func(destination, coords))
-
-		# if any node in dest_coords_set has been processed
-		# (i.e. is in checked), a good path has been found
-		dest_coords_set = destination.get_coordinates()
-		dest_coords_set = set(dest_coords_set)
-		if not self.make_target_walkable:
-			# restrict destination coords to walkable tiles, by default they are counted as walkable
-			# the manual set intersection is used because set.intersection(dict) doesn't take advantage of the fast lookup
-			dest_coords_set = {coords for coords in dest_coords_set if coords in self.path_nodes}
-		if not dest_coords_set:
-			return None
-
-		from heapq import heappop, heappush
-		heap = []
-		for coords, data in to_check.items():
-			heappush(heap, (data[2], coords))
-
-		# pull dereferencing out of loop
+		source_set = set(source_coords)
 		path_nodes = self.path_nodes
-		blocked_coords = self.blocked_coords
-
-		# loop until we have no more nodes to check
-		while to_check:
-
-			# find next node to check, which is the one with best rating
-			(rating, cur_node_coords) = heappop(heap)
-			cur_node_data = to_check.get(cur_node_coords)
-			if cur_node_data is None or cur_node_data[2] != rating:
-				# an outdated entry: the node was reached by a better path since
+		blocked = self.blocked_coords
+		targets = set(destination.get_coordinates())
+		if not self.make_target_walkable:
+			targets = {coords for coords in targets if coords in path_nodes}
+		if not targets:
+			return None
+		pending = {coords: (None, 0, distance(destination, coords)) for coords in source_coords}
+		closed = {}
+		heap = []
+		for coords, data in pending.items():
+			heappush(heap, (data[2], coords))
+		while pending:
+			rating, current = heappop(heap)
+			data = pending.get(current)
+			if data is None or data[2] != rating:
 				continue
-
-			# shortcuts:
-			x = cur_node_coords[0]
-			y = cur_node_coords[1]
-
-			# find possible neighbors
-			# optimization TODO: use data structures more suitable for contains-check
-			if self.diagonal:
-				# all relevant adjacent neighbors
-				x_p1 = x + 1
-				x_m1 = x - 1
-				y_p1 = y + 1
-				y_m1 = y - 1
-				neighbors = (i for i in ((x_m1, y_m1), (x_m1, y),
-				                         (x_m1, y_p1), (x, y_m1),
-				                         (x, y_p1), (x_p1, y_m1),
-				                         (x_p1, y), (x_p1, y_p1))
-				              if # conditions are sorted by likelihood in ship worst case
-				                 i not in checked
-				                 and (i in path_nodes
-				                      or i in source_coords
-				                      or i in dest_coords_set)
-				                 and i not in blocked_coords)
-			else:
-				# all relevant vertical and horizontal neighbors
-				neighbors = (i for i in ((x - 1, y), (x + 1, y),
-				                         (x, y - 1), (x, y + 1))
-				             if (i in path_nodes
-				                 or i in source_coords
-				                 or i in dest_coords_set)
-			                     and i not in checked
-			                     and i not in blocked_coords)
-
-			# Profiling info: In the worst case, this for-loop takes 80% of the time.
-			# Parts of this are actually spent in evaluating the generator expressions from the if above
-
-			# the way to any neighbor is the way to here plus the cost of this node
-			dist_to_neighbors = cur_node_data[1] + path_nodes.get(cur_node_coords, 0)
-
-			for neighbor_node in neighbors:
-				if neighbor_node not in to_check:
-					# add neighbor to list of reachable nodes to check
-
-					# save previous node, calc distance to neighbor_node
-					# and estimate from neighbor_node to destination
-					dist_to_here = dist_to_neighbors
-
-					total_dist_estimation = destination_to_tuple_distance_func(destination, neighbor_node) + dist_to_here
-					to_check[neighbor_node] = (cur_node_coords,
-					                           dist_to_here,
-					                           total_dist_estimation)
-
-					heappush(heap, (total_dist_estimation, neighbor_node))
-
-				else:
-					# neighbor has been processed,
-					# check if current node provides a better path to this neighbor
-					distance_to_neighbor = dist_to_neighbors
-
-					neighbor = to_check[neighbor_node]
-
-					if neighbor[1] > distance_to_neighbor:
-						# found better path to neighbor, update values; its old heap
-						# entry is skipped when it comes up (see above)
-						neighbor = (cur_node_coords,
-						            distance_to_neighbor,
-						            distance_to_neighbor + (neighbor[2] - neighbor[1]))
-						to_check[neighbor_node] = neighbor
-						heappush(heap, (neighbor[2], neighbor_node))
-
-			# done processing cur_node
-			checked[cur_node_coords] = cur_node_data
-			del to_check[cur_node_coords]
-
-			# check if cur_node is at the destination
-			if cur_node_coords in dest_coords_set:
-				# we're done.
-				# insert steps of path to a list and return it
-				path = [cur_node_coords]
-				previous_node = cur_node_data[0]
-				while previous_node is not None:
-					path.append(previous_node)
-					previous_node = checked[previous_node][0]
+			if current in targets:
+				path = [current]
+				previous = data[0]
+				while previous is not None:
+					path.append(previous)
+					previous = closed[previous]
 				path.reverse()
 				return path
-
-		else:
-			return None
+			closed[current] = data[0]
+			del pending[current]
+			x, y = current
+			if self.diagonal:
+				left, right, top, bottom = x - 1, x + 1, y - 1, y + 1
+				neighbours = ((left, top), (left, y), (left, bottom), (x, top),
+				              (x, bottom), (right, top), (right, y), (right, bottom))
+			else:
+				neighbours = ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1))
+			cost = data[1] + path_nodes.get(current, 0)
+			for neighbour in neighbours:
+				if neighbour in closed or neighbour in blocked:
+					continue
+				if neighbour not in path_nodes and neighbour not in source_set and neighbour not in targets:
+					continue
+				old = pending.get(neighbour)
+				if old is None:
+					if point_target:
+						dx, dy = target_x - neighbour[0], target_y - neighbour[1]
+						estimate = (dx * dx + dy * dy) ** 0.5 + cost
+					else:
+						estimate = distance(destination, neighbour) + cost
+				elif old[1] > cost:
+					# Keep the original arithmetic order, including rounding of ties.
+					estimate = cost + (old[2] - old[1])
+				else:
+					continue
+				pending[neighbour] = (current, cost, estimate)
+				heappush(heap, (estimate, neighbour))
+		return None

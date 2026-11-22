@@ -160,6 +160,16 @@ and its later development. The history of Unknown Horizons itself is in
   (pyenet). Multiplayer games still can't be saved, and a game ends when a player
   leaves.
 
+### Performance
+
+- Warehouse carriers share a bounded cache of successful and failed road searches.
+  Building or removing a road clears it; cached paths contain only coordinates and
+  each carrier receives its own copy. This cache stores no construction permissions.
+- Point-to-point sailing across clear open water skips the A* search. Obstructed
+  routes and weighted fishing-boat routes keep the normal search.
+- A* uses less bookkeeping while preserving movement costs, neighbour ordering and
+  the resulting paths. An opt-in AI-war benchmark compares it with the branch base.
+
 ### Fixes
 
 - The game crashed when a dialog opened from the pause menu was closed, e.g.

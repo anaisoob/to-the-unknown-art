@@ -375,6 +375,16 @@ To check by hand: #641, #1548; art/design: #645, #816, #1258, #993; multiplayer:
 
 ## Performance
 
+- First optimizations: carriers share up to 256 road paths per island, including
+  failed searches, discarded on every road construction/removal. These are paths,
+  not cached construction permissions. The open-sea point-to-point shortcut checks
+  every step against current water and ship obstacles; fishing boats with weighted
+  beach edges keep A*. The A* loop itself keeps the original path selection with
+  fewer allocations. Reproducible benchmark and exact reference-path checks:
+  `tests/game/long/test_pathfinding_performance.py` (opt in with `--long-tests`).
+  Remaining work is total simulation cost and rare obstructed sea searches; these
+  changes do not promise smooth 20x on every save or machine.
+
 - Long ship paths make the game stutter: one search over the whole sea (about
   19 000 tiles) takes 18-30 ms, more than a frame at 60 FPS. It happens every few
   minutes when the trader sends a ship to a random warehouse

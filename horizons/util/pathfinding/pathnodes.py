@@ -20,6 +20,7 @@
 # ###################################################
 
 import logging
+from collections import OrderedDict
 
 
 class PathNodes:
@@ -78,12 +79,18 @@ class IslandPathNodes(PathNodes):
 
 		# nodes where a real road is built on.
 		self.road_nodes = {}
+		# Coordinate-only keys: no references to collectors or demolished buildings.
+		self.road_paths = OrderedDict()
+		self.road_cache_hits = 0
+		self.road_cache_misses = 0
 
 	def register_road(self, road):
+		self.road_paths.clear()
 		for i in road.position:
 			self.road_nodes[(i.x, i.y)] = self.NODE_DEFAULT_SPEED
 
 	def unregister_road(self, road):
+		self.road_paths.clear()
 		for i in road.position:
 			del self.road_nodes[(i.x, i.y)]
 

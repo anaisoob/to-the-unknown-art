@@ -221,6 +221,22 @@ class MovingObject(ComponentHolder, ConcreteObject):
 		else:
 			self.__is_moving = True
 
+		self._sync_graphics_position()
+		move_time = self.get_unit_velocity()
+		diagonal = self._update_graphics_movement(move_time)
+
+		#self.log.debug("%s registering move tick in %s ticks", self, move_time[int(diagonal)])
+		Scheduler().add_new_object(self._move_tick, self, move_time[int(diagonal)])
+
+		# check if a conditional callback becomes true
+		for cond in list(self._conditional_callbacks.keys()): # iterate of copy of keys to be able to delete
+			if cond():
+				# start callback when this function is done
+				Scheduler().add_new_object(self._conditional_callbacks[cond], self)
+				del self._conditional_callbacks[cond]
+
+	def _sync_graphics_position(self):
+		"""Keep FIFE's interpolated position close to the simulation position."""
 		# HACK: 2 different pathfinding systems are being used here and they
 		# might not always match.
 		# If the graphical location is too far away from the actual location,
@@ -232,36 +248,29 @@ class MovingObject(ComponentHolder, ConcreteObject):
 		if (pos - fpos).length() > 1.5:
 			self.fife_instance.getLocationRef().setExactLayerCoordinates(pos)
 
-		#setup movement
-		move_time = self.get_unit_velocity()
-		UnitClass.ensure_action_loaded(self._action_set_id, self._move_action) # lazy load move action
-
+	def _create_graphics_route(self):
 		self._exact_model_coords1.set(self.position.x, self.position.y, 0)
 		self._fife_location1.setExactLayerCoordinates(self._exact_model_coords1)
 		self._exact_model_coords2.set(self._next_target.x, self._next_target.y, 0)
 		self._fife_location2.setExactLayerCoordinates(self._exact_model_coords2)
 		self._route = fife.Route(self._fife_location1, self._fife_location2)
-		# TODO/HACK the *5 provides slightly less flickery behavior of the moving
-		# objects. This should be fixed properly by using the fife pathfinder for
-		# the entire route and task
+		# Preserve the existing interpolation workaround; this is a diagnostic seam.
 		location_list = fife.LocationList([self._fife_location2] * 5)
 		self._route.setPath(location_list)
 
-		self.act(self._move_action)
-		diagonal = self._next_target.x != self.position.x and self._next_target.y != self.position.y
+	def _follow_graphics_route(self, move_time):
 		speed = float(self.session.timer.get_ticks(1)) / move_time[0]
 		action = self._instance.getCurrentAction().getName()
 		self._instance.follow(action, self._route, speed)
 
-		#self.log.debug("%s registering move tick in %s ticks", self, move_time[int(diagonal)])
-		Scheduler().add_new_object(self._move_tick, self, move_time[int(diagonal)])
-
-		# check if a conditional callback becomes true
-		for cond in list(self._conditional_callbacks.keys()): # iterate of copy of keys to be able to delete
-			if cond():
-				# start callback when this function is done
-				Scheduler().add_new_object(self._conditional_callbacks[cond], self)
-				del self._conditional_callbacks[cond]
+	def _update_graphics_movement(self, move_time):
+		"""Presentation only; callbacks, positions and scheduling remain in _move_tick."""
+		UnitClass.ensure_action_loaded(self._action_set_id, self._move_action)
+		self._create_graphics_route()
+		self.act(self._move_action)
+		diagonal = self._next_target.x != self.position.x and self._next_target.y != self.position.y
+		self._follow_graphics_route(move_time)
+		return diagonal
 
 	def teleport(self, destination, callback=None, destination_in_building=False):
 		"""Like move, but nearly instantaneous"""
