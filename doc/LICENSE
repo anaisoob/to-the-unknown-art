@@ -257,6 +257,17 @@ retained, with split plank meshes for inventory levels and symmetric transparent
 canvas padding. Source models and derived sprites retain the project's
 audiovisual CC BY-SA 3.0 licence. Render: development/render_hd_lumberjack.py.
 
+The HD hunter and fisherman tents as_hunter0 and as_fisherman0 are faithful
+native re-renders of Fabian Riedel / Kaschte's original project models
+kaschte/buildings/uh_hunter-BLENDER_v248.blend and
+kaschte/buildings/uh_sailor_fisher-BLENDER_v248.blend from
+https://github.com/unknown-horizons/gfx . Original geometry and Blender Internal
+materials are retained; obsolete grass emitters are removed, the hunter ground
+plate is shadow-only and the canvases are padded to avoid clipping. These
+adaptations and derived images retain the project's audiovisual CC BY-SA 3.0
+licence. Render/install: development/render_hd_work_tents.py and
+development/install_hd_work_tents.py.
+
 Classic grass development comparisons in dist/previews/classic-grass are rendered
 from Jana Weigel's janexx/tiles/grasstiles_unknownscribe_remake-BLENDER_v277.blend,
 based on Unknownscribe's grass, licensed CC BY-SA 3.0. Source and licence:
