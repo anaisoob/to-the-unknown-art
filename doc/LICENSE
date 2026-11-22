@@ -295,6 +295,24 @@ padding without changing world size or ground anchors.
 Render/install: development/render_hd_deposits.py and
 development/install_hd_deposits.py.
 
+The native HD ore mountain as_mountain5x5 is re-rendered from the original
+Unknown Horizons mountain source, the Unknownscribe revision at
+unknownscribe/buildings/mountain/mountain-BLENDER_v260.blend in
+https://github.com/unknown-horizons/gfx . Original geometry, vegetation, ore,
+Blender Internal materials and packed Manthus mountain maps are retained.
+This project-art derivative retains the audiovisual CC BY-SA 3.0 licence.
+
+The native HD decorative rocks as_rock0 through as_rock4 are re-rendered from
+Jana Weigel / Janexx's rocks-BLENDER_278.blend at
+https://github.com/unknown-horizons/gfx/tree/master/janexx/terrain/ambient_graphics/rocks .
+Its source licence is CC BY-SA 3.0 and credits therealmarkehlen (CC0,
+http://www.blendswap.com/blends/view/60436) and OliverMH (CC-BY,
+http://www.blendswap.com/blends/view/71209). Original meshes, packed texture
+maps, materials, sizes and five variants are retained. Transparent canvas
+padding in both conversions preserves the original world anchors.
+Render/install: development/render_hd_rocks.py and
+development/install_hd_rocks.py.
+
 Classic grass development comparisons in dist/previews/classic-grass are rendered
 from Jana Weigel's janexx/tiles/grasstiles_unknownscribe_remake-BLENDER_v277.blend,
 based on Unknownscribe's grass, licensed CC BY-SA 3.0. Source and licence:
