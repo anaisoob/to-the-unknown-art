@@ -95,7 +95,7 @@ class SelectionTool(NavigationTool):
 			instances = self.session.view.cam.getMatchingInstances(
 				area,
 				self.session.view.layers[LAYERS.OBJECTS],
-				False) # False for accurate
+				self.SELECTION_ALPHA)
 
 			# get selection components
 			instances = (self.fife_instance_to_uh_instance(i) for i in instances)

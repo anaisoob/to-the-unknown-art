@@ -39,7 +39,7 @@ from horizons.util.shapes import ConstRect, Point, distances
 from horizons.util.worldobject import WorldObject
 from horizons.world.building.buildable import BuildableSingle
 from horizons.world.concreteobject import ConcreteObject
-from horizons.world.healthbar import draw_health_bar
+from horizons.world.healthbar import building_health_bar_y, draw_health_bar
 from horizons.world.settlement import Settlement
 
 
@@ -238,9 +238,7 @@ class BasicBuilding(ComponentHolder, ConcreteObject):
 				frames = actions.get('idle') or next(iter(actions.values()))
 				frame = next(iter(frames[min(frames)]))
 				image = horizons.globals.fife.imagemanager.load(frame)
-				from horizons.util.loaders.sqliteanimationloader import image_scale
-				scale = image_scale(frame) # HD images are drawn at half their pixels
-				y = round(image.getWidth() * scale) // 4 - round(image.getHeight() * scale) + 12
+				y = building_health_bar_y(frame, image.getWidth(), image.getHeight())
 			except Exception:
 				self.log.debug("no image size for the health bar of %s", action_set)
 			self._health_bar_ys[action_set] = y
