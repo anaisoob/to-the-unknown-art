@@ -5,10 +5,10 @@ The offscreen mode is a fixed-camera counterfactual, not a gameplay optimization
 Frame intervals include rendering, input and frame limiting; they are not GPU time.
 All movement/scheduler group timings are inclusive and must not be added together.
 """
+import weakref
 from collections import defaultdict
 from time import perf_counter_ns, process_time_ns, thread_time_ns
 from unittest.mock import patch
-import weakref
 
 from horizons.constants import UNITS
 from horizons.world.concreteobject import ConcreteObject
