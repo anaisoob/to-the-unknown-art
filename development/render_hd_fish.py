@@ -99,7 +99,7 @@ def main():
                 pixels[offset] *= .42
                 pixels[offset+1] *= .55
                 pixels[offset+2] *= .65
-                pixels[offset+3] *= .62
+                pixels[offset+3] *= .82
             image.pixels = pixels
             image.save()
             bpy.data.images.remove(image)
