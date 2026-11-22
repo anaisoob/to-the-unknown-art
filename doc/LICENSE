@@ -174,6 +174,19 @@ under CC BY-SA 3.0, as the project's audiovisual content. New materials use the
 CC0 1.0 Poly Haven textures "Rough Linen", "Weathered Planks", "Medieval Wood"
 and "Hessian 230". The original as_warehouse0 sprites are retained.
 
+The starting HD Huker in content/gfx/units/ships/merchants/as_huker0/ is rendered
+by development/render_hd_huker.py. It is a detailed trading reconstruction using
+the hull and fittings from Dauerflucher's
+dauerflucher/units/uh_sloop_pirate-BLENDER_v249.blend in
+https://github.com/unknown-horizons/gfx , with reconstructed two-mast rigging and
+sails referenced to the original Huker sprites. The source model is credited and
+licensed in janexx/units/pirateships/LICENSE.txt in that repository (CC BY-SA 3.0).
+The reconstructed geometry and derived images are CC BY-SA 3.0. New materials
+use Poly Haven's CC0 1.0 "Rough Linen", "Weathered Planks" and "Medieval Wood"
+textures (https://polyhaven.com). Native 384x384 frames, owner-colour masks and
+sinking frames are installed by development/install_hd_huker.py; the original
+historical Huker 3D source has not been located.
+
 The HD lumberjack tent as_lumberjack0 and hut as_lumberjack_barrack0, including
 inventory logs and planks, are native re-renders of Fabian Riedel / Kaschte's
 kaschte/buildings/uh_sailor_lumberjack-BLENDER_v248.blend and

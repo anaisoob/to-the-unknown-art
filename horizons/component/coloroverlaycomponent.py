@@ -27,10 +27,13 @@ from fife import fife
 
 import horizons.globals
 from horizons.component import Component
+from horizons.constants import PATHS
 from horizons.messaging import ActionChanged
 from horizons.scheduler import Scheduler
 from horizons.util.color import Color as UtilColor
 from horizons.util.loaders.actionsetloader import ActionSetLoader
+from horizons.util.loaders.ownercolor import owner_colored_frame
+from horizons.util.loaders.sqliteanimationloader import place_image
 
 
 class ColorOverlayComponent(Component):
@@ -119,6 +122,9 @@ class ColorOverlayComponent(Component):
 				self.action_set, message.action)
 			return
 
+		if self.action_set == 'as_huker0' and self._native_owner_frames(message.action, overlays):
+			return
+
 		for (z_order, overlay_name, from_color, to_color) in overlays:
 			if not self.current_overlays[z_order]:
 				self.add_overlay(overlay_name, z_order)
@@ -135,6 +141,45 @@ class ColorOverlayComponent(Component):
 						'Expected either fife.Color or horizons.util.Color.'
 						)
 			self.change_color(z_order, fife_from, fife_to)
+
+	def _native_owner_frames(self, action, overlays):
+		"""Use ordinary cached HD frames for the Huker's single owner-colour mask."""
+		if len(overlays) != 1:
+			return False
+		order, mask_action, _source, target = overlays[0]
+		if order != 0 or target[0] != 'owner.color':
+			return False
+		sets = ActionSetLoader.get_set(self.action_set)
+		base_views, masks = sets[action], sets[mask_action]
+		if any('@2x' not in path for frames in base_views.values() for path in frames):
+			return False
+		color, opacity = self.instance.owner.color, target[1]
+		rgb = (color.r, color.g, color.b)
+		if not self.fife_instance.isAnimationOverlay(self.identifier):
+			self.fife_instance.convertToOverlays(self.identifier, False)
+		manager = horizons.globals.fife.animationmanager
+		cache = PATHS.CACHE_DIR + '/native-owner-frames'
+		for rotation, frames in base_views.items():
+			mask_path = next(iter(masks[rotation]))
+			name = f'{self.identifier}+owner-{rgb}-{opacity}+{rotation}'
+			if manager.exists(name):
+				animation = manager.getPtr(name)
+			else:
+				animation = manager.create(name)
+				previous = 0.0
+				for path, data in frames.items():
+					end = float(data[0] if isinstance(data, (list, tuple)) else data)
+					colored_path = owner_colored_frame(path, mask_path, rgb, opacity, cache)
+					image = horizons.globals.fife.imagemanager.load(colored_path)
+					place_image(image, colored_path)
+					animation.addFrame(image, max(1, int((end - previous) * 1000)))
+					previous = end
+				animation.setActionFrame(-1)
+			# FIFE inserts overlays without replacing an existing order-0 entry.
+			self.fife_instance.removeAnimationOverlay(self.identifier, rotation, 0)
+			self.fife_instance.addAnimationOverlay(self.identifier, rotation, 0, animation)
+		self.current_overlays[0] = masks
+		return True
 
 	def add_overlay(self, overlay_name, z_order):
 		"""Creates color overlay recoloring the area defined in *overlay_set*
@@ -171,6 +216,7 @@ class ColorOverlayComponent(Component):
 						# not using atlases
 						frame_length = frame_data
 					pic = horizons.globals.fife.animationloader.load_image(frame_img, self.action_set, overlay_name, rotation)
+					place_image(pic, frame_img)
 					frame_milliseconds = int(frame_length * 1000)
 					ov_anim.addFrame(pic, frame_milliseconds)
 			overlay = fife.OverlayColors(ov_anim)
