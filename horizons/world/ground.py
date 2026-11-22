@@ -28,6 +28,7 @@ import horizons.globals
 from horizons.constants import GROUND, LAYERS
 from horizons.util.loaders.sqliteanimationloader import place_image
 from horizons.util.loaders.tilesetloader import TileSetLoader
+from horizons.util.loaders.water import start_animation, synchronised
 from horizons.world.grass import habitat_set
 
 
@@ -76,7 +77,10 @@ class SurfaceTile:
 		if actions and os.environ.get('UH_COAST_ANIMATION', '1') != '0':
 			# Cosmetic and deterministic: do not consume the simulation's random stream.
 			phase = ((x * 73856093) ^ (y * 19349663)) % len(actions)
-			self._instance.actRepeat(actions[phase])
+			if synchronised(self._tile_set_id):
+				start_animation(self._instance, actions[phase])
+			else:
+				self._instance.actRepeat(actions[phase])
 
 	def __str__(self):
 		return (f"SurfaceTile(id={self.id}, shape={self.shape}, x={self.x}, y={self.y}, water={self.is_water}, obj={self.object})"
@@ -189,7 +193,7 @@ class GroundClass(type):
 			animated = any(len(frames) > 1 for frames in rotations.values())
 			if animated:
 				fife_object.setStatic(False)
-				phases = 4
+				phases = 1 if synchronised(tile_set_id) else 4
 				actions = [fife_object.createAction(f'idle_{phase}') for phase in range(phases)]
 				for action in actions:
 					fife.ActionVisual.create(action)
@@ -206,6 +210,9 @@ class GroundClass(type):
 					place_image(img, filename)
 					if hasattr(img, 'setNearestScaling') and not os.environ.get('UH_GROUND_SMOOTH'):
 						img.setNearestScaling(True)
+					if hasattr(img, 'setTileOverlap'):
+						img.setTileOverlap(tile_set_id not in (
+							'ts_shallow0', 'ts_shallow-deep0', 'ts_beach-shallow-waves0'))
 					if index == 0:
 						visual.addStaticImage(rotation, img.getHandle())
 				if animated:

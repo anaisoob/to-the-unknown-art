@@ -16,8 +16,8 @@ def test_coast_animation_advances(gui):
 	tile = next(tile for tile in coast if tile.shape == 'straight')
 	instance = tile._instance
 	animation = instance.getCurrentAction().get2dGfxVisual().getAnimationByAngle(tile.rotation)
-	assert animation.getFrameCount() == 24
-	assert len({tile._instance.getCurrentAction().getName() for tile in coast}) > 1
+	assert animation.getFrameCount() == 32
+	assert {tile._instance.getCurrentAction().getName() for tile in coast} == {'idle_0'}
 	gui.session.view.center(tile.x, tile.y)
 	gui.run(0.2)
 	before = animation.getFrameIndex(instance.getActionRuntime())
