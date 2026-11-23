@@ -409,3 +409,13 @@ Installed by development/install_hd_broadleaf.py: beech as_tupelo0, chestnut
 as_tupelo1, maple as_tupelo2 (legacy IDs retained for saved games), and alder
 as_alder_tevy_hd. They are alternative broadleaf species, not historical tupelo
 source models. Four native growth stages and mature views are supplied.
+
+The native HD weaver as_weaver0 is faithfully re-rendered from Terwarf's
+original terwarf/buildings/uh_weaver_pioneers-BLENDER_v249.blend in
+https://github.com/unknown-horizons/gfx . Original timber workshop geometry,
+Blender Internal materials, dirt texture and ground patch are retained;
+obsolete HAIR grass emitters are disabled and the canvas is padded without
+changing world size. This derivative retains the project's audiovisual
+CC BY-SA 3.0 licence and original artists' attribution.
+Render/install: development/render_hd_weaver.py and
+development/install_hd_weaver.py.
