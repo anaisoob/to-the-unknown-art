@@ -462,3 +462,13 @@ without changing world size. This derivative retains CC BY-SA 3.0 and the
 original artists' attribution.
 Render/install: development/render_hd_church_clinker.py and
 development/install_hd_church_clinker.py.
+
+The native HD clay pit as_clay_pit0 is re-rendered from Terwarf's original
+terwarf/buildings/uh_pioneers_clay_pit-BLENDER_v249.blend in
+https://github.com/unknown-horizons/gfx . Original geometry, procedural timber,
+packed clay/earth textures and straw/grass roof HAIR are retained. Only broken
+ground grass emitters are disabled; the canvas is padded without changing
+world size, including the original cropped45 view. This derivative retains
+the project's audiovisual CC BY-SA 3.0 licence and original artists' attribution.
+Render/install: development/render_hd_clay_pit.py and
+development/install_hd_clay_pit.py.
