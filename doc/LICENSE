@@ -493,3 +493,16 @@ padded native canvas, including the original cropped45 view. This derivative
 retains the project's audiovisual CC BY-SA 3.0 licence and original artists'
 attribution. Render/install: development/render_hd_boatbuilder.py and
 development/install_hd_boatbuilder.py.
+
+The native HD pioneer houses as_hut0 and as_hut1 are re-rendered from
+Fabian Riedel / Kaschte's original kaschte/buildings/
+uh_pioneer_house_01-BLENDER_v249.blend and uh_pioneer_house_02-BLENDER_v249.blend
+in https://github.com/unknown-horizons/gfx . Original geometry, procedural
+materials, packed roof/stone/dirt maps and valid grass HAIR are retained.
+Unavailable old photograph slots remain disabled or unused in the source;
+no replacement materials are introduced. Original view mappings, world size,
+residential variants and tier rules are preserved on padded native canvases.
+These derivatives retain the project's audiovisual CC BY-SA 3.0 licence and
+original artists' attribution.
+Render/install: development/render_hd_pioneer_houses.py and
+development/install_hd_pioneer_houses.py.
