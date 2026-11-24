@@ -419,3 +419,14 @@ changing world size. This derivative retains the project's audiovisual
 CC BY-SA 3.0 licence and original artists' attribution.
 Render/install: development/render_hd_weaver.py and
 development/install_hd_weaver.py.
+
+The native HD farm as_farm0 is re-rendered from Fabian Riedel / Kaschte's
+kaschte/buildings/uh_farm_pioneer-BLENDER_v249.blend in
+https://github.com/unknown-horizons/gfx . Original geometry, straw and hay
+particles, packed moss, original project dirt/earth maps and dirt ground patch
+are retained. Missing artist-local wood, thatch and brick photographs are
+replaced with restored diffuse colours and procedural straw colour variation.
+The native canvas is padded; broken legacy grass emitters are disabled.
+This adaptation retains the project's audiovisual CC BY-SA 3.0 licence and
+original artists' attribution (including Dauerflucher's original farm props).
+Render/install: development/render_hd_farm.py and development/install_hd_farm.py.
