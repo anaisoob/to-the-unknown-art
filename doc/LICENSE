@@ -517,3 +517,15 @@ gameplay are preserved on a padded native canvas. This derivative retains
 CC BY-SA 3.0 and original artists' attribution.
 Render/install: development/render_hd_firestation.py and
 development/install_hd_firestation.py.
+
+The native HD pioneer marketplace as_mainsquare_wooden0 is re-rendered from
+Viktoria's original marketplace-pioneers.blend in
+https://github.com/unknown-horizons/gfx . The artist explicitly licenses this
+artwork under CC BY-SA 3.0 and notes reused boxes, a barrel and a bucket from
+Kaschte's sailors marketplace. Original geometry, materials, recovered
+textures, particle details, camera framing and all four view mappings are
+retained at native 2x resolution. The existing pioneer-tier main-square action
+set and gameplay are unchanged. This derivative retains CC BY-SA 3.0 and
+credits the original artists.
+Render/install: development/render_hd_pioneer_marketplace.py and
+development/install_hd_pioneer_marketplace.py.
