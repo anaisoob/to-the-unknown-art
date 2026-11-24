@@ -430,3 +430,13 @@ The native canvas is padded; broken legacy grass emitters are disabled.
 This adaptation retains the project's audiovisual CC BY-SA 3.0 licence and
 original artists' attribution (including Dauerflucher's original farm props).
 Render/install: development/render_hd_farm.py and development/install_hd_farm.py.
+
+The native HD village school as_school0 is re-rendered from Terwarf's original
+terwarf/buildings/uh_school_pioneers-BLENDER_v249.blend in
+https://github.com/unknown-horizons/gfx . Original geometry, timber materials,
+procedural textures, roof HAIR and packed project dirt yard maps are retained.
+Only broken legacy ground grass emitters are disabled; the native canvas is
+padded without changing world size. This derivative retains the project's
+audiovisual CC BY-SA 3.0 licence and original artists' attribution.
+Render/install: development/render_hd_school.py and
+development/install_hd_school.py.
