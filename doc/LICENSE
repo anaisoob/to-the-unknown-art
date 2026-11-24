@@ -440,3 +440,13 @@ padded without changing world size. This derivative retains the project's
 audiovisual CC BY-SA 3.0 licence and original artists' attribution.
 Render/install: development/render_hd_school.py and
 development/install_hd_school.py.
+
+The native HD wooden church as_church_wooden0 is re-rendered from Manthus's
+original manthus/wooden-church/wood_chapel-BLENDER_v256.blend in
+https://github.com/unknown-horizons/gfx . Original geometry, procedural timber,
+roof and stone materials and the original project dirt map are retained.
+Broken legacy grass emitters are disabled; the canvas is padded without
+changing world size. This derivative retains the project's audiovisual
+CC BY-SA 3.0 licence and original artists' attribution.
+Render/install: development/render_hd_church_wooden.py and
+development/install_hd_church_wooden.py.
