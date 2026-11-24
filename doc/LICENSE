@@ -450,3 +450,15 @@ changing world size. This derivative retains the project's audiovisual
 CC BY-SA 3.0 licence and original artists' attribution.
 Render/install: development/render_hd_church_wooden.py and
 development/install_hd_church_wooden.py.
+
+The native HD clinker church as_clinker_church0 is re-rendered from
+Unknownscribe's unknownscribe/buildings/clinker_chapel/clinker_church-BLENDER_v263a.blend
+in https://github.com/unknown-horizons/gfx , based on Manthus's wooden church.
+The source folder explicitly licenses this artwork under CC BY-SA 3.0.
+Original geometry, procedural materials and packed roof/yard textures are
+retained. Unavailable old plank photographs were disabled in the source;
+broken legacy ground grass emitters are disabled and the canvas is padded
+without changing world size. This derivative retains CC BY-SA 3.0 and the
+original artists' attribution.
+Render/install: development/render_hd_church_clinker.py and
+development/install_hd_church_clinker.py.
