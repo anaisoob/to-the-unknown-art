@@ -472,3 +472,14 @@ world size, including the original cropped45 view. This derivative retains
 the project's audiovisual CC BY-SA 3.0 licence and original artists' attribution.
 Render/install: development/render_hd_clay_pit.py and
 development/install_hd_clay_pit.py.
+
+The native HD animated iron mine as_mine5x5 is re-rendered from the same
+Unknownscribe mountain source and original Manthus maps credited above:
+unknownscribe/buildings/mountain/mountain-BLENDER_v260.blend in
+https://github.com/unknown-horizons/gfx . Original mountain, vegetation, mine
+parts, lorry geometry, materials and all twelve lorry poses are retained.
+Original camera/light orientations and animation timing are preserved on a
+padded native canvas, without changing world size or resource gameplay.
+This derivative retains the project's audiovisual CC BY-SA 3.0 licence and
+original artists' attribution.
+Render/install: development/render_hd_mine.py and development/install_hd_mine.py.
