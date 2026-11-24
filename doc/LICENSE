@@ -483,3 +483,13 @@ padded native canvas, without changing world size or resource gameplay.
 This derivative retains the project's audiovisual CC BY-SA 3.0 licence and
 original artists' attribution.
 Render/install: development/render_hd_mine.py and development/install_hd_mine.py.
+
+The native HD boatbuilder as_boat_builder0 is re-rendered from Dauerflucher's
+original dauerflucher/buildings/uh_boatbuilder-retouched-BLENDER_v266.blend in
+https://github.com/unknown-horizons/gfx . Original geometry, packed roof,
+stone and dirt maps, procedural wood materials and valid ground grass HAIR
+are retained. Original view mapping and world density are preserved on a
+padded native canvas, including the original cropped45 view. This derivative
+retains the project's audiovisual CC BY-SA 3.0 licence and original artists'
+attribution. Render/install: development/render_hd_boatbuilder.py and
+development/install_hd_boatbuilder.py.
