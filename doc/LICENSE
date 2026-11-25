@@ -581,3 +581,16 @@ and derived images retain the project's audiovisual CC BY-SA 3.0 licence
 and original artists' attribution.
 Render/install: development/render_hd_tavern.py and
 development/install_hd_tavern.py.
+
+The native HD doctor building as_doctor0 is re-rendered from Dauerflucher's
+original dauerflucher/buildings/uh_doctor.blend in
+https://github.com/unknown-horizons/gfx . Original geometry, procedural
+materials, ivy, screens, camera/light rig and four view mappings are
+retained. The absent ground-map reference is resolved with the shared
+original ground texture.png archived with Unknownscribe's firestation;
+the resulting appearance is checked against all four existing SD views.
+Symmetric transparent padding preserves original world density, footprint
+and gameplay. These adaptations and derived images retain the project's
+audiovisual CC BY-SA 3.0 licence and original artists' attribution.
+Render/install: development/render_hd_doctor.py and
+development/install_hd_doctor.py.
