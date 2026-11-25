@@ -555,3 +555,16 @@ action set, world size and gameplay are unchanged. This derivative retains
 CC BY-SA 3.0 and credits the original artists.
 Render/install: development/render_hd_citizen_marketplace.py and
 development/install_hd_citizen_marketplace.py.
+
+The native HD settler houses as_house1 and as_house2 are re-rendered from
+Janexx's original settler_house2-BLENDER-v277.blend files in the Settlers
+house1 and Settler house2 folders of https://github.com/unknown-horizons/gfx .
+Both sources are CC BY-SA 3.0. Their source licences additionally credit
+Moser Juan Jose (CC BY 3.0, https://opengameart.org/node/7796), Unknownscribe
+and Dauerflucher for reused textures/models. Original geometry, materials,
+recovered textures, camera/light rig and all four view mappings are retained
+at native 2x resolution. Existing variants, tier, footprint and gameplay are
+unchanged; the distinct straw-roof as_house0 is preserved. These derivatives
+retain CC BY-SA 3.0 and original artists' attribution.
+Render/install: development/render_hd_settler_houses.py and
+development/install_hd_settler_houses.py.
