@@ -568,3 +568,16 @@ unchanged; the distinct straw-roof as_house0 is preserved. These derivatives
 retain CC BY-SA 3.0 and original artists' attribution.
 Render/install: development/render_hd_settler_houses.py and
 development/install_hd_settler_houses.py.
+
+The native HD tavern as_tavern0 is re-rendered from Fabian Riedel / Kaschte's
+original kaschte/buildings/uh_settler_tavern-BLENDER-v257.blend in
+https://github.com/unknown-horizons/gfx . Original geometry, other materials,
+recovered dirt map, camera/light rig and four view mappings are retained.
+The missing historic wall photo is replaced by the approved warm procedural
+wall palette and fine grain (variant C); this is a material restoration,
+not recovery of the unavailable photograph. Symmetric transparent padding
+preserves original world density, footprint and gameplay. These adaptations
+and derived images retain the project's audiovisual CC BY-SA 3.0 licence
+and original artists' attribution.
+Render/install: development/render_hd_tavern.py and
+development/install_hd_tavern.py.
