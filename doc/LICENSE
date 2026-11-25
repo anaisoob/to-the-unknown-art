@@ -529,3 +529,16 @@ set and gameplay are unchanged. This derivative retains CC BY-SA 3.0 and
 credits the original artists.
 Render/install: development/render_hd_pioneer_marketplace.py and
 development/install_hd_pioneer_marketplace.py.
+
+The native HD settlers marketplace as_mainsquare_timberframed0 is re-rendered
+from Viktoria's original viktorias/3settlmarketplace/markeplace-BLENDER_263a.blend
+in https://github.com/unknown-horizons/gfx . The artwork and recovered original
+textures are CC BY-SA 3.0; the artist credits reused boxes, a barrel and a
+bucket from Kaschte's sailors marketplace. Original buildings, props,
+particles, camera and view mapping are retained. The wooden paths and ground
+are adapted to the existing SD layout: open outer edges, warm timber and a
+small soft earth patch beneath the well. The existing settlers-tier action
+set, world size and gameplay are unchanged. This derivative retains
+CC BY-SA 3.0 and credits the original artists.
+Render/install: development/render_hd_settler_marketplace.py and
+development/install_hd_settler_marketplace.py.
