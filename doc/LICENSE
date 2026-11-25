@@ -542,3 +542,16 @@ set, world size and gameplay are unchanged. This derivative retains
 CC BY-SA 3.0 and credits the original artists.
 Render/install: development/render_hd_settler_marketplace.py and
 development/install_hd_settler_marketplace.py.
+
+The native HD citizens marketplace as_mainsquare_stone0 is re-rendered from
+Janexx's original citizens_marketplace-BLENDER_276.blend in
+https://github.com/unknown-horizons/gfx/tree/master/janexx/buildings/Citizens%20marketplace .
+The source artwork is CC BY-SA 3.0 and credits Kaschte and Viktoria; the
+inherited statue also credits Inken in Viktoria's source licence. Stone-wall
+and pavement textures credited by Janexx to Crack.com and West are CC0.
+Original geometry, recovered textures, materials, camera and all four view
+mappings are retained at native 2x resolution. The existing citizens-tier
+action set, world size and gameplay are unchanged. This derivative retains
+CC BY-SA 3.0 and credits the original artists.
+Render/install: development/render_hd_citizen_marketplace.py and
+development/install_hd_citizen_marketplace.py.
