@@ -594,3 +594,18 @@ and gameplay. These adaptations and derived images retain the project's
 audiovisual CC BY-SA 3.0 licence and original artists' attribution.
 Render/install: development/render_hd_doctor.py and
 development/install_hd_doctor.py.
+
+The native HD bakery as_bakery0 is re-rendered from Unknownscribe's original
+unknownscribe/buildings/bakery/bakery.blend in
+https://github.com/unknown-horizons/gfx . The source is CC BY-SA 3.0 and
+credits yd's CC0 straw basket and Clint Bellanger's CC BY-SA 3.0 food pack.
+Recovered stone/ground maps are shared with Unknownscribe's weaponsmith
+sources, whose licence also credits Riidom (CC BY 3.0) for the medieval forge.
+Original geometry, materials, packed bread/wood/cloth maps, recovered image
+maps, camera/light rig and original halo smoke emitters are retained.
+Both actions, all 36 frames, eight-frame 500ms work cycle, footprint and
+production gameplay remain unchanged. Symmetric transparent padding retains
+original world density. These derivatives retain CC BY-SA 3.0 and the
+original artists' attribution.
+Render/install: development/render_hd_bakery.py and
+development/install_hd_bakery.py.
