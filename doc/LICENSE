@@ -649,3 +649,14 @@ packed ground map, camera/light rig, tent occlusion and seven stock rows are
 retained. Native rendering preserves the four original stock thresholds and
 world density; symmetric padding adds no gameplay footprint. Render/install:
 development/render_hd_brickyard.py and development/install_hd_brickyard.py.
+
+The native HD animated windmill as_windmill0 is faithfully re-rendered from
+janexx/buildings/windmill_sails/windmill-BLENDER-v277.blend in
+https://github.com/unknown-horizons/gfx . Janexx / Jana Weigel's parent
+LICENSE.txt publishes all work in that folder under CC BY-SA 3.0. The original
+windmill model is by Wentam; Janexx adapted the sails. Original geometry,
+procedural materials, packed project dirt map, original sails.png, camera/light
+rig and both sail/wheel animations are retained. The original 35-frame work
+sequence, duplicate endpoint and static idle/full poses are preserved; symmetric
+native padding does not change world size. Render/install:
+development/render_hd_windmill.py and development/install_hd_windmill.py.
