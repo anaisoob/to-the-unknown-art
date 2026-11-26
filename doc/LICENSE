@@ -638,3 +638,14 @@ transparent padding preserves original world density. These derivatives
 retain CC BY-SA 3.0 and the original artists' attribution.
 Render/install: development/render_hd_weaponsmith.py and
 development/install_hd_weaponsmith.py.
+
+The native HD brickyard as_brickyard0 and its four inventory overlays are
+faithfully re-rendered from Janexx / Jana Weigel's
+janexx/buildings/brickyard_overlays/uh_brickyard_overlays-BLENDER_v278.blend in
+https://github.com/unknown-horizons/gfx . Its adjacent LICENSE.txt explicitly
+licenses the blend and textures under CC BY-SA 3.0 and credits Terwarf for the
+original brickyard model and textures. Original geometry, procedural materials,
+packed ground map, camera/light rig, tent occlusion and seven stock rows are
+retained. Native rendering preserves the four original stock thresholds and
+world density; symmetric padding adds no gameplay footprint. Render/install:
+development/render_hd_brickyard.py and development/install_hd_brickyard.py.
