@@ -609,3 +609,16 @@ original world density. These derivatives retain CC BY-SA 3.0 and the
 original artists' attribution.
 Render/install: development/render_hd_bakery.py and
 development/install_hd_bakery.py.
+
+The native HD stonemason as_stonemason0 is re-rendered from Janexx's original
+janexx/buildings/stone mason/stone_mason-BLENDER-v277.blend in
+https://github.com/unknown-horizons/gfx . The source is CC BY-SA 3.0 and
+credits Kaschte for dirt textures (CC BY-SA 3.0 / GPL3) and Yughues for
+CC0 stone textures (https://opengameart.org/content/tilling-texture-pack-13).
+Original building geometry, procedural materials, recovered original image
+maps, camera/light rig and four view mappings are retained. Building layer 1
+is restored from the source saved in its buildmenu layer. Symmetric
+transparent padding preserves original world density, footprint and gameplay.
+These derivatives retain CC BY-SA 3.0 and the original artists' attribution.
+Render/install: development/render_hd_stonemason.py and
+development/install_hd_stonemason.py.
