@@ -622,3 +622,19 @@ transparent padding preserves original world density, footprint and gameplay.
 These derivatives retain CC BY-SA 3.0 and the original artists' attribution.
 Render/install: development/render_hd_stonemason.py and
 development/install_hd_stonemason.py.
+
+The native HD weaponsmith as_weaponsmith0 is re-rendered from Unknownscribe's
+original unknownscribe/buildings/weaponsmith/blacksmith.blend in
+https://github.com/unknown-horizons/gfx . The source is CC BY-SA 3.0 and
+credits Clint Bellanger's Kingdom Weapon Set (CC BY-SA 3.0,
+https://opengameart.org/content/kingdom-weapon-set) and Riidom's Medieval
+Forge (CC BY 3.0, https://opengameart.org/content/medieval-forge).
+The included forge credits also acknowledge Dim's CC BY 3.0 textures and
+Bart from OpenGameArt. Original geometry, materials, packed weapon maps,
+recovered original texture maps, camera/light rig and smoke emitters are
+retained. Both actions, all 36 frames, original 1400ms nominal work cycle,
+2x2 footprint and production gameplay remain unchanged. Symmetric
+transparent padding preserves original world density. These derivatives
+retain CC BY-SA 3.0 and the original artists' attribution.
+Render/install: development/render_hd_weaponsmith.py and
+development/install_hd_weaponsmith.py.
