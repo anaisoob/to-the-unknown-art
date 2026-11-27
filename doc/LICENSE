@@ -671,3 +671,16 @@ original dirt.png, grass HAIR and camera/light rig are retained. Native
 rendering preserves world density and the original 3x3 gameplay footprint.
 Render/install: development/render_hd_pioneer_warehouse.py and
 development/install_hd_pioneer_warehouse.py.
+
+The native HD citizens warehouse as_warehouse_citizens0 is faithfully re-rendered
+from Janexx / Jana Weigel's original
+janexx/buildings/warehouse/citizens/warehouse_citizens_BLENDER-v276.blend in
+https://github.com/unknown-horizons/gfx . The adjacent LICENSE.txt licenses the
+work under CC BY-SA 3.0 and credits Dauerflucher for warehouse parts, Crack.com
+for CC0 stone brick, and West for CC0 stone pavement and wood floor textures.
+Original geometry, cargo, packed maps, procedural materials, saved frame 0,
+camera and light rig are retained. Four native 384x384 views preserve the
+original 192x192 logical canvas, anchor, static timing and coastal footprint.
+Source/resources/provenance and original SD backups are retained externally.
+Render/install: development/render_hd_citizen_warehouse.py and
+development/install_hd_citizen_warehouse.py.
