@@ -684,3 +684,15 @@ original 192x192 logical canvas, anchor, static timing and coastal footprint.
 Source/resources/provenance and original SD backups are retained externally.
 Render/install: development/render_hd_citizen_warehouse.py and
 development/install_hd_citizen_warehouse.py.
+
+The native HD winery as_winery is faithfully re-rendered from Janexx / Jana
+Weigel's janexx/buildings/winery/winery.blend in
+https://github.com/unknown-horizons/gfx . The adjacent LICENSE.txt licenses the
+work under CC BY-SA 3.0 and credits Crack.com for CC0 stone brick, rubberduck
+for CC0 textures, yughues for CC0 wooden barrels, and unknownscribe for the
+CC BY-SA 3.0 ground texture. All original geometry, barrels, vines, image and
+procedural materials, scene layers, camera/light rig and saved frame are kept.
+Four native 256x256 views preserve the original 128x128 logical canvas, anchor,
+static timing and 2x2 footprint. Licensed source/resources/provenance and the
+original SD backups are retained externally.
+Render/install: development/render_hd_winery.py and development/install_hd_winery.py.
