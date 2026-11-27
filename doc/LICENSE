@@ -710,3 +710,18 @@ Twenty-eight native 384x384 frames preserve the original 192x192 logical canvas,
 anchor, five growth poses, 30-second work action, idle/full states and 3x3 footprint.
 Source/resources/provenance and original SD backups are retained externally.
 Render/install: development/render_hd_herbary.py and development/install_hd_herbary.py.
+
+The native HD cocoa field as_cocoafield0 is faithfully re-rendered from Janexx /
+Jana Weigel's janexx/agriculture/cocoafield/cacao_field-BLENDER-v276.blend in
+https://github.com/unknown-horizons/gfx . Its adjacent LICENSE.txt licenses the
+work under CC BY-SA 3.0. Original cocoa geometry, materials, cocoa_N normal map,
+layer-based growth stages and camera/light view are retained. The original earth2
+map is recovered from the adjacent Janexx spice-field textures with the same
+CC BY-SA 3.0 licence. The missing leave_N map belongs to an unused material slot
+on a hidden helper and is not replaced. Twenty-eight native 384x384 frames
+preserve the original 192x192 logical canvas and anchor, identical four headings,
+500ms idle/full states, 30-second work action and 3x3 footprint. The original
+48-logical-pixel vertical offset is reproduced through camera shift without
+changing geometry or scale. Source/resources/provenance and original SD backups
+are retained externally.
+Render/install: development/render_hd_cocoa.py and development/install_hd_cocoa.py.
