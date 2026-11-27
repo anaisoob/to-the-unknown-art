@@ -696,3 +696,17 @@ Four native 256x256 views preserve the original 128x128 logical canvas, anchor,
 static timing and 2x2 footprint. Licensed source/resources/provenance and the
 original SD backups are retained externally.
 Render/install: development/render_hd_winery.py and development/install_hd_winery.py.
+
+The native HD herbary as_herbary0 is faithfully re-rendered from
+unknownscribe/buildings/herbary/herbary.blend in
+https://github.com/unknown-horizons/gfx . The adjacent LICENSE.txt licenses the
+work under CC BY-SA 3.0 and credits the Blender Foundation's CC BY 3.0 low-poly
+trees, stumps and branches. All original plants, mushrooms, props, packed maps,
+procedural materials, growth F-curves, scene layers and camera/light rig are
+retained. The original dirt_texture1.png map is recovered from the existing
+Dauerflucher/Kaschte project texture shared with Janexx's stone mason source;
+the adjacent ground texture.png is retained as source evidence without substitution.
+Twenty-eight native 384x384 frames preserve the original 192x192 logical canvas,
+anchor, five growth poses, 30-second work action, idle/full states and 3x3 footprint.
+Source/resources/provenance and original SD backups are retained externally.
+Render/install: development/render_hd_herbary.py and development/install_hd_herbary.py.
