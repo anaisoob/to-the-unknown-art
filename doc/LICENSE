@@ -806,3 +806,17 @@ native 384x384 images preserve the original 192x192 logical canvas, anchor,
 cattle production and 3x3 footprint. Source/resources/provenance and SD backups
 are retained externally.
 Render/install: development/render_hd_cattlerun.py and development/install_hd_cattlerun.py.
+
+The native HD pigsty as_pigsty0 is faithfully re-rendered from Jana Weigel /
+Janexx's janexx/agriculture/pigsty/pigsty-BLENDER-v277.blend in
+https://github.com/unknown-horizons/gfx . Its adjacent LICENSE grants CC BY-SA3.0
+and credits the anonymous BlendSwap pig author (CC BY3.0), Duion's CC0 synthetic
+dirt and Lamoot's CC BY3.0 grass. Original geometry, pig rigs and keyframes,
+packed maps, materials, scene layers and camera/light rig are retained.
+Three hundred twenty-eight native 384x384 images preserve the original 192x192
+logical canvas, anchor, 81-frame/4-second animation per heading, 500ms idle,
+60-second production of four pigs and 3x3 footprint. Original first-frame quirks
+are preserved: work00 uses source25 at45deg and source80 in other views; idle
+uses source25 in all views. The unused external density-map reference is not
+substituted. Source/provenance and original SD backups are retained externally.
+Render/install: development/render_hd_pigsty.py and development/install_hd_pigsty.py.
