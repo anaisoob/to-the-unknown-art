@@ -897,3 +897,17 @@ Four native256x256 images preserve the logical128x128 canvas, original anchor,
 2x2 footprint,500msidle and shipped headings. Source, resources, provenance
 and original SD backups remain external. Render/install:
 development/render_hd_citizen_house.py and development/install_hd_citizen_house.py.
+
+The native HD wooden and stone barrier sets as_wall/as_claywall are rendered
+from Jana Weigel / Janexx's wall_wooden_276-BLENDER-v276.blend and
+wall_stone_BLENDER-v278.blend in janexx/buildings/wall/ at
+https://github.com/unknown-horizons/gfx . The Janexx root LICENSE.txt explicitly
+grants CC BY-SA3.0 for all work in that folder. Original geometry, procedural
+materials, camera/light rig, fifteen canonical layer groups and stone moss.png
+are retained. Source models, licence and moss map are blob verified. The wooden
+file's saved icon resolution is restored to the original game64x64canvas, then
+rendered natively at128x128. The source wooden straight ac deck has slightly
+different plank detail from shipped SD; its original source geometry is retained.
+All120frames preserve logical64x64,500ms,all connections and1x1footprints.
+Original SD backups, source mapping proof and provenance are retained externally.
+Render/install: development/render_hd_walls.py and development/install_hd_walls.py.
