@@ -911,3 +911,21 @@ different plank detail from shipped SD; its original source geometry is retained
 All120frames preserve logical64x64,500ms,all connections and1x1footprints.
 Original SD backups, source mapping proof and provenance are retained externally.
 Render/install: development/render_hd_walls.py and development/install_hd_walls.py.
+
+The native HD wooden signal fire as_signalfire_wooden0 is rendered from
+Manthus (Matthias Dittrich) / Unknown Horizons' wooden-signalfire-thin.blend,
+released as part of the CC BY-SA 3.0 source archive at
+https://opengameart.org/node/6094 (Coastal tent buildings and animated signal
+fire, 3D). The archived model is blob-identical to manthus/signalfire/
+wooden-signalfire-thin-BLENDER_v256.blend in https://github.com/unknown-horizons/gfx .
+Original stones/stones_bump maps are in the archive; original planks_a and
+dirt_texture1 maps are restored from that repository, with all blobs verified.
+Geometry, materials, particle dynamics and seeds remain original. The legacy
+HALO material sizes are copied to particle settings for modern Blender, and
+the original PNG alpha-premultiplied colour encoding is preserved at export.
+All sixteen source frames 60..135 (step5) are rendered at native128x256.
+The four headings share those frames exactly as in the original SD set.
+The logical64x128 canvas,1x1footprint,radius13 and1400msloop are unchanged.
+Source/archive/licence/resources/provenance and64SDbackups remain externally
+under external/uh-gfx/signalfire/. Render/install:
+development/render_hd_signal_fire.py and development/install_hd_signal_fire.py.
