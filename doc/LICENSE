@@ -820,3 +820,18 @@ are preserved: work00 uses source25 at45deg and source80 in other views; idle
 uses source25 in all views. The unused external density-map reference is not
 substituted. Source/provenance and original SD backups are retained externally.
 Render/install: development/render_hd_pigsty.py and development/install_hd_pigsty.py.
+
+The native HD sheep pasture as_pasture0 is faithfully re-rendered from Jana Weigel /
+Janexx's janexx/agriculture/new sheeps/newsheeps-BLENDER-v277.blend in
+https://github.com/unknown-horizons/gfx . Janexx's folder licence grants CC BY-SA3.0;
+the adjacent resource licence credits P0ss's CC BY-SA3.0 sheep model, arikel's CC0
+dirt, TinyWorlds' CC0 Mayflower, Kaschte's CC BY3.0 fabric and Lamoot's CC BY3.0
+dirt. Original sheep rigs/keyframes, geometry, packed maps, procedural materials,
+grass particles, scene layers and camera/light rig are retained. Eight hundred
+four native 384x384 images preserve the original 192x192 logical canvas, anchor,
+200-frame/10-second animation per heading, 500ms idle, 30-second wool production
+and 3x3 footprint. The first work image retains the original rendering quirk:
+source0 at45deg and source199 in other headings; idle uses source0 everywhere.
+Unused skin4.png and sheep-tex3.png references are not substituted.
+Source/provenance and original SD backups are retained externally.
+Render/install: development/render_hd_pasture.py and development/install_hd_pasture.py.
