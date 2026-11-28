@@ -749,3 +749,15 @@ footprint. The source script's additional layer has only the shared shadow catch
 and is not a growth stage in the game. Source/resources/provenance and original
 SD backups are retained externally.
 Render/install: development/render_hd_spicefield.py and development/install_hd_spicefield.py.
+
+The native HD blender's cottage as_blender0 is faithfully re-rendered from Janexx /
+Jana Weigel's janexx/buildings/blender/blender-BLENDER_v273.blend in
+https://github.com/unknown-horizons/gfx . Its adjacent LICENSE.txt licenses the work
+under CC BY-SA 3.0 and credits lauris71 (CC BY-SA 3.0 / GPL3), arikel (CC0) and
+unknownscribe (CC BY-SA 3.0 ground). Original geometry, condiment containers,
+procedural materials, dirt/ground/stone maps, scene layers and camera/light rig
+are retained. Four native 256x256 views preserve the original 128x128 logical
+canvas, anchor, 500ms static timing and 2x2 footprint. Existing ground/shadow
+contact with the 135/315 canvas edges is retained without padding or rescaling.
+Source/resources/provenance and original SD backups are retained externally.
+Render/install: development/render_hd_blender.py and development/install_hd_blender.py.
