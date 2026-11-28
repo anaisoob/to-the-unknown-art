@@ -33,3 +33,5 @@ actionsets:
     as_sunsail0:
   TIER.PIONEERS:
     as_church_wooden0:
+  TIER.SETTLERS:
+    as_clinker_church0:
