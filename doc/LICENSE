@@ -851,3 +851,15 @@ anchor, one-second animation and 6x6 footprint. Source/resources/provenance and
 original SD backups are retained externally.
 Render/install: development/render_hd_sailor_marketplace.py and
  development/install_hd_sailor_marketplace.py.
+
+The native HD ambient stumps as_treestumps0..3 are rendered from Jana Weigel /
+Janexx's treestumps-BLENDER-v278.blend in janexx/terrain/ambient_graphics/treestumps
+at https://github.com/unknown-horizons/gfx . The adjacent LICENSE.txt grants
+CC BY-SA 3.0 and credits Lamoot's CC BY 3.0 trees/stumps/branches:
+https://opengameart.org/content/low-poly-trees-stumps-branches . The original
+models and packed textures are copyright Blender Foundation / apricot.blender.org
+(Yo Frankie!), submitted by Lamoot. All four packed maps, original geometry,
+materials, camera/light rig and headings are preserved. Sixteen native 128x128
+images retain the logical 64x64 canvas, anchor and original idle duration.
+Source, licence, provenance and SD backups are retained externally.
+Render/install: development/render_hd_treestumps.py and development/install_hd_treestumps.py.
