@@ -863,3 +863,22 @@ materials, camera/light rig and headings are preserved. Sixteen native 128x128
 images retain the logical 64x64 canvas, anchor and original idle duration.
 Source, licence, provenance and SD backups are retained externally.
 Render/install: development/render_hd_treestumps.py and development/install_hd_treestumps.py.
+
+The five native HD road sets use CC0 1.0 Universal materials from Poly Haven:
+Sailors as_trail: Dirt, https://polyhaven.com/a/dirt
+Pioneers as_gravel_path: Gravel Floor, https://polyhaven.com/a/gravel_floor
+Settlers as_rough_stone_path: Cobblestone Floor 13, https://polyhaven.com/a/cobblestone_floor_13
+Citizens as_stone_path: Cobblestone Floor 08, https://polyhaven.com/a/cobblestone_floor_08
+Merchants as_flagstone_path: Stone Tiles 02, https://polyhaven.com/a/stone_tiles_02
+Material licence: https://polyhaven.com/license and
+https://creativecommons.org/publicdomain/zero/1.0/ . Original Unknown Horizons
+road alpha coverage is retained under the original artwork licences above;
+only RGB material detail and lighting are replaced. The original road authors'
+credits remain applicable to the resulting sprites. Three existing SD sets
+are replaced and two additional tier sets are added. All 300 images are native
+128x64 with the original logical64x32 footprint and 500ms duration.
+Reserved future Aristocrats material: Patterned Paving 02 (CC0),
+https://polyhaven.com/a/patterned_paving_02 ; not registered in active game tiers.
+Source maps/licences, provenance and SD masks are retained externally.
+Generation/install: development/make_hd_roads.py and development/install_hd_roads.py.
+See doc/hd-roads.md for the tier mappings and reserved avenue.

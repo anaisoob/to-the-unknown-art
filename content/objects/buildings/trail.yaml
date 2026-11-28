@@ -2,8 +2,11 @@ id: BUILDINGS.TRAIL
 name:
   TIER.SAILORS: _ Trail
   TIER.PIONEERS: _ Gravel Path
+  TIER.SETTLERS: _ Rough Cobblestone Path
   TIER.CITIZENS: _ Cobblestone Street
-# TIER.ARISTOCRATS: _ Avenue
+  TIER.MERCHANTS: _ Flagstone Street
+# Future TIER.ARISTOCRATS: Avenue, Poly Haven patterned_paving_02 (CC0).
+# See doc/hd-roads.md; do not enable a population tier above TIER.CURRENT_MAX.
 baseclass: path.Road
 radius: 0
 cost: 0
@@ -22,5 +25,9 @@ actionsets: #TODO Fix preview sets
     as_trail:
   TIER.PIONEERS:
     as_gravel_path:
+  TIER.SETTLERS:
+    as_rough_stone_path:
   TIER.CITIZENS:
     as_stone_path:
+  TIER.MERCHANTS:
+    as_flagstone_path:

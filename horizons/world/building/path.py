@@ -81,3 +81,10 @@ class Path(ComponentHolder):
 class Road(Path, BasicBuilding, BuildableLine):
 	"""Actual buildable road."""
 	layer = LAYERS.FIELDS
+
+	def load(self, db, worldid):
+		super().load(db, worldid)
+		# Older saves used gravel for Settlers and cobblestone for Merchants.
+		# Resolve the saved tier again now that each has its own road artwork.
+		# Path.init will select the connection action once neighbours are loaded.
+		self._action_set_id = self.get_random_action_set(level=self.level)
