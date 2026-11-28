@@ -776,3 +776,16 @@ views to the existing game headings. Missing flag/planks/tree image references
 are not used by any material texture slot and are not substituted.
 Source/provenance and original SD backups are retained externally.
 Render/install: development/render_hd_barracks.py and development/install_hd_barracks.py.
+
+The native HD public bath as_bath is faithfully re-rendered from Andrzej Bylicki /
+AndyMender's andymender/buildings/publicbath_BLENDER_278.blend in
+https://github.com/unknown-horizons/gfx . Its adjacent LICENSE.txt licenses the
+work under CC BY-SA 3.0 and credits Jana Weigel / Janexx for entrance and window
+modifications. Original geometry, pools, procedural Cycles materials, scene
+layers, camera/light rig and 128-sample rendering are retained. The original
+paving.png reference is recovered from Janexx's citizens marketplace resources;
+its adjacent CC BY-SA 3.0 licence credits West's CC0 stone pavement. Four native
+256x256 views preserve the original 128x128 logical canvas, anchor, 500ms static
+timing and 2x2 footprint. Plus-90-degree rig rotation preserves all game headings.
+Source/resources/provenance and original SD backups are retained externally.
+Render/install: development/render_hd_publicbath.py and development/install_hd_publicbath.py.
