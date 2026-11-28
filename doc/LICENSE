@@ -789,3 +789,20 @@ its adjacent CC BY-SA 3.0 licence credits West's CC0 stone pavement. Four native
 timing and 2x2 footprint. Plus-90-degree rig rotation preserves all game headings.
 Source/resources/provenance and original SD backups are retained externally.
 Render/install: development/render_hd_publicbath.py and development/install_hd_publicbath.py.
+
+The native HD cattle run as_cattlerun0 is faithfully re-rendered from Jana Weigel /
+Janexx's janexx/agriculture/cattlerun/cattlerun-BLENDER-v276.blend in
+https://github.com/unknown-horizons/gfx . Janexx's folder licence grants CC BY-SA
+3.0; the adjacent resource licence credits P0ss (CC BY-SA 3.0 animal source),
+qubodup (CC BY 3.0 grass texture), arikel (CC0 dirt), TinyWorlds (CC0 Mayflower),
+and Kaschte (CC BY 3.0 tent fabric). The original Mayflower texture is recovered
+from TinyWorlds/Yughues' CC0 archive at https://opengameart.org/content/mayflower .
+All original geometry, cow rigs and keyframes, particles, materials, texture maps,
+scene layers and camera/light rig are retained. The density map must exist at
+its saved path before loading the model, so Blender initializes the original
+grass hair correctly. No grass material replacement is used. Six hundred eight
+native 384x384 images preserve the original 192x192 logical canvas, anchor,
+150-frame/6-second animation in each heading, 500ms idle/full states, 40-second
+cattle production and 3x3 footprint. Source/resources/provenance and SD backups
+are retained externally.
+Render/install: development/render_hd_cattlerun.py and development/install_hd_cattlerun.py.
