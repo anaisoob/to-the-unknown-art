@@ -737,3 +737,15 @@ CC BY-SA 3.0 licence. Twenty-four native 384x384 frames preserve the original
 states, 30-second work action and 3x3 footprint. Source/resources/provenance and
 original SD backups are retained externally.
 Render/install: development/render_hd_hopfield.py and development/install_hd_hopfield.py.
+
+The native HD spice field as_spicefield0 is faithfully re-rendered from Janexx /
+Jana Weigel's janexx/agriculture/spice field/spice_field-BLENDER-v272.blend in
+https://github.com/unknown-horizons/gfx . Its adjacent LICENSE.txt licenses the
+work under CC BY-SA 3.0. Original geometry, procedural plant materials, earth2.png
+texture, layers 10..13 and camera/light rig are retained. Twenty-four native
+384x384 frames preserve the original 192x192 logical canvas and anchor, four
+headings and growth poses, 500ms idle/full states, 30-second work action and 3x3
+footprint. The source script's additional layer has only the shared shadow catcher
+and is not a growth stage in the game. Source/resources/provenance and original
+SD backups are retained externally.
+Render/install: development/render_hd_spicefield.py and development/install_hd_spicefield.py.
