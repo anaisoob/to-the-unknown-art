@@ -761,3 +761,18 @@ canvas, anchor, 500ms static timing and 2x2 footprint. Existing ground/shadow
 contact with the 135/315 canvas edges is retained without padding or rescaling.
 Source/resources/provenance and original SD backups are retained externally.
 Render/install: development/render_hd_blender.py and development/install_hd_blender.py.
+
+The native HD barracks as_barracks0 is faithfully re-rendered from Unknownscribe's
+unknownscribe/buildings/barracks/barracks.blend in
+https://github.com/unknown-horizons/gfx . Its adjacent LICENSE.txt licenses the
+work under CC BY-SA 3.0 and credits Clement Wu and Botanic (CC BY 3.0 or
+CC BY-SA 3.0), P0ss (CC BY-SA 3.0 training targets and weapon racks), and
+Clint Bellanger (CC BY-SA 3.0 Kingdom weapon set). All original geometry, training
+props, packed image maps, procedural materials, particles, scene layers and
+camera/light rig are retained. Four native 384x384 views preserve the original
+192x192 logical canvas, anchor, 500ms static timing and 3x3 footprint. The saved
+rig is offset by one heading; a 90-degree initial rotation aligns the native
+views to the existing game headings. Missing flag/planks/tree image references
+are not used by any material texture slot and are not substituted.
+Source/provenance and original SD backups are retained externally.
+Render/install: development/render_hd_barracks.py and development/install_hd_barracks.py.
