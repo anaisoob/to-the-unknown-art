@@ -835,3 +835,19 @@ source0 at45deg and source199 in other headings; idle uses source0 everywhere.
 Unused skin4.png and sheep-tex3.png references are not substituted.
 Source/provenance and original SD backups are retained externally.
 Render/install: development/render_hd_pasture.py and development/install_hd_pasture.py.
+
+The native HD sailors Main Square as_mainsquare0 is re-rendered from Jana Weigel /
+Janexx's janexx/buildings/Sailors merketplace/uh_sailor_main_square-BLENDER_v277.blend
+and master_loop.blend in https://github.com/unknown-horizons/gfx . The adjacent
+LICENSE grants CC BY-SA3.0 and credits Kaschte's original Main Square and Egore's
+market textures. Original Kaschte dirt_texture2.png and Unbenannt-1.jpg, and
+Egore marktstand_Cube.tga/marktstand_Plane.tga are used. The ground datablock's
+stale dirt1 path is resolved to dirt2 to match the shipped plaza. Original
+geometry, particles, materials and camera/light rig are retained, with a measured
+6.5-logical-pixel projection adjustment to align all four shipped views. The
+original sequence editor gamma-cross transition retains the 26-frame fire loop.
+One hundred four native 768x448 images preserve the logical 384x224 canvas,
+anchor, one-second animation and 6x6 footprint. Source/resources/provenance and
+original SD backups are retained externally.
+Render/install: development/render_hd_sailor_marketplace.py and
+ development/install_hd_sailor_marketplace.py.
