@@ -882,3 +882,18 @@ https://polyhaven.com/a/patterned_paving_02 ; not registered in active game tier
 Source maps/licences, provenance and SD masks are retained externally.
 Generation/install: development/make_hd_roads.py and development/install_hd_roads.py.
 See doc/hd-roads.md for the tier mappings and reserved avenue.
+
+The native HD Citizens house as_stonehouse0 is rendered from Jana Weigel /
+Janexx's janexx/buildings/Citizens house0-new/citizens_house_0-BLENDER-v277.blend
+at https://github.com/unknown-horizons/gfx . Its adjacent LICENSE.txt grants
+CC BY-SA3.0 and credits Kaschte's settler house parts, Crack.com stone1512.jpg
+(CC0, https://opengameart.org/content/stone-brick-wall-golgotha-stone1512jpg),
+and West's stone pavement (CC0, https://opengameart.org/node/8016). Original
+chimney_DiffuseColor.png, paving.png, stone1512.jpg and Janexx earth2.png are
+restored from the source archive, with all four blobs verified. Original
+geometry, procedural materials, layer visibility and camera/light rig remain.
+Unused PlanksOld0247_S.jpg and Trees0033_S.jpg references are not substituted.
+Four native256x256 images preserve the logical128x128 canvas, original anchor,
+2x2 footprint,500msidle and shipped headings. Source, resources, provenance
+and original SD backups remain external. Render/install:
+development/render_hd_citizen_house.py and development/install_hd_citizen_house.py.
