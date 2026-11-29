@@ -35,3 +35,7 @@ actionsets:
     as_church_wooden0:
   TIER.SETTLERS:
     as_clinker_church0:
+  TIER.CITIZENS:
+    as_church_andris0:
+  TIER.MERCHANTS:
+    as_cathedral_gnemegorl0:

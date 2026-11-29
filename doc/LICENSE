@@ -950,3 +950,22 @@ and500msidle are retained. Sources, original archive, licence/provenance,
 SD backups and raw native renders remain in external/uh-gfx/chapel/ and
 external/uh-gfx/pioneer-static/. Render/install:
 development/render_hd_chapel_tower.py and development/install_hd_chapel_tower.py.
+
+The Citizens church as_church_andris0 is adapted from "WIP Church Sketchfab"
+by Thomas Andris (thomas005), licensed Creative Commons Attribution 4.0:
+https://sketchfab.com/3d-models/wip-church-sketchfab-683bfd2b92f14620bf485ca7701c844a .
+The Merchants cathedral as_cathedral_gnemegorl0 is adapted from "Gothic cathedral"
+by Gnemegorl, also licensed Creative Commons Attribution 4.0:
+https://sketchfab.com/3d-models/gothic-cathedral-8b8f08c852e949ecba39ca0dd29448f0 .
+Licence: https://creativecommons.org/licenses/by/4.0/ (see CC-BY-4.0).
+Changes: imported the authors' converted glTF files, normalized scale and ground
+position, rotated the complete geometry for four isometric views, added game
+lighting and a transparent shadow catcher, and rendered native512x640 sprites
+for logical256x320 display. Original geometry, UVs, textures, normals and author
+material assignments (including intentionally flat-coloured materials) remain.
+The pavilion's existing2x2 gameplay footprint, faith production, costs and health
+are unchanged; only the two higher-tier visual mappings are added. The other
+three church variants remain. User-supplied archives, complete glTF resources,
+official API author/licence records, hashes and render reports remain under
+external/uh-gfx/higher-tier-churches/. Render/install:
+development/render_hd_tier_churches.py and development/install_hd_tier_churches.py.
