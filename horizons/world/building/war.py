@@ -19,7 +19,7 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
-from horizons.constants import WEAPONS
+from horizons.constants import TIER, WEAPONS
 from horizons.scheduler import Scheduler
 from horizons.util.tile_orientation import get_tile_alignment_action
 from horizons.world.building.buildable import BuildableLine, BuildableSingle
@@ -37,6 +37,21 @@ class Tower(BuildableSingle, StationaryWeaponHolder, BasicBuilding):
 		for weapon_type in self.__class__.POSSIBLE_WEAPONS:
 			for i in range(self.costs.get(weapon_type, 0)):
 				self.add_weapon_to_storage(weapon_type)
+
+	def load(self, db, worldid):
+		super().load(db, worldid)
+		self._refresh_tier_appearance()
+
+	def level_upgrade(self, lvl):
+		super().level_upgrade(lvl)
+		self._refresh_tier_appearance()
+
+	def _refresh_tier_appearance(self):
+		# Older saves retain the wooden look at every tier. Apply the new
+		# visual upgrade on load or a direct tier jump without changing stats.
+		if self.level >= TIER.SETTLERS and self._action_set_id == 'as_woodentower0':
+			self._action_set_id = self.__class__.get_random_action_set(self.level)
+			self.act(self._action, repeating=True)
 
 	def fire_all_weapons(self, dest, rotate=True):
 		super().fire_all_weapons(dest, rotate)

@@ -1,5 +1,5 @@
 id: BUILDINGS.WOODEN_TOWER
-name: _ Wooden Tower
+name: _ Defense Tower
 baseclass: war.Tower
 radius: 9
 cost: 10
@@ -20,3 +20,5 @@ components:
 actionsets:
   TIER.PIONEERS:
     as_woodentower0:
+  TIER.SETTLERS:
+    as_stonetower0:

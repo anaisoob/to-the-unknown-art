@@ -972,3 +972,22 @@ three church variants remain. User-supplied archives, complete glTF resources,
 official API author/licence records, hashes and render reports remain under
 external/uh-gfx/higher-tier-churches/. Render/install:
 development/render_hd_tier_churches.py and development/install_hd_tier_churches.py.
+
+The native HD stone defense tower as_stonetower0 is adapted from Sam's
+"Medieval Castles & Tiles", the standalone Cube.025 battlement module:
+https://opengameart.org/content/medieval-castles-tiles . Its geometry is CC0 1.0.
+The added stone material uses Poly Haven's Cobblestone Floor 13 (CC0 1.0):
+https://polyhaven.com/a/cobblestone_floor_13 and https://polyhaven.com/license .
+CC0 dedication: https://creativecommons.org/publicdomain/zero/1.0/ .
+The module keeps its geometry, is normalized to ground level and uniform size,
+receives box-projected stone and bump detail, and is rendered from four
+isometric directions with fixed lighting and a transparent shadow catcher.
+The rendered adaptation uses the project's CC BY-SA 3.0 media licence; the
+underlying CC0 model and texture remain public domain. Four native640x896
+sprites display as logical320x448 with the existing500msidle. Existing tower
+ID,2x2 footprint,costs,health3000,range9 and cannon behavior are retained.
+Pioneers keep the original wooden tower; Settlers and higher active tiers use
+the approved stone appearance. Original archives, licence pages, source/map
+hashes and approved comparison C renders remain in
+external/uh-gfx/stone-tower-candidates/. Render/install:
+development/render_hd_stone_tower.py and development/install_hd_stone_tower.py.
