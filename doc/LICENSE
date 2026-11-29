@@ -1002,3 +1002,15 @@ Sandstone Blocks 02, Clay Roof Tiles 03 and Medieval Wood (CC0 1.0,
 https://polyhaven.com/license ). Native 512x640 sprites, logical 256x320. Render/install:
 development/render_hd_border_chapel.py and development/install_hd_border_chapel.py.
 as_church_andris0 stays installed for saved games that show it, no tier uses it.
+
+The Settlers tower as_medievaltower0 is based on "Medieval Tower"
+(https://sketchfab.com/3d-models/medieval-tower-6c821f2aae3b4e8db5d94c6f48fb568b) by Den
+(https://sketchfab.com/dfomenco) licensed under CC-BY-4.0
+(https://creativecommons.org/licenses/by/4.0/, see CC-BY-4.0). Changes: scaled, roof
+tinted red, rendered to four native 640x896 sprites, logical 320x448.
+The Citizens tower as_castletower0 is the tower of "Medieval castle tower" by PineStudio
+(CC0 1.0, https://blendswap.com/blend/15619 ); its own images are not used, the stone is
+Poly Haven's White Sandstone Blocks 02 (CC0 1.0). Same sprite size. as_stonetower0 stays
+installed for saved games that show it, no tier uses it. Render/install:
+development/render_hd_medieval_tower.py, development/render_hd_castle_tower.py and
+development/install_hd_tier_towers.py.

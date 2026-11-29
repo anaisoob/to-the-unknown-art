@@ -21,4 +21,6 @@ actionsets:
   TIER.PIONEERS:
     as_woodentower0:
   TIER.SETTLERS:
-    as_stonetower0:
+    as_medievaltower0:
+  TIER.CITIZENS:
+    as_castletower0:

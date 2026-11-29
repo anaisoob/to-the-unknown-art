@@ -19,7 +19,7 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
-from horizons.constants import TIER, WEAPONS
+from horizons.constants import WEAPONS
 from horizons.scheduler import Scheduler
 from horizons.util.tile_orientation import get_tile_alignment_action
 from horizons.world.building.buildable import BuildableLine, BuildableSingle
@@ -47,9 +47,10 @@ class Tower(BuildableSingle, StationaryWeaponHolder, BasicBuilding):
 		self._refresh_tier_appearance()
 
 	def _refresh_tier_appearance(self):
-		# Older saves retain the wooden look at every tier. Apply the new
-		# visual upgrade on load or a direct tier jump without changing stats.
-		if self.level >= TIER.SETTLERS and self._action_set_id == 'as_woodentower0':
+		# Saves keep the look the tower had, and a direct tier jump may skip the tier with
+		# the look: take the one of the highest tier reached that has any. Stats stay.
+		tiers = [lvl for lvl in self.__class__.action_sets if lvl <= self.level]
+		if tiers and self._action_set_id not in self.__class__.action_sets[max(tiers)]:
 			self._action_set_id = self.__class__.get_random_action_set(self.level)
 			self.act(self._action, repeating=True)
 
