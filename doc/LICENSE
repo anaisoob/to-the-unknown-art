@@ -929,3 +929,24 @@ The logical64x128 canvas,1x1footprint,radius13 and1400msloop are unchanged.
 Source/archive/licence/resources/provenance and64SDbackups remain externally
 under external/uh-gfx/signalfire/. Render/install:
 development/render_hd_signal_fire.py and development/install_hd_signal_fire.py.
+
+The native HD starting chapel as_sunsail0 and wooden defense tower
+as_woodentower0 adapt the original Unknown Horizons project artwork by
+Andreas Lis (dauerflucher) and Matt Egeler (wentam), respectively, under the
+project's own-audiovisual-media CC BY-SA 3.0 declaration above. Their original
+sources are dauerflucher/buildings/chapel/uh_chapel.blend and
+wentam/buildings/tower-BLENDER-v258.blend at
+https://github.com/unknown-horizons/gfx . Source identity and authorship are
+confirmed against the archived chapel contribution and tower author commit
+5099b61791ce17bcc18f2c2a364529c4fa4e879d, and the corresponding shipped sprites.
+The model directories contain no separate licence notice; this attribution
+relies on the project's declaration for its own artwork, not a blanket licence
+for the gfx repository. Native renders preserve original geometry, procedural
+materials, packed tower dirt map, chapel cloth/dirt maps, four chapel source
+rotations and the tower's original shared heading. Screen-space chapel grass
+strand widths scale with resolution. Tower frame1 is cropped at twice the
+original y36 offset; logical128x128/128x208 canvases, anchors,2x2 footprints
+and500msidle are retained. Sources, original archive, licence/provenance,
+SD backups and raw native renders remain in external/uh-gfx/chapel/ and
+external/uh-gfx/pioneer-static/. Render/install:
+development/render_hd_chapel_tower.py and development/install_hd_chapel_tower.py.
