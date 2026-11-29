@@ -1015,6 +1015,15 @@ installed for saved games that show it, no tier uses it. Render/install:
 development/render_hd_medieval_tower.py, development/render_hd_castle_tower.py and
 development/install_hd_tier_towers.py.
 
+Only in the Godot port: the chicken run (as_chickenrun0) uses "Chicken - rigged"
+(https://sketchfab.com/3d-models/chicken-rigged-6e3b93c078114c52bfe4cfa08b9843eb) by Maf'j Alvarez
+(https://sketchfab.com/blujay) and "Chicken Coop (Free)"
+(https://sketchfab.com/3d-models/chicken-coop-free-360923e446994fe8a3db68e016cc57b1) by wolfgar74
+(https://sketchfab.com/wolfgar74), both licensed under CC-BY-4.0
+(https://creativecommons.org/licenses/by/4.0/, see CC-BY-4.0). Changes: the hens coloured, scaled
+and placed, their animations joined and blended, rendered with a fence, a trough and ground of
+Poly Haven's CC0 textures named below. The icons of eggs and hen are made for To The Unknown.
+
 CC0 asks for no credit; these authors are named as thanks. Authors of the Poly Haven
 textures and models (CC0 1.0, https://polyhaven.com ) named in this file:
   Clay Roof Tiles 03: Amal Kumar
