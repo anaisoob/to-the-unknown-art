@@ -992,3 +992,13 @@ the approved stone appearance. Original archives, licence pages, source/map
 hashes and approved comparison C renders remain in
 external/uh-gfx/stone-tower-candidates/. Render/install:
 development/render_hd_stone_tower.py and development/install_hd_stone_tower.py.
+
+The Citizens chapel as_chapel_bordertown0 is adapted from "Border town chapel" by
+zahir1372, licensed Creative Commons Attribution (CC-BY) on
+https://blendswap.com/blend/26400 . Changes: the scaffolding and the ground are
+removed, the nave is shortened to 62 percent, and every material is replaced: the
+images packed in the source are not used. The new ones are Poly Haven's White
+Sandstone Blocks 02, Clay Roof Tiles 03 and Medieval Wood (CC0 1.0,
+https://polyhaven.com/license ). Native 512x640 sprites, logical 256x320. Render/install:
+development/render_hd_border_chapel.py and development/install_hd_border_chapel.py.
+as_church_andris0 stays installed for saved games that show it, no tier uses it.
