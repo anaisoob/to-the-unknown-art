@@ -977,7 +977,7 @@ development/render_hd_tier_churches.py and development/install_hd_tier_churches.
 The native HD stone defense tower as_stonetower0 is adapted from Sam's
 "Medieval Castles & Tiles", the standalone Cube.025 battlement module:
 https://opengameart.org/content/medieval-castles-tiles . Its geometry is CC0 1.0.
-The added stone material uses Poly Haven's Cobblestone Floor 13 (CC0 1.0):
+The added stone material uses Poly Haven's Cobblestone Floor 13 (Rob Tuytel, CC0 1.0):
 https://polyhaven.com/a/cobblestone_floor_13 and https://polyhaven.com/license .
 CC0 dedication: https://creativecommons.org/publicdomain/zero/1.0/ .
 The module keeps its geometry, is normalized to ground level and uniform size,
@@ -998,7 +998,8 @@ zahir1372, licensed Creative Commons Attribution (CC-BY) on
 https://blendswap.com/blend/26400 . Changes: the scaffolding and the ground are
 removed, the nave is shortened to 62 percent, and every material is replaced: the
 images packed in the source are not used. The new ones are Poly Haven's White
-Sandstone Blocks 02, Clay Roof Tiles 03 and Medieval Wood (CC0 1.0,
+Sandstone Blocks 02 (Rob Tuytel), Clay Roof Tiles 03 (Amal Kumar) and Medieval Wood
+(Rob Tuytel), CC0 1.0 (
 https://polyhaven.com/license ). Native 512x640 sprites, logical 256x320. Render/install:
 development/render_hd_border_chapel.py and development/install_hd_border_chapel.py.
 as_church_andris0 stays installed for saved games that show it, no tier uses it.
@@ -1010,7 +1011,56 @@ The Settlers tower as_medievaltower0 is based on "Medieval Tower"
 tinted red, rendered to four native 640x896 sprites, logical 320x448.
 The Citizens tower as_castletower0 is the tower of "Medieval castle tower" by PineStudio
 (CC0 1.0, https://blendswap.com/blend/15619 ); its own images are not used, the stone is
-Poly Haven's White Sandstone Blocks 02 (CC0 1.0). Same sprite size. as_stonetower0 stays
+Poly Haven's White Sandstone Blocks 02 (Rob Tuytel, CC0 1.0). Same sprite size. as_stonetower0 stays
 installed for saved games that show it, no tier uses it. Render/install:
 development/render_hd_medieval_tower.py, development/render_hd_castle_tower.py and
 development/install_hd_tier_towers.py.
+
+CC0 asks for no credit; these authors are named as thanks. Authors of the Poly Haven
+textures and models (CC0 1.0, https://polyhaven.com ) named in this file:
+  Clay Roof Tiles 03: Amal Kumar
+  https://polyhaven.com/a/clay_roof_tiles_03
+  Cobblestone Floor 08: Rob Tuytel
+  https://polyhaven.com/a/cobblestone_floor_08
+  Cobblestone Floor 13: Rob Tuytel
+  https://polyhaven.com/a/cobblestone_floor_13
+  Dirt: Charlotte Baglioni
+  https://polyhaven.com/a/dirt
+  Dirt Floor: eye-candy.xyz
+  https://polyhaven.com/a/dirt_floor
+  Fir Sapling: Rob Tuytel, Rico Cilliers
+  https://polyhaven.com/a/fir_sapling
+  Fir Sapling Medium: Rob Tuytel, Rico Cilliers
+  https://polyhaven.com/a/fir_sapling_medium
+  Fir Tree 01: Rob Tuytel, Rico Cilliers
+  https://polyhaven.com/a/fir_tree_01
+  Forest Ground 04: Rob Tuytel, Rico Cilliers
+  https://polyhaven.com/a/forest_ground_04
+  Grass Ground: Charlotte Baglioni
+  https://polyhaven.com/a/grass_ground
+  Gravel Floor: Jenelle van Heerden, Matterfield
+  https://polyhaven.com/a/gravel_floor
+  Hessian 230: colormass, Rico Cilliers
+  https://polyhaven.com/a/hessian_230
+  Island Tree 01: Rob Tuytel, Rico Cilliers
+  https://polyhaven.com/a/island_tree_01
+  Island Tree 02: Rob Tuytel, Rico Cilliers
+  https://polyhaven.com/a/island_tree_02
+  Medieval Wood: Rob Tuytel
+  https://polyhaven.com/a/medieval_wood
+  Pine Sapling Medium: Rob Tuytel, Rico Cilliers
+  https://polyhaven.com/a/pine_sapling_medium
+  Pine Sapling Small: Rob Tuytel, Rico Cilliers
+  https://polyhaven.com/a/pine_sapling_small
+  Pine Tree 01: Rob Tuytel, Rico Cilliers
+  https://polyhaven.com/a/pine_tree_01
+  Rough Linen: colormass, Rico Cilliers
+  https://polyhaven.com/a/rough_linen
+  Stone Tiles 02: Charlotte Baglioni
+  https://polyhaven.com/a/stone_tiles_02
+  Tree Small 02: Rico Cilliers
+  https://polyhaven.com/a/tree_small_02
+  Weathered Planks: Dario Barresi, Dimitrios Savva
+  https://polyhaven.com/a/weathered_planks
+  White Sandstone Blocks 02: Rob Tuytel
+  https://polyhaven.com/a/white_sandstone_blocks_02
