@@ -963,6 +963,9 @@ position, rotated the complete geometry for four isometric views, added game
 lighting and a transparent shadow catcher, and rendered native512x640 sprites
 for logical256x320 display. Original geometry, UVs, textures, normals and author
 material assignments (including intentionally flat-coloured materials) remain.
+The Citizens church's original deep display pedestal is compressed into a
+thin ground-level paving pad; the church body is lowered onto it with its
+geometry and proportions retained.
 The pavilion's existing2x2 gameplay footprint, faith production, costs and health
 are unchanged; only the two higher-tier visual mappings are added. The other
 three church variants remain. User-supplied archives, complete glTF resources,

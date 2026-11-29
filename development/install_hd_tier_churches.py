@@ -28,6 +28,11 @@ def main():
         assert report['logical_pixels'] == [256, 320]
         assert report['ground_anchor_pixels'] == [256, 512]
         assert report['materials_unchanged']
+        if folder == 'citizens-wip-church':
+            base = report['base_adaptation']
+            assert set(base['objects']) == {'Plane.010_Dirt_0', 'Plane.010_Wall_Stone_2_0'}
+            assert base['flat_height_tile_units'] == .012
+            assert base['body_geometry_and_scale_preserved']
         source = Path(report['source'])
         assert digest(source) == report['source_sha256']
         data = json.loads(source.read_text())

@@ -29,11 +29,38 @@ center = Vector(((minimum.x+maximum.x)/2, (minimum.y+maximum.y)/2, minimum.z))
 # later tier. The gameplay footprint remains the existing 2x2 pavilion.
 ground_extent = 2.2 if args.asset == 'citizens' else 3.4
 factor = ground_extent / max(maximum.x-minimum.x, maximum.y-minimum.y)
+base_adaptation = None
+base_meshes = []
+if args.asset == 'citizens':
+    # The source is mounted on a deep display pedestal. Keep its paving and
+    # textures, but compress only those two primitives into a ground-level pad.
+    # The church body keeps its original proportions and is lowered to the pad.
+    base_names = {'Plane.010_Dirt_0', 'Plane.010_Wall_Stone_2_0'}
+    base_meshes = [o for o in meshes if o.name in base_names]
+    assert {o.name for o in base_meshes} == base_names
+    base_corners = [o.matrix_world @ Vector(c) for o in base_meshes for c in o.bound_box]
+    bottom = min(v.z for v in base_corners)
+    top = max(v.z for v in base_corners)
+    pad_height = .012
+    original_height = (top-bottom)*factor
+    assert original_height > pad_height
+    center.z = top - pad_height/factor
+    base_adaptation = {'objects': sorted(base_names), 'source_bottom': bottom,
+                       'source_top': top, 'original_height_tile_units': original_height,
+                       'flat_height_tile_units': pad_height,
+                       'body_geometry_and_scale_preserved': True}
 normalise = Matrix.Scale(factor, 4) @ Matrix.Translation(-center)
 originals = {o.name: o.matrix_world.copy() for o in meshes}
 for o in meshes:
     o.parent = None
     o.matrix_world = normalise @ originals[o.name]
+if base_adaptation:
+    lower = (base_adaptation['source_bottom']-center.z)*factor
+    compression = pad_height/original_height
+    flatten = Matrix.Diagonal((1, 1, compression, 1))
+    flatten.translation.z = -lower*compression
+    for o in base_meshes:
+        o.matrix_world = flatten @ o.matrix_world
 transforms = {o.name: o.matrix_world.copy() for o in meshes}
 scene.render.engine = 'CYCLES'
 scene.cycles.device = 'CPU'
@@ -83,6 +110,7 @@ report = {'source': str(source), 'source_sha256': hashlib.sha256(source.read_byt
           'normalisation_factor': factor, 'ground_long_axis_in_tile_units': ground_extent,
           'native_pixels': [512, 640], 'logical_pixels': [256, 320],
           'ground_anchor_pixels': [256, 512], 'materials_unchanged': True,
+          'base_adaptation': base_adaptation,
           'frames': []}
 for index, angle in enumerate((45, 135, 225, 315)):
     rotation = Matrix.Rotation(math.radians(90*index), 4, 'Z')
