@@ -1185,3 +1185,13 @@ kaschte/buildings/textures and preserves the four views and four growth stages.
 The derivative retains CC BY-SA 3.0 under the original project's licensing of
 its own audiovisual media.
 Render/install: development/render_hd_vineyard.py and development/install_hd_vineyard.py.
+
+The native HD alvearies as_alvearies0 are rerendered from the original alvearies.blend
+by Fabian Riedel (Kaschte) in kaschte/buildings/fields at
+https://github.com/unknown-horizons/gfx . The same author contributed the shipped
+bee loop in df9b55084 and c9d4bf76d. The rerender uses the original packed flower
+maps and the project's dirt_texture1.png from kaschte/buildings/textures.
+It retains the 20-frame, two-second bee loop in all four views.
+The derivative retains CC BY-SA 3.0 under the original project's licensing of
+its own audiovisual media.
+Render/install: development/render_hd_alvearies.py and development/install_hd_alvearies.py.
