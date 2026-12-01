@@ -1148,3 +1148,12 @@ as the tobacconist. This derivative retains the project's own audiovisual
 media CC BY-SA 3.0 licence.
 Render/install: development/render_hd_butchery.py and
 development/install_hd_butchery.py.
+
+The native HD distillery as_distillery0 is rerendered from the original
+manthus/destillery/destilliry-BLENDER_v256.blend by Manthus (Matthias
+Dittrich) in https://github.com/unknown-horizons/gfx . Game commit e55dc9bfd
+introduced his artwork and GreyGhost rerendered it in 516d43055. The HD
+version retains the original scenery and smoke states and the project's own
+audiovisual media CC BY-SA 3.0 licence.
+Render/install: development/render_hd_distillery.py and
+development/install_hd_distillery.py.
