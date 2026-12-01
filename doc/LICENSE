@@ -1166,3 +1166,13 @@ added the full view as the last work frame in 4dc7c48a7. The derivative
 retains the project's own audiovisual media CC BY-SA 3.0 licence.
 Render/install: development/render_hd_salt_ponds.py and
 development/install_hd_salt_ponds.py.
+
+The native HD tobacco field as_tobaccofield0 is rerendered from the original
+tobacco_field-BLENDER-v259.blend and earth2.png in orakeldel/tobacco_field at
+https://github.com/unknown-horizons/gfx . orakeldel contributed the original game
+sprites in e317af9e3 and fcac94e2a. The derivative retains CC BY-SA 3.0 under the
+original project's licence for its own audiovisual media. It preserves four
+headings, five growth stages over 30 seconds, and the 45-degree mature view's
+crop. The archived full-field emitter places the plants slightly differently.
+Render/install: development/render_hd_tobacco_field.py and
+development/install_hd_tobacco_field.py.
