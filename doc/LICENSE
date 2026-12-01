@@ -1121,3 +1121,13 @@ credits his original contribution. The rerender uses the original scene and
 packed dirt texture and retains the project's own audiovisual CC BY-SA 3.0
 licence. Render/install: development/render_hd_storage_hut.py and
 development/install_hd_storage_hut.py.
+
+The native HD ruined tent as_ruined_tent0 is rerendered from the original
+kaschte/buildings/uh_sailor_tent_ruin-BLENDER_v249.blend by Fabian Riedel
+(Kaschte) in https://github.com/unknown-horizons/gfx . The artist submitted
+the shipped artwork in game commit 7136d3e69. The original project maps and
+remaining original grass are rendered in Blender 2.49b. The missing legacy
+weaver library link leaves one linked patch absent. This derivative retains
+the project's own audiovisual media CC BY-SA 3.0 licence.
+Render/install: development/render_hd_ruined_tent.py and
+development/install_hd_ruined_tent.py.
