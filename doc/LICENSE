@@ -1157,3 +1157,12 @@ version retains the original scenery and smoke states and the project's own
 audiovisual media CC BY-SA 3.0 licence.
 Render/install: development/render_hd_distillery.py and
 development/install_hd_distillery.py.
+
+The native HD salt ponds as_saltponds0 are rerendered from the original
+orakeldel/salt_ponds/salt_ponds.blend and its adjacent salt.png by orakeldel
+in https://github.com/unknown-horizons/gfx (commit 3ab18013e8). The artist
+submitted the shipped work stages in game commit fcac94e2a. Thomas Kinnen
+added the full view as the last work frame in 4dc7c48a7. The derivative
+retains the project's own audiovisual media CC BY-SA 3.0 licence.
+Render/install: development/render_hd_salt_ponds.py and
+development/install_hd_salt_ponds.py.
