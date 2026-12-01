@@ -1176,3 +1176,12 @@ headings, five growth stages over 30 seconds, and the 45-degree mature view's
 crop. The archived full-field emitter places the plants slightly differently.
 Render/install: development/render_hd_tobacco_field.py and
 development/install_hd_tobacco_field.py.
+
+The native HD vineyard as_vineyard0 is rerendered from the original vineyard.blend
+by Fabian Riedel (Kaschte) in kaschte/buildings/fields at
+https://github.com/unknown-horizons/gfx . The same author contributed the shipped
+sprites in c4800701b. It uses the original project's dirt_texture1.png from
+kaschte/buildings/textures and preserves the four views and four growth stages.
+The derivative retains CC BY-SA 3.0 under the original project's licensing of
+its own audiovisual media.
+Render/install: development/render_hd_vineyard.py and development/install_hd_vineyard.py.
