@@ -1139,3 +1139,12 @@ fcac94e2a records the artist's original contribution. This derivative retains
 the project's own audiovisual media CC BY-SA 3.0 licence.
 Render/install: development/render_hd_tobacconist.py and
 development/install_hd_tobacconist.py.
+
+The native HD butchery as_butchery0 is rerendered from the original
+orakeldel/butchery/butchery-BLENDER-v259.blend by orakeldel in
+https://github.com/unknown-horizons/gfx . The artist submitted its original
+sprites in game commit fcac94e2a. The model uses the same original dirt.png
+as the tobacconist. This derivative retains the project's own audiovisual
+media CC BY-SA 3.0 licence.
+Render/install: development/render_hd_butchery.py and
+development/install_hd_butchery.py.
