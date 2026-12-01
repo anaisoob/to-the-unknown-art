@@ -1113,3 +1113,11 @@ and six work states. The Riidom forge and Dim/Bart textures retain their
 CC BY 3.0 terms and attribution as in the toolmaker entry.
 Render/install: development/render_hd_smeltery.py and
 development/install_hd_smeltery.py.
+
+The native HD Pioneer storage hut as_storagetent1 is rerendered from the
+original wentam/buildings/storage/t2_storage-BLENDER-v258.blend by Matt Egeler
+(wentam) in https://github.com/unknown-horizons/gfx . Game commit 552672dd4
+credits his original contribution. The rerender uses the original scene and
+packed dirt texture and retains the project's own audiovisual CC BY-SA 3.0
+licence. Render/install: development/render_hd_storage_hut.py and
+development/install_hd_storage_hut.py.
