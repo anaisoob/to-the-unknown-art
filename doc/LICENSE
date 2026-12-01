@@ -1102,3 +1102,14 @@ retains the project's own audiovisual media CC BY-SA 3.0 licence and original
 artists' attribution; no blanket licence is assumed for other gfx sources.
 Render/install: development/render_hd_charcoal.py and
 development/install_hd_charcoal.py.
+
+The native HD smeltery as_smeltery0 is rerendered from the original
+manthus/smeltery/smeltery13-BLENDER_v256.blend by Manthus (Matthias Dittrich)
+in https://github.com/unknown-horizons/gfx (commit 312a9c7f). UnknownScribe
+(Daniel Stephens) and Kilian contributed the shipped rerender and completed
+its work sequence (game commits 09d1aafb8 and 11cec4f96). This derivative
+retains the project's CC BY-SA 3.0 audiovisual licence, original building
+and six work states. The Riidom forge and Dim/Bart textures retain their
+CC BY 3.0 terms and attribution as in the toolmaker entry.
+Render/install: development/render_hd_smeltery.py and
+development/install_hd_smeltery.py.
