@@ -1089,3 +1089,16 @@ its Dim/Bart textures are credited in the weaponsmith entry above and retain
 their original CC BY 3.0 terms. There is no blanket licence claim for gfx.
 Render/install: development/render_hd_toolmaker.py and
 development/install_hd_toolmaker.py.
+
+The native HD charcoal burner as_charcoal_burning0 is re-rendered from Manthus
+(Matthias Dittrich)'s original manthus/charcoal-pile/coal-BLENDER_v256.blend
+in https://github.com/unknown-horizons/gfx . UnknownScribe (Daniel Stephens)
+contributed the original game's later rerender, credited by commit f05318e29.
+Original geometry, materials and the adjacent project's Rooftiles.jpg,
+Rooftiles1.jpg and texture-rotation2.png maps are retained. The seven original
+production stages and rectangular-footprint projections remain unchanged;
+legacy HALO sizes are restored for the native renderer. This derivative
+retains the project's own audiovisual media CC BY-SA 3.0 licence and original
+artists' attribution; no blanket licence is assumed for other gfx sources.
+Render/install: development/render_hd_charcoal.py and
+development/install_hd_charcoal.py.
