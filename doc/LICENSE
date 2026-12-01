@@ -1074,3 +1074,18 @@ textures and models (CC0 1.0, https://polyhaven.com ) named in this file:
   https://polyhaven.com/a/weathered_planks
   White Sandstone Blocks 02: Rob Tuytel
   https://polyhaven.com/a/white_sandstone_blocks_02
+
+The native HD toolmaker as_toolmaker0 is re-rendered from Manthus (Matthias
+Dittrich)'s original manthus/smith/smith-HOUSE15-BLENDER_v256.blend in
+https://github.com/unknown-horizons/gfx . UnknownScribe (Daniel Stephens)
+contributed the original game's later rerender (commit 09d1aafb8).
+The model is identified by its author's gfx commit 312a9c7f and the matching
+shipped building, as documented in the project's issue 906. This derivative
+retains the project's own audiovisual media CC BY-SA 3.0 licence, original
+geometry, procedural materials, dirt map and eight-frame smoke sequence.
+The selected earth-yard appearance preserves the source's missing-pavement-map
+fallback; no replacement pavement image is used. Riidom's medieval forge and
+its Dim/Bart textures are credited in the weaponsmith entry above and retain
+their original CC BY 3.0 terms. There is no blanket licence claim for gfx.
+Render/install: development/render_hd_toolmaker.py and
+development/install_hd_toolmaker.py.
