@@ -1131,3 +1131,11 @@ weaver library link leaves one linked patch absent. This derivative retains
 the project's own audiovisual media CC BY-SA 3.0 licence.
 Render/install: development/render_hd_ruined_tent.py and
 development/install_hd_ruined_tent.py.
+
+The native HD tobacconist as_tobacconist0 is rerendered from the original
+orakeldel/tobacconist/tobacconist-BLENDER-v259.blend and its adjacent dirt.png
+by orakeldel in https://github.com/unknown-horizons/gfx . Game commit
+fcac94e2a records the artist's original contribution. This derivative retains
+the project's own audiovisual media CC BY-SA 3.0 licence.
+Render/install: development/render_hd_tobacconist.py and
+development/install_hd_tobacconist.py.
