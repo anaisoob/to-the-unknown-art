@@ -1249,3 +1249,13 @@ introduced in 7a953d07d and retains the original audiovisual CC BY-SA 3.0
 licence and attribution.
 Render/install: development/render_hd_saline_placeholder.py and
 development/install_hd_saline_placeholder.py.
+
+The native HD Settlers warehouse as_warehouse_settler0 uses Daniel Stephens'
+(UnknownScribe) unknownscribe/buildings/warehouse/warehouse.blend at
+https://github.com/unknown-horizons/gfx . The source licence credits Egore and
+Dauerflucher. The rerender uses the original packed ground and roof maps and
+the project's Unbenannt-1.jpg sail map. The shed roof is reconstructed from
+the source's roof tiles and the plaster uses the archived diffuse colour.
+The derivative retains the original CC BY-SA 3.0 licence.
+Render/install: development/render_hd_settler_warehouse.py and
+development/install_hd_settler_warehouse.py.
