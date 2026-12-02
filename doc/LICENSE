@@ -1195,3 +1195,13 @@ It retains the 20-frame, two-second bee loop in all four views.
 The derivative retains CC BY-SA 3.0 under the original project's licensing of
 its own audiovisual media.
 Render/install: development/render_hd_alvearies.py and development/install_hd_alvearies.py.
+
+The native HD potato field as_potatofield0 is rerendered from Dauerflucher's
+original dauerflucher/buildings/farm/uh_farm.blend and its earth.png texture at
+https://github.com/unknown-horizons/gfx . Dauerflucher contributed the shipped
+sprites in adfae97c4. The rerender uses the original field, potato strands and
+flowers, with the archived strands shortened to reproduce each growth stage.
+The derivative retains CC BY-SA 3.0 under the original project's licensing of
+its own audiovisual media.
+Render/install: development/render_hd_potato_field.py and
+development/install_hd_potato_field.py.
