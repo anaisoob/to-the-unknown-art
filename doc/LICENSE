@@ -1259,3 +1259,11 @@ the source's roof tiles and the plaster uses the archived diffuse colour.
 The derivative retains the original CC BY-SA 3.0 licence.
 Render/install: development/render_hd_settler_warehouse.py and
 development/install_hd_settler_warehouse.py.
+
+The native HD stone pit as_stone_pit0 uses Jana Weigel (Janexx)'s original
+stone deposit scene cited above. Its crane, ladder, tools and barrow are
+reconstructed from Janexx's four shipped stone pit views (d985796b2). The
+original terrain, stone geometry and textures are reused under the stone
+deposit attribution above. The derivative retains CC BY-SA 3.0.
+Render/install: development/render_hd_stone_pit.py and
+development/install_hd_stone_pit.py.
