@@ -1225,3 +1225,13 @@ The derivative retains CC BY-SA 3.0 under the original project's licensing of
 its own audiovisual media.
 Render/install: development/render_hd_corn_field.py and
 development/install_hd_corn_field.py.
+
+The native HD ground-level signal fire as_signalfire0 is rerendered from
+dauerflucher/buildings/signalfire/signalfire-II-BLENDER_v248.blend by Andreas
+Lis (Dauerflucher) at https://github.com/unknown-horizons/gfx . The rerender
+uses the original planks_a, stones and stones_bump maps and preserves the
+particle animation and frame sequence contributed in 0be5dc3f8.
+The derivative retains CC BY-SA 3.0 under the original project's licensing of
+its own audiovisual media.
+Render/install: development/render_hd_ground_signal_fire.py and
+development/install_hd_ground_signal_fire.py.
