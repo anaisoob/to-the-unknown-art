@@ -1235,3 +1235,8 @@ The derivative retains CC BY-SA 3.0 under the original project's licensing of
 its own audiovisual media.
 Render/install: development/render_hd_ground_signal_fire.py and
 development/install_hd_ground_signal_fire.py.
+
+The native HD rubble sprites as_rubble0 through as_rubble3 use the original
+procedural cuts, ash, timber and masonry in development/make_rubble.py, now
+rendered over the native HD tent ruin. They retain the same CC BY-SA 3.0
+licence and attribution as the tent ruin above.
