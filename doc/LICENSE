@@ -1215,3 +1215,13 @@ The derivative retains CC BY-SA 3.0 under the original project's licensing of
 its own audiovisual media.
 Render/install: development/render_hd_sugar_field.py and
 development/install_hd_sugar_field.py.
+
+The native HD corn field as_cornfield0 is rerendered from the original
+wentam/buildings/wheat-BLENDER-v261.blend by Matt Egeler (Wentam) at
+https://github.com/unknown-horizons/gfx . The game credits the shipped graphics
+to Wentam in 722c2eab8. The rerender uses the original earth2.png from
+orakeldel/tobacco_field and the scene's four views and four growth stages.
+The derivative retains CC BY-SA 3.0 under the original project's licensing of
+its own audiovisual media.
+Render/install: development/render_hd_corn_field.py and
+development/install_hd_corn_field.py.
