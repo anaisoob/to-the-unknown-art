@@ -1205,3 +1205,13 @@ The derivative retains CC BY-SA 3.0 under the original project's licensing of
 its own audiovisual media.
 Render/install: development/render_hd_potato_field.py and
 development/install_hd_potato_field.py.
+
+The native HD sugarcane field as_sugarfield0 is rerendered from the original
+kaschte/buildings/uh_pioneer_farm.blend by Fabian Riedel (Kaschte) at
+https://github.com/unknown-horizons/gfx . The shipped sprites are credited to
+Kaschte in 270749e99. The original ground textures, leaves, stalks and flowers
+are retained. The work poses are reconstructed from the original strands.
+The derivative retains CC BY-SA 3.0 under the original project's licensing of
+its own audiovisual media.
+Render/install: development/render_hd_sugar_field.py and
+development/install_hd_sugar_field.py.
