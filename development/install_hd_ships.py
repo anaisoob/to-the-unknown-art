@@ -3,7 +3,7 @@
 
 	uv run --no-project --with numpy --with pillow python -m development.install_hd_ships SHIP RENDERED
 
-SHIP is frigate, pirate or fisher; RENDERED the output of development/render_hd_<ship>.py
+SHIP is frigate, pirate, fisher or trader; RENDERED the output of development/render_hd_<ship>.py
 (idle/<r>/0@2x.png and the ship's animations). Idle and move are the same still image where
 the SD set has one move frame; the sinking is made from the idle image by make_sink_frames.
 The SD frames are kept, with their hashes, under external/uh-gfx/<set>/original-sd
@@ -32,6 +32,7 @@ SETS = {
 		'fire_left': ['%02d' % i for i in range(42)], 'fire_right': ['%02d' % i for i in range(42)]})},
 	'pirate': {s: ('pirates', 448, {'move': ['%04d' % i for i in range(16)]}) for s in ('as_pirate0', 'as_pirate1')},
 	'fisher': {'as_fisher0': ('fishers', 128, {})},
+	'trader': {'as_trader0': ('freetraders', 528, {})},
 }
 
 
