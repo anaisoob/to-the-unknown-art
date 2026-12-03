@@ -1278,3 +1278,13 @@ retains CC BY-SA 3.0.
 Source: https://github.com/unknown-horizons/gfx/tree/master/janexx/buildings/cannonfoundry
 Render/install: development/render_hd_cannon_foundry.py and
 development/install_hd_cannon_foundry.py.
+
+The native HD settler house as_house0 adapts Fabian Riedel (Kaschte)'s
+uh_settler_house_01-BLENDER-v257.blend from the Unknown Horizons graphics
+repository. The in-game thatched house reference includes later revisions
+by Matt Egeler (Wentam). This adaptation rebuilds the roof and the well
+cover and uses Thatch Roof Angled by Dimitrios Savva and Rob Tuytel (CC0 1.0,
+https://polyhaven.com/a/thatch_roof_angled). This derivative retains the
+project's audiovisual CC BY-SA 3.0 licence.
+Render/install: development/render_hd_settler_thatch.py and
+development/install_hd_settler_thatch.py.
