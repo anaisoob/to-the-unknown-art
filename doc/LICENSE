@@ -1288,3 +1288,13 @@ https://polyhaven.com/a/thatch_roof_angled). This derivative retains the
 project's audiovisual CC BY-SA 3.0 licence.
 Render/install: development/render_hd_settler_thatch.py and
 development/install_hd_settler_thatch.py.
+
+The native HD brewery as_brewery0 reconstructs UnknownScribe's original
+shed, copper vessels and work animation from the shipped game sprites.
+The casks use the mesh and materials from Jana Weigel (Janexx)'s brewery
+menu icon, licensed CC BY-SA 3.0 and credited to Yughues's CC0 Wood
+Barrels Pack. The wood, stone and dirt maps are Medieval Wood, Cobblestone
+Floor 08 and Dirt Floor from Poly Haven, licensed CC0 1.0.
+The derivative retains the project's audiovisual CC BY-SA 3.0 licence.
+Render/install: development/render_hd_brewery.py and
+development/install_hd_brewery.py.
