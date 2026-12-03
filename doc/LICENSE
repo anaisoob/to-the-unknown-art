@@ -227,6 +227,10 @@ development/render_hd_fisher.py from Dauerflucher's original scene
 dauerflucher/units/oa_boat-BLENDER_v246.blend (its later version v248) in the same
 repository. The same cameras at twice the pixels; the sinking frames are made from the new
 images by development/make_sink_frames.py, installed by development/install_hd_ships.py.
+The HD frigate in content/gfx/units/ships/frigate/as_frigate0/ is rendered by
+development/render_hd_frigate.py from its original scene frigate-BLENDER-v258.blend by
+Werner Hoehrer (GPL 2.0 or later, or CC BY-SA 2.x/3.x, see his licence note kept in
+external/uh-gfx/huker/LICENSE-hoehrer.txt), the broadsides' powder smoke simulated anew.
 These images are CC BY-SA 3.0 like the originals, which are kept in
 external/uh-gfx/<set>/original-sd.
 
