@@ -1267,3 +1267,14 @@ original terrain, stone geometry and textures are reused under the stone
 deposit attribution above. The derivative retains CC BY-SA 3.0.
 Render/install: development/render_hd_stone_pit.py and
 development/install_hd_stone_pit.py.
+
+The native HD cannon foundry as_cannonfoundry uses Jana Weigel (Janexx)'s
+original Blender scene and liquid simulation cache, licensed CC BY-SA 3.0.
+The scene includes stone brick by Crack.com (CC0), wood floor and stone
+pavement by West (CC0), wood by Luke.RUSTLTD (CC0), and dirt by UnknownScribe
+(CC BY-SA 3.0). The chimney smoke was rebaked from the original simulation
+and its density fitted to the shipped animation. The rendered artwork
+retains CC BY-SA 3.0.
+Source: https://github.com/unknown-horizons/gfx/tree/master/janexx/buildings/cannonfoundry
+Render/install: development/render_hd_cannon_foundry.py and
+development/install_hd_cannon_foundry.py.
