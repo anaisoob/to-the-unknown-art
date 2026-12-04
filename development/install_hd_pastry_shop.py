@@ -11,13 +11,16 @@ ASSETS = Path("external/uh-gfx/pastry-shop")
 DIRT = Path("external/polyhaven/dirt_floor/dirt_floor_diff_2k.png")
 TARGET = Path("content/gfx/buildings/citizens/as_pastryshop0")
 HEADINGS = (45, 135, 225, 315)
+AZIMUTHS = (-45, -125, -225, -315)
+# Align the base of each view with the original sprite's footprint.
+OFFSETS = {45: (2, 1), 135: (-8, 5), 225: (-4, 10), 315: (6, 8)}
 SIZE = 256
 SCALE = SIZE / math.sqrt(8)
 WORK_FRAMES = range(85, 101)
 
 
 def camera_basis(angle):
-	theta = math.radians(-45 - HEADINGS.index(angle) * 90)
+	theta = math.radians(AZIMUTHS[HEADINGS.index(angle)])
 	return math.sin(theta), math.cos(theta)
 
 
@@ -38,14 +41,14 @@ def ground(angle):
 			edge = (abs((x + 0.10) / 1.01) ** 4 + abs((y - 0.01) / 0.97) ** 4) ** 0.25
 			contact = math.exp(-((x + 0.19) ** 4 / 0.26 + (y - 0.015) ** 4 / 0.40))
 			doorstep = math.exp(-((x + 0.59) ** 2 / 0.125 + (y + 0.84) ** 2 / 0.087))
-			awning = math.exp(-((x - 0.61) ** 2 / 0.095 + y**4 / 0.41))
-			alpha = max(0, min(1, (1.11 - edge) * 4)) * (0.13 + 0.43 * contact + 0.21 * awning)
-			alpha = max(alpha, doorstep * 0.27)
+			awning = math.exp(-((x - 0.62) ** 2 / 0.132 + y**4 / 0.43))
+			alpha = max(0, min(1, (1.15 - edge) * 3.4)) * (0.16 + 0.48 * contact + 0.31 * awning)
+			alpha = max(alpha, doorstep * 0.27, awning * 0.58)
 			alpha *= min(1, (SIZE - py) / 12)
 			if alpha < 0.008:
 				continue
 			soil = texels[int((x + 2.4) * 155) % 384, int((y + 2.4) * 155) % 384]
-			shade = 1 - 0.61 * contact - 0.15 * awning
+			shade = 1 - 0.62 * contact - 0.23 * awning
 			color = tuple(
 				round((color * 0.46 + tint * 0.54) * shade)
 				for color, tint in zip(soil, (135, 106, 76))
@@ -62,9 +65,9 @@ def smoke(angle, frame):
 	for i in range(7):
 		height = i / 6
 		sway = math.sin(phase - 3.2 * height)
-		x = -0.24 + 0.090 * height + 0.035 * height * sway
+		x = -0.23 + 0.090 * height + 0.035 * height * sway
 		y = 0.779 + 0.056 * height - 0.046 * height * math.cos(phase - 4 * height)
-		z = 1.68 + height * (0.35 + 0.029 * sway)
+		z = 1.62 + height * (0.35 + 0.029 * sway)
 		px = 128 + SCALE * (-sin * x + cos * y)
 		py = 192 + SCALE * (0.5 * (cos * x + sin * y) - math.sqrt(0.75) * z)
 		radius = 2.1 + height * 2.7
@@ -97,11 +100,22 @@ def action_frames(angle):
 	with Image.open(ASSETS / "native" / f"{angle}.png") as building:
 		if building.mode != "RGBA" or building.size != (SIZE, SIZE):
 			raise ValueError(f"Unexpected render format for {angle} degrees")
+		dx, dy = OFFSETS[angle]
 		bounds = building.getchannel("A").point(lambda alpha: 255 if alpha > 125 else 0).getbbox()
-		if not bounds or min(bounds[:2]) <= 0 or max(bounds[2:]) >= SIZE:
+		if not bounds or not (
+			0 < bounds[0] + dx < bounds[2] + dx < SIZE
+			and 0 < bounds[1] + dy < bounds[3] + dy < SIZE
+		):
 			raise ValueError(f"Empty or clipped building at {angle} degrees")
 		idle = Image.alpha_composite(ground(angle), building)
-	work = {frame: Image.alpha_composite(idle, smoke(angle, frame)) for frame in WORK_FRAMES}
+		offset = (1, 0, -dx, 0, 1, -dy)
+		idle = idle.transform(idle.size, Image.Transform.AFFINE, offset)
+	work = {
+		frame: Image.alpha_composite(
+			idle, smoke(angle, frame).transform(idle.size, Image.Transform.AFFINE, offset)
+		)
+		for frame in WORK_FRAMES
+	}
 	if not ImageChops.difference(work[85], work[93]).getbbox(alpha_only=False):
 		raise ValueError(f"Smoke plume does not move at {angle} degrees")
 	return {"idle": {0: idle}, "work": work}
