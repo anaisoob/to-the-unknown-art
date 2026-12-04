@@ -35,10 +35,42 @@ SCALE = 2
 FRAMES = 10
 
 
+def fill_backfaces(material, mode):
+	"""The models have gaps where the legs meet the body. Through them the camera sees the
+	inside of the mesh, in the body's own shadow, and draws black slits. Shade the inside
+	with the fur colour, unlit, instead ('debug' paints it magenta to find it)."""
+	nodes, links = material.node_tree.nodes, material.node_tree.links
+	output = next(n for n in nodes if n.type == 'OUTPUT_MATERIAL' and n.is_active_output)
+	if not output.inputs['Surface'].links:
+		return
+	surface = output.inputs['Surface'].links[0].from_socket
+	inside = nodes.new('ShaderNodeEmission')
+	principled = next((n for n in nodes if n.type == 'BSDF_PRINCIPLED'), None)
+	if mode == 'debug':
+		inside.inputs['Color'].default_value = (1, 0, 1, 1)
+	elif principled and principled.inputs['Base Color'].links:
+		links.new(principled.inputs['Base Color'].links[0].from_socket, inside.inputs['Color'])
+	elif principled:
+		inside.inputs['Color'].default_value = principled.inputs['Base Color'].default_value
+	inside.inputs['Strength'].default_value = INSIDE_BRIGHTNESS
+	geometry = nodes.new('ShaderNodeNewGeometry')
+	mix = nodes.new('ShaderNodeMixShader')
+	links.new(geometry.outputs['Backfacing'], mix.inputs['Fac'])
+	links.new(surface, mix.inputs[1])
+	links.new(inside.outputs[0], mix.inputs[2])
+	links.new(mix.outputs[0], output.inputs['Surface'])
+
+
+# the inside, unlit, about as bright as the fur in the body's shade
+INSIDE_BRIGHTNESS = .45
+
+
 def main():
 	parser = argparse.ArgumentParser()
 	parser.add_argument('--species', choices=SPECIES, required=True)
 	parser.add_argument('--samples', type=int, default=64)
+	parser.add_argument('--inside', choices=('fill', 'debug'), default='fill')
+	parser.add_argument('--only', help='action/rotation to render alone, for a test, e.g. move/270')
 	args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:])
 	name, model_file, length, actions = SPECIES[args.species]
 	source = ROOT / 'development/models' / model_file
@@ -52,6 +84,7 @@ def main():
 					node.inputs['Metallic'].default_value = 0
 					node.inputs['Roughness'].default_value = 1
 					node.inputs['Specular IOR Level'].default_value = .08
+			fill_backfaces(material, args.inside)
 	_helpers['SUN_DIRECTION'] = Vector((0.8, 1.2, -3.5))
 	_helpers['setup_scene'](SimpleNamespace(size=SD_SIZE * SCALE, length_px=length * SCALE,
 	                                        samples=args.samples, hang=0), height)
@@ -69,6 +102,8 @@ def main():
 		timing.mkdir(parents=True, exist_ok=True)
 		(timing / '.keepme').touch()
 		for rotation in range(0, 360, 45):
+			if args.only and args.only != f'{game_action}/{rotation}':
+				continue
 			pivot.rotation_euler.z = math.radians(rotation)
 			folder = OUT / 'native' / name / game_action / str(rotation)
 			folder.mkdir(parents=True, exist_ok=True)

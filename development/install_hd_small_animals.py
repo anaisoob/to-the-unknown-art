@@ -5,6 +5,8 @@
 
 The SD frames are kept, with their hashes, under external/uh-gfx/<set>/original-sd
 (UH_EXTERNAL= another external/ folder). Timing folders (tm_*) stay as they are.
+The shadow catcher leaves an alpha of 1 to 3 over the whole frame, a faint square around
+the animal on the map; the installed frames lose that floor.
 """
 import hashlib
 import json
@@ -19,6 +21,8 @@ RENDERED = ROOT / 'dist/hd-buildings/screenshots/hd-small-animals/native'
 ANIMALS = ROOT / 'content/gfx/units/animals'
 EXTERNAL = Path(os.environ.get('UH_EXTERNAL', ROOT / 'external'))
 SETS = ('as_fox0', 'as_rabbit0')
+# alpha up to this is the shadow catcher's haze, not the animal or its shadow
+HAZE = 5
 
 
 def digest(path):
@@ -52,7 +56,12 @@ def install(set_id):
 	for path in sorted((RENDERED / set_id).rglob('*@2x.png')):
 		destination = target / path.relative_to(RENDERED / set_id)
 		destination.parent.mkdir(parents=True, exist_ok=True)
-		shutil.copyfile(path, destination)
+		with Image.open(path) as image:
+			image = image.convert('RGBA')
+		alpha = image.getchannel('A').point(lambda a: max(0, round((a - HAZE) * 255 / (255 - HAZE))))
+		image.putalpha(alpha)
+		image.save(destination, optimize=True)
+		assert all(image.getpixel(corner)[3] == 0 for corner in ((0, 0), (63, 0), (0, 63), (63, 63))), destination
 		count += 1
 	print(set_id, count, 'HD frames')
 
