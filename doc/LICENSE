@@ -1327,3 +1327,9 @@ olive-green shutters and door.
 Source: https://grab3d.com/models/buildings/mediterranean-villa/
 Render: development/render_hd_merchant_estate1.py.
 The original SD variant was contributed to Unknown Horizons by Jana Weigel (Janexx).
+
+The native HD Citizens residences as_stonehouse1 and as_stonehouse4 are original
+procedurally modeled townhouses made for To The Unknown and published under the
+project's Creative Commons Attribution ShareAlike 3.0 Unported License.
+Render: development/render_hd_citizen_townhouses.py.
+The original SD as_stonehouse1 art was contributed to Unknown Horizons by Viktoria S.
