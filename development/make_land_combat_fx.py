@@ -3,7 +3,9 @@
 
 Run with numpy, Pillow and ffmpeg installed. Sprites use the same ground anchor and
 transparent animation tails as make_combat_fx.py. All sounds are synthesized here.
+--hd [--out DIR] draws the sprites at twice the resolution (N@2x.png) and makes no sounds.
 """
+import argparse
 import math
 import shutil
 import subprocess
@@ -20,14 +22,15 @@ ACTIONS = {
     'building_hit': (112, 128, 20, 1000),
     'collapse': (128, 144, 36, 1800),
 }
+S = 1 # pixels per logical pixel: 2 for the native HD images (--hd)
 
 
 def frames(kind, width, height, count, rng):
     ax, ay = anchor(width, height)
     collapse = kind == 'collapse'
     ground = kind == 'ground_hit'
-    origin = ay if ground else ay - (12 if collapse else 10)
-    shapes = [blob(rng, 64) for _ in range(7 if collapse else 4)]
+    origin = ay if ground else ay - S * (12 if collapse else 10)
+    shapes = [blob(rng, 64 * S) for _ in range(7 if collapse else 4)]
     puffs = [(rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(.8, 1.2)) for _ in shapes]
     chips = [(rng.uniform(0, 2 * math.pi), rng.uniform(12, 37), rng.uniform(1, 2.5),
               rng.choice([0, 1])) for _ in range(22 if collapse else 12)]
@@ -38,18 +41,19 @@ def frames(kind, width, height, count, rng):
         # Low spreading earth dust, higher pale plaster dust for a wall or collapse.
         envelope = min(1, t / .12) * (1 - t) ** (0.9 if collapse else 1.4)
         for shape, (dx, dy, scale) in zip(shapes, puffs, strict=True):
-            size = int((12 + (70 if collapse else 38) * (1 - (1 - t) ** 3)) * scale)
+            size = int(S * (12 + (70 if collapse else 38) * (1 - (1 - t) ** 3)) * scale)
             puff = Image.fromarray((shape * 255).astype(np.uint8)).resize(
-                (size, max(8, int(size * (.5 if ground else .9)))), Image.Resampling.BILINEAR)
+                (size, max(8 * S, int(size * (.5 if ground else .9)))), Image.Resampling.BILINEAR)
             alpha = np.asarray(puff, float) / 255 * envelope * (.7 if collapse else .65)
             rgb = (126, 105, 76) if ground else (160, 146, 121)
-            paste(img, rgb, alpha, ax + dx * (8 + 21 * t),
-                  origin + dy * 8 - (7 if ground else 12) * t)
+            paste(img, rgb, alpha, ax + S * dx * (8 + 21 * t),
+                  origin + S * (dy * 8 - (7 if ground else 12) * t))
         draw = ImageDraw.Draw(img)
         for angle, speed, radius, stone in chips:
             flight = min(1, t / .65)
-            x = ax + math.cos(angle) * speed * flight
-            y = origin + math.sin(angle) * speed * flight * .4 - 32 * flight + 40 * flight ** 2
+            x = ax + S * math.cos(angle) * speed * flight
+            y = origin + S * (math.sin(angle) * speed * flight * .4 - 32 * flight + 40 * flight ** 2)
+            radius *= S
             opacity = int(230 * (1 - t) ** 1.3)
             color = (114, 106, 92, opacity) if stone else (103, 75, 48, opacity)
             if ground:
@@ -57,7 +61,7 @@ def frames(kind, width, height, count, rng):
             else:
                 draw.polygon([(x - radius * 2, y), (x, y - radius),
                               (x + radius * 2, y + radius / 2), (x, y + radius)], fill=color)
-        result.append(img.filter(ImageFilter.GaussianBlur(.35)))
+        result.append(img.filter(ImageFilter.GaussianBlur(.35 * S)))
     return result
 
 
@@ -90,10 +94,17 @@ def sounds():
 
 
 def main():
+    global S
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--hd', action='store_true')
+    parser.add_argument('--out', default=OUT)
+    args = parser.parse_args()
+    S, suffix = (2, '@2x') if args.hd else (1, '')
     for n, (kind, (width, height, count, duration)) in enumerate(ACTIONS.items()):
+        width, height = S * width, S * height
         step = duration / count
         tail = math.ceil(TAIL_MS / step)
-        root = Path(OUT) / kind
+        root = Path(args.out) / kind
         # Only our own action directories, never the existing ship effects.
         if root.exists():
             shutil.rmtree(root)
@@ -107,8 +118,9 @@ def main():
             images[-1] = Image.new('RGBA', (width, height))
             images += [Image.new('RGBA', (width, height)) for _ in range(tail)]
             for index, image in enumerate(images):
-                image.save(folder / f'{index}.png', optimize=True)
-    sounds()
+                image.save(folder / f'{index}{suffix}.png', optimize=True)
+    if not args.hd:
+        sounds()
 
 
 if __name__ == '__main__':

@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Generate looping foam attached to the bow and a dissolving stern trail.
 
-Run with Python and Pillow: python development/make_foam.py
+Run with Python and Pillow: python development/make_foam.py [--hd] [--out DIR]
+--hd draws the same foam at twice the resolution (N@2x.png, native HD).
 The eight rotations are screen headings, as for ship graphics. FIFE chooses the
 heading from the patch facing and camera rotation. All animation frames sample
 the same noise field: the bow ripples locally and the stern foam dissolves.
 """
 
+import argparse
 import math
 import random
 from pathlib import Path
@@ -28,30 +30,37 @@ SIZES = {
 }
 
 
-def noise(size, seed):
+def noise(size, seed, scale=1):
 	"""A reproducible mix of broad gaps and small bubbles, without extra dependencies."""
 	rng = random.Random(seed)
 	field = [0.0] * (size * size)
 	for cells, weight in ((6, 0.35), (16, 0.4), (36, 0.25)):
 		grid = Image.new('L', (cells, cells))
 		grid.putdata([rng.randrange(256) for _ in range(cells * cells)])
+		if scale > 1 and cells == 36:
+			# the same bubbles, plus finer ones only the HD image can show
+			fine = Image.new('L', (cells * scale, cells * scale))
+			fine.putdata([rng.randrange(256) for _ in range(cells * cells * scale * scale)])
+			grid = Image.blend(grid.resize(fine.size, Image.Resampling.BICUBIC), fine, 0.35)
 		for i, value in enumerate(grid.resize((size, size), Image.Resampling.BICUBIC).tobytes()):
 			field[i] += weight * value / 255
 	return field
 
 
-def patch(width, length, w0, w1, rotation, trail=False):
+def patch(width, length, w0, w1, rotation, trail=False, scale=1):
 	"""A local bow ripple or a fixed stern texture fading uniformly in place."""
+	width *= scale
 	height = width // 2
-	texture = noise(width, seed=17)
+	texture = noise(width, seed=17, scale=scale)
+	tile_px = TILE_PX * scale
 	angle = math.radians(rotation)
 	hx, hy = math.cos(angle), math.sin(angle)
 	points = []
 	for y in range(height):
 		for x in range(width):
 			# Undo the isometric flattening, then resolve along/across the crest.
-			u = (x + 0.5 - width / 2) / TILE_PX
-			v = -(y + 0.5 - height / 2) / (TILE_PX / 2)
+			u = (x + 0.5 - width / 2) / tile_px
+			v = -(y + 0.5 - height / 2) / (tile_px / 2)
 			along, across = u * hx + v * hy, -u * hy + v * hx
 			# Sample in crest coordinates: all headings depict the same texture.
 			ix = max(0, min(width - 1, int((along / 1.8 + 0.5) * width)))
@@ -88,22 +97,28 @@ def patch(width, length, w0, w1, rotation, trail=False):
 
 
 def main():
+	parser = argparse.ArgumentParser()
+	parser.add_argument('--hd', action='store_true')
+	parser.add_argument('--out', type=Path, default=OUT)
+	args = parser.parse_args()
+	scale, suffix = (2, '@2x') if args.hd else (1, '')
+	out = args.out
 	for action, (length, w0, w1, width) in SIZES.items():
 		duration = DURATION_MS
 		# Replace only this generated action's previous timing marker.
-		for previous in (OUT / action).glob('tm_*'):
+		for previous in (out / action).glob('tm_*'):
 			if previous.name != f'tm_{duration}':
 				(previous / '.keepme').unlink()
 				previous.rmdir()
-		timing = OUT / action / f'tm_{duration}'
+		timing = out / action / f'tm_{duration}'
 		timing.mkdir(parents=True, exist_ok=True)
 		(timing / '.keepme').touch()
 		for rotation in range(0, 360, 45):
-			folder = OUT / action / str(rotation)
+			folder = out / action / str(rotation)
 			folder.mkdir(parents=True, exist_ok=True)
 			for i, image in enumerate(patch(width, length, w0, w1, rotation,
-			                                trail=action.startswith('trail'))):
-				image.save(folder / f'{i}.png', optimize=True)
+			                                trail=action.startswith('trail'), scale=scale)):
+				image.save(folder / f'{i}{suffix}.png', optimize=True)
 
 
 if __name__ == '__main__':

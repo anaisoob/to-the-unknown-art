@@ -236,6 +236,8 @@ reconstruction: Dauerflucher's 2009 scene for the shipped trader frames has not 
 found, so development/render_hd_trader.py builds the two-masted brig anew (hull, deck,
 rig) referenced to the eight original views, with Poly Haven's CC0 1.0 "Rough Linen",
 "Weathered Planks" and "Medieval Wood" textures (https://polyhaven.com).
+The HD buoy in content/gfx/misc/buoys/as_buoy0/ (the move target of a ship) is a new
+model as well, as no scene of Dauerflucher's 2009 buoy exists: development/render_hd_buoy.py.
 These images are CC BY-SA 3.0 like the originals, which are kept in
 external/uh-gfx/<set>/original-sd.
 
