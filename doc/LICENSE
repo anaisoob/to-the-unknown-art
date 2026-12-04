@@ -1313,3 +1313,10 @@ model by Grab3D, dedicated to the public domain under CC0 1.0.
 Source: https://grab3d.com/models/buildings/stone-house/
 Render: development/render_hd_citizen_house3.py.
 The original SD variant was contributed to Unknown Horizons by Viktoria S.
+
+The native HD Merchants residence variant as_estate0 renders the Mansion model
+by Grab3D, dedicated to the public domain under CC0 1.0, with a terracotta
+color treatment for the roof.
+Source: https://grab3d.com/models/buildings/mansion/
+Render: development/render_hd_merchant_estate0.py.
+The original SD variant was contributed to Unknown Horizons by Jana Weigel (Janexx).
