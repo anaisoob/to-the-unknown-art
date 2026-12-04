@@ -1320,3 +1320,10 @@ color treatment for the roof.
 Source: https://grab3d.com/models/buildings/mansion/
 Render: development/render_hd_merchant_estate0.py.
 The original SD variant was contributed to Unknown Horizons by Jana Weigel (Janexx).
+
+The native HD Merchants residence variant as_estate1 renders the Mediterranean
+Villa model by Grab3D, dedicated to the public domain under CC0 1.0, with
+olive-green shutters and door.
+Source: https://grab3d.com/models/buildings/mediterranean-villa/
+Render: development/render_hd_merchant_estate1.py.
+The original SD variant was contributed to Unknown Horizons by Jana Weigel (Janexx).
