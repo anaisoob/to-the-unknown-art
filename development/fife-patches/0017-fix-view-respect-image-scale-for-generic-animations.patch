@@ -1,0 +1,40 @@
+From 55064a4da1df2ee25fcdf930713f320054853b4d Mon Sep 17 00:00:00 2001
+From: anaisoob <anaisoob@tutamail.com>
+Date: Fri, 4 Dec 2026 19:50:33 +0100
+Subject: [PATCH] fix(view): respect image scale for generic animations
+
+---
+ src/fife/view/renderers/genericrenderer.cpp | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
+
+diff --git a/src/fife/view/renderers/genericrenderer.cpp b/src/fife/view/renderers/genericrenderer.cpp
+index 98b4e23c8..a8b7d4db2 100644
+--- a/src/fife/view/renderers/genericrenderer.cpp
++++ b/src/fife/view/renderers/genericrenderer.cpp
+@@ -6,6 +6,7 @@
+
+ // Standard C++ library includes
+ #include <cassert>
++#include <cmath>
+ #include <limits>
+ #include <map>
+ #include <memory>
+@@ -258,15 +259,9 @@ namespace FIFE
+             ImagePtr const img           = m_animation->getFrameByTimestamp64(animtime);
+             Rect r;
+             Rect const viewport = cam->getViewPort();
+-            int32_t width       = 0;
+-            int32_t height      = 0;
+-            if (m_zoomed) {
+-                width  = static_cast<int32_t>(round(img->getWidth() * cam->getZoom()));
+-                height = static_cast<int32_t>(round(img->getHeight() * cam->getZoom()));
+-            } else {
+-                width  = toScreenSize(img->getWidth());
+-                height = toScreenSize(img->getHeight());
+-            }
++            double const scale  = static_cast<double>(img->getScale()) * (m_zoomed ? cam->getZoom() : 1.0);
++            int32_t const width = static_cast<int32_t>(std::lround(img->getWidth() * scale));
++            int32_t const height = static_cast<int32_t>(std::lround(img->getHeight() * scale));
+             r.x = p.x - (width / 2);
+             r.y = p.y - (height / 2);
+             r.w = width;

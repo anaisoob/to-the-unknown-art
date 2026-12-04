@@ -1333,3 +1333,14 @@ procedurally modeled townhouses made for To The Unknown and published under the
 project's Creative Commons Attribution ShareAlike 3.0 Unported License.
 Render: development/render_hd_citizen_townhouses.py.
 The original SD as_stonehouse1 art was contributed to Unknown Horizons by Viktoria S.
+
+The native HD status animations in content/gfx/misc/status_icons are rendered
+for To The Unknown and retain the project's audiovisual CC BY-SA 3.0 licence.
+Original icons are credited to Daniel Stephens (UnknownScribe) and Jana Weigel
+(Janexx). The new models use CC0 Poly Haven materials, including Weathered
+Planks, Medieval Wood, Hessian 230, Dirt and Grass Ground.
+The pestilence render uses "skull003" by Jake K-H, Creative Commons Attribution,
+from https://poly.pizza/m/bjf0z6Qb9Tv (reoriented and rendered with a new material
+and a green cloud).
+Render: development/render_hd_status_icons.py and development/make_hd_fire_icon.py.
+Install: development/install_hd_status_icons.py.

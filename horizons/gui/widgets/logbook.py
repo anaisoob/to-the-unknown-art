@@ -213,10 +213,18 @@ class LogBook(PickBeltWidget, Window):
 		# This happens, for example, with outdated YAML stored in old
 		# scenario savegames. Instead of crashing, display nothing.
 		def _icon(image):
+			# The tutorial and old saves reference logical-size status frames by filename.
+			image = str(image)
+			if (image.startswith("content/gfx/misc/status_icons/")
+			    and image.endswith(".png") and not image.endswith("@2x.png")):
+				try:
+					return Icon(image=image[:-4] + "@2x.png", scale=True, fixed_size=(64, 64))
+				except fife.NotFound:
+					pass
 			try:
 				# Pychan can only use str objects as file path.
 				# json.loads() however returns unicode.
-				return Icon(image=str(image))
+				return Icon(image=image)
 			except fife.NotFound:
 				return None
 
