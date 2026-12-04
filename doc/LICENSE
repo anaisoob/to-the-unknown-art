@@ -1307,3 +1307,9 @@ https://polyhaven.com/a/dirt_floor). This derivative retains the project's
 audiovisual CC BY-SA 3.0 licence.
 Render/install: development/render_hd_pastry_shop.py and
 development/install_hd_pastry_shop.py.
+
+The native HD Citizens house variant as_stonehouse3 renders the Stone House
+model by Grab3D, dedicated to the public domain under CC0 1.0.
+Source: https://grab3d.com/models/buildings/stone-house/
+Render: development/render_hd_citizen_house3.py.
+The original SD variant was contributed to Unknown Horizons by Viktoria S.
