@@ -130,8 +130,8 @@ composed by Edvard Grieg performed by the Czech National Symphony Orchestra
 More details can be found at http://www.musopen.org/music/piece/1568
 
 "Fox" by Quaternius (https://quaternius.com/), released under CC0 1.0, kept as
-development/models/fox.glb and rendered with development/render_unit.py into
-content/gfx/units/animals/as_fox0/ . Source: https://poly.pizza/m/Bc97C66HKi
+development/models/fox.glb and rendered at native 2x resolution with
+development/render_hd_small_animals.py into content/gfx/units/animals/as_fox0/ . Source: https://poly.pizza/m/Bc97C66HKi
 
 "Deer" and "Stag" by Quaternius, released under CC0 1.0, rendered at native
 2x resolution by development/render_hd_deer.py into
@@ -372,8 +372,8 @@ Published under the terms of Creative Commons Attribution 3.0 Unported License
 used as content/audio/music/irelands_coast.ogg . More details here:
 http://opengameart.org/content/irelands-coast-game-edition-live-players
 
-"Rabbit" by Sherkiz, kept as development/models/rabbit.glb and rendered with
-development/render_unit.py into content/gfx/units/animals/as_rabbit0/ .
+"Rabbit" by Sherkiz, kept as development/models/rabbit.glb and rendered at native 2x resolution with
+development/render_hd_small_animals.py into content/gfx/units/animals/as_rabbit0/ .
 Source: https://poly.pizza/m/Km89u3twcR
 It also hangs from the hand of the Unknown Horizons hunter in
 content/gfx/units/hunter/as_hunterunit0/move_full_rabbit/ and idle_full_rabbit/
