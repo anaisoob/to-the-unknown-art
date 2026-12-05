@@ -22,6 +22,7 @@ OUT = ROOT / 'dist/previews/natural-grass'
 SIZE = 2048
 PERIOD = SIZE // grass.CELL
 ROTATIONS = grass.ROTATIONS
+SD_BEACH = ROOT / 'development/art-candidates/beach-sand/original-sd'
 AXES = {45: (0.5, -1, 0.5, 1), 135: (-0.5, -1, 0.5, -1),
         225: (-0.5, 1, -0.5, -1), 315: (0.5, 1, -0.5, 1)}
 
@@ -168,9 +169,9 @@ def tile(x, y, shape='straight', orientation=45, camera=45, coast=False, style='
 		edge = data(f'coast-{shape}-{angle}')
 		grass_layer = ImageChops.multiply(image.convert('RGB'), edge.convert('RGB')).convert('RGBA')
 		grass_layer.putalpha(edge.getchannel('A'))
-		beach = Image.open(ROOT / f'content/gfx/base/moderate/ts_beach0/straight/{angle}/0.png').convert('RGBA').resize((128, 128), Image.Resampling.NEAREST)
+		beach = Image.open(SD_BEACH / f'straight/{angle}/0.png').convert('RGBA').resize((128, 128), Image.Resampling.NEAREST)
 		return Image.alpha_composite(beach, grass_layer)
-	mask = Image.open(ROOT / 'content/gfx/base/moderate/ts_beach0/straight/45/0.png').getchannel('A').resize((128, 128), Image.Resampling.NEAREST)
+	mask = Image.open(SD_BEACH / 'straight/45/0.png').getchannel('A').resize((128, 128), Image.Resampling.NEAREST)
 	image.putalpha(mask)
 	return image
 
