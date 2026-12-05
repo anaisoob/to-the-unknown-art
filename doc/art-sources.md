@@ -67,6 +67,14 @@ Used by: `install_hd_cannon_foundry.py`
 | `external/uh-gfx/cannon-foundry/foundry-with-smoke.blend` | 7669396 | `4d8a0b99e1088458b4362c62ae184a00bba9b862dcc4d58015b80648bb839faf` |
 | `external/uh-gfx/cannon-foundry/reproduction.dRkApI/cannonfoundry_BLENDER-v276.blend` | 7631744 | `6cc3d7b509d2c87e072017825419c973d16ea64a90125551e47493c5b17197c0` |
 
+## external/uh-gfx/carrier-review
+
+
+| file | bytes | sha256 |
+|---|---|---|
+| `external/uh-gfx/carrier-review/carrier.blend` | 11926275 | `9e5ec41172f335f7b7fa8eb25b204a56c97f0fe716ccabb560b75b23da98e38d` |
+| `external/uh-gfx/carrier-review/cart.blend` | 50528231 | `4dc0bd9aef3282784ca8ce40111e24e94fca4c89f3ba6b93074db1c6702c6ecd` |
+
 ## external/uh-gfx/cart-candidates
 
 Candidate, not in the game: "rustic wooden cart" by mritunjoy, CC0, https://blendswap.com/blend/33018.
@@ -285,6 +293,16 @@ Used by: `install_hd_lumberjack.py`, `render_hd_church_clinker.py`, `render_hd_c
 | `external/uh-gfx/lumberjack/uh_pioneer_lumberjack-BLENDER_v249.blend` | 3663849 | `46b63ecd4387896cb6eaded6d9974c1ab11b739e1ad0e044bd0859529be80c6a` |
 | `external/uh-gfx/lumberjack/uh_sailor_lumberjack-BLENDER_v248.blend` | 1707320 | `35ffedf89e1e41bbc6549413021c816ef0b0342f61adfa88ddc76b5ad343d00b` |
 
+## external/uh-gfx/maple-wind-review
+
+Notes: `SOURCES.md`
+Addresses: <https://github.com/unknown-horizons/gfx>
+Used by: `install_hd_people_wind.py`
+
+| file | bytes | sha256 |
+|---|---|---|
+| `external/uh-gfx/maple-wind-review/javor-udar-vjetra.blend` | 21212704 | `c1200b6f1d9ce2c9ac0004b1303b7dfbb2ff7a9fda24f48cd3ae3fc2b839c11a` |
+
 ## external/uh-gfx/merchant-estate0-review
 
 Notes: `SOURCES.md`, `mansion/LICENSE.txt`
@@ -344,6 +362,56 @@ Addresses: <http://opengameart.org/content/white-bear-low-poly>
 | `external/uh-gfx/people-candidates/martingeiger/male_gfx/3_settler/settler_male_gfx_BLENDER-v276.blend` | 2746960 | `289a90bfa04bff88b4516bc7de7ea09e3146b41f06cb69bb968009e8d93af0ba` |
 | `external/uh-gfx/people-candidates/martingeiger/male_gfx/4_citizen/citizen_male_gfx_BLENDER-v276.blend` | 2712088 | `e9fb2ed88a7151cedc15f530f46c21386132b7b16493df28e23911440a5e01d0` |
 | `external/uh-gfx/people-candidates/martingeiger/male_gfx/5_merchants/merchant_male_gfx_BLENDER-v276.blend` | 2730852 | `7d4b65d10bb146f663902ef1db220e3428a16f522d7ed7782bbd00458ad6731e` |
+
+## external/uh-gfx/people-cc0-preview
+
+Notes: `SOURCES.md`, `source.html`
+Addresses: <https://poly.pizza/m/7pn3R6hPvE> <https://static.poly.pizza/81f2f0cf-6f53-4b57-92ea-dba0928620f2.glb>
+
+| file | bytes | sha256 |
+|---|---|---|
+| `external/uh-gfx/people-cc0-preview/quaternius-farmer.glb` | 1370524 | `f7ae6e2596c6521d296fa5948783f1dac717807456ce5355e48719e81d15e9a6` |
+| `external/uh-gfx/people-cc0-preview/ratar-hd-prototip.blend` | 10241523 | `4384cc640ec4e68fc27e0d58851105e9d897edd18485081417aee51f790fcff3` |
+
+## external/uh-gfx/people-cc0-set
+
+Notes: `SOURCES.md`
+Addresses: <https://poly.pizza/m/7pn3R6hPvE> <https://poly.pizza/m/I1gTjmuK2m> <https://poly.pizza/m/Yg2bQZO6Hj> <https://poly.pizza/m/qJ2gsTUBHL> <https://poly.pizza/m/y9KWOVG21R>
+Used by: `install_hd_people_wind.py`
+
+| file | bytes | sha256 |
+|---|---|---|
+| `external/uh-gfx/people-cc0-set/models/farmer.glb` | 1370524 | `f7ae6e2596c6521d296fa5948783f1dac717807456ce5355e48719e81d15e9a6` |
+| `external/uh-gfx/people-cc0-set/models/hood.glb` | 1598564 | `703d20f529f7bc46763c4abc59db7df636d1a018e74e348c53341b4a1083608b` |
+| `external/uh-gfx/people-cc0-set/models/king.glb` | 2004432 | `0f20861fbc1670b8cc87b2dbbe7dbe8d9fc6f0f794703b6bfee8431f3de8c5cf` |
+| `external/uh-gfx/people-cc0-set/models/man.glb` | 493196 | `dad8fa3ca2bc7760892f9ff47f544941179e50acb2aa772cf9f035154a37fc58` |
+| `external/uh-gfx/people-cc0-set/models/woman.glb` | 1530616 | `a2212729826b718e59e698211ed3951c22459b48733b1ee6a24fac0abf74dca8` |
+| `external/uh-gfx/people-cc0-set/models/worker.glb` | 1344928 | `9c28614f465b7dc105f908c20c22fc045f4b07caf8c5ef0e9f8049eceb6dd38d` |
+| `external/uh-gfx/people-cc0-set/scenes/as_carrier0.blend` | 10264658 | `d2abb74af2431c0742fa65ea2b071ee288e872c37e0a51814ff3c17d744149e3` |
+| `external/uh-gfx/people-cc0-set/scenes/as_citizenfemale0.blend` | 11889743 | `9824df09ce4de3a1bd1fdb71870b6d2df2141e53edddfa17028c444ff640425f` |
+| `external/uh-gfx/people-cc0-set/scenes/as_citizenmale0.blend` | 11297004 | `d8fea02f1027b5f5b9edf04431bb32c57759dd229a4ea92a1d316289d64b6d8c` |
+| `external/uh-gfx/people-cc0-set/scenes/as_farmer0.blend` | 10243817 | `474a9548ef60cb448dc93883d1e228bab63e4092a21abf6ef71f02e50b3ddaf0` |
+| `external/uh-gfx/people-cc0-set/scenes/as_female.blend` | 11758792 | `d95e9c690375943cc84df3cae303ebc4ed9387145c7a01f87ec5e8a945dc0c21` |
+| `external/uh-gfx/people-cc0-set/scenes/as_female2.blend` | 11799301 | `13e43e5e886325fdbeea6dbe37c81169d476c6a5cd42aaba905261ee6b5981c1` |
+| `external/uh-gfx/people-cc0-set/scenes/as_herder0.blend` | 10189765 | `0b4eb7efdcba8570af8c1341c70dfd4e3980bb7088dbb38282073b43d29b7e5a` |
+| `external/uh-gfx/people-cc0-set/scenes/as_hunterunit0.blend` | 11804698 | `893750b7c63705aff6464b1db8b377b2bf73f5871769b5bf244d8c46087e6e2e` |
+| `external/uh-gfx/people-cc0-set/scenes/as_lumberjackunit0.blend` | 10270254 | `24139f93de8637ca74c2ed2cb49d631d68c9fa9a210c72c3458260cbe0c3c64c` |
+| `external/uh-gfx/people-cc0-set/scenes/as_male.blend` | 10217368 | `51040d8d41d85050aa2fff6eddd4043fd2ecbf7afea1cd03a0291f714107c5fc` |
+| `external/uh-gfx/people-cc0-set/scenes/as_male2.blend` | 10192602 | `4997696c3c85a3d42504f591bd51242c3d48557f83b66a98e456aafb17f72f17` |
+| `external/uh-gfx/people-cc0-set/scenes/as_male3.blend` | 10245789 | `0ecc504f79e8725204448f030b406c8ee8c880fa9202ebc25d2b1dca13895e68` |
+| `external/uh-gfx/people-cc0-set/scenes/as_pioneerfemale0.blend` | 11787213 | `f0c11be5ccf11f57cb330d67b906e31e30bc16451ea651acb010794d280048ca` |
+| `external/uh-gfx/people-cc0-set/scenes/as_pioneermale0.blend` | 10251660 | `a831fdfe5a822ddd18d9f265ffc45fe27ebde2daa777e8398bc5bd4ce0911376` |
+| `external/uh-gfx/people-cc0-set/scenes/as_settlerfemale0.blend` | 11816362 | `982df4ece26cfdc15ea31826b5d9eb8e2e30f121eaa4c3e722be5fa2eb34d2ff` |
+| `external/uh-gfx/people-cc0-set/scenes/as_settlermale0.blend` | 10256076 | `50be3da37141571db55c3b7f3e36a5a04dbf3d81fabda8f1d4aea7793092304e` |
+| `external/uh-gfx/people-cc0-set/skirt-before/as_citizenfemale0.blend` | 11711445 | `c63bb4ddd6b03d005f4b3cfc5c7e8dc83a1fe7be56d87932c68ccc6ef6a90a0a` |
+| `external/uh-gfx/people-cc0-set/skirt-before/as_female.blend` | 11580110 | `56c5dffc1b780c47e46e3d6e146bddce8e639dfc46a3956f86f7df1596c0e46b` |
+| `external/uh-gfx/people-cc0-set/skirt-before/as_female2.blend` | 11526309 | `13369554f4b744184dd3d4283cb4361c30fd8926f04d98e55704e2902dad0839` |
+| `external/uh-gfx/people-cc0-set/skirt-before/as_pioneerfemale0.blend` | 11608531 | `5bf34e5b8b320285536153aff82d465e2de4db8f5a28b301cecdaffff14504e2` |
+| `external/uh-gfx/people-cc0-set/skirt-before/as_settlerfemale0.blend` | 11638064 | `a621ee349c602369f61bc2be3860aa2a76af3006db862f4aeb2df7f95805a13b` |
+| `external/uh-gfx/people-cc0-set/skirt-v2/as_citizenfemale0.blend` | 11971917 | `083486e858a6c2c9dfdd58d5886f2c49e82648a23ab380ee356dc106ff1bf9ae` |
+| `external/uh-gfx/people-cc0-set/skirt-v2/as_female.blend` | 11840966 | `7c180d701651f768240a372fc5c746ab5caa446bedc14ee39c67197c40ff2dbd` |
+| `external/uh-gfx/people-cc0-set/skirt-v2/as_pioneerfemale0.blend` | 11869387 | `0b4689de0d29b210968227eb2b135b5fd2016c30356fe1799d3b694f621a35e4` |
+| `external/uh-gfx/people-cc0-set/skirt-v2/as_settlerfemale0.blend` | 11898536 | `c31720b8ab59a69c722fb3c8985de089f45d5a0f533181becb33f52f3f251beb` |
 
 ## external/uh-gfx/pioneer-static
 
@@ -627,10 +695,33 @@ Used by: `install_hd_toolmaker.py`, `render_hd_toolmaker.py`
 | `external/uh-gfx/toolmaker/smith-HOUSE15.blend` | 5685624 | `4116bf3a3726d980e7bc2a9d51510723d549acf32d041f207ab400c93898e249` |
 | `external/uh-gfx/toolmaker/smith-HOUSE6.blend` | 2747200 | `6755039e6c0be053569aea465e7727a6eb44549173c9cb3dc61a7676d9418358` |
 
+## external/uh-gfx/tree-wind-review
+
+Notes: `ALL-TREES.md`, `SOURCES.md`
+Addresses: <https://github.com/unknown-horizons/gfx>
+Used by: `install_hd_people_wind.py`
+
+| file | bytes | sha256 |
+|---|---|---|
+| `external/uh-gfx/tree-wind-review/bor/bor-udar-vjetra.blend` | 592300329 | `cda8cfc688c85d6048efee061af49c2b0d7e9566c7dc2883a32e75cffb9ca73c` |
+| `external/uh-gfx/tree-wind-review/breza/breza-udar-vjetra.blend` | 24541216 | `4504866ab7f6a936190d98f529f7392b74c91f6ef40f827a7408e87d1ae52418` |
+| `external/uh-gfx/tree-wind-review/bukva/bukva-udar-vjetra.blend` | 7729173 | `5540dfe368ceafce91e2faf5a13a0ae80503431fc8c24292c872cd7834c3d003` |
+| `external/uh-gfx/tree-wind-review/divlji-kesten/divlji-kesten-udar-vjetra.blend` | 22046583 | `c001f1ebfa07576bef904bc16751c53113882b5bd2d0d99ee78eabfc0cebe855` |
+| `external/uh-gfx/tree-wind-review/gusta-jela/gusta-jela-udar-vjetra.blend` | 253972804 | `adc65f55e375721bcc4d5fb5ece17827a9de3308549f0098ed073ed377d1b76d` |
+| `external/uh-gfx/tree-wind-review/javor-1/javor-1-udar-vjetra.blend` | 30336276 | `d0926aa664d8f4d587864c1c171e992fef24f92ec26074188ad9ed10d8c14d0f` |
+| `external/uh-gfx/tree-wind-review/javor-2/javor-2-udar-vjetra.blend` | 37295648 | `bd5836ea7ed64bfe75888ba4736db0694b3584d6018cac3f66a1fbe2bca9cda8` |
+| `external/uh-gfx/tree-wind-review/javor-3/javor-3-udar-vjetra.blend` | 21212704 | `50a71927b6510f5133a283d5992a682e34e3a54e1000b8b19eeb118bdd68c7c7` |
+| `external/uh-gfx/tree-wind-review/jela/jela-udar-vjetra.blend` | 438466160 | `42e89c3fcd7eed2bf99c193022bb045cb5e2b1fd9c94346a75373dc1d6543907` |
+| `external/uh-gfx/tree-wind-review/otocno-drvo/otocno-drvo-udar-vjetra.blend` | 92090050 | `c3352538889a670491e57e4b93d4b0bd9be43dcd4c281c22b40ea50485bd257e` |
+| `external/uh-gfx/tree-wind-review/secerasti-javor/secerasti-javor-udar-vjetra.blend` | 7267478 | `b188b0f8b9b3e20042567082a2763169967779c574b6084167d8677ba43ced33` |
+| `external/uh-gfx/tree-wind-review/siva-joha/siva-joha-udar-vjetra.blend` | 4129509 | `43e08a8f09f52f91ce95062f9f5b9ee1e78bdeba310ba57de1eeb29d65438ded` |
+| `external/uh-gfx/tree-wind-review/smreka/smreka-udar-vjetra.blend` | 42417688 | `e62607795b7f918770c9f8193f843030cdf148fd9f93579e200c1a3d81c13495` |
+| `external/uh-gfx/tree-wind-review/smreka-1/smreka-1-udar-vjetra.blend` | 39412884 | `fda05417a31009308cc2f58f081c2212dcdaef2fecd6bfb39109344433114194` |
+
 ## external/uh-gfx/trees
 
 Notes: `LICENSE.md`
-Used by: `check_hd_tree_assets.py`, `compare_hd_trees.py`, `install_hd_broadleaf.py`, `install_hd_legacy_trees.py`, `render_hd_legacy_trees.py`, `render_polyhaven_tree.py`
+Used by: `check_hd_tree_assets.py`, `compare_hd_trees.py`, `install_hd_broadleaf.py`, `install_hd_legacy_trees.py`, `install_hd_people_wind.py`, `render_hd_legacy_trees.py`, `render_polyhaven_tree.py`
 
 | file | bytes | sha256 |
 |---|---|---|

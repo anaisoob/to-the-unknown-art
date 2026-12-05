@@ -139,6 +139,21 @@ More details can be found at http://www.musopen.org/music/piece/1568
 development/models/fox.glb and rendered at native 2x resolution with
 development/render_hd_small_animals.py into content/gfx/units/animals/as_fox0/ . Source: https://poly.pizza/m/Bc97C66HKi
 
+People and workers (the 16 sets of sailors, pioneers, settlers and citizens, men and
+women, and the carrier, farmer, herder, hunter and lumberjack) are made from Quaternius'
+animated models, released under CC0 1.0: "Farmer" (https://poly.pizza/m/7pn3R6hPvE),
+"Animated Woman" (https://poly.pizza/m/qJ2gsTUBHL), "Hooded Adventurer"
+(https://poly.pizza/m/y9KWOVG21R), "King" (https://poly.pizza/m/I1gTjmuK2m) and "Worker"
+(https://poly.pizza/m/Yg2bQZO6Hj). Their clothes, hats and tools are built for To The
+Unknown by development/art-sources-scripts/people-cc0-set (cast.py, render.py; the models
+are kept there too) and rendered at native 2x resolution into content/gfx/units/. The
+original Unknown Horizons people are kept in external/uh-gfx/people-cc0-set/original-sd.
+
+The "gust" frames of every tree (content/gfx/terrain/trees/*/gust, wind in the trees) are
+rendered from the same models as the tree's still images and carry their licences (see the
+trees above and doc/art-sources.md); scripts in development/art-sources-scripts/
+maple-wind-review and tree-wind-review.
+
 "Deer" and "Stag" by Quaternius, released under CC0 1.0, rendered at native
 2x resolution by development/render_hd_deer.py into
 content/gfx/units/animals/as_fallowdeer0/ and as_reddeer0/ respectively.

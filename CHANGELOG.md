@@ -19,7 +19,11 @@ and its later development. The history of Unknown Horizons itself is in
   where they do not; the scripts are `development/render_hd_*.py`, every model and
   where it comes from is in [doc/art-sources.md](doc/art-sources.md), the
   licences in [doc/LICENSE](doc/LICENSE).
-- People and workers keep the original pictures for now.
+- People and workers are new figures, made from CC0 models by Quaternius with
+  clothes for every tier and tools for every trade; their steps match how fast they
+  walk.
+- Every tree has a short gust of wind (the Godot game plays it now and then; this
+  FIFE version does not).
 
 ### Sea and coast
 

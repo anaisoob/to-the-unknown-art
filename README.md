@@ -33,10 +33,10 @@ report problems here, not to Unknown Horizons:
 
 ## What is different from Unknown Horizons
 
-- **HD art:** buildings, ships, trees, animals, ground and icons at double
-  resolution, rendered in Blender from the Unknown Horizons models and free
-  models (sources in [doc/art-sources.md](doc/art-sources.md)); people still
-  have the original pictures.
+- **HD art:** buildings, ships, trees, animals, people, ground and icons at
+  double resolution, rendered in Blender from the Unknown Horizons models and
+  free models (sources in [doc/art-sources.md](doc/art-sources.md)); the people
+  are new figures made from CC0 models.
 - **Sea and coast:** turquoise shallows near the islands and darker, deeper
   water further out; waves and foam rolling onto the beaches; sailing ships
   push foam at the bow and leave a short wake; now and then a flock of seagulls
