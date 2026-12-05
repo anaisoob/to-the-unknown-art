@@ -98,19 +98,33 @@ def attention_pose(objects, t, px):
 ZZZ = 4
 
 
+def z_curve(name):
+	"""A rounded 'z' as a tube, as in the 2012 icon: a curl up at the start, the top
+	stroke, the diagonal and the bottom stroke ending in a curl down."""
+	curve = bpy.data.curves.new(name, 'CURVE')
+	curve.dimensions = '3D'
+	curve.bevel_depth = .095
+	curve.bevel_resolution = 6
+	curve.resolution_u = 16
+	curve.use_fill_caps = True
+	spline = curve.splines.new('NURBS')
+	points = [(-.3, .24), (-.27, .35), (-.05, .32), (.15, .36), (.31, .35), (.31, .35), (.31, .31),
+	          (-.31, -.31), (-.31, -.35), (-.31, -.35), (-.15, -.36), (.05, -.32), (.27, -.35), (.3, -.24)]
+	spline.points.add(len(points) - 1)
+	for point, (x, y) in zip(spline.points, points):
+		point.co = (x, y, 0, 1)
+	spline.order_u = 3
+	spline.use_endpoint_u = True
+	obj = bpy.data.objects.new(name, curve)
+	bpy.context.scene.collection.objects.link(obj)
+	return obj
+
+
 def zzz_build(root):
 	letters = []
 	for i in range(ZZZ):
-		curve = bpy.data.curves.new(f'z{i}', 'FONT')
-		curve.body = 'Z'
-		curve.align_x = 'CENTER'
-		curve.align_y = 'CENTER'
-		curve.extrude = .09
-		curve.bevel_depth = .03
-		obj = bpy.data.objects.new(f'z{i}', curve)
-		bpy.context.scene.collection.objects.link(obj)
-		obj.rotation_euler = (math.radians(90) - ELEVATION, 0, 0)
-		mat = plain(f'z{i}', (.16, .165, .17), .55, alpha=1)
+		obj = z_curve(f'z{i}')
+		mat = plain(f'z{i}', (.16, .165, .17), .45, 0, alpha=1)
 		mat.blend_method = 'BLEND'
 		put(obj, mat, root, smooth=False)
 		letters.append(obj)
@@ -119,11 +133,18 @@ def zzz_build(root):
 
 def zzz_pose(objects, t, px):
 	for i, obj in enumerate(objects['letters']):
-		p = (t + i / ZZZ) % 1
-		# up and to the right, growing; fades in small and out big
-		obj.location = (-.8 + 1.7 * p, 0, -.1 + .85 * p)
-		obj.scale = (.25 + .6 * p,) * 3
-		fade = min(1, p / .15) * min(1, (1 - p) / .2)
+		# one place on in a whole loop, as the 2012 icon (each letter takes ZZZ loops)
+		p = ((t + i) / ZZZ) % 1
+		x, z = -.8 + 1.7 * p, -.1 + .85 * p
+		# drifting like breath: a little sway and rock, two in a letter's way up
+		phase = 2 * math.pi * (t + i) / ZZZ * 2
+		x += .05 * math.sin(phase)
+		tilt = .22 * math.sin(phase + 1)
+		obj.location = (x, 0, z)
+		obj.rotation_mode = 'ZXY'  # the tilt in the letter's own plane, then towards the camera
+		obj.rotation_euler = (math.radians(90) - ELEVATION, 0, tilt - .15)
+		obj.scale = (.24 + .42 * p,) * 3
+		fade = min(1, p / .2) * min(1, (1 - p) / .25)
 		obj.active_material.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value = fade
 
 
