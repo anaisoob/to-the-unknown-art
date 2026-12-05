@@ -34,6 +34,17 @@ Used by: `install_hd_brewery.py`, `render_hd_brewery.py`
 |---|---|---|
 | `external/uh-gfx/brewery/brewery_buildmenuIcon.blend` | 2734304 | `a12f9aa5e1c53cfff9be7adc1ea4f0fb2b0c9d57c6183dba2c0e2b3ba23e2840` |
 
+## external/uh-gfx/brewery-touchup
+
+Notes: `SOURCES.md`
+Used by: `install_hd_brewery.py`
+
+| file | bytes | sha256 |
+|---|---|---|
+| `external/uh-gfx/brewery-touchup/brewery-a.blend` | 26984496 | `230e68a8cbc14ab8b7bd2954011e8555b16bbf8bef9a0eef6d65002064e281e4` |
+| `external/uh-gfx/brewery-touchup/brewery-b.blend` | 27212724 | `b862c15cc3072b5b6813dc28ee48056f9fe60fd1aeaa1a875a5b0df1057fb828` |
+| `external/uh-gfx/brewery-touchup/brewery-c.blend` | 28772260 | `2cb2d627ac4af9f2c5951bb8131f1ec348cb16ef6b207380776be842af298dba` |
+
 ## external/uh-gfx/butchery
 
 Notes: `LICENSE-provenance.txt`
