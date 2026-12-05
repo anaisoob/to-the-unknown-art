@@ -125,7 +125,7 @@ $REPO_URL/releases.
 is modified: it is fifengine (https://github.com/fifengine/fifengine) at commit
 $FIFE_BASE plus the patches in \`fifengine/patches/\`, described in
 \`fifengine/FORK.md\` (resulting commit $FIFE_COMMIT, also at
-$FIFE_FORK_URL, branch local/main). You may replace
+$FIFE_FORK_URL, branch to-the-unknown). You may replace
 \`lib/libfifengine.so*\` with your own build of it.
 
 **fifechan** (LGPL-2.1-or-later, \`fifechan/LICENSE.md\`), the GUI library in

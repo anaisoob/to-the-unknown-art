@@ -1,6 +1,14 @@
 [![To The Unknown](/content/gfx/ttu.png)](https://github.com/anaisoob/to-the-unknown)
 ============================================================
 
+> **This repository is not the game you download.** To The Unknown is now made
+> with Godot: <https://github.com/anaisoob/to-the-unknown> has the game, its
+> downloads and its bug reports. This repository keeps the history of the FIFE
+> version it grew out of, and the source of its art: the HD pictures, the Blender
+> scripts that render them (`development/render_hd_*.py`) and where every model
+> comes from ([doc/art-sources.md](doc/art-sources.md)). The FIFE version gets no
+> releases and no support.
+
 _To The Unknown_ is a 2D real time strategy simulation with an emphasis on
 economy and city building. Expand your small settlement to a strong and
 wealthy colony, collect taxes and supply your inhabitants with valuable goods.
@@ -67,13 +75,10 @@ Settings and savegames live in their own directories (`~/.config/to-the-unknown`
 `~/.local/share/to-the-unknown`). On the first start, those of Unknown Horizons
 are copied there, so you can continue your games; the originals stay untouched.
 
-## Installation (Linux)
+## Installation
 
-Download `to-the-unknown-<version>-linux-x86_64.tar.gz` from the
-[releases](https://github.com/anaisoob/to-the-unknown/releases), unpack it
-anywhere and run `./to-the-unknown`. It brings its own Python and engine and
-needs only what every desktop Linux has (glibc, OpenGL, X11 or Wayland,
-ALSA/PulseAudio/PipeWire).
+There are no downloads of this FIFE version. Play To The Unknown from
+<https://github.com/anaisoob/to-the-unknown/releases>.
 
 ## Building from source
 
@@ -86,7 +91,7 @@ development/package_linux.sh         # self-contained tarball in dist/
 
 The engine is fifengine at the commit in `development/fife-patches/BASE` plus
 the patches in that directory; the result is also published as
-<https://github.com/anaisoob/fifengine> (branch `local/main`).
+<https://github.com/anaisoob/fifengine> (branch `to-the-unknown`, archived).
 
 ## Multiplayer
 
