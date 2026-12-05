@@ -231,11 +231,11 @@ The HD frigate in content/gfx/units/ships/frigate/as_frigate0/ is rendered by
 development/render_hd_frigate.py from its original scene frigate-BLENDER-v258.blend by
 Werner Hoehrer (GPL 2.0 or later, or CC BY-SA 2.x/3.x, see his licence note kept in
 external/uh-gfx/huker/LICENSE-hoehrer.txt), the broadsides' powder smoke simulated anew.
-The HD free trader in content/gfx/units/ships/freetraders/as_trader0/ is a new
-reconstruction: Dauerflucher's 2009 scene for the shipped trader frames has not been
-found, so development/render_hd_trader.py builds the two-masted brig anew (hull, deck,
-rig) referenced to the eight original views, with Poly Haven's CC0 1.0 "Rough Linen",
-"Weathered Planks" and "Medieval Wood" textures (https://polyhaven.com).
+The HD free trader in content/gfx/units/ships/freetraders/as_trader0/ is an
+original procedural merchant brig made for To The Unknown and published under
+Creative Commons Attribution ShareAlike 3.0 Unported. The original shipped SD
+trader graphics were contributed by Dauerflucher. The HD hull, rig and canvas
+use procedural materials authored in development/render_hd_trader.py.
 The HD buoy in content/gfx/misc/buoys/as_buoy0/ (the move target of a ship) is a new
 model as well, as no scene of Dauerflucher's 2009 buoy exists: development/render_hd_buoy.py.
 These images are CC BY-SA 3.0 like the originals, which are kept in

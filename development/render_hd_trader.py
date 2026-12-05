@@ -1,485 +1,583 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Native-HD reconstruction of the free trader (as_trader0), a two-masted brig.
+"""Render the free trader's original procedural merchant brig in Blender.
 
-Dauerflucher rendered the shipped trader frames in 2009; their Blender scene is lost. This
-builds the brig anew on the hull and fittings of his pirate sloop
-(dauerflucher/units/uh_sloop_pirate-BLENDER_v249.blend, CC BY-SA 3.0, like the HD Huker),
-lengthened, with a green wale and a new rig referenced to the eight shipped views.
-
-    blender-4.5 -b uh_sloop_pirate-BLENDER_v249.blend --python development/render_hd_trader.py -- --out OUT
-writes OUT/idle/<r>/0@2x.png (528x528, logical 264x264).
+blender -b --python development/render_hd_trader.py -- --out build/trader \
+    --model-out /path/to/trader.blend
 """
+
 import argparse
-import math
-import os
 import sys
+from math import cos, pi, radians, sin
 from pathlib import Path
+from random import Random
 
-import bmesh
 import bpy
-from mathutils import Matrix, Vector
+from mathutils import Vector
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / 'development'))
-from render_uh_building import new_material, strip_png_text
+HEADINGS = range(0, 360, 45)
+STERN, BOW, HALF_BEAM = -3.1, 2.46, 0.79
+FORE, MAIN = 1.16, -1.02
+MASTS = {FORE: (5.47, 3.12), MAIN: (6.09, 3.54)}
+RNG = Random(91061)
 
 
-def line(name, points, radius, mat, parent):
-    curve = bpy.data.curves.new(name, 'CURVE')
-    curve.dimensions = '3D'
-    curve.resolution_u = 1
-    curve.bevel_depth = radius
-    curve.bevel_resolution = 2
-    spline = curve.splines.new('POLY')
+def material(name, color, grain=0, cloth=False):
+    mat = bpy.data.materials.new(name)
+    mat.diffuse_color = (*color, 1)
+    mat.use_nodes = True
+    nodes = mat.node_tree.nodes
+    link = mat.node_tree.links.new
+    shader = nodes["Principled BSDF"]
+    shader.inputs["Base Color"].default_value = (*color, 1)
+    shader.inputs["Roughness"].default_value = .88 if cloth else .73
+    if not grain:
+        return mat
+    coords = nodes.new("ShaderNodeTexCoord")
+    stretch = nodes.new("ShaderNodeVectorMath")
+    stretch.operation = "MULTIPLY"
+    stretch.inputs[1].default_value = (1.25, 0.16, 1.05) if not cloth else (2.25, 1.30, 0.59)
+    link(coords.outputs["Object"], stretch.inputs[0])
+    noise = nodes.new("ShaderNodeTexNoise")
+    noise.inputs["Scale"].default_value = grain
+    noise.inputs["Detail"].default_value = 3
+    link(stretch.outputs[0], noise.inputs["Vector"])
+    tone = nodes.new("ShaderNodeValToRGB")
+    link(noise.outputs["Fac"], tone.inputs[0])
+    tone.color_ramp.elements[0].color = (*(c * .66 for c in color), 1)
+    tone.color_ramp.elements[1].color = (*(c * 1.22 for c in color), 1)
+    output = tone.outputs[0]
+    if cloth:
+        wear = nodes.new("ShaderNodeTexNoise")
+        wear.inputs["Scale"].default_value = 2.0
+        wear.inputs["Detail"].default_value = 2.0
+        wear.inputs["Roughness"].default_value = .58
+        link(stretch.outputs[0], wear.inputs["Vector"])
+        stain = nodes.new("ShaderNodeValToRGB")
+        stain.color_ramp.elements[0].position = .27
+        stain.color_ramp.elements[0].color = (.57, .51, .42, 1)
+        stain.color_ramp.elements[1].position = .72
+        stain.color_ramp.elements[1].color = (1, .98, .93, 1)
+        link(wear.outputs["Fac"], stain.inputs[0])
+        worn_canvas = nodes.new("ShaderNodeMixRGB")
+        worn_canvas.blend_type = "MULTIPLY"
+        worn_canvas.inputs[0].default_value = .62
+        link(output, worn_canvas.inputs[1])
+        link(stain.outputs[0], worn_canvas.inputs[2])
+        output = worn_canvas.outputs[0]
+        dark = nodes.new("ShaderNodeMixRGB")
+        dark.blend_type = "MULTIPLY"
+        dark.inputs[2].default_value = (.57, .54, .49, 1)
+        link(nodes.new("ShaderNodeNewGeometry").outputs["Backfacing"], dark.inputs[0])
+        link(output, dark.inputs[1])
+        output = dark.outputs[0]
+    link(output, shader.inputs["Base Color"])
+    bump = nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = .14 if cloth else .24
+    bump.inputs["Distance"].default_value = .012
+    if cloth:
+        weave = nodes.new("ShaderNodeTexNoise")
+        weave.inputs["Scale"].default_value = 110
+        weave.inputs["Detail"].default_value = 1
+        link(coords.outputs["Object"], weave.inputs["Vector"])
+        bump.inputs["Distance"].default_value = .003
+        link(weave.outputs["Fac"], bump.inputs["Height"])
+        translucent = nodes.new("ShaderNodeBsdfTranslucent")
+        link(worn_canvas.outputs[0], translucent.inputs["Color"])
+        scattering = nodes.new("ShaderNodeMixShader")
+        scattering.inputs[0].default_value = .085
+        link(shader.outputs["BSDF"], scattering.inputs[1])
+        link(translucent.outputs["BSDF"], scattering.inputs[2])
+        link(scattering.outputs[0], nodes["Material Output"].inputs["Surface"])
+    else:
+        link(noise.outputs["Fac"], bump.inputs["Height"])
+    link(bump.outputs["Normal"], shader.inputs["Normal"])
+    return mat
+
+
+def mesh(name, vertices, faces, materials, indices=None, smooth=False):
+    data = bpy.data.meshes.new(name)
+    data.from_pydata(vertices, [], faces)
+    data.update()
+    obj = bpy.data.objects.new(name, data)
+    bpy.context.scene.collection.objects.link(obj)
+    obj.parent = hull_root
+    for mat in materials:
+        data.materials.append(mat)
+    for face in data.polygons:
+        face.use_smooth = smooth
+        if indices is not None:
+            face.material_index = indices[face.index]
+    return obj
+
+
+def tube(name, points, radius, mat):
+    data = bpy.data.curves.new(name, "CURVE")
+    data.dimensions = "3D"
+    data.bevel_depth = radius
+    data.bevel_resolution = 2
+    spline = data.splines.new("POLY")
     spline.points.add(len(points) - 1)
     for target, point in zip(spline.points, points):
         target.co = (*point, 1)
-    obj = bpy.data.objects.new(name, curve)
+    obj = bpy.data.objects.new(name, data)
     bpy.context.scene.collection.objects.link(obj)
-    obj.data.materials.append(mat)
-    obj.parent = parent
+    obj.parent = hull_root
+    data.materials.append(mat)
     return obj
 
 
-def spar(name, a, b, radius, mat, parent):
-    delta = Vector(b) - Vector(a)
-    bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=radius, depth=delta.length,
-                                      location=(Vector(a) + Vector(b)) / 2)
+def box(name, pos, dimensions, mat):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=pos)
     obj = bpy.context.object
     obj.name = name
-    obj.rotation_euler = delta.to_track_quat('Z', 'Y').to_euler()
+    obj.dimensions = dimensions
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    obj.parent = hull_root
     obj.data.materials.append(mat)
-    obj.parent = parent
+    bevel = obj.modifiers.new("Soft edges", "BEVEL")
+    bevel.width = .012
+    bevel.segments = 2
+    obj.modifiers.new("Weighted normals", "WEIGHTED_NORMAL")
     return obj
 
 
-def surface(name, point, mat, thread, parent, reverse=False):
-    nx, nz = 36, 28
-    vertices = [point(i / nx, j / nz) for j in range(nz + 1) for i in range(nx + 1)]
-    faces = []
-    for j in range(nz):
-        for i in range(nx):
-            k = j * (nx + 1) + i
-            faces.append((k, k + 1, k + nx + 2, k + nx + 1))
-    if reverse:
-        faces = [tuple(reversed(face)) for face in faces]
-    mesh = bpy.data.meshes.new(name)
-    mesh.from_pydata(vertices, [], faces)
-    obj = bpy.data.objects.new(name, mesh)
-    bpy.context.scene.collection.objects.link(obj)
-    obj.parent = parent
+def spar(name, a, b, rad_a, rad_b, mat, sides=12):
+    delta = Vector(b) - Vector(a)
+    bpy.ops.mesh.primitive_cone_add(
+        vertices=sides, radius1=rad_a, radius2=rad_b, depth=delta.length,
+        location=(Vector(a) + Vector(b)) / 2,
+    )
+    obj = bpy.context.object
+    obj.name = name
+    obj.rotation_euler = delta.to_track_quat("Z", "Y").to_euler()
+    obj.parent = hull_root
     obj.data.materials.append(mat)
-    for face in mesh.polygons:
-        face.use_smooth = True
-    # Raised seams and perimeter bolt ropes are geometry, not painted pixels.
-    for u in [i / 10 for i in range(1, 10)]:
-        line(name + ' seam', [point(u, j / nz) for j in range(nz + 1)], 0.003, thread, parent)
-    for u in (0, 1):
-        line(name + ' edge', [point(u, j / nz) for j in range(nz + 1)], 0.009, thread, parent)
-    for v in (0, 1):
-        line(name + ' edge', [point(i / nx, v) for i in range(nx + 1)], 0.009, thread, parent)
+    for face in obj.data.polygons:
+        face.use_smooth = len(face.vertices) == 4
     return obj
 
 
-SIZE = 528          # native pixels (logical 264)
-STERN, STEM = -3.15, 2.38   # the hull's ends (bow +y)
-BEAM = 0.74                 # half the breadth
-RAIL, DECK = 0.88, 0.66      # heights of the rail and of the deck (waterline 0)
-FORE_Y, MAIN_Y = 1.47, -0.89
+def station(t, height, side=1):
+    """Plan and section of the hull at a station and a fractional height."""
+    if t < .63:
+        beam = HALF_BEAM * (.68 + .32 * sin(pi * min(t / .52, 1) / 2))
+    else:
+        beam = HALF_BEAM * max(0, 1 - ((t - .63) / .37) ** 2) ** .64
+    z_top = .78 + .19 * (1 - t) ** 4 + .20 * t ** 5
+    bottom = .015 + .21 * max(0, (t - .75) / .25) ** 2 + .08 * (1 - t) ** 8
+    width = beam * (.55 + .49 * sin(pi * height * .74))
+    y = STERN + (BOW - STERN) * t + (.13 * t ** 7 - .09 * (1 - t) ** 8) * height
+    return side * width, y, bottom + (z_top - bottom) * height
 
 
-def cloth_material():
-    """Weathered canvas: low-contrast stains along the cloth, a darker back (as the Huker's)."""
-    cloth = new_material('weathered canvas', 'rough_linen', 3, (0.62, 0.56, 0.44), 0)
-    nodes, links = cloth.node_tree.nodes, cloth.node_tree.links
-    bsdf = nodes['Principled BSDF']
-    clean = bsdf.inputs['Base Color'].links[0].from_socket
-    coords = nodes.new('ShaderNodeTexCoord')
-    stretch = nodes.new('ShaderNodeVectorMath')
-    stretch.operation = 'MULTIPLY'
-    stretch.inputs[1].default_value = (2.5, 0.6, 0.8)
-    links.new(coords.outputs['Object'], stretch.inputs[0])
-    stains = nodes.new('ShaderNodeTexNoise')
-    stains.inputs['Scale'].default_value = 1.5
-    stains.inputs['Detail'].default_value = 3
-    stains.inputs['Roughness'].default_value = 0.7
-    links.new(stretch.outputs[0], stains.inputs['Vector'])
-    tint = nodes.new('ShaderNodeValToRGB')
-    tint.color_ramp.elements[0].position = 0.2
-    tint.color_ramp.elements[0].color = (0.36, 0.28, 0.17, 1)
-    tint.color_ramp.elements[1].position = 0.76
-    tint.color_ramp.elements[1].color = (1, 0.97, 0.88, 1)
-    tint.color_ramp.elements.new(0.48).color = (0.81, 0.75, 0.61, 1)
-    links.new(stains.outputs['Fac'], tint.inputs[0])
-    patina = nodes.new('ShaderNodeMixRGB')
-    patina.blend_type = 'MULTIPLY'
-    patina.inputs[0].default_value = 0.8
-    links.new(clean, patina.inputs[1])
-    links.new(tint.outputs[0], patina.inputs[2])
-    dim = nodes.new('ShaderNodeMixRGB')
-    dim.blend_type = 'MULTIPLY'
-    dim.inputs[0].default_value = 1
-    dim.inputs[2].default_value = (0.38, 0.37, 0.35, 1)
-    links.new(patina.outputs[0], dim.inputs[1])
-    sides = nodes.new('ShaderNodeMixRGB')
-    links.new(nodes.new('ShaderNodeNewGeometry').outputs['Backfacing'], sides.inputs[0])
-    links.new(patina.outputs[0], sides.inputs[1])
-    links.new(dim.outputs[0], sides.inputs[2])
-    links.new(sides.outputs[0], bsdf.inputs['Base Color'])
-    return cloth
-
-
-def painted_hull():
-    """Dark planking below, a cream line, the green wale, light topsides: by height."""
-    hull = new_material('painted hull', 'weathered_planks', 1.8, (1, 1, 1), 0.6)
-    nodes, links = hull.node_tree.nodes, hull.node_tree.links
-    bsdf = nodes['Principled BSDF']
-    planks = bsdf.inputs['Base Color'].links[0].from_socket
-    height = nodes.new('ShaderNodeSeparateXYZ')
-    links.new(nodes.new('ShaderNodeTexCoord').outputs['Object'], height.inputs[0])
-    scaled = nodes.new('ShaderNodeMath')
-    scaled.operation = 'DIVIDE'
-    scaled.inputs[1].default_value = RAIL  # bands by height / rail
-    links.new(height.outputs['Z'], scaled.inputs[0])
-    bands = nodes.new('ShaderNodeValToRGB')
-    ramp = bands.color_ramp
-    ramp.interpolation = 'CONSTANT'
-    # (linear colours: sRGB dark brown, cream, bottle green, warm tan)
-    stops = ((0.0, (0.10, 0.05, 0.027)), (0.40, (0.69, 0.64, 0.48)), (0.45, (0.02, 0.10, 0.035)),
-             (0.77, (0.80, 0.40, 0.18)))
-    ramp.elements[0].position, ramp.elements[0].color = stops[0][0], (*stops[0][1], 1)
-    ramp.elements[1].position, ramp.elements[1].color = stops[1][0], (*stops[1][1], 1)
-    for position, color in stops[2:]:
-        ramp.elements.new(position).color = (*color, 1)
-    links.new(scaled.outputs[0], bands.inputs[0])
-    mix = nodes.new('ShaderNodeMixRGB')
-    mix.blend_type = 'MULTIPLY'
-    mix.inputs[0].default_value = 1
-    links.new(bands.outputs[0], mix.inputs[1])
-    links.new(planks, mix.inputs[2])
-    bright = nodes.new('ShaderNodeMath')  # (the plank texture darkens: lift it back)
-    gain = nodes.new('ShaderNodeMixRGB')
-    gain.blend_type = 'MULTIPLY'
-    gain.inputs[0].default_value = 1
-    gain.inputs[2].default_value = (2.8, 2.8, 2.8, 1)
-    links.new(mix.outputs[0], gain.inputs[1])
-    links.new(gain.outputs[0], bsdf.inputs['Base Color'])
-    nodes.remove(bright)
-    return hull
-
-
-def half_breadth(t):
-    """Half the breadth at the rail along the hull, t 0 at the transom, 1 at the stem."""
-    if t < 0.62:
-        return BEAM * (0.68 + 0.32 * math.sin(math.pi / 2 * min(1.0, t / 0.35)))
-    return BEAM * math.sqrt(max(0.0, 1 - ((t - 0.62) / 0.38) ** 2)) ** 0.9
-
-
-def sheer(t):
-    return RAIL + 0.07 * (2 * t - 1) ** 2 + 0.04 * t
-
-
-SECTION = ((-0.5, 0.3), (-0.15, 0.6), (0.15, 0.82), (0.45, 0.95), (0.75, 1.0), (1.0, 0.96))  # (z / rail, breadth)
-
-
-def build_hull(pivot, painted, deck_mat, inner_mat, wood, dark, green, cream):
-    """A lofted brig hull: straight sheer, bulwarks, a flat transom with windows, a deck."""
+def ship_body(m):
+    courses = (0, .13, .29, .45, .56, .64, .75, .88, 1)
+    skin = [*m["planks"], m["green"], m["cream"]]
     n = 48
-    rows = []
-    for i in range(n + 1):
-        t = i / n
-        y = STERN + (STEM - STERN) * t
-        b, top = half_breadth(t), sheer(t)
-        rise = 1.0 * max(0.0, (t - 0.62) / 0.38) ** 2 + 0.6 * max(0.0, (0.22 - t) / 0.22) ** 2
-        rows.append([(b * w, y, top * f + rise * (1 - max(0.0, f))) for f, w in SECTION])
-    verts, faces = [], []
-    m = len(SECTION)
-    for side in (1, -1):
-        base = len(verts)
-        for row in rows:
-            verts += [(side * x, y, z) for x, y, z in row]
-        for i in range(n):
-            for j in range(m - 1):
-                k = base + i * m + j
-                face = (k, k + m, k + m + 1, k + 1)
-                faces.append(face if side > 0 else tuple(reversed(face)))
-    # keel line closes the bottom
-    for i in range(n):
-        a, b = i * m, (n + 1) * m + i * m
-        faces.append((a, b, b + m, a + m))
-    # transom: the stern rows of both sides
-    faces.append(tuple(range(m)) + tuple(range((n + 1) * m + m - 1, (n + 1) * m - 1, -1)))
-    mesh = bpy.data.meshes.new('hull')
-    mesh.from_pydata(verts, [], faces)
-    obj = bpy.data.objects.new('hull', mesh)
-    bpy.context.scene.collection.objects.link(obj)
-    obj.data.materials.append(painted)
-    obj.parent = pivot
-    bm = bmesh.new()
-    bm.from_mesh(mesh)
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    bmesh.ops.bisect_plane(bm, geom=list(bm.verts) + list(bm.edges) + list(bm.faces),
-                           plane_co=(0, 0, 0), plane_no=(0, 0, 1), clear_inner=True)
-    bm.to_mesh(mesh)
-    bm.free()
-    # inside of the bulwarks and the deck
-    inset = 0.07
-    outline = [(max(0.02, half_breadth(i / n) - inset), STERN + inset + (STEM - STERN - 2 * inset) * i / n) for i in range(n + 1)]
-    deck_verts = [(x, y, DECK) for x, y in outline] + [(-x, y, DECK) for x, y in reversed(outline)]
-    mesh = bpy.data.meshes.new('deck')
-    mesh.from_pydata(deck_verts, [], [tuple(range(len(deck_verts)))])
-    deck = bpy.data.objects.new('deck', mesh)
-    bpy.context.scene.collection.objects.link(deck)
-    deck.data.materials.append(deck_mat)
-    deck.parent = pivot
-    wall_verts, wall_faces = [], []
-    for side in (1, -1):
-        base = len(wall_verts)
-        for i, (x, y) in enumerate(outline):
-            top = sheer(i / n) + 0.02
-            wall_verts += [(side * x, y, DECK - 0.01), (side * x, y, top)]
-        for i in range(n):
-            k = base + 2 * i
-            wall_faces.append((k, k + 1, k + 3, k + 2) if side < 0 else (k, k + 2, k + 3, k + 1))
-    base = len(wall_verts)  # the transom's inside
-    wall_verts += [(-outline[0][0], outline[0][1], DECK - 0.01), (outline[0][0], outline[0][1], DECK - 0.01),
-                   (outline[0][0], outline[0][1], sheer(0) + 0.02), (-outline[0][0], outline[0][1], sheer(0) + 0.02)]
-    wall_faces.append((base, base + 1, base + 2, base + 3))
-    mesh = bpy.data.meshes.new('bulwarks')
-    mesh.from_pydata(wall_verts, [], wall_faces)
-    wall = bpy.data.objects.new('bulwarks', mesh)
-    bpy.context.scene.collection.objects.link(wall)
-    wall.data.materials.append(inner_mat)
-    wall.parent = pivot
-    # rail cap
-    for side in (1, -1):
-        line('rail', [(side * (half_breadth(i / n) - inset / 2), STERN + (STEM - STERN) * i / n, sheer(i / n) + 0.025)
-                      for i in range(n + 1)], 0.04, wood, pivot)
-    line('taffrail', [(-half_breadth(0) + 0.03, STERN, sheer(0) + 0.025), (half_breadth(0) - 0.03, STERN, sheer(0) + 0.025)], 0.04, wood, pivot)
-    # deck furniture: hatches with gratings, a small cabin skylight, a capstan, crates and barrels
-    def box(name, centre, size, mat):
-        bpy.ops.mesh.primitive_cube_add(size=1, location=centre)
-        o = bpy.context.object
-        o.name = name
-        o.scale = size
-        o.data.materials.append(mat)
-        o.parent = pivot
-        return o
-    for y, length in ((0.3, 0.75), (-1.75, 0.55)):
-        box('hatch coaming', (0, y, DECK + 0.07), (0.85, length, 0.14), wood)
-        for k in range(5):
-            box('grating', (0, y - length / 2 + 0.08 + k * (length - 0.16) / 4, DECK + 0.145), (0.75, 0.03, 0.01), dark)
-    box('skylight', (0, -2.45, DECK + 0.12), (0.55, 0.45, 0.24), inner_mat)
-    box('skylight glass', (0, -2.45, DECK + 0.245), (0.45, 0.35, 0.01), dark)
-    for x, y in ((0.45, -0.25), (-0.5, 0.95), (0.4, 1.0), (-0.45, -1.15)):
-        box('crate', (x, y, DECK + 0.11), (0.24, 0.24, 0.22), inner_mat)
-    for x, y in ((0.55, -0.55), (0.55, -0.75), (-0.55, 0.6)):
-        bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.1, depth=0.24, location=(x, y, DECK + 0.12))
-        o = bpy.context.object
-        o.data.materials.append(wood)
-        o.parent = pivot
-    bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.12, depth=0.3, location=(0, 1.75, DECK + 0.15))
-    bpy.context.object.data.materials.append(wood)
-    bpy.context.object.parent = pivot
-    bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.03, depth=0.4, location=(0, -2.85, DECK + 0.32))
-    bpy.context.object.data.materials.append(wood)  # (the wheel's post)
-    bpy.context.object.parent = pivot
-    # stern windows and the rudder
-    for k in range(5):
-        x = (k - 2) * 0.2
-        box('stern window', (x, STERN - 0.012, RAIL - 0.22), (0.15, 0.02, 0.16), dark)
-    box('rudder', (0, STERN - 0.08, 0.35), (0.08, 0.16, 0.7), wood)
-    # the head: a curved cutwater under the bowsprit, head rails and a small carved figure
-    cut = [(0, STEM - 0.1 + 0.36 * k / 8 + 0.06 * math.sin(math.pi * k / 8), 0.4 + (RAIL - 0.45) * k / 8) for k in range(9)]
-    line('cutwater', cut, 0.05, wood, pivot)
-    for side in (1, -1):
-        line('head rail', [(side * 0.22, STEM - 0.45, RAIL - 0.08), (side * 0.12, STEM + 0.05, RAIL - 0.12), (side * 0.02, STEM + 0.3, RAIL - 0.04)], 0.022, cream, pivot)
-        line('cathead', [(side * 0.3, STEM - 0.6, RAIL + 0.02), (side * 0.48, STEM - 0.35, RAIL + 0.04)], 0.03, wood, pivot)
-        line('anchor', [(side * 0.47, STEM - 0.35, RAIL - 0.02), (side * 0.5, STEM - 0.4, RAIL - 0.45), (side * 0.5, STEM - 0.15, RAIL - 0.42)], 0.025, dark, pivot)
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=0.06, location=(0, STEM + 0.28, RAIL - 0.04))
-    bpy.context.object.data.materials.append(wood)
-    bpy.context.object.parent = pivot
-    # quarter: a lantern on the taffrail; rails of pins at the masts
-    line('lantern post', [(0, STERN + 0.05, RAIL + 0.02), (0, STERN - 0.02, RAIL + 0.3)], 0.012, dark, pivot)
-    box('lantern', (0, STERN - 0.03, RAIL + 0.34), (0.07, 0.07, 0.1), dark)
-    for y in (FORE_Y, MAIN_Y):
-        box('fife rail', (0, y + 0.25, DECK + 0.25), (0.5, 0.04, 0.04), wood)
-        for x in (-0.22, 0.22):
-            box('fife post', (x, y + 0.25, DECK + 0.12), (0.04, 0.04, 0.25), wood)
-    # a row of small ports along the topsides
-    for side in (1, -1):
-        for k in range(7):
-            t = 0.2 + k * 0.085
-            y = STERN + (STEM - STERN) * t
-            box('port', (side * (half_breadth(t) + 0.004), y, RAIL - 0.2), (0.02, 0.13, 0.1), dark)
-    # the wale's channels for the shrouds
-    for y in (FORE_Y, MAIN_Y):
-        for side in (1, -1):
-            box('channel', (side * (BEAM + 0.05), y - 0.15, RAIL - 0.12), (0.1, 0.8, 0.05), wood)
-
-
-BRACE = math.radians(float(os.environ.get('TRADER_BRACE', '18')))  # the yards braced round
-
-
-def braced(p, mast_y):
-    x, y, z = p
-    c, s = math.cos(BRACE), math.sin(BRACE)
-    return (x * c - (y - mast_y) * s, mast_y + x * s + (y - mast_y) * c, z)
-
-
-def square_sail(name, mast_y, width_bottom, width_top, bottom, top, belly, cloth, thread, wood, running, pivot):
-    def point(u, v):
-        return braced(flat(u, v), mast_y)
-
-    def flat(u, v):
-        width = width_bottom + (width_top - width_bottom) * v
-        x = (u - 0.5) * width
-        y = mast_y + 0.08 + belly * math.sin(math.pi * u) ** 0.8 * math.sin(math.pi * v) ** 0.85
-        y += 0.015 * math.sin(u * math.pi * 18) * math.sin(math.pi * v)
-        z = bottom + (top - bottom) * v - 0.06 * math.sin(math.pi * u) * (1 - v)
-        return (x, y, z)
-    surface(name, point, cloth, thread, pivot)
-    spar(name + ' yard', braced((-width_top * 0.56, mast_y + 0.05, top), mast_y), braced((width_top * 0.56, mast_y + 0.05, top), mast_y), 0.022, wood, pivot)
+    vertices, faces, colors = [], [], []
     for side in (-1, 1):
-        line(name + ' sheet', [point(0 if side < 0 else 1, 0), (side * 0.55, mast_y - 0.5, 0.95)], 0.006, running, pivot)
+        for course, (low, high) in enumerate(zip(courses, courses[1:])):
+            start = len(vertices)
+            for i in range(n + 1):
+                t = i / n
+                vertices.extend((station(t, low, side), station(t, high, side)))
+            for i in range(n):
+                base = start + i * 2
+                face = (base, base + 2, base + 3, base + 1)
+                faces.append(face if side == 1 else tuple(reversed(face)))
+                colors.append({4: 6, 5: 5}.get(course, (i // 12 + course) % 5))
+    mesh("Oak hull with painted sheer strake", vertices, faces, skin, colors, smooth=True)
+    for side in (-1, 1):
+        for height, depth, mat in (
+            (.56, .012, m["cream"]), (.75, .012, m["cream"]),
+            (.39, .027, m["iron_wood"]), (1, .035, m["rail"]),
+        ):
+            tube("Wale and mouldings", [station(i / n, height, side) for i in range(n + 1)], depth, mat)
+        for t in (.05, .13, .25, .35, .45, .55, .65, .75, .87, .94):
+            top = Vector(station(t, 1, side))
+            top.x *= .966
+            spar("Bulwark timber", (top.x * .98, top.y, .62), top, .027, .023, m["rail"], 8)
+    transom = [station(0, h, -1) for h in courses] + [station(0, h, 1) for h in reversed(courses)]
+    mesh("Raked transom", transom, [tuple(range(len(transom)))], [m["planks"][1]])
+    tube("Taffrail", [station(0, 1, -1), (0, STERN - .09, .995), station(0, 1)], .037, m["rail"])
+    tube("Transom lower moulding", [station(0, .61, -1), station(0, .61)], .023, m["cream"])
+    tube("Keel and stem", [(0, station(i / n, 0)[1], station(i / n, 0)[2]) for i in range(n + 1)]
+         + [station(1, .42), station(1, .73), station(1, 1)], .039, m["iron_wood"])
+
+    # A polygonal deck strip follows the inward face of the bulwark.
+    rim = []
+    for i in range(n + 1):
+        x, y, _ = station(i / n, .91)
+        rim.append((max(0, x - .054), y, .61 + .085 * (1 - i / n) ** 5))
+    deck_vertices = rim + [(-x, y, z) for x, y, z in reversed(rim)]
+    mesh("Deck beneath plank seams", deck_vertices, [tuple(reversed(range(len(deck_vertices))))], [m["rail"]])
+    # Longitudinal planks with staggered butt joints and tapered outer edges.
+    planks, plank_faces, shades = [], [], []
+    for lane in range(-6, 7):
+        left = lane * .123 - .058
+        right = lane * .123 + .058
+        for start in range(-16 + 4 * (lane % 3), n, 16):
+            first, last = max(0, start), min(n, start + 16)
+            if first >= last:
+                continue
+            base = len(planks)
+            for i in range(first, last + 1):
+                width, y, z = rim[i]
+                lo = max(-width, min(width, left))
+                hi = max(-width, min(width, right))
+                planks.extend(((lo, y, z + .009), (hi, y, z + .009)))
+            shade = RNG.randrange(len(m["deck"]))
+            for i in range(last - first):
+                a = base + 2 * i
+                if planks[a][0] == planks[a + 1][0] and planks[a + 2][0] == planks[a + 3][0]:
+                    continue
+                plank_faces.append((a, a + 1, a + 3, a + 2))
+                shades.append(shade)
+    mesh("Longitudinal deck planks", planks, plank_faces, m["deck"], shades)
+
+    for x in (-.31, -.105, .105, .31):
+        pos_y = STERN - .074
+        box("Glazed stern light frame", (x, pos_y, .73), (.166, .058, .162), m["cream"])
+        box("Blue-grey stern glass", (x, pos_y - .037, .73), (.117, .018, .112), m["glass"])
+        box("Window mullion", (x, pos_y - .049, .73), (.014, .012, .115), m["rail"])
+    blade = [(STERN - .18, .07), (STERN - .39, .13), (STERN - .36, .34),
+             (STERN - .17, .45), (STERN - .14, .75), (STERN - .08, .74)]
+    rudder = [(side * .045, y, z) for side in (-1, 1) for y, z in blade]
+    faces = [(0, 1, 2, 3, 4, 5), (11, 10, 9, 8, 7, 6)]
+    for i in range(6):
+        nxt = (i + 1) % 6
+        faces.append((i, nxt, nxt + 6, i + 6))
+    mesh("Tapered stern rudder", rudder, faces, [m["iron_wood"]])
+    for z in (.23, .42, .61):
+        tube("Rudder pintle", [(-.042, STERN - .17, z), (0, STERN - .20, z),
+                             (.042, STERN - .17, z)], .016, m["iron"])
+    for side in (-1, 1):
+        tube("Head rail", [station(.86, .94, side), (side * .26, BOW - .04, .94),
+                          (side * .09, BOW + .39, 1.01)], .022, m["cream"])
+        tube("Anchor stock and flukes", [(side * .57, 1.97, .87), (side * .61, 1.98, .36),
+                                        (side * .59, 2.14, .38)], .024, m["iron"])
+        tube("Anchor stock", [(side * .59, 1.81, .77), (side * .61, 2.13, .77)], .023, m["iron"])
+
+
+def cargo(m):
+    for y, length in ((.09, .83), (-1.95, .53)):
+        box("Cargo hatch coaming", (0, y, .71), (.88, length, .15), m["rail"])
+        box("Hatch recess", (0, y, .79), (.75, length - .09, .025), m["iron_wood"])
+        for x in (-.31, -.19, -.07, .05, .17, .29):
+            box("Hatch grating", (x, y, .811), (.037, length - .115, .022), m["planks"][3])
+    for x, y in ((-.48, -.51), (.49, -.62), (.44, .75), (-.41, -.23)):
+        box("Lashed cargo crate", (x, y, .75), (.26, .29, .24), m["deck"][1])
+        for offset in (-.08, .08):
+            tube("Cargo lashing", [(x + offset, y - .17, .64), (x + offset, y - .15, .875),
+                                  (x + offset, y + .15, .875), (x + offset, y + .17, .64)], .009, m["hemp"])
+    for x, y in ((.5, 1.41), (.47, 1.66), (-.47, 1.37), (.43, -1.71)):
+        for za, zb, r0, r1 in ((.63, .73, .092, .112), (.73, .86, .112, .112), (.86, .93, .112, .089)):
+            spar("Staved barrel", (x, y, za), (x, y, zb), r0, r1, m["planks"][2], 12)
+        for z in (.724, .861):
+            spar("Barrel hoop", (x, y, z - .012), (x, y, z + .012), .113, .113, m["iron"], 12)
+    spar("Capstan", (0, .67, .64), (0, .67, .95), .13, .09, m["rail"])
+    box("Companionway", (0, -2.57, .83), (.53, .42, .27), m["planks"][3])
+    box("Low companionway roof", (0, -2.57, .985), (.59, .46, .06), m["rail"])
+    box("Companionway door", (0, -2.34, .814), (.27, .02, .22), m["iron_wood"])
+    spar("Tiller", (0, -3.03, .86), (0, -2.72, .87), .026, .019, m["rail"])
+    spare = [(0.23 + radius * cos(a), -2.29 + radius * sin(a), .659 + i * .00020)
+             for i in range(170) for a, radius in [(i * .17, .015 + i * .00057)]]
+    tube("Coil of spare hemp", spare, .009, m["hemp"])
+
+
+def sail(name, point, mat, thread, edge, flip=False):
+    nu, nv = 48, 36
+    vertices = [point(i / nu, j / nv) for j in range(nv + 1) for i in range(nu + 1)]
+    faces = []
+    for j in range(nv):
+        for i in range(nu):
+            k = j * (nu + 1) + i
+            face = (k, k + 1, k + nu + 2, k + nu + 1)
+            faces.append(tuple(reversed(face)) if flip else face)
+    mesh(name, vertices, faces, [mat], smooth=True)
+    for i in range(1, 9):
+        tube(name + " stitched canvas seam", [point(i / 9, j / nv) for j in range(nv + 1)], .0028, thread)
+    for u in (0, 1):
+        tube(name + " leech", [point(u, j / nv) for j in range(nv + 1)], .0068, edge)
+    for v in (0, 1):
+        tube(name + " bolt rope", [point(i / nu, v) for i in range(nu + 1)], .0068, edge)
+
+
+def mast_axis(mast, z):
+    top, hounds = MASTS[mast]
+    for (low, fore), (high, aft) in zip(
+        ((.55, 0), (hounds + .12, -.095), (top - .38, -.17)),
+        ((hounds + .12, -.095), (top - .38, -.17), (top, -.20)),
+    ):
+        if z <= high:
+            y = mast + fore + (aft - fore) * (z - low) / (high - low)
+            return Vector((0, y, z))
+    raise ValueError(f"No mast at {z}")
+
+
+def deck_lead(name, origin, side, y, m):
+    t = (y - STERN) / (BOW - STERN)
+    x = side * (station(t, .91)[0] - .12)
+    z = .619 + .085 * (1 - t) ** 5
+    peg = Vector((x, y, z + .099))
+    base = Vector((x, y, z))
+    assert 0 < t < 1 and abs(x) > .27
+    box("Belaying pin rack", (x, y, z + .044), (.125, .19, .09), m["rail"])
+    spar("Belaying pin", base, peg, .012, .012, m["rail"], 8)
+    tube(name, [origin, peg, peg + Vector((0, -.017, -.048))], .0065, m["hemp"])
+
+
+def block_pendant(name, lower_attachment, upper_attachment, m):
+    hook = Vector(lower_attachment)
+    start = Vector(upper_attachment)
+    block = hook.lerp(start, .08)
+    box(name + " block", block, (.064, .052, .08), m["rail"])
+    tube(name, [start, block, hook], .0065, m["hemp"])
+    return block
+
+
+def shroud_channel(side, y0, y1, m):
+    def plate(y):
+        t = (y - STERN) / (BOW - STERN)
+        return Vector(station(t, .87, side))
+
+    roots = [plate(y0 + (y1 - y0) * i / 5) for i in range(6)]
+    tube("Hull-fitted shroud channel", [root + Vector((side * .036, 0, 0)) for root in roots],
+         .049, m["rail"])
+    anchors = []
+    for root in roots:
+        x, y, z = root
+        outer = Vector((x + side * .065, y, z))
+        base = root + Vector((-side * .025, 0, -.19))
+        assert (outer - root).length < .07
+        tube("Iron chainplate", [base, root, outer], .016, m["iron"])
+        deadeye = outer + Vector((0, 0, .079))
+        spar("Lanyard between deadeyes", outer, deadeye, .023, .017, m["tar"], 8)
+        spar("Upper deadeye", deadeye - Vector((0, 0, .018)), deadeye + Vector((0, 0, .02)),
+             .030, .026, m["rail"], 12)
+        anchors.append(deadeye)
+    return anchors
+
+
+def squares(name, mast, courses, m):
+    lower_yard = None
+    for index, (bottom, top, lower, upper, depth) in enumerate(courses):
+        brace = radians(16 + index * 2.5)
+        c, s = cos(brace), sin(brace)
+
+        def at(u, v):
+            chord = sin(pi * u)
+            height = sin(pi * v)
+            asymmetry = 2 * u - 1
+            course = 1 - index * .12
+            trim = chord * (1 - v) ** 2
+            width = lower + (upper - lower) * v - .18 * height
+            x = (u - .5) * width + .075 * height * course
+            # A square sail is held by the yard across its head and by
+            # the sheets at its lower corners. Wind pushes the foot forward.
+            camber = (1 - v) ** .86 * (.53 + 1.23 * height)
+            belly = depth * camber * chord ** .82 * (1 + .38 * asymmetry)
+            tension = height * (1 - v) ** .5
+            diagonal = sin(pi * (9 * u - 4.2 * v + .35 * index))
+            wrinkle = .037 * diagonal * tension * chord * (abs(asymmetry) + .17)
+            foot = trim * (.014 * sin(5 * pi * u + index) - .006 * sin(9 * pi * u))
+            y = .095 + belly + wrinkle + foot
+            z = bottom + (top - bottom) * v + trim * (.118 + .080 * asymmetry) + foot * .55
+            return c * x - s * y, mast + .053 * (top - z) + s * x + c * y, z
+
+        title = f"{name} sail {index + 1}"
+        sail(title, at, m["canvas"][index], m["seam"], m["edge"], flip=True)
+        a, b = Vector(at(0, 1)), Vector(at(1, 1))
+        extension = (b - a).normalized() * .14
+        spar(title + " yard", a - extension, b + extension, .023, .017, m["rail"])
+        center = a.lerp(b, .5)
+        axis = mast_axis(mast, top)
+        for side in (-1, 1):
+            offset = Vector((side * .052, 0, 0))
+            tube("Yard parrel", [center + offset, axis + offset, axis], .011, m["tar"])
+            clew = Vector(at(0 if side < 0 else 1, 0))
+            if lower_yard is None:
+                deck_lead("Course sheet", clew, side, mast - .76, m)
+            else:
+                endpoint = lower_yard[0 if side < 0 else 1]
+                block = block_pendant("Upper sail sheet", endpoint, clew, m)
+                deck_lead("Sheet fall", block, side, mast - .41 + .16 * index, m)
+        lower_yard = a - extension * .45, b + extension * .45
+
+
+def staysail(name, stay_top, stay_foot, clew, head_fraction, tack_fraction, m, fullness=.17):
+    stay_top, stay_foot = map(Vector, (stay_top, stay_foot))
+    head = stay_top.lerp(stay_foot, head_fraction)
+    tack = stay_top.lerp(stay_foot, tack_fraction)
+    head, tack, clew = map(Vector, (head, tack, clew))
+
+    def at(u, v):
+        q = clew.lerp(tack, u).lerp(head, .998 * v)
+        width = sin(pi * u)
+        taper = (1 - v) ** .82
+        pressure = width ** .90 * taper * (.39 + 1.20 * sin(pi * v))
+        clew_folds = sin(pi * (10 * u - 4.2 * v)) * width * taper * (1 - u) ** 2
+        q.x += fullness * pressure * (1.48 - .53 * u) + .030 * clew_folds
+        q.z += .063 * width * (1 - v) ** 2
+        return tuple(q)
+
+    sail(name, at, m["canvas"][1], m["seam"], m["edge"])
+    tube(name + " stay", [stay_top, stay_foot], .008, m["tar"])
+    for u in (.19, .48, .77):
+        point = head.lerp(tack, u)
+        tube("Stay hank", [point + Vector((.018 * cos(a * pi / 6), 0, .018 * sin(a * pi / 6)))
+                          for a in range(13)], .0045, m["iron"])
+    deck_lead(name + " sheet", clew, 1, min(clew.y - .76, 1.86), m)
+
+
+def rig(m):
+    for mast, name in ((FORE, "Fore"), (MAIN, "Main")):
+        top, hounds = MASTS[mast]
+        spar(name + " lower mast", (0, mast, .55), (0, mast - .095, hounds + .12), .074, .041, m["rail"])
+        spar(name + " topmast", (0, mast - .11, hounds - .26), (0, mast - .17, top - .38), .043, .025, m["rail"])
+        spar(name + " cap", (0, mast - .17, top - .61), (0, mast - .20, top), .027, .012, m["rail"])
+        spar(name + " fighting top", (0, mast - .085, hounds), (0, mast - .085, hounds + .054),
+             .235, .235, m["iron_wood"], 12)
+        for side in (-1, 1):
+            anchors = shroud_channel(side, mast - .83, mast + .10, m)
+            end = mast_axis(mast, hounds) + Vector((side * .045, 0, 0))
+            for anchor in anchors[1:]:
+                tube("Served shroud", [anchor, end], .0082, m["tar"])
+            for row in range(1, 13):
+                t = row / 14
+                across = [anchor.lerp(end, t) for anchor in anchors[1:]]
+                slack = across[2].lerp(across[3], .5)
+                slack.z -= .016
+                across.insert(3, slack)
+                tube("Slightly sagged ratline", across, .0047, m["tar"])
+            tube("Topmast backstay", [anchors[0], mast_axis(mast, top - .38)], .007, m["tar"])
+            tube("Topmast shroud", [(side * .21, mast - .085, hounds + .026),
+                                   mast_axis(mast, top - .43)], .006, m["tar"])
+
+    squares("Fore", FORE, ((1.73, 2.91, 2.14, 1.87, .31), (3.08, 4.30, 1.86, 1.51, .28),
+                          (4.45, 5.13, 1.38, 1.03, .22)), m)
+    squares("Main", MAIN, ((1.85, 3.13, 2.24, 1.96, .37), (3.30, 4.65, 1.95, 1.62, .32),
+                           (4.83, 5.73, 1.46, 1.09, .23)), m)
+    tip = (0, 4.56, 1.54)
+    spar("Bowsprit", (0, 1.79, .84), (0, 3.83, 1.39), .078, .052, m["rail"])
+    spar("Jibboom", (0, 3.23, 1.28), tip, .047, .019, m["rail"])
+    stem = Vector(station(1, .32))
+    tube("Bobstay", [tip, stem], .009, m["tar"])
+    for side in (-1, 1):
+        collar = Vector(station(.91, .88, side))
+        tube("Bowsprit shroud", [tip, collar], .008, m["tar"])
+    boom_root = Vector((0, 3.23, 1.28))
+    tip = Vector(tip)
+    staysail("Inner jib", mast_axis(FORE, 3.52), boom_root.lerp(tip, .22),
+             (0, 2.00, 1.57), .21, .94, m, .24)
+    staysail("Flying jib", mast_axis(FORE, 5.34), tip,
+             (0, 3.13, 1.87), .30, .95, m, .21)
+    staysail("Main staysail", mast_axis(MAIN, 4.29), mast_axis(FORE, 1.12),
+             (0, -.15, 1.48), .35, .89, m, .15)
+    tube("Main topmast stay", [mast_axis(MAIN, 5.69), mast_axis(FORE, 3.38)], .008, m["tar"])
+
+    def spanker(u, v):
+        chord = sin(pi * u)
+        height = sin(pi * v)
+        belly = .31 * chord ** .81 * height ** .91 * (1.22 - .41 * u)
+        folds = .038 * sin(pi * (8.2 * u - 4 * v)) * chord * height * u ** 1.5
+        roach = .067 * u ** 5 * height
+        y = mast_axis(MAIN, 1.30 + v * 1.29).y - u * (1.98 - .70 * v) - roach
+        z = 1.30 + v * (1.29 + .61 * u)
+        return belly + folds, y, z
+
+    sail("Gaff spanker", spanker, m["canvas"][0], m["seam"], m["edge"])
+    spar("Spanker boom", spanker(0, 0), spanker(1, 0), .039, .017, m["rail"])
+    spar("Spanker gaff", spanker(0, 1), spanker(1, 1), .027, .012, m["rail"])
+    tube("Gaff peak halyard", [mast_axis(MAIN, 4.04), spanker(.85, 1)], .008, m["tar"])
+    tube("Gaff throat halyard", [mast_axis(MAIN, 3.44), spanker(.10, 1)], .007, m["tar"])
+    deck_lead("Spanker sheet", spanker(.86, 0), -1, -2.80, m)
+
+
+def setup():
+    scene = bpy.context.scene
+    camera_data = bpy.data.cameras.new("Isometric sprite camera")
+    camera_data.type = "ORTHO"
+    camera_data.ortho_scale = 9.55
+    camera = bpy.data.objects.new("Isometric sprite camera", camera_data)
+    scene.collection.objects.link(camera)
+    camera.rotation_euler = (radians(60), 0, radians(45))
+    camera.location = camera.rotation_euler.to_matrix() @ Vector((0, 2.39, 40))
+    scene.camera = camera
+    sun = bpy.data.objects.new("Late morning sun", bpy.data.lights.new("Late morning sun", "SUN"))
+    scene.collection.objects.link(sun)
+    sun.rotation_euler = (.02, -.55, 2.05)
+    sun.data.energy = 3.05
+    sun.data.angle = radians(12)
+    sun.data.color = (1, .95, .85)
+    world = bpy.data.worlds.new("Pale maritime sky")
+    world.use_nodes = True
+    world.node_tree.nodes["Background"].inputs[0].default_value = (.64, .73, .88, 1)
+    world.node_tree.nodes["Background"].inputs[1].default_value = .52
+    scene.world = world
+    scene.render.engine = "CYCLES"
+    scene.cycles.samples = 32
+    scene.cycles.use_denoising = True
+    scene.render.film_transparent = True
+    scene.render.image_settings.file_format = "PNG"
+    scene.render.image_settings.color_mode = "RGBA"
+    scene.render.resolution_x = scene.render.resolution_y = 528
+    scene.view_settings.view_transform = "AgX"
+    scene.view_settings.look = "AgX - Medium High Contrast"
+    return scene
 
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument('--out', required=True)
-    parser.add_argument('--samples', type=int, default=48)
-    parser.add_argument('--rotations', default='0,45,90,135,180,225,270,315')
-    args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:])
-    scene = bpy.context.scene
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--samples", default=32, type=int)
+    parser.add_argument("--rotations", default=",".join(map(str, HEADINGS)))
+    parser.add_argument("--model-out", type=Path)
+    args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
+
+    global hull_root
     for obj in list(bpy.data.objects):
         bpy.data.objects.remove(obj, do_unlink=True)
-    pivot = bpy.data.objects.new('trader brig', None)
-    scene.collection.objects.link(pivot)
-    wood = new_material('brown hull planks', 'weathered_planks', 1.8, (0.35, 0.17, 0.08), 0.8)
-    deck = new_material('pale deck', 'medieval_wood', 1.5, (1.5, 0.80, 0.40), 1.0)
-    green = new_material('green wale', None, 1, (0.035, 0.11, 0.055), 0.6)
-    cream = new_material('cream moulding', None, 1, (0.75, 0.72, 0.62), 0.6)
-    spars = new_material('spar wood', None, 1, (0.16, 0.08, 0.035), 0.7)
-    iron = new_material('worn iron', None, 1, (0.07, 0.075, 0.08), 1)
-    painted = painted_hull()
-    cloth = cloth_material()
-    thread = new_material('canvas seams', None, 1, (0.45, 0.41, 0.32), 1)
-    rope = new_material('tarred shrouds', None, 1, (0.04, 0.035, 0.03), 1)
-    running = new_material('hemp lines', None, 1, (0.25, 0.21, 0.14), 1)
-    inner = new_material('bulwark inside', 'weathered_planks', 1.8, (1.4, 0.75, 0.38), 1.0)
-    dark = new_material('hatch shadow', None, 1, (0.05, 0.04, 0.03), 1)
-    build_hull(pivot, painted, deck, inner, wood, dark, green, cream)
-    # Two masts, each lower mast + topmast + topgallant, and a long bowsprit with jib-boom.
-    masts = {FORE_Y: 5.4, MAIN_Y: 6.2}
-    for y, top in masts.items():
-        low, high = (3.15, 4.75) if y == FORE_Y else (3.4, 5.1)
-        spar('lower mast', (0, y, 0.6), (0, y, low + 0.1), 0.055, spars, pivot)
-        spar('topmast', (0, y - 0.03, low - 0.2), (0, y - 0.03, high + 0.1), 0.036, spars, pivot)
-        spar('topgallant mast', (0, y - 0.05, high - 0.15), (0, y - 0.05, top), 0.024, spars, pivot)
-        for z in (low, high):
-            spar('top', (-0.3, y, z), (0.3, y, z), 0.02, spars, pivot)
-    stem, tip = STEM, 4.62
-    spar('bowsprit', (0, stem - 0.8, RAIL - 0.02), (0, stem + 1.2, 1.45), 0.042, spars, pivot)
-    spar('jib-boom', (0, stem + 0.8, 1.38), (0, tip, 1.62), 0.022, spars, pivot)
-    # Square sails: course, topsail, topgallant on both masts.
-    for y, top in masts.items():
-        low, high = (3.15, 4.75) if y == FORE_Y else (3.4, 5.1)
-        k = 1.0 if y == FORE_Y else 1.06
-        if y == FORE_Y:  # (the main course is furled: the spanker shows)
-            square_sail('course', y, 1.95 * k, 1.8 * k, 1.6, low - 0.05, 0.22, cloth, thread, spars, running, pivot)
-        square_sail('topsail', y, 1.65 * k, 1.35 * k, low + 0.12, high - 0.08, 0.2, cloth, thread, spars, running, pivot)
-        square_sail('topgallant', y, 1.28 * k, 1.0 * k, high + 0.08, top - 0.25, 0.15, cloth, thread, spars, running, pivot)
-
-    # Gaff spanker abaft the main mast, its boom out to the stern.
-    def spanker(u, v):
-        y = MAIN_Y - 0.12 - u * (2.15 - 0.7 * v)
-        z = 1.5 + v * (1.25 + 0.55 * u)
-        x = -0.04 - 0.22 * math.sin(math.pi * u) * math.sin(math.pi * v)
-        return (x, y, z)
-    surface('spanker', spanker, cloth, thread, pivot)
-    spar('spanker gaff', spanker(0, 1), spanker(1, 1), 0.022, spars, pivot)
-    spar('spanker boom', spanker(0, 0), spanker(1, 0), 0.026, spars, pivot)
-
-    # Staysail between the masts and three headsails out to the jib-boom.
-    def triangle(name, a, b, c, belly):
-        a, b, c = Vector(a), Vector(b), Vector(c)
-
-        def point(u, v):
-            p = b.lerp(c, u).lerp(a, v)
-            p.x -= belly * math.sin(math.pi * u) * math.sin(math.pi * v)
-            return tuple(p)
-        surface(name, point, cloth, thread, pivot, reverse=True)
-        line(name + ' stay', [tuple(a), tuple(c)], 0.007, rope, pivot)
-    triangle('main staysail', (0, MAIN_Y + 0.05, 3.5), (0, MAIN_Y + 0.25, 1.45), (0, FORE_Y - 0.35, 1.55), 0.2)
-    for index, (a, b, c) in enumerate((
-            ((0, FORE_Y + 0.05, 3.7), (0, FORE_Y + 0.15, 1.55), (0, stem + 0.3, 1.3)),
-            ((0, FORE_Y + 0.5, 3.45), (0, FORE_Y + 0.6, 1.6), (0, stem + 1.1, 1.48)),
-            ((0, FORE_Y + 0.95, 3.2), (0, FORE_Y + 1.2, 1.7), (0, tip - 0.15, 1.6)))):
-        triangle('jib %d' % index, a, b, c, 0.2)
-    # Shrouds with ratlines, topmast shrouds, stays and backstays.
-    for y, top in masts.items():
-        low, high = (3.15, 4.75) if y == FORE_Y else (3.4, 5.1)
-        for side in (-1, 1):
-            for dy in (-0.45, -0.25, -0.05, 0.15):
-                line('shroud', [(side * (BEAM + 0.08), y + dy, RAIL - 0.1), (side * 0.05, y, low)], 0.008, rope, pivot)
-            for index in range(1, 12):
-                t = index / 13
-                x = side * ((BEAM + 0.08) * (1 - t) + 0.05 * t)
-                z = RAIL - 0.1 + (low - RAIL + 0.1) * t
-                line('ratline', [(x, y - 0.45 * (1 - t), z), (x, y + 0.15 * (1 - t), z)], 0.004, rope, pivot)
-            line('topmast shroud', [(side * 0.3, y, low), (side * 0.03, y, high)], 0.006, rope, pivot)
-            line('backstay', [(side * (BEAM + 0.08), y - 0.8, RAIL - 0.1), (0, y - 0.05, top)], 0.007, rope, pivot)
-    line('main stay', [(0, MAIN_Y, 3.4), (0, FORE_Y, 1.25)], 0.009, rope, pivot)
-    line('main topmast stay', [(0, MAIN_Y, 5.1), (0, FORE_Y, 3.15)], 0.007, rope, pivot)
-    line('main topgallant stay', [(0, MAIN_Y, 6.1), (0, FORE_Y, 4.75)], 0.006, rope, pivot)
-    line('fore stay', [(0, FORE_Y, 3.15), (0, stem + 0.3, 1.25)], 0.009, rope, pivot)
-    line('fore topmast stay', [(0, FORE_Y, 4.75), (0, tip, 1.62)], 0.007, rope, pivot)
-    line('fore topgallant stay', [(0, FORE_Y, 5.35), (0, tip, 1.62)], 0.006, rope, pivot)
-    line('martingale', [(0, tip, 1.62), (0, stem + 0.9, 0.95), (0, stem - 0.3, 1.0)], 0.006, rope, pivot)
-
-    camera_data = bpy.data.cameras.new('camera')
-    camera_data.type = 'ORTHO'
-    camera_data.ortho_scale = float(os.environ.get('TRADER_ORTHO', '9.6'))
-    camera = bpy.data.objects.new('camera', camera_data)
-    scene.collection.objects.link(camera)
-    camera.rotation_euler = (math.radians(60), 0, math.radians(45))
-    camera.location = camera.rotation_euler.to_matrix() @ Vector((0, camera_data.ortho_scale / 4, 40))
-    scene.camera = camera
-    sun = bpy.data.objects.new('sun', bpy.data.lights.new('sun', 'SUN'))
-    scene.collection.objects.link(sun)
-    sun.rotation_euler = (0.02, -0.549, 2.051)
-    sun.data.energy = 3.0
-    sun.data.color = (1, 0.94, 0.84)
-    sun.data.angle = math.radians(5)
-    world = bpy.data.worlds.new('sky')
-    world.use_nodes = True
-    world.node_tree.nodes['Background'].inputs[0].default_value = (0.65, 0.72, 0.85, 1)
-    world.node_tree.nodes['Background'].inputs[1].default_value = 0.4
-    scene.world = world
-    scene.render.engine = 'CYCLES'
+    scene = setup()
+    hull_root = bpy.data.objects.new("Merchant brig", None)
+    scene.collection.objects.link(hull_root)
+    m = {
+        "planks": [material(f"Oak strake {i}", rgb, 12) for i, rgb in enumerate((
+            (.10, .044, .017), (.15, .069, .027), (.21, .107, .042), (.28, .146, .057), (.17, .075, .027),
+        ))],
+        "deck": [material(f"Deck wood {i}", rgb, 14) for i, rgb in enumerate((
+            (.28, .154, .066), (.34, .199, .094), (.27, .144, .064), (.38, .229, .103),
+        ))],
+        "rail": material("Dark oiled timber", (.154, .069, .026), 12),
+        "green": material("Worn bottle-green paint", (.044, .12, .071), 15),
+        "cream": material("Faded cream moulding", (.59, .51, .34), 21),
+        "iron_wood": material("Tarred timber", (.056, .035, .022), 16),
+        "iron": material("Blackened iron", (.058, .065, .067), 24),
+        "glass": material("Blue-grey glazing", (.037, .072, .077), 19),
+        "canvas": [material(f"Weathered canvas {i}", rgb, 5, cloth=True) for i, rgb in enumerate((
+            (.63, .543, .414), (.69, .611, .482), (.727, .656, .535),
+        ))],
+        "seam": material("Canvas stitching", (.47, .402, .314)),
+        "edge": material("Weathered bolt rope", (.46, .387, .280), 20),
+        "tar": material("Tarred standing rigging", (.049, .034, .023), 33),
+        "hemp": material("Bleached hemp running rigging", (.27, .196, .114), 33),
+    }
+    ship_body(m)
+    cargo(m)
+    rig(m)
     scene.cycles.samples = args.samples
-    scene.cycles.use_denoising = False
-    scene.render.resolution_x = scene.render.resolution_y = SIZE * 2
-    scene.render.resolution_percentage = 100
-    scene.render.film_transparent = True
-    scene.render.image_settings.file_format = 'PNG'
-    scene.render.image_settings.color_mode = 'RGBA'
-    scene.render.use_stamp = False
-    scene.view_settings.view_transform = 'Standard'
-    scene.view_settings.look = 'None'
-    out = Path(args.out)
-    for rotation in map(int, args.rotations.split(',')):
-        pivot.rotation_euler.z = math.radians(rotation - 45)
-        path = out / 'idle' / str(rotation) / '0@2x.png'
-        path.parent.mkdir(parents=True, exist_ok=True)
-        scene.render.filepath = str(path)
+    if args.model_out is not None:
+        args.model_out.parent.mkdir(parents=True, exist_ok=True)
+        scene.render.filepath = "//trader.png"
+        bpy.context.preferences.filepaths.save_version = 0
+        bpy.ops.wm.save_as_mainfile(filepath=str(args.model_out.resolve()))
+    for heading in map(int, args.rotations.split(",")):
+        hull_root.rotation_euler.z = radians(heading - 45)
+        output = args.out / "idle" / str(heading) / "0@2x.png"
+        output.parent.mkdir(parents=True, exist_ok=True)
+        scene.render.filepath = str(output.resolve())
         bpy.ops.render.render(write_still=True)
-        image = bpy.data.images.load(str(path))
-        image.scale(SIZE, SIZE)
-        image.save()
-        bpy.data.images.remove(image)
-        strip_png_text(str(path))
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()
