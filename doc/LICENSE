@@ -1365,8 +1365,9 @@ Original icons are credited to Daniel Stephens (UnknownScribe) and Jana Weigel
 (Janexx). The new models use CC0 Poly Haven materials, including Weathered
 Planks, Medieval Wood, Hessian 230, Dirt and Grass Ground.
 The pestilence render uses "skull003" by Jake K-H, Creative Commons Attribution,
-from https://poly.pizza/m/bjf0z6Qb9Tv (reoriented and rendered with a new material
-and a green cloud).
+from https://poly.pizza/m/bjf0z6Qb9Tv. Its proportions, bone material, rotation
+and volumetric green mist were adapted for the six-second pestilence animation.
+Render: development/render_hd_pestilence.py.
 The fire icon is Daniel Stephens' original frames scaled up and sharpened.
 Render: development/render_hd_status_icons.py and development/make_hd_fire_icon.py.
 Install: development/install_hd_status_icons.py.

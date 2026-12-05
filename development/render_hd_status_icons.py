@@ -367,99 +367,6 @@ def mainsquare_pose(objects, t, px):
 	objects['turn'].rotation_euler.z = 2 * math.pi * t
 
 
-def plague_cloud():
-	"""Flat green, opaque in the middle and fading to the rim, with dark specks."""
-	mat = bpy.data.materials.new('plague cloud')
-	mat.use_nodes = True
-	nodes, links = mat.node_tree.nodes, mat.node_tree.links
-	nodes.clear()
-	out = nodes.new('ShaderNodeOutputMaterial')
-	weight = nodes.new('ShaderNodeLayerWeight')
-	weight.inputs['Blend'].default_value = .5
-	fade = nodes.new('ShaderNodeMapRange')  # facing the viewer: opaque; the rim: clear
-	fade.inputs['From Min'].default_value = .2
-	fade.inputs['From Max'].default_value = .95
-	fade.inputs['To Min'].default_value = .78
-	fade.inputs['To Max'].default_value = 0
-	links.new(weight.outputs['Facing'], fade.inputs['Value'])
-	coords = nodes.new('ShaderNodeTexCoord')
-	specks = nodes.new('ShaderNodeTexNoise')
-	specks.inputs['Scale'].default_value = 9
-	specks.inputs['Detail'].default_value = 2
-	links.new(coords.outputs['Object'], specks.inputs['Vector'])
-	dots = nodes.new('ShaderNodeMapRange')
-	dots.inputs['From Min'].default_value = .62
-	dots.inputs['From Max'].default_value = .68
-	links.new(specks.outputs['Fac'], dots.inputs['Value'])
-	# specks only on the outer side, the one seen when the cloud passes in front of the skull
-	side = nodes.new('ShaderNodeSeparateXYZ')
-	links.new(coords.outputs['Object'], side.inputs[0])
-	outer = nodes.new('ShaderNodeMapRange')
-	outer.inputs['From Min'].default_value = -.1
-	outer.inputs['From Max'].default_value = .4
-	links.new(side.outputs['Y'], outer.inputs['Value'])
-	only = nodes.new('ShaderNodeMath')
-	only.operation = 'MULTIPLY'
-	links.new(dots.outputs['Result'], only.inputs[0])
-	links.new(outer.outputs['Result'], only.inputs[1])
-	colour = nodes.new('ShaderNodeMix')
-	colour.data_type = 'RGBA'
-	colour.inputs[6].default_value = (.12, .25, .13, 1)
-	colour.inputs[7].default_value = (.02, .06, .025, 1)
-	links.new(only.outputs['Value'], colour.inputs['Factor'])
-	glow = nodes.new('ShaderNodeEmission')
-	links.new(colour.outputs[2], glow.inputs['Color'])
-	clear = nodes.new('ShaderNodeBsdfTransparent')
-	both = nodes.new('ShaderNodeMixShader')
-	links.new(fade.outputs['Result'], both.inputs['Fac'])
-	links.new(clear.outputs[0], both.inputs[1])
-	links.new(glow.outputs[0], both.inputs[2])
-	links.new(both.outputs[0], out.inputs['Surface'])
-	return mat
-
-
-def pestilence_build(root):
-	bpy.ops.import_scene.gltf(filepath=str(ASSETS / 'skull.glb'))
-	parts = [o for o in bpy.context.selected_objects if o.type == 'MESH']
-	bone = plain('bone', (.66, .58, .4), .35)
-	spin = empty('spin')
-	spin.parent = root
-	holder = empty('skull')
-	holder.parent = spin
-	# skull003 lies face down: stand it up, face to -Y (the viewer at t=0)
-	upright = empty('upright')
-	upright.parent = spin
-	upright.rotation_euler.x = math.radians(-85)
-	holder.parent = upright
-	for obj in bpy.context.selected_objects:
-		if obj.parent is None:
-			obj.parent = holder
-	for obj in parts:
-		obj.data.materials.clear()
-		obj.data.materials.append(bone)
-		for poly in obj.data.polygons:
-			poly.use_smooth = True
-	bpy.context.view_layer.update()
-	# centre and scale in the skull's own space (the holder still has no transform)
-	inverse = holder.matrix_world.inverted()
-	pts = [inverse @ o.matrix_world @ v.co for o in parts for v in o.data.vertices]
-	lo = Vector([min(p[i] for p in pts) for i in range(3)])
-	hi = Vector([max(p[i] for p in pts) for i in range(3)])
-	k = 1 / max(hi - lo)
-	holder.scale = (k,) * 3
-	holder.location = -k * (lo + hi) / 2
-	upright.location = (0, 0, .55)
-	# green breath of the plague at the back of the head: a soft, flat blob with dark specks
-	bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1)
-	cloud = put(bpy.context.active_object, plague_cloud(), spin)
-	cloud.location = (-.08, .52, .7)
-	cloud.scale = (.55, .4, .55)
-	return {'root': root, 'spin': spin}
-
-
-def pestilence_pose(objects, t, px):
-	objects['spin'].rotation_euler.z = 2 * math.pi * t
-
 def question_build(root):
 	"""An enamel question mark like the other attention symbols."""
 	typeface = bpy.data.curves.new('question', 'FONT')
@@ -634,18 +541,16 @@ def book_pose(objects, t, mode):
 
 
 # Degrees the camera looks down.
-ELEVATIONS = {'mainsquare': 20, 'pestilence': 15, 'question': 12, 'mine': 37,
+ELEVATIONS = {'mainsquare': 20, 'question': 12, 'mine': 37,
               'book_open': 36, 'book_close': 36, 'book_flip': 36}
 # icons whose camera is fitted to the whole turn, not only to the first frame
-FIT_OVER = {'pestilence': (0, .25, .5, .75)}
-FIT_OVER.update({key: (0, .3, .6, .9) for key in ('book_open', 'book_close', 'book_flip')})
+FIT_OVER = {key: (0, .3, .6, .9) for key in ('book_open', 'book_close', 'book_flip')}
 ICONS = {
 	# icon: (set, build, pose)
 	'attention': ('as_attention_please', attention_build, attention_pose),
 	'zzz': ('as_decommissioned', zzz_build, zzz_pose),
 	'inventory': ('as_inventory_full', inventory_build, inventory_pose),
 	'mainsquare': ('as_mainsquare_access', mainsquare_build, mainsquare_pose),
-	'pestilence': ('as_pestilence', pestilence_build, pestilence_pose),
 	'question': ('as_question_mark', question_build, question_pose),
 	'mine': ('as_mine_gold', mine_build, mine_pose),
 	'book_open': ('as_book_open', book_build, lambda obj, t, px: book_pose(obj, t, 'open')),
@@ -710,14 +615,20 @@ def sd_box(set_id, samples):
 
 def main():
 	parser = argparse.ArgumentParser()
-	parser.add_argument('--icon', choices=ICONS, required=True)
-	parser.add_argument('--samples', type=int, default=96)
+	parser.add_argument('--icon', choices=(*ICONS, 'pestilence'), required=True)
+	parser.add_argument('--samples', type=int)
 	args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:])
+	if args.icon == 'pestilence':
+		from render_hd_pestilence import render_icon
+
+		render_icon(OUT, samples=32 if args.samples is None else args.samples)
+		return
+
 	global ELEVATION
 	ELEVATION = math.radians(ELEVATIONS.get(args.icon, 30))
 	set_id, build, pose = ICONS[args.icon]
 	bpy.ops.wm.read_factory_settings(use_empty=True)
-	scene, camera = setup(args.samples)
+	scene, camera = setup(96 if args.samples is None else args.samples)
 	root = empty('icon')
 	objects = build(root)
 	fit_icons = ('book_open', 'book_flip', 'book_close') if args.icon.startswith('book_') else (args.icon,)
