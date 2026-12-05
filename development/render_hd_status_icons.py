@@ -569,13 +569,49 @@ def book_build(root):
 		for i in range(7):
 			block('writing', (.36 - .09 * (i % 3 == 2), .008, .002),
 			      (.283 * side, .27 - i * .082, .125), ink, parent, bevel=0)
-	block('book spine', (.11, .965, .086), (0, 0, -.016), leather, root)
+	spine = bpy.data.objects.new('book spine', bpy.data.meshes.new('book spine'))
+	bpy.context.scene.collection.objects.link(spine)
+	spine.data.materials.append(leather)
+	spine.parent = root
 	block('turning parchment', (.592, .905, .009), (.298, 0, 0), paper, page, bevel=.002)
-	return root, left, page
+	return root, left, page, spine
+
+
+BOOK_HINGE = .138  # the left half turns about a line this high over the covers' middle
+BOOK_COVER = .075  # cover thickness
+
+
+def book_spine(spine, angle):
+	"""The leather between the two covers: an arc about the hinge from the right cover's
+	inner edge to the left one's, flat while the book lies open, half round when shut."""
+	steps = 12
+	ring = []
+	for i in range(steps + 1):
+		a = max(angle, 1e-3) * i / steps
+		for r in (BOOK_HINGE - BOOK_COVER / 2, BOOK_HINGE + BOOK_COVER / 2):
+			# rotation about y as Blender turns the left half: (0, -r) about the hinge
+			ring.append((-r * math.sin(a), BOOK_HINGE - r * math.cos(a)))
+	vertices = [(x, y, z) for y in (-.49, .49) for x, z in ring]
+	n = len(ring)
+	faces = []
+	for i in range(steps):
+		k = 2 * i
+		for off in (0, n):  # the two ends
+			faces.append((off + k, off + k + 2, off + k + 3, off + k + 1)[::1 if off else -1])
+		faces.append((k, k + 2, n + k + 2, n + k))  # inside
+		faces.append((k + 1, n + k + 1, n + k + 3, k + 3))  # outside
+	faces.append((0, 1, n + 1, n))
+	faces.append((n - 2, n + n - 2, n + n - 1, n - 1))
+	mesh = spine.data
+	mesh.clear_geometry()
+	mesh.from_pydata(vertices, [], faces)
+	mesh.update()
+	for poly in mesh.polygons:
+		poly.use_smooth = True
 
 
 def book_pose(objects, t, mode):
-	root, left, page = objects
+	root, left, page, spine = objects
 	phase = min(1.0, t / .9)
 	progress = phase * phase * (3 - 2 * phase)
 	if mode == 'open':
@@ -585,7 +621,8 @@ def book_pose(objects, t, mode):
 	else:
 		left.rotation_euler.y = 0
 	angle = left.rotation_euler.y
-	hinge_height = .138
+	hinge_height = BOOK_HINGE
+	book_spine(spine, angle)
 	left.location.x = -hinge_height * math.sin(angle)
 	left.location.z = hinge_height * (1 - math.cos(angle))
 	root.rotation_euler.y = .36 * angle / math.pi
