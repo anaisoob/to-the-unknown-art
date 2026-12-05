@@ -268,20 +268,20 @@ Used by: `install_hd_lumberjack.py`, `render_hd_church_clinker.py`, `render_hd_c
 
 Notes: `SOURCES.md`, `mansion/LICENSE.txt`
 Addresses: <https://grab3d.com/models/buildings/mansion/>
-Used by: `render_hd_merchant_estate0.py`
 
 | file | bytes | sha256 |
 |---|---|---|
+| `external/uh-gfx/merchant-estate0-review/estate0-procedural.blend` | 2784015 | `7d66e5bada375912bab2e49c570da28520fe6faeca354a776ee0c6c3a1da1d5e` |
 | `external/uh-gfx/merchant-estate0-review/mansion/mansion.glb` | 4376148 | `27ce3b82e4b0936f44f0541fa291be79c29dceaf116fde765814b3aa8b27c1b3` |
 
 ## external/uh-gfx/merchant-estate1-review
 
 Notes: `SOURCES.md`, `grab3d/LICENSE.txt`, `mint/source.html`
 Addresses: <https://grab3d.com/models/buildings/mediterranean-villa/> <https://mint.gg/free-3d-models/mediterranean-villa>
-Used by: `render_hd_merchant_estate1.py`
 
 | file | bytes | sha256 |
 |---|---|---|
+| `external/uh-gfx/merchant-estate1-review/estate1-procedural.blend` | 2871872 | `cd912a425665399d9b0f911116c372a9c45d9a62d1c6b8761f0aefa4e4b4192b` |
 | `external/uh-gfx/merchant-estate1-review/grab3d/mediterranean-villa.glb` | 2520156 | `09df096c535850848d36f38831574a897589a4d48a03f8d264899ce3a6f54297` |
 | `external/uh-gfx/merchant-estate1-review/mint/mediterranean-villa.glb` | 2367532 | `e95d76a8ccd6948eb12143558e2d22dea2f7b2607c96a156b451965c24490c23` |
 

@@ -1340,19 +1340,13 @@ License. The original SD variant was contributed to Unknown Horizons by
 Viktoria S.
 Render: development/render_hd_citizen_house3.py.
 
-The native HD Merchants residence variant as_estate0 renders the Mansion model
-by Grab3D, dedicated to the public domain under CC0 1.0, with a terracotta
-color treatment for the roof.
-Source: https://grab3d.com/models/buildings/mansion/
-Render: development/render_hd_merchant_estate0.py.
-The original SD variant was contributed to Unknown Horizons by Jana Weigel (Janexx).
-
-The native HD Merchants residence variant as_estate1 renders the Mediterranean
-Villa model by Grab3D, dedicated to the public domain under CC0 1.0, with
-olive-green shutters and door.
-Source: https://grab3d.com/models/buildings/mediterranean-villa/
-Render: development/render_hd_merchant_estate1.py.
-The original SD variant was contributed to Unknown Horizons by Jana Weigel (Janexx).
+The native HD Merchants residences as_estate0 and as_estate1 are original
+procedurally modeled houses with terracotta roofs, published under the project's
+Creative Commons Attribution ShareAlike 3.0 Unported License. The original SD
+variants were contributed to Unknown Horizons by Jana Weigel (Janexx).
+Render: development/render_hd_merchant_houses.py, with the
+development/render_hd_merchant_estate0.py and development/render_hd_merchant_estate1.py
+entry points.
 
 The native HD Citizens residences as_stonehouse1 and as_stonehouse4 are original
 procedurally modeled townhouses made for To The Unknown and published under the
