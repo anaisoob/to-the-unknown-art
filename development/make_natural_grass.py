@@ -7,6 +7,7 @@ Twelve world tiles per axis, without mirrored quadrants. Crop transparent tops
 to reduce terrain atlas memory; place_image retains the exact ground anchor.
 """
 
+import argparse
 import json
 import re
 from pathlib import Path
@@ -14,6 +15,7 @@ from pathlib import Path
 from PIL import Image, ImageChops, ImageEnhance
 
 from development import preview_grass_types as source, preview_natural_grass as natural
+from development.make_hd_sand import shared_beach
 
 PERIOD = 12
 BASE = Path('content/gfx/base/moderate')
@@ -63,21 +65,31 @@ def save(image, path, top):
 
 
 def main():
+	parser = argparse.ArgumentParser(description=__doc__)
+	parser.add_argument('--coast-only', type=Path, metavar='DESTINATION',
+	                    help='write only the new coast sprites to a staging directory')
+	options = parser.parse_args()
 	meadow = prepare()
+	beach = shared_beach()
+	destination = options.coast_only or BASE
 	frames = 0
 	for x in range(PERIOD):
 		for y in range(PERIOD):
 			index = x * PERIOD + y
 			for camera in source.ROTATIONS:
-				image = natural.tile(x, y, camera=camera, style='mixed')
-				save(image, BASE / f'ts_habitat{index}/straight/{camera}/0@2x.png', 60)
-				frames += 1
+				if options.coast_only is None:
+					image = natural.tile(x, y, camera=camera, style='mixed')
+					save(image, destination / f'ts_habitat{index}/straight/{camera}/0@2x.png', 60)
+					frames += 1
 				for orientation in source.ROTATIONS:
 					for shape in ('straight', 'curve_in', 'curve_out'):
-						image = natural.tile(x, y, shape, orientation, camera, coast=True, style='mixed')
-						save(image, BASE / f'ts_habitatcoast{index}_r{orientation}/{shape}/{camera}/0@2x.png', 48)
+						image = natural.tile(x, y, shape, orientation, camera, coast=True, style='mixed', beach=beach)
+						save(image, destination / f'ts_habitatcoast{index}_r{orientation}/{shape}/{camera}/0@2x.png', 48)
 						frames += 1
 		print(f'Generated row {x + 1}/{PERIOD}', flush=True)
+	if options.coast_only is not None:
+		print(f'Staged {frames} native HD coast tiles.')
+		return
 	path = Path('content/game.sql')
 	sql = re.sub(r'^INSERT INTO "tile_set" VALUES\([34],.*\);\n', '', path.read_text(), flags=re.MULTILINE)
 	entries = []

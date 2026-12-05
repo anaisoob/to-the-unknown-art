@@ -14,6 +14,7 @@ from pathlib import Path
 
 import numpy as np
 import preview_water_styles as preview
+from make_hd_sand import shared_beach
 from make_hd_water import guides
 from make_water import ORIGINAL, interpolate
 from PIL import Image, ImageFilter, ImageOps
@@ -72,7 +73,7 @@ def marker(directory):
     (path / '.keepme').touch()
 
 
-def shoreline(source, destination, name, sea_mean):
+def shoreline(source, destination, name, sea_mean, dry_sand=None):
     original = 'ts_beach-shallow0' if name == SETS[-1] else name
     for path in sorted((source / original).glob('*/*/0.png')):
         depth, broad, paint, coverage = guides(path)
@@ -102,7 +103,8 @@ def shoreline(source, destination, name, sea_mean):
         # blend twice and draw a bright diagonal grid. Keep dry sand overhangs.
         mask = np.asarray(coverage).copy()
         mask[~owned & (wet[..., 0] > 0)] = 0
-        target = target * wet + paint * (1 - wet)
+        dry = paint if dry_sand is None else dry_sand
+        target = target * wet + dry * (1 - wet)
         # Find sufficient opacity for the desired tint without clipping RGB.
         required = np.maximum((target - sea_mean) / (255 - sea_mean),
                               (sea_mean - target) / sea_mean).max(axis=-1)
@@ -138,11 +140,22 @@ def shoreline(source, destination, name, sea_mean):
             marker(directory.parent)
 
 
-def main(source, destination):
+def main(source, destination, surf_only=False):
     destination.mkdir(parents=True, exist_ok=True)
+    dry = np.asarray(shared_beach().convert('RGB'), dtype=float)
+    if surf_only:
+        # Keep the existing sea baking out of a dry-sand-only refresh.
+        reference = Path('content/gfx/base/moderate/ts_deep0/straight/45')
+        colors = []
+        for path in sorted(reference.glob('*@2x.png')):
+            pixels = np.asarray(Image.open(path).convert('RGBA'))
+            colors.append(pixels[pixels[..., 3] == 255, :3].mean(axis=0))
+        assert len(colors) == FRAMES
+        shoreline(source, destination, SETS[-1], np.mean(colors, axis=0), dry)
+        return
     mean = sea(source, destination)
     for name in SETS[1:]:
-        shoreline(source, destination, name, mean)
+        shoreline(source, destination, name, mean, dry if name == SETS[-1] else None)
     files = list(destination.rglob('*.png'))
     assert len(files) == 432, len(files)
     (destination / 'material.json').write_text(json.dumps({
@@ -157,5 +170,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source', type=Path)
     parser.add_argument('destination', type=Path)
+    parser.add_argument('--surf-only', action='store_true')
     args = parser.parse_args()
-    main(args.source, args.destination)
+    main(args.source, args.destination, args.surf_only)

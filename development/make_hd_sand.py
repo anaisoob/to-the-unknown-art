@@ -3,6 +3,7 @@
 """Generate native double-resolution sand for the game terrain."""
 
 import argparse
+import math
 from math import floor
 from pathlib import Path
 from random import Random
@@ -50,22 +51,21 @@ class Noise:
 
 def sand_material():
     rng = Random(78311)
-    ripple = Noise(rng, 4, 8)
-    patches = Noise(rng, 15, 11)
-    fine_grains = Noise(rng, 53, 49)
-    flecks = Noise(rng, 79, 83)
+    soft = Noise(rng, 5, 6)
+    elongated = Noise(rng, 13, 30)
+    medium = Noise(rng, 24, 21)
+    fine = Noise(rng, 67, 63)
+    flecks = Noise(rng, 87, 83)
 
     def sample(u, v):
-        # Wrap on whole world tiles, including grain detail along both seams.
         u %= 1
         v %= 1
-        light = (4.8 * ripple.sample(u, v)
-                 + 5.2 * patches.sample(u, v)
-                 + 5.7 * fine_grains.sample(u, v))
-        stone = flecks.sample(u, v)
-        if stone > .68:
-            light -= 14 * (stone - .68)
-        return tuple(round(base + light * tone) for base, tone in zip(BASE_COLOR, (1, .95, .88)))
+        warp = .06 * soft.sample(u, v)
+        wave = (10.4 * elongated.sample(u + .13 * math.sin(math.tau * v), v + warp)
+                + 7.9 * medium.sample(u, v)
+                + 8.6 * fine.sample(u, v) + 3.8 * soft.sample(u, v))
+        wave -= 16 * max(0, flecks.sample(u, v) - .55)
+        return tuple(round(base + wave * tone) for base, tone in zip(BASE_COLOR, (1, .94, .77)))
 
     return sample
 
@@ -94,16 +94,21 @@ def render(rotation, sample, alpha):
     return image
 
 
+def shared_beach():
+    """Sand aligned in camera space for every dry ground and surf sprite."""
+    # The surf views encode shoreline orientation, and can be shared across
+    # camera rotations. Keep this sand phase the same in all three terrain sets.
+    return render(45, sand_material(), tile_mask())
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=OUT)
     options = parser.parse_args()
-    material = sand_material()
-    coverage = tile_mask()
+    frame = shared_beach()
     for rotation in AXES:
         path = options.out / "straight" / str(rotation) / "0@2x.png"
         path.parent.mkdir(parents=True, exist_ok=True)
-        frame = render(rotation, material, coverage)
         frame.save(path, optimize=True)
         if rotation == 45:
             # FIFE cursors use the bitmap's dimensions directly.
