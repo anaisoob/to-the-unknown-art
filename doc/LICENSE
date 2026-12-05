@@ -1333,11 +1333,12 @@ audiovisual CC BY-SA 3.0 licence.
 Render/install: development/render_hd_pastry_shop.py and
 development/install_hd_pastry_shop.py.
 
-The native HD Citizens house variant as_stonehouse3 renders the Stone House
-model by Grab3D, dedicated to the public domain under CC0 1.0.
-Source: https://grab3d.com/models/buildings/stone-house/
+The native HD Citizens house variant as_stonehouse3 is an original
+procedurally modeled sandstone residence with a blue slate roof, published
+under the project's Creative Commons Attribution ShareAlike 3.0 Unported
+License. The original SD variant was contributed to Unknown Horizons by
+Viktoria S.
 Render: development/render_hd_citizen_house3.py.
-The original SD variant was contributed to Unknown Horizons by Viktoria S.
 
 The native HD Merchants residence variant as_estate0 renders the Mansion model
 by Grab3D, dedicated to the public domain under CC0 1.0, with a terracotta

@@ -119,6 +119,7 @@ Used by: `render_hd_citizen_house3.py`
 | file | bytes | sha256 |
 |---|---|---|
 | `external/uh-gfx/citizen-house3-review/grab3d/stone-house.glb` | 2033144 | `6f9aca02a48fc8a3ba01b5bba431038c60ba66ec6ecc1bba0d6b70b6c7a8cae3` |
+| `external/uh-gfx/citizen-house3-review/stonehouse3-sandstone.blend` | 5385340 | `96c82b0c5fadaa714c6d3079b2279d64bda7e0f3d0203ff12458d79611495bf5` |
 
 ## external/uh-gfx/corn-field
 
@@ -447,6 +448,18 @@ Used by: `install_hd_citizen_house.py`, `install_hd_pioneer.py`, `install_hd_pio
 | `external/uh-gfx/residential/tent1-BLENDER_v246.blend` | 1173132 | `4245c020ec0f520f9d754b682a9addb1e9f1de559ec3e4952280073bc1af990b` |
 | `external/uh-gfx/residential/uh_sailor_tent_01-BLENDER-v257.blend` | 2362280 | `5d26f66ea16fb514e8d59d96f01461fe7d1337e7333452fcbd8253859b74eefb` |
 | `external/uh-gfx/residential/uh_sailor_tent_02-BLENDER-v257.blend` | 3177800 | `cd549ec114c4ca3e38d8b14fcd660f20184916b8c0503c23b4c7fe589f9fc376` |
+
+## external/uh-gfx/residential-rebuild-review
+
+Notes: `SOURCES.md`
+
+| file | bytes | sha256 |
+|---|---|---|
+| `external/uh-gfx/residential-rebuild-review/estate0/estate0.blend` | 2784015 | `7c36cb62b5538063032253977ac6edeb3cf9466568c513679cf646151d39cbb4` |
+| `external/uh-gfx/residential-rebuild-review/estate0-before-roof/estate0.blend` | 2692417 | `aeea74e34710d5f25ddf73922b77559262b66388b2f3b9adeeff9aef56879a3d` |
+| `external/uh-gfx/residential-rebuild-review/estate1/estate1.blend` | 2871872 | `f964ad64b781c9d555235bc9aca135b152d3f66cc2d1381211ef58225c24cc32` |
+| `external/uh-gfx/residential-rebuild-review/stonehouse3-c/stonehouse3-c.blend` | 5385340 | `96c82b0c5fadaa714c6d3079b2279d64bda7e0f3d0203ff12458d79611495bf5` |
+| `external/uh-gfx/residential-rebuild-review/stonehouse3-d/stonehouse3-d.blend` | 3399264 | `373f7fbd100e41e0acd4003106569ca501f9a26368354f3ac79f457f8570df02` |
 
 ## external/uh-gfx/ruined-tent
 
