@@ -103,7 +103,11 @@ def main():
     for rotation in AXES:
         path = options.out / "straight" / str(rotation) / "0@2x.png"
         path.parent.mkdir(parents=True, exist_ok=True)
-        render(rotation, material, coverage).save(path, optimize=True)
+        frame = render(rotation, material, coverage)
+        frame.save(path, optimize=True)
+        if rotation == 45:
+            # FIFE cursors use the bitmap's dimensions directly.
+            frame.resize((CELL, CELL), Image.Resampling.BOX).save(options.out / "cursor_sand.png", optimize=True)
 
 
 if __name__ == "__main__":
