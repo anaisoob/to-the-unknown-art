@@ -190,7 +190,9 @@ actionsets:
     # These two variants share the original house's selection weight.
     as_stonehouse1: 5
     as_stonehouse4: 5
-    as_stonehouse2:
+    # These palettes share the original house's selection weight.
+    as_stonehouse2: 5
+    as_stonehouse5: 5
     as_stonehouse3:
   TIER.MERCHANTS:
     as_estate0:

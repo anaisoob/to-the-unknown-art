@@ -1344,3 +1344,9 @@ from https://poly.pizza/m/bjf0z6Qb9Tv (reoriented and rendered with a new materi
 and a green cloud).
 Render: development/render_hd_status_icons.py and development/make_hd_fire_icon.py.
 Install: development/install_hd_status_icons.py.
+
+The native HD Citizens residences as_stonehouse2 and as_stonehouse5 are
+procedural reconstructions of the original Citizens house by Viktoria S.
+The two slate palettes retain the project's Creative Commons Attribution
+ShareAlike 3.0 Unported License.
+Render: development/render_hd_citizen_house2.py.
