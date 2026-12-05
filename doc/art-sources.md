@@ -121,6 +121,16 @@ Used by: `render_hd_citizen_house3.py`
 | `external/uh-gfx/citizen-house3-review/grab3d/stone-house.glb` | 2033144 | `6f9aca02a48fc8a3ba01b5bba431038c60ba66ec6ecc1bba0d6b70b6c7a8cae3` |
 | `external/uh-gfx/citizen-house3-review/stonehouse3-sandstone.blend` | 5385340 | `96c82b0c5fadaa714c6d3079b2279d64bda7e0f3d0203ff12458d79611495bf5` |
 
+## external/uh-gfx/clinker-signal-review
+
+Notes: `SOURCES.md`
+Addresses: <https://polyhaven.com/a/weathered_planks>
+Used by: `render_hd_clinker_signal.py`
+
+| file | bytes | sha256 |
+|---|---|---|
+| `external/uh-gfx/clinker-signal-review/signalfire-clinker-hd.blend` | 29065692 | `7c9963f8753c22e49635a80913474c65165ba6327f0df6e5dda30dd48ca6eba6` |
+
 ## external/uh-gfx/corn-field
 
 Notes: `LICENSE-provenance.txt`
@@ -483,7 +493,7 @@ Used by: `install_hd_salt_ponds.py`, `render_hd_salt_ponds.py`
 ## external/uh-gfx/signalfire
 
 Notes: `LICENSE-source.html`
-Used by: `install_hd_ground_signal_fire.py`, `install_hd_signal_fire.py`, `render_hd_ground_signal_fire.py`, `render_hd_signal_fire.py`
+Used by: `install_hd_ground_signal_fire.py`, `install_hd_signal_fire.py`, `render_hd_clinker_signal.py`, `render_hd_ground_signal_fire.py`, `render_hd_signal_fire.py`
 
 | file | bytes | sha256 |
 |---|---|---|
@@ -1069,7 +1079,7 @@ Used by: `preview_more_hd_trees.py`
 
 Poly Haven assets, CC0 1.0, https://polyhaven.com/a/<folder name>.
 
-Used by: `render_hd_huker.py`, `render_hd_status_icons.py`, `render_uh_building.py`
+Used by: `render_hd_clinker_signal.py`, `render_hd_huker.py`, `render_hd_status_icons.py`, `render_uh_building.py`
 
 | file | bytes | sha256 |
 |---|---|---|

@@ -22,3 +22,5 @@ actionsets:
     as_signalfire0: as_preview_signalfire0
   TIER.PIONEERS:
     as_signalfire_wooden0:
+  TIER.SETTLERS:
+    as_signalfire_clinker0:

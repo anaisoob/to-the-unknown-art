@@ -960,6 +960,16 @@ Source/archive/licence/resources/provenance and64SDbackups remain externally
 under external/uh-gfx/signalfire/. Render/install:
 development/render_hd_signal_fire.py and development/install_hd_signal_fire.py.
 
+The native HD Settlers' clinker signal fire as_signalfire_clinker0 is rendered
+from the original Unknown Horizons scene by UnknownScribe (Daniel Stephens),
+catalog blob f28901f25149ef50a6731e4df6fb1ab78c0cfa48, under CC BY-SA 3.0.
+The missing PlanksOld0247_S.jpg map was replaced by the CC0 Weathered Planks
+texture from Poly Haven (https://polyhaven.com/a/weathered_planks).
+The original four viewpoints, grass, lamps and particle emitters are used.
+The native 128x256 sprites preserve the 64x128 canvas and 1400 ms action cycle.
+Render: development/render_hd_clinker_signal.py. The restored scene, original
+SD sprites and restoration notes are stored in external/uh-gfx/clinker-signal-review/.
+
 The native HD starting chapel as_sunsail0 and wooden defense tower
 as_woodentower0 adapt the original Unknown Horizons project artwork by
 Andreas Lis (dauerflucher) and Matt Egeler (wentam), respectively, under the
