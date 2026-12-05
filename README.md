@@ -29,7 +29,7 @@ To The Unknown is not affiliated with the Unknown Horizons project. Please
 report problems here, not to Unknown Horizons:
 <https://github.com/anaisoob/to-the-unknown/issues>.
 
-![The coast: shallow and deep water, waves on the beach, seagulls](doc/screenshots/coast.jpg)
+![The coast: shallow and deep water, waves on the beach, ships at the warehouse and a pirate](doc/screenshots/coast.jpg)
 
 ## What is different from Unknown Horizons
 
@@ -71,7 +71,7 @@ New to the game? [doc/PLAYING.md](doc/PLAYING.md) explains how to play.
 Everything that changed is in [CHANGELOG.md](CHANGELOG.md), plans in
 [ROADMAP.md](ROADMAP.md).
 
-![A town of settlers by the sea](doc/screenshots/city.jpg)
+![A town of citizens by the sea](doc/screenshots/city.jpg)
 
 ![The main menu](doc/screenshots/main-menu.jpg)
 
