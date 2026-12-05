@@ -6,7 +6,20 @@ What changed in To The Unknown compared to
 and its later development. The history of Unknown Horizons itself is in
 [doc/CHANGELOG.md](doc/CHANGELOG.md).
 
-## Unreleased (first release: 0.1.0)
+## The FIFE version (no releases; the game goes on in Godot)
+
+### HD art
+
+- Double resolution pictures for nearly everything on the map: the buildings of
+  every tier, the ships (huker, frigate, pirate ships, the free trader's brig),
+  trees, rocks, mushrooms and deposits, deer, foxes, rabbits, chickens and the
+  other farm animals, grass, beach sand, coast and water, roads and walls, the
+  status icons and the effects of sea combat. They are rendered in Blender, from
+  the Unknown Horizons models where they exist and from free (CC0 or CC BY) models
+  where they do not; the scripts are `development/render_hd_*.py`, every model and
+  where it comes from is in [doc/art-sources.md](doc/art-sources.md), the
+  licences in [doc/LICENSE](doc/LICENSE).
+- People and workers keep the original pictures for now.
 
 ### Sea and coast
 
