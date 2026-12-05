@@ -120,9 +120,10 @@ def main():
 			if not first:
 				continue
 			idle = Image.open(first[0]).convert('RGBA')
+			hd_suffix = '@2x' if '@2x' in os.path.basename(first[0]) else ''
 			os.makedirs(os.path.join(out, rotation))
 			for i, frame in enumerate(sink_frames(idle, rng)):
-				frame.save(os.path.join(out, rotation, f'{i:02d}.png'), optimize=True)
+				frame.save(os.path.join(out, rotation, f'{i:02d}{hd_suffix}.png'), optimize=True)
 		print(os.path.relpath(out), 'done')
 
 

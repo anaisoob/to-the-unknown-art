@@ -149,7 +149,10 @@ class Unit(MovingObject, ResourceTransferHandler):
 		self._health_displayed = True
 		health_component = self.get_component(HealthComponent)
 		draw_health_bar(renderer, render_name, self._instance, health_component.health,
-		                health_component.max_health, self.health_bar_y, self.session.view.zoom)
+		                health_component.max_health, self._health_bar_y(), self.session.view.zoom)
+
+	def _health_bar_y(self):
+		return self.health_bar_y
 
 	def hide(self):
 		"""Hides the unit."""

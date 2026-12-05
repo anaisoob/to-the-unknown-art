@@ -4,13 +4,17 @@ Runs inside Blender 4.5 LTS (development/get_blender.sh downloads it to external
 
   external/blender-4.5.16-linux-x64/blender -b --factory-startup \\
       --python development/render_bird.py -- \\
-      --model development/models/seagull.glb --name seagull0
+      --model development/models/seagull.glb --name seagull0 --hd
 
 The model has no rig, so the wings are flapped here: vertices away from the body
 are turned around the body's long axis, more towards the tips. Output, like
 development/render_unit.py: content/gfx/units/birds/as_<name>/<action>/<rotation>/<frame>.png
 with the actions "fly" (one flap) and "glide" (wings still). 8 rotations, 0 = flying
 to screen right, counter-clockwise.
+
+With --hd, render native double-resolution frames named <frame>@2x.png.
+Size, wingspan and altitude arguments remain logical pixels; the game draws
+these images at half scale, preserving their footprint and flight height.
 
 The image is centred on the ground point under the bird: the bird is drawn
 --altitude-px above it and its shadow falls on the ground (the game's camera,
@@ -37,6 +41,7 @@ def parse_args():
 	parser.add_argument('--model', required=True, help='glTF/GLB file of a bird with spread wings')
 	parser.add_argument('--name', required=True, help='action set name without as_, e.g. seagull0')
 	parser.add_argument('--out', default='content/gfx/units/birds', help='parent folder of the action set')
+	parser.add_argument('--hd', action='store_true', help='render at twice the resolution with @2x names')
 	parser.add_argument('--size', type=int, default=128, help='image width and height in pixels')
 	parser.add_argument('--wingspan-px', type=float, default=22, help='wingspan seen from above, in pixels')
 	parser.add_argument('--altitude-px', type=float, default=40,
@@ -134,7 +139,7 @@ def setup_scene(args, altitude):
 	scene.cycles.use_denoising = False
 	scene.cycles.filter_width = 1.0
 	scene.render.film_transparent = True
-	scene.render.resolution_x = scene.render.resolution_y = args.size
+	scene.render.resolution_x = scene.render.resolution_y = args.size * (2 if args.hd else 1)
 	scene.render.resolution_percentage = 100
 	scene.render.image_settings.file_format = 'PNG'
 	scene.render.image_settings.color_mode = 'RGBA'
@@ -196,7 +201,8 @@ def render(args, bird):
 				for vertex, co in zip(bird.data.vertices, flap_pose(base, phase)):
 					vertex.co = co
 				bird.data.update()
-				scene.render.filepath = os.path.join(rot_dir, f'{i}.png')
+				suffix = '@2x' if args.hd else ''
+				scene.render.filepath = os.path.join(rot_dir, f'{i}{suffix}.png')
 				bpy.ops.render.render(write_still=True)
 				strip_png_text(scene.render.filepath)
 			print('rendered', action, rotation, flush=True)

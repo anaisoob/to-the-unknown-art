@@ -79,6 +79,10 @@ class Dummy:
 		# int() no longer falls back to __trunc__ (deprecated in 3.11, removed in 3.14)
 		return 0
 
+	def __round__(self, ndigits=None):
+		# HD image placement rounds the scaled dimensions in headless game tests.
+		return 0
+
 	def __trunc__(self):
 		return 0
 

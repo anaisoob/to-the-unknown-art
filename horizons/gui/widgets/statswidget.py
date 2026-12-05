@@ -21,6 +21,7 @@
 
 from horizons.constants import GAME_SPEED, PLAYER
 from horizons.extscheduler import ExtScheduler
+from horizons.gui.style import apply_menu_theme
 from horizons.gui.util import load_uh_widget
 from horizons.util.python.callback import Callback
 
@@ -44,6 +45,7 @@ class StatsWidget:
 	def _refresh_tick(self):
 		if self._initialized and self.is_visible():
 			self.refresh()
+			apply_menu_theme(self._gui) # the new rows
 
 	def show(self):
 		run_in = PLAYER.STATS_UPDATE_FREQUENCY / GAME_SPEED.TICKS_PER_SECOND
@@ -53,6 +55,7 @@ class StatsWidget:
 			self._initialized = True
 			self._init_gui()
 		self.refresh()
+		apply_menu_theme(self._gui)
 		self._gui.show()
 
 	def hide(self):

@@ -33,3 +33,9 @@ actionsets:
     as_sunsail0:
   TIER.PIONEERS:
     as_church_wooden0:
+  TIER.SETTLERS:
+    as_clinker_church0:
+  TIER.CITIZENS:
+    as_chapel_bordertown0:
+  TIER.MERCHANTS:
+    as_cathedral_gnemegorl0:

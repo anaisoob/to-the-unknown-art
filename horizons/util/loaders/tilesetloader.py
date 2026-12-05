@@ -26,6 +26,7 @@ import horizons.globals
 from horizons.constants import PATHS
 from horizons.util.loaders.jsondecoder import JsonDecoder
 from horizons.util.loaders.loader import GeneralLoader
+from horizons.util.loaders.water import share_sea_views
 
 
 class TileSetLoader:
@@ -62,6 +63,7 @@ class TileSetLoader:
 				cls._find_tile_sets(PATHS.TILE_SETS_DIRECTORY)
 			else:
 				cls.tile_sets = JsonDecoder.load(PATHS.TILE_SETS_JSON_FILE)
+			share_sea_views(cls.tile_sets)
 			cls.log.debug("Done!")
 			cls._loaded = True
 

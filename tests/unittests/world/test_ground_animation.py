@@ -71,3 +71,16 @@ def test_phase_variants_share_frames_and_keep_their_durations(monkeypatch):
 	assert [call.args for call in shifted.addFrame.call_args_list] == [
 		('frame_1', 110), ('frame_2', 120), ('frame_3', 130), ('frame_0', 100)]
 	assert [call.args[0] for call in animation.getFrame.call_args_list] == [1, 2, 3, 0]
+
+
+def test_late_water_tiles_join_the_shared_map_clock():
+	from horizons.util.loaders.water import start_animation
+
+	first, late = Mock(), Mock()
+	first.getRuntime64.return_value = 8100
+	late.getRuntime64.return_value = 17250
+	start_animation(first, 'idle_0')
+	start_animation(late, 'idle_0')
+	first.actRepeat.assert_called_once_with('idle_0')
+	first.setActionRuntime64.assert_called_once_with(100)
+	late.setActionRuntime64.assert_called_once_with(1250)

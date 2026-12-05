@@ -456,7 +456,7 @@ class COLORS:
 
 
 class VIEW:
-	ZOOM_MAX = 1.5
+	ZOOM_MAX = 2 # HD images (FIFE Image.setScale) stay sharp up to here
 	ZOOM_MIN = 0.25
 	ZOOM_DEFAULT = 1
 	ZOOM_LEVELS_FACTOR = 0.875

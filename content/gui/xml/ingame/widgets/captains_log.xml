@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <Container name="captains_log" fixed_size="1000,580">
-<Icon image="content/gui/images/background/book.png" position="100,0" />
+<Icon name="menu_book" image="content/gui/images/background/book.png" position="100,0" />
 
 <Container name="left_pickbelts" size="195,580" position="30,0" />
 <HBox name="logbook" fixed_size="680,508" position="160,40">

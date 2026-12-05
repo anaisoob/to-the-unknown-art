@@ -22,7 +22,45 @@
 
 """The health bar drawn over a unit or a building (green: health left, red: lost)."""
 
+from functools import lru_cache
+
 from fife import fife
+from PIL import Image
+
+from horizons.util.loaders.sqliteanimationloader import image_scale
+
+
+@lru_cache(maxsize=128)
+def unit_health_bar_y(paths, fallback):
+	"""Keep a stable bar above every view, including owner-colour pennants.
+
+	Use logical pixels, so source images and atlas regions have the same position.
+	The caller chooses which units use visible bounds instead of class offsets.
+	"""
+	heights = []
+	for path in paths:
+		scale = image_scale(path)
+		with Image.open(path) as image:
+			bounds = image.getchannel('A').point(lambda alpha: 255 if alpha > 32 else 0).getbbox()
+			if bounds:
+				heights.append(round(image.width * scale) // 4 - round(image.height * scale)
+				               + round(bounds[1] * scale) - 4)
+	return min(heights) if heights else fallback
+
+
+def building_health_bar_y(path, width, height):
+	"""Place HD bars above the visible building, ignoring faint shadow-catcher pixels.
+
+	HD renders have transparent headroom; the full canvas would put the bar far
+	above the roof. Ordinary sprites retain their existing placement.
+	"""
+	scale = image_scale(path)
+	y = round(width * scale) // 4 - round(height * scale)
+	if scale == 1.0:
+		return y + 12
+	with Image.open(path) as image:
+		bounds = image.getchannel('A').point(lambda alpha: 255 if alpha > 32 else 0).getbbox()
+	return y + round(bounds[1] * scale) - 4 if bounds else y + 12
 
 
 def draw_health_bar(renderer, name, instance, health, max_health, y, zoom):

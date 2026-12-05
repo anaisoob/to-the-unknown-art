@@ -32,6 +32,7 @@ import horizons.i18n
 from horizons.command.game import UnPauseCommand
 from horizons.command.misc import Chat
 from horizons.component.ambientsoundcomponent import AmbientSoundComponent
+from horizons.gui.style import apply_menu_theme
 from horizons.gui.widgets.imagebutton import OkButton
 from horizons.gui.widgets.pickbeltwidget import PickBeltWidget
 from horizons.gui.windows import Window
@@ -200,6 +201,7 @@ class LogBook(PickBeltWidget, Window):
 			self.backward_button.set_inactive()
 		if not self._parameters or self._cur_entry >= len(self._parameters) - 2:
 			self.forward_button.set_inactive()
+		apply_menu_theme(self._gui) # the new entries
 		self._gui.adaptLayout()
 
 ########
@@ -211,10 +213,18 @@ class LogBook(PickBeltWidget, Window):
 		# This happens, for example, with outdated YAML stored in old
 		# scenario savegames. Instead of crashing, display nothing.
 		def _icon(image):
+			# The tutorial and old saves reference logical-size status frames by filename.
+			image = str(image)
+			if (image.startswith("content/gfx/misc/status_icons/")
+			    and image.endswith(".png") and not image.endswith("@2x.png")):
+				try:
+					return Icon(image=image[:-4] + "@2x.png", scale=True, fixed_size=(64, 64))
+				except fife.NotFound:
+					pass
 			try:
 				# Pychan can only use str objects as file path.
 				# json.loads() however returns unicode.
-				return Icon(image=str(image))
+				return Icon(image=image)
 			except fife.NotFound:
 				return None
 

@@ -26,7 +26,10 @@ from fife import fife
 
 import horizons.globals
 from horizons.constants import GROUND, LAYERS
+from horizons.util.loaders.sqliteanimationloader import place_image
 from horizons.util.loaders.tilesetloader import TileSetLoader
+from horizons.util.loaders.water import start_animation, synchronised
+from horizons.world.grass import habitat_set
 
 
 def _phase_animation(animation, name, offset):
@@ -44,7 +47,7 @@ class SurfaceTile:
 	is_water = False
 	layer = LAYERS.GROUND
 
-	__slots__ = ('x', 'y', 'settlement', 'blocked', 'object', 'session', '_instance', '_tile_set_id')
+	__slots__ = ('x', 'y', 'settlement', 'blocked', 'object', 'session', '_instance', '_tile_set_id', '_rotation')
 
 	def __init__(self, session, x, y):
 		"""
@@ -59,7 +62,8 @@ class SurfaceTile:
 		self.blocked = False
 		self.object = None
 		self.session = session
-		self._tile_set_id = horizons.globals.db.get_random_tile_set(self.id)
+		self._rotation = 45
+		self._tile_set_id = habitat_set(x, y, coast=self.id == 4) if self.id in (3, 4) else horizons.globals.db.get_random_tile_set(self.id)
 
 		layer = session.view.layers[self.layer]
 		# actualy this should be x + 0.5, y + 0.5, since that's the center of the tile area
@@ -73,17 +77,37 @@ class SurfaceTile:
 		if actions and os.environ.get('UH_COAST_ANIMATION', '1') != '0':
 			# Cosmetic and deterministic: do not consume the simulation's random stream.
 			phase = ((x * 73856093) ^ (y * 19349663)) % len(actions)
-			self._instance.actRepeat(actions[phase])
+			if synchronised(self._tile_set_id):
+				start_animation(self._instance, actions[phase])
+			else:
+				self._instance.actRepeat(actions[phase])
 
 	def __str__(self):
 		return (f"SurfaceTile(id={self.id}, shape={self.shape}, x={self.x}, y={self.y}, water={self.is_water}, obj={self.object})"
 		       )
 
 	def act(self, rotation):
-		self._instance.setRotation(rotation)
+		self._rotation = rotation
+		if self.id in (3, 4):
+			# Texture views follow the camera directly; preserve map coastline orientation
+			# separately so coordinate-based materials join in every camera rotation.
+			if self.id == 4:
+				wanted = habitat_set(self.x, self.y, coast=True, rotation=rotation)
+				if wanted != self._tile_set_id:
+					layer = self.session.view.layers[self.layer]
+					layer.deleteInstance(self._instance)
+					self._tile_set_id = wanted
+					self._instance = layer.createInstance(self._fife_objects[wanted],
+					    fife.ExactModelCoordinate(self.x, self.y, 0), '')
+					fife.InstanceVisual.create(self._instance)
+			self._instance.setRotation(0)
+		else:
+			self._instance.setRotation(rotation)
 
 	@property
 	def rotation(self):
+		if self.id in (3, 4):
+			return self._rotation
 		# workaround for FIFE's inconsistent rotation rounding
 		return int(round(self._instance.getRotation() / 45.0)) * 45
 
@@ -169,10 +193,11 @@ class GroundClass(type):
 			animated = any(len(frames) > 1 for frames in rotations.values())
 			if animated:
 				fife_object.setStatic(False)
-				actions = [fife_object.createAction(f'idle_{phase}') for phase in range(4)]
+				phases = 1 if synchronised(tile_set_id) else 4
+				actions = [fife_object.createAction(f'idle_{phase}') for phase in range(phases)]
 				for action in actions:
 					fife.ActionVisual.create(action)
-				cls._animation_actions[tile_set_id] = tuple(f'idle_{phase}' for phase in range(4))
+				cls._animation_actions[tile_set_id] = tuple(f'idle_{phase}' for phase in range(phases))
 			for rotation, data in rotations.items():
 				if not data:
 					raise KeyError(f'No data found for tile set `{tile_set_id}` in rotation `{rotation}`. '
@@ -182,9 +207,12 @@ class GroundClass(type):
 					img = load_image(filename, tile_set_id, cls.shape, str(rotation))
 					# Align every frame with the tile center and preserve the ground's
 					# nearest filtering, including when frames share an atlas texture.
-					img.setYShift(img.getWidth() // 4 - img.getHeight() // 2)
+					place_image(img, filename)
 					if hasattr(img, 'setNearestScaling') and not os.environ.get('UH_GROUND_SMOOTH'):
 						img.setNearestScaling(True)
+					if hasattr(img, 'setTileOverlap'):
+						img.setTileOverlap(tile_set_id not in (
+							'ts_shallow0', 'ts_shallow-deep0', 'ts_beach-shallow-waves0'))
 					if index == 0:
 						visual.addStaticImage(rotation, img.getHandle())
 				if animated:

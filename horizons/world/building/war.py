@@ -38,6 +38,22 @@ class Tower(BuildableSingle, StationaryWeaponHolder, BasicBuilding):
 			for i in range(self.costs.get(weapon_type, 0)):
 				self.add_weapon_to_storage(weapon_type)
 
+	def load(self, db, worldid):
+		super().load(db, worldid)
+		self._refresh_tier_appearance()
+
+	def level_upgrade(self, lvl):
+		super().level_upgrade(lvl)
+		self._refresh_tier_appearance()
+
+	def _refresh_tier_appearance(self):
+		# Saves keep the look the tower had, and a direct tier jump may skip the tier with
+		# the look: take the one of the highest tier reached that has any. Stats stay.
+		tiers = [lvl for lvl in self.__class__.action_sets if lvl <= self.level]
+		if tiers and self._action_set_id not in self.__class__.action_sets[max(tiers)]:
+			self._action_set_id = self.__class__.get_random_action_set(self.level)
+			self.act(self._action, repeating=True)
+
 	def fire_all_weapons(self, dest, rotate=True):
 		super().fire_all_weapons(dest, rotate)
 		shelled_from = getattr(self._target, 'shelled_from', None)

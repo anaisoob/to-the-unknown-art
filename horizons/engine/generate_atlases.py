@@ -271,7 +271,9 @@ class AtlasGenerator:
 		for set in self.sets:
 			for path in set.files:
 				paths.append(path)
-		return paths
+		# Camera aliases and mirrored roads may reference the same source image.
+		# Store its pixels only once, retaining every view in the JSON metadata.
+		return list(dict.fromkeys(paths))
 
 	def recreate(self):
 		print('Recreating all atlases')

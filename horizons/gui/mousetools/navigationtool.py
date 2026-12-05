@@ -32,6 +32,19 @@ from horizons.util.lastactiveplayersettlementmanager import LastActivePlayerSett
 from horizons.util.python.weaklist import WeakList
 from horizons.util.worldobject import WorldObject
 
+SELECTION_ALPHA = 32
+
+
+def get_hover_matches(camera, layer, x, y):
+	"""Pick visible pixels, with the same alpha cutoff in the small fallback area."""
+	instances = camera.getMatchingInstances(fife.ScreenPoint(x, y), layer, SELECTION_ALPHA)
+	if not instances:
+		selection_radius = 8
+		radius = fife.Rect(x - selection_radius, y - selection_radius,
+		                   selection_radius * 2, selection_radius * 2)
+		instances = camera.getMatchingInstances(radius, layer, SELECTION_ALPHA)
+	return instances
+
 
 class NavigationTool(CursorTool):
 	"""Navigation Class to process mouse actions ingame"""
@@ -43,6 +56,9 @@ class NavigationTool(CursorTool):
 	last_hover_instances = WeakList()
 
 	consumed_by_widgets = False
+	# Native renders contain very faint shadow-catcher pixels across their canvas.
+	# FIFE's third argument is an alpha threshold, not an accuracy flag.
+	SELECTION_ALPHA = SELECTION_ALPHA
 
 	def __init__(self, session):
 		super().__init__(session)
@@ -243,18 +259,7 @@ class NavigationTool(CursorTool):
 		for layer in layers:
 			x = where.getX()
 			y = where.getY()
-			instances = self.session.view.cam.getMatchingInstances(
-				fife.ScreenPoint(x, y),
-				self.session.view.layers[layer], False) # False for accurate
-
-			# if no instances found, try again and search within a 8px radius
-			if not instances:
-				selection_radius = 8
-				radius = fife.Rect(x - selection_radius, y - selection_radius,
-				                   selection_radius * 2, selection_radius * 2)
-
-				instances = self.session.view.cam.getMatchingInstances(radius,
-									self.session.view.layers[layer])
+			instances = get_hover_matches(self.session.view.cam, self.session.view.layers[layer], x, y)
 
 			all_instances.extend(instances)
 

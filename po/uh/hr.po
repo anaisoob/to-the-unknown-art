@@ -3301,6 +3301,11 @@ msgstr "Proizvodi vino od grožđa."
 msgid "Wooden Tower"
 msgstr "Drveni toranj"
 
+#. name of buildings:woodentower
+#: content/objects/buildings/woodentower.yaml:2
+msgid "Defense Tower"
+msgstr "Obrambeni toranj"
+
 #. tooltip_text of buildings:woodentower
 #: horizons/i18n/objecttranslations.py:413
 msgid "Defends your settlement."

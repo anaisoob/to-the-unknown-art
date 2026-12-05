@@ -25,6 +25,7 @@ from fife import fife
 
 import horizons.globals
 from horizons.util.loaders.actionsetloader import ActionSetLoader
+from horizons.util.loaders.sqliteanimationloader import place_image
 from horizons.util.loaders.tilesetloader import TileSetLoader
 
 
@@ -88,7 +89,7 @@ class SQLiteAtlasLoader:
 				region = fife.Rect(xpos, ypos, width, height)
 				img.useSharedImage(self.atlaslib[entry[1]], region)
 
-			img.setYShift(img.getWidth() // 4 - img.getHeight() // 2)
+			place_image(img, file)
 			frame_end = entry[0]
 			ani.addFrame(img, max(1, int((frame_end - frame_start) * 1000)))
 			frame_start = frame_end

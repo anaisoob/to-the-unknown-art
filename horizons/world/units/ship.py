@@ -32,10 +32,12 @@ from horizons.constants import GAME_SPEED, LAYERS
 from horizons.i18n import gettext as T
 from horizons.messaging import ShipDestroyed
 from horizons.scheduler import Scheduler
+from horizons.util.loaders.actionsetloader import ActionSetLoader
 from horizons.util.pathfinding import PathBlockedError
 from horizons.util.pathfinding.pather import FisherShipPather, ShipPather
 from horizons.util.python.weakmethodlist import WeakMethodList
 from horizons.util.shapes import Annulus, Circle, Point
+from horizons.world.healthbar import unit_health_bar_y
 from horizons.world.traderoute import TradeRoute
 from horizons.world.units.collectors import FisherShipCollector
 from horizons.world.units.unit import Unit
@@ -90,6 +92,14 @@ class Ship(Unit):
 	def __init__(self, x, y, **kwargs):
 		super().__init__(x=x, y=y, **kwargs)
 		self.__init()
+
+	def _health_bar_y(self):
+		if self._action_set_id != 'as_huker0':
+			return self.health_bar_y
+		actions = ActionSetLoader.get_set(self._action_set_id) or {}
+		paths = tuple(path for action in ('idle', 'color_idle')
+		              for frames in actions.get(action, {}).values() for path in frames)
+		return unit_health_bar_y(paths, self.health_bar_y)
 
 	def save(self, db):
 		super().save(db)

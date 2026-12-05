@@ -204,6 +204,10 @@ def apply_menu_theme(widget):
 		if child.name == 'menu_card' and getattr(child, '_menu_card_dark', None) != dark:
 			child.image = _card_path('content/gui/images/background/cards/card_book.png', dark)
 			child._menu_card_dark = dark
+		if child.name == 'menu_book' and getattr(child, '_menu_card_dark', None) != dark:
+			# the logbook: the leather book in the light theme, the dark card in the dark one
+			child.image = 'content/gui/images/background/' + ('cards/dark/card_book.png' if dark else 'book.png')
+			child._menu_card_dark = dark
 		if child.name == 'defaultButton':
 			child.path = 'images/buttons/actions/' + ('dark' if dark else 'light') + '/reset'
 		kind = child.__class__.__name__

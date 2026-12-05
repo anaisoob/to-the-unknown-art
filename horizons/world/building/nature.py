@@ -71,6 +71,21 @@ class Tree(NatureBuildingResourceHandler):
 	buildable_upon = True
 	layer = LAYERS.OBJECTS
 
+	def initialize(self):
+		super().initialize()
+		from horizons.world.grass import add_tree_litter
+		self._litter = add_tree_litter(self)
+
+	def load(self, db, worldid):
+		super().load(db, worldid)
+		from horizons.world.grass import add_tree_litter
+		self._litter = add_tree_litter(self)
+
+	def remove(self):
+		from horizons.world.grass import remove_tree_litter
+		remove_tree_litter(self)
+		super().remove()
+
 
 class ResourceDeposit(NatureBuilding):
 	"""Class for stuff like clay deposits."""

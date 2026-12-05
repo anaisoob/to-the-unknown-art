@@ -36,7 +36,9 @@ import json
 import logging
 import os
 import platform
+import tempfile
 from contextlib import contextmanager
+from xml.etree import ElementTree
 
 import horizons.globals
 from horizons.constants import FONTDEFS, LANGUAGENAMES
@@ -133,6 +135,26 @@ def get_fontdef_for_locale(locale):
 	return os.path.join('content', 'fonts', f'{fontdef_file}.xml')
 
 
+def load_fonts(fontdef):
+	"""Load a pychan font file with absolute font paths.
+
+	FIFE numbers fonts per asset provider, each counting from 1: fonts with relative
+	paths (VFS) and the absolute ones of the engine's font manifest got the same
+	numbers, and then one font was drawn in the color of another (for instance the
+	dialog text in the pale color of the main menu footer). With absolute paths all
+	fonts come from the same provider.
+	"""
+	tree = ElementTree.parse(fontdef)
+	for font in tree.getroot().iter('font'):
+		source = font.get('source')
+		if source and not os.path.isabs(source):
+			font.set('source', os.path.abspath(source))
+	with tempfile.TemporaryDirectory() as directory:
+		path = os.path.join(directory, os.path.basename(fontdef))
+		tree.write(path)
+		horizons.globals.fife.pychan.loadFonts(path)
+
+
 def change_language(language=None):
 	"""Load/change the language of Unknown Horizons.
 	Called on startup and when changing the language in the settings menu.
@@ -170,7 +192,7 @@ def change_language(language=None):
 	# update fonts
 	new_locale = language or horizons.globals.fife.get_locale()
 	fontdef = get_fontdef_for_locale(new_locale)
-	horizons.globals.fife.pychan.loadFonts(fontdef)
+	load_fonts(fontdef)
 
 	LanguageChanged.broadcast(None)
 

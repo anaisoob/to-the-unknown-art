@@ -27,6 +27,7 @@ from horizons.component import Component
 from horizons.messaging import InstanceInventoryUpdated
 from horizons.scheduler import Scheduler
 from horizons.util.loaders.actionsetloader import ActionSetLoader
+from horizons.util.loaders.sqliteanimationloader import place_image
 
 
 class InventoryOverlayComponent(Component):
@@ -75,7 +76,9 @@ class InventoryOverlayComponent(Component):
 
 		animationmanager = horizons.globals.fife.animationmanager
 		for rotation, frames in overlay_set.items():
-			id = f'{self.identifier}+{rotation}'
+			# Inventory levels have different images, even for the same base action.
+			# Reusing only the base action would freeze the first loaded pile size.
+			id = f'{self.identifier}+{rotation}+{tuple(frames)}'
 			if animationmanager.exists(id):
 				ov_anim = animationmanager.getPtr(id)
 			else:
@@ -87,6 +90,7 @@ class InventoryOverlayComponent(Component):
 						# not using atlases
 						frame_length = frame_data
 					pic = horizons.globals.fife.imagemanager.load(frame_img)
+					place_image(pic, frame_img)
 					frame_milliseconds = int(frame_length * 1000)
 					ov_anim.addFrame(pic, frame_milliseconds)
 			self.fife_instance.addAnimationOverlay(self.identifier, rotation, z_order, ov_anim)

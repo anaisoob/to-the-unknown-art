@@ -59,13 +59,17 @@ class TileLayingTool(NavigationTool):
 		tile = tuple(self._tile_details)
 		image = TileLayingTool.tile_images.get(tile)
 		if not image:
-			tile_sets = TileSetLoader.get_sets()
-
 			ground_id, action_id, rotation = tile
-			set_id = horizons.globals.db.get_random_tile_set(ground_id)
-			filename = list(tile_sets[set_id][action_id][rotation].keys())[0]
-
+			if tile == GROUND.SAND:
+				# The cursor renderer uses bitmap dimensions instead of the terrain scale.
+				filename = "content/gui/images/cursors/cursor_sand.png"
+			else:
+				tile_sets = TileSetLoader.get_sets()
+				set_id = horizons.globals.db.get_random_tile_set(ground_id)
+				filename = next(iter(tile_sets[set_id][action_id][rotation]))
 			image = horizons.globals.fife.imagemanager.load(filename)
+			if tile == GROUND.SAND:
+				image.setYShift(-16)
 			TileLayingTool.tile_images[tile] = image
 
 		horizons.globals.fife.set_tool_cursor(image)
