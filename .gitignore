@@ -59,3 +59,6 @@ dist/
 
 # fifengine + vcpkg checkouts and builds (development/build_fife.sh)
 external/
+
+# Blender/Cycles noise cache written into the working directory
+waveletNoiseTile.bin
