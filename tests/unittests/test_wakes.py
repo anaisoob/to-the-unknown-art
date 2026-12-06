@@ -110,8 +110,8 @@ def test_bow_art_loops_locally_and_only_stern_art_dissolves(action):
 	for rotation, frames in rotations.items():
 		assert len(frames) == 14
 		assert max(frames.values()) == pytest.approx(wakes.LIFETIME)
-		first = Image.open(folder / str(rotation) / '0.png').convert('RGBA')
-		last = Image.open(folder / str(rotation) / '13.png').convert('RGBA')
+		first = Image.open(folder / str(rotation) / '0@2x.png').convert('RGBA')
+		last = Image.open(folder / str(rotation) / '13@2x.png').convert('RGBA')
 		if action.startswith('foam'):
 			assert first.getchannel('A').getbbox() is not None
 			assert first.tobytes() == last.tobytes()
@@ -120,7 +120,7 @@ def test_bow_art_loops_locally_and_only_stern_art_dissolves(action):
 			# No part of the trail grows or moves after emission: each pixel only fades.
 			previous = first.getchannel('A').tobytes()
 			for frame in range(1, 14):
-				alpha = Image.open(folder / str(rotation) / f'{frame}.png').getchannel('A').tobytes()
+				alpha = Image.open(folder / str(rotation) / f'{frame}@2x.png').getchannel('A').tobytes()
 				assert all(b <= a for a, b in zip(previous, alpha, strict=True))
 				previous = alpha
 

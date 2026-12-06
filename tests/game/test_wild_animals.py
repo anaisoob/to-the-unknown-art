@@ -36,7 +36,7 @@ from horizons.world.units.collectors.buildingcollector import BuildingCollector
 from horizons.world.worldutils import choose_wild_animal
 from tests.game import game_test, new_session, saveload, settle
 
-LOOKS = {UNITS.WILD_ANIMAL: {'as_fallowdeer0', 'as_reddeer0'},
+LOOKS = {UNITS.WILD_ANIMAL: {'as_fallowdeer0', 'as_reddeer0', 'as_doe_cdmir_hd', 'as_stag_cdmir_hd'},
          UNITS.RABBIT: {'as_rabbit0'},
          UNITS.FOX: {'as_fox0'}}
 

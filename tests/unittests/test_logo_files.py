@@ -47,6 +47,7 @@ def test_images_named_in_scenarios_exist():
 	for scenario in glob('content/scenarios/*.yaml'):
 		with open(scenario, encoding='utf-8') as f:
 			for path in re.findall(r'content/[\w/.\-]+\.(?:png|xpm)', f.read()):
-				if not os.path.isfile(path):
+				# the logbook shows the HD image (0@2x.png) where only that is left
+				if not os.path.isfile(path) and not os.path.isfile(path[:-4] + '@2x.png'):
 					missing.append((scenario, path))
 	assert not missing
