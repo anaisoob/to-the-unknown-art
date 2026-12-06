@@ -72,6 +72,7 @@ logbook-data: # contains all logbook messages. Invoke &ANCHOR with {type: logboo
   - [Image, "content/gui/images/background/hr.png"]
   - Trade ships need protection. The Frigate is a warship with cannons; it needs cannons from your stock to be built.
   - Click the Boat Builder again and order a Frigate on the 'War ships' tab.
+  - It also needs 13 boards. A Warehouse holds only 30 of each good, so your stock of boards may be low by now. Then build a Lumberjack's Tent near the Warehouse first.
   - [Gallery, ["content/gui/icons/resources/32/040.png"]]
   - |
 
