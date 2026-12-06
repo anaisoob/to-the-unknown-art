@@ -20,8 +20,8 @@ It is a fork of [Unknown Horizons](https://github.com/unknown-horizons/unknown-h
 the open source economy and city building game, running on the latest
 [FIFE engine](https://github.com/fifengine/fifengine) (0.5, SDL3).
 
-To The Unknown is mostly vibe-coded: the changes are written with AI
-assistance, while I decide what to change and play-test the result. My goal is simply to give this
+To The Unknown is developed with AI assistance: I decide every change and
+play-test the result. My goal is simply to give this
 game a successful continuation. All credit for the original game, its art and
 its music goes to the Unknown Horizons team (see Credits in the game and
 [AUTHORS.md](doc/AUTHORS.md)).
