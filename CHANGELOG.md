@@ -23,6 +23,8 @@ and its later development. The history of Unknown Horizons itself is in
   clothes for every tier and tools for every trade; their steps match how fast they
   walk. The lumberjack carries a log home on his shoulder, the hunter a roe across
   his shoulders or a hare in his hand, held with their hands.
+- The Settlers' and Citizens' defense towers stand on a low stone plinth in trodden
+  earth with stones and grass, no longer bare on the meadow.
 - Every tree has a short gust of wind (the Godot game plays it now and then; this
   FIFE version does not).
 

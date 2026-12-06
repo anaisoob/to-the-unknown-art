@@ -12,6 +12,17 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'external/uh-gfx/stone-tower-candidates'
 TARGET = ROOT / 'content/gfx/buildings'
+def without_text(png):
+    """The PNG without its text chunks (Blender writes the .blend's full path there)."""
+    out, i = [png[:8]], 8
+    while i < len(png):
+        size = int.from_bytes(png[i:i + 4], 'big')
+        if png[i + 4:i + 8] not in (b'tEXt', b'iTXt', b'zTXt'):
+            out.append(png[i:i + 12 + size])
+        i += 12 + size
+    return b''.join(out)
+
+
 SPECS = (('medieval-tower', 'settlers/tower_medieval/as_medievaltower0'),
          ('medieval-castle-tower', 'citizens/tower_castle/as_castletower0'))
 
@@ -33,7 +44,7 @@ def main():
                 assert bounds[0] > 3 and bounds[1] > 3 and bounds[2] < 637 and bounds[3] < 893
             target = TARGET / action_set / 'idle' / rotation / '0@2x.png'
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes(raw)
+            target.write_bytes(without_text(raw))
         print('PASS:', action_set, 'installed')
 
 

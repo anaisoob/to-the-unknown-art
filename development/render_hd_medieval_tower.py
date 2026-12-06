@@ -2,7 +2,7 @@
 """Render "Medieval Tower" by Den (dfomenco), CC BY 4.0, as the settlers' defense tower.
 
 blender -b --factory-startup --disable-autoexec --python development/render_hd_medieval_tower.py -- \
-    [original|red] [height in tiles] [out dir]
+    [original|red] [height in tiles] [out dir] [ground: none|grass|square|rubble]
 """
 import hashlib
 import json
@@ -15,11 +15,16 @@ from mathutils import Matrix, Vector
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'external/uh-gfx/stone-tower-candidates/medieval-tower'
+PLINTH = ROOT / 'external/uh-gfx/stone-tower-candidates/medieval-castle-tower/textures/stone_block_wall_diff_1k.jpg'
 args = sys.argv[sys.argv.index('--')+1:]
 roof = args[0] if args else 'red'
 height = float(args[1]) if len(args) > 1 else 4.4
 out = Path(args[2]) if len(args) > 2 else SOURCE / 'native'
 out.mkdir(parents=True, exist_ok=True)
+ground = args[3] if len(args) > 3 else 'rubble'
+sys.path.insert(0, str(ROOT / 'development'))
+import tower_base  # noqa: E402
+
 gltf = SOURCE / 'gltf/scene.gltf'
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=str(gltf))
@@ -56,6 +61,10 @@ def tint(name, colour, value, saturation):
 
 if roof == 'red':
     tint('Roof_MT', (.85, .27, .14), 2.2, .2)
+# the ground round the foot (tower_base.py)
+for o in tower_base.build(ground, tower_base.foot_radius(meshes, base), PLINTH, (.9, .88, .85)):
+    meshes.append(o)
+    base[o.name] = o.matrix_world.copy()
 scene.render.engine = 'CYCLES'
 scene.cycles.device = 'CPU'
 scene.cycles.samples = 64
@@ -102,7 +111,8 @@ for index, angle in enumerate((45, 135, 225, 315)):
     bpy.ops.render.render(write_still=True)
     frames[angle] = hashlib.sha256(path.read_bytes()).hexdigest()
 sources = sorted(p for p in (SOURCE / 'gltf').rglob('*') if p.is_file())
+sources += tower_base.sources(ground, PLINTH)
 (out / 'manifest.json').write_text(json.dumps({
-    'roof': roof, 'height': height, 'frames': frames,
-    'sources': {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
+    'ground': ground, 'roof': roof, 'height': height, 'frames': frames,
+    'sources': {tower_base.relative(p): hashlib.sha256(p.read_bytes()).hexdigest()
                 for p in sources}}, indent=2)+'\n')

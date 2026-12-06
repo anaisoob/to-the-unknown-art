@@ -3,7 +3,7 @@
 
 Only the tower's mesh is used; its brick image (cgtextures.com) is replaced.
 blender -b --factory-startup --disable-autoexec <tower.blend> --python development/render_hd_castle_tower.py -- \
-    [sandstone|house|blocks|slates] [height in tiles] [out dir]
+    [sandstone|house|blocks|slates] [height in tiles] [out dir] [ground: none|grass|square|rubble]
 """
 import hashlib
 import json
@@ -21,6 +21,10 @@ stone = args[0] if args else 'sandstone'
 height = float(args[1]) if len(args) > 1 else 3.3
 out = Path(args[2]) if len(args) > 2 else SOURCE / 'native'
 out.mkdir(parents=True, exist_ok=True)
+ground = args[3] if len(args) > 3 else 'rubble'
+sys.path.insert(0, str(ROOT / 'development'))
+import tower_base  # noqa: E402
+
 # image, size of the image in units of the source (the tower is 3.5 high), value, saturation, gamma, tint
 image, size, value, saturation, gamma, colour = {
     'sandstone': (SOURCE / 'textures/white_sandstone_blocks_02_diff_1k.jpg', 1.6, .98, .9, 1.25, (1, .96, .88)),
@@ -88,6 +92,10 @@ links.new(texture.outputs[0], bump.inputs['Height'])
 links.new(bump.outputs[0], shader.inputs['Normal'])
 mesh.materials.clear()
 mesh.materials.append(material)
+# the ground round the foot (tower_base.py)
+for o in tower_base.build(ground, tower_base.foot_radius(meshes, base), image, colour):
+    meshes.append(o)
+    base[o.name] = o.matrix_world.copy()
 scene.render.engine = 'CYCLES'
 scene.cycles.device = 'CPU'
 scene.cycles.samples = 64
@@ -134,7 +142,8 @@ for index, angle in enumerate((45, 135, 225, 315)):
     bpy.ops.render.render(write_still=True)
     frames[angle] = hashlib.sha256(path.read_bytes()).hexdigest()
 sources = [Path(bpy.data.filepath).resolve(), image]
+sources += tower_base.sources(ground, image)
 (out / 'manifest.json').write_text(json.dumps({
-    'stone': stone, 'height': height, 'frames': frames,
-    'sources': {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
+    'ground': ground, 'stone': stone, 'height': height, 'frames': frames,
+    'sources': {tower_base.relative(p): hashlib.sha256(p.read_bytes()).hexdigest()
                 for p in sources}}, indent=2)+'\n')

@@ -1077,8 +1077,13 @@ tinted red, rendered to four native 640x896 sprites, logical 320x448.
 The Citizens tower as_castletower0 is the tower of "Medieval castle tower" by PineStudio
 (CC0 1.0, https://blendswap.com/blend/15619 ); its own images are not used, the stone is
 Poly Haven's White Sandstone Blocks 02 (Rob Tuytel, CC0 1.0). Same sprite size. as_stonetower0 stays
-installed for saved games that show it, no tier uses it. Render/install:
-development/render_hd_medieval_tower.py, development/render_hd_castle_tower.py and
+installed for saved games that show it, no tier uses it. Both towers stand on a low round
+plinth (the tower's stone; the Settlers' one Poly Haven's "Stone Block Wall" by Amal Kumar, CC0 1.0) in trodden
+earth with stones and grass: Poly Haven's "Rock Moss Set 01" and "Rock Moss Set 02" by Kless
+Gyzen and "Dirt" by Charlotte Baglioni (CC0 1.0, https://polyhaven.com/a/rock_moss_set_01 ,
+https://polyhaven.com/a/rock_moss_set_02 , https://polyhaven.com/a/dirt); the grass blades are
+made by the script. Render/install: development/render_hd_medieval_tower.py,
+development/render_hd_castle_tower.py (ground by development/tower_base.py) and
 development/install_hd_tier_towers.py.
 
 Only in the Godot port: the chicken run (as_chickenrun0) uses "Chicken - rigged"
