@@ -43,7 +43,11 @@ corners = [v.co for o in meshes for v in o.data.vertices]
 low = Vector([min(v[i] for v in corners) for i in range(3)])
 high = Vector([max(v[i] for v in corners) for i in range(3)])
 factor = height/(high.z-low.z)
-norm = Matrix.Scale(factor, 4) @ Matrix.Translation(-Vector(((low.x+high.x)/2, (low.y+high.y)/2, low.z)))
+# centred on its foot, not on its bounding box: the battlements lean out unevenly, and the
+# plinth (tower_base.py) is centred on the origin
+foot = [c for c in corners if (c.z-low.z)*factor < .15]
+centre = [(min(c[i] for c in foot)+max(c[i] for c in foot))/2 for i in (0, 1)]
+norm = Matrix.Scale(factor, 4) @ Matrix.Translation(-Vector((centre[0], centre[1], low.z)))
 base = {o.name: norm for o in meshes}
 # image round the axis and up the wall, flat on the horizontal faces
 mesh = meshes[0].data
