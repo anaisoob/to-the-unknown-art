@@ -30,9 +30,10 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # Fifengine ref to build.
-  # swap 'main' for the 0.5 tag once it is released.
-  FIFE_REF: main
+  # Fifengine ref to build: our fork's branch with the patches this game needs
+  # (development/fife-patches, e.g. Image::setScale for the HD images).
+  FIFE_REPO: anaisoob/fifengine
+  FIFE_REF: to-the-unknown
   FIFE_BUILD_PRESET: clang18-x64-linux-rel
   TRIPLET: x64-linux
 
@@ -74,7 +75,7 @@ jobs:
       - name: "🤘 Checkout Fifengine (${{ env.FIFE_REF }})"
         uses: actions/checkout@v7
         with:
-          repository: fifengine/fifengine
+          repository: ${{ env.FIFE_REPO }}
           ref: ${{ env.FIFE_REF }}
           path: fifengine
 
@@ -240,6 +241,7 @@ jobs:
       # Primary smoke gate: boots the full engine + loads a map (headless).
       # This is the suite verified against FIFE 0.5 (see todo/uh/plan.md).
       - name: "🧪 Engine smoke test (headless, xvfb)"
+        timeout-minutes: 10  # a failed start can leave the game waiting forever
         run: |
           xvfb-run \
             --auto-servernum \
