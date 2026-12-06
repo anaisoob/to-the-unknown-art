@@ -6,8 +6,9 @@
 > downloads and its bug reports. This repository keeps the history of the FIFE
 > version it grew out of, and the source of its art: the HD pictures, the Blender
 > scripts that render them (`development/render_hd_*.py`) and where every model
-> comes from ([doc/art-sources.md](doc/art-sources.md)). The FIFE version gets no
-> releases and no support.
+> comes from ([doc/art-sources.md](doc/art-sources.md)). The FIFE version is no
+> longer developed (December 2026) and gets no releases and no support; new art is
+> made in the Godot repository.
 
 _To The Unknown_ is a 2D real time strategy simulation with an emphasis on
 economy and city building. Expand your small settlement to a strong and
