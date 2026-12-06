@@ -73,15 +73,17 @@ class UnitClass(IngameType):
 		#{ action_set : { action_id : [ load0, load1, ..., loadn ]}}
 		# (loadi are load functions of objects, there can be many per as_id and action)
 		# cls.action_sets looks like this: {tier1: {set1: None, set2: preview2, ..}, ..}
-		for set_dict in cls.action_sets.values():
-			for action_set in set_dict: # set1, set2, ...
-				if action_set not in cls._action_load_callbacks:
-					cls._action_load_callbacks[action_set] = {}
-				for action_id in all_action_sets[action_set]: # idle, move, ...
-					if action_id not in cls._action_load_callbacks[action_set]:
-						cls._action_load_callbacks[action_set][action_id] = []
-					cls._action_load_callbacks[action_set][action_id].append(
-					  Callback(cls._do_load, all_action_sets, action_set, action_id))
+		# A set can serve several tiers (the storage cart from the pioneers on): register it
+		# once, a second load would create the same FIFE action again (NameClash).
+		unit_sets = dict.fromkeys(s for set_dict in cls.action_sets.values() for s in set_dict)
+		for action_set in unit_sets: # set1, set2, ...
+			if action_set not in cls._action_load_callbacks:
+				cls._action_load_callbacks[action_set] = {}
+			for action_id in all_action_sets[action_set]: # idle, move, ...
+				if action_id not in cls._action_load_callbacks[action_set]:
+					cls._action_load_callbacks[action_set][action_id] = []
+				cls._action_load_callbacks[action_set][action_id].append(
+				  Callback(cls._do_load, all_action_sets, action_set, action_id))
 
 	def _do_load(cls, all_action_sets, action_set, action_id):
 		params = {'id': action_set, 'action': action_id}
