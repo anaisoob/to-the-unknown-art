@@ -23,7 +23,7 @@ DOCS = re.compile(r'(license|licence|source|readme|credit|provenance|authors).*\
 URL = re.compile(r'https?://[^\s)>"\'\]]+')
 # folders without a source note of their own
 NOTES = {
-	'external/uh-gfx/cart-candidates': 'Candidate, not in the game: "rustic wooden cart" by mritunjoy, '
+	'external/uh-gfx/cart-candidates': 'Source of the storage cart: "rustic wooden cart" by mritunjoy, '
 	                                   'CC0, https://blendswap.com/blend/33018.',
 	'external/uh-gfx/fish': '"Trout School Animation" by Lamoot after "Rainbow Trout" by WeaponGuy '
 	                        '(see doc/LICENSE), used by development/render_hd_fish.py.',

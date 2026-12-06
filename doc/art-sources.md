@@ -69,15 +69,18 @@ Used by: `install_hd_cannon_foundry.py`
 
 ## external/uh-gfx/carrier-review
 
+Notes: `SOURCES.md`
+Used by: `install_hd_people_wind.py`
 
 | file | bytes | sha256 |
 |---|---|---|
-| `external/uh-gfx/carrier-review/carrier.blend` | 11926275 | `9e5ec41172f335f7b7fa8eb25b204a56c97f0fe716ccabb560b75b23da98e38d` |
-| `external/uh-gfx/carrier-review/cart.blend` | 50528231 | `4dc0bd9aef3282784ca8ce40111e24e94fca4c89f3ba6b93074db1c6702c6ecd` |
+| `external/uh-gfx/carrier-review/carrier.blend` | 16253431 | `3a41d8821aba7f3dc8915696f75edf2cad3812fc5428bcf11d06478f764e8093` |
+| `external/uh-gfx/carrier-review/cart.blend` | 55161819 | `5bcb9c0e640355b84a4e49307b120144d4e9d0da0a494b083eb7e1091610496b` |
+| `external/uh-gfx/carrier-review/previous-cart/cart.blend` | 55161819 | `c5f36e9c87d775fca26147b7802f35fb7207b835795e0815c17cbabf63bf5c8b` |
 
 ## external/uh-gfx/cart-candidates
 
-Candidate, not in the game: "rustic wooden cart" by mritunjoy, CC0, https://blendswap.com/blend/33018.
+Source of the storage cart: "rustic wooden cart" by mritunjoy, CC0, https://blendswap.com/blend/33018.
 
 Notes: `source-page.html`
 

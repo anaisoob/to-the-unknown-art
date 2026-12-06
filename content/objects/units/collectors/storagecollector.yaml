@@ -12,3 +12,13 @@ components:
 actionsets:
   TIER.SAILORS:
     as_carrier0:
+  TIER.PIONEERS:
+    as_cart_trial:
+  TIER.SETTLERS:
+    as_cart_trial:
+  TIER.CITIZENS:
+    as_cart_trial:
+  TIER.MERCHANTS:
+    as_cart_trial:
+  TIER.ARISTOCRATS:
+    as_cart_trial:

@@ -149,6 +149,13 @@ Unknown by development/art-sources-scripts/people-cc0-set (cast.py, render.py; t
 are kept there too) and rendered at native 2x resolution into content/gfx/units/. The
 original Unknown Horizons people are kept in external/uh-gfx/people-cc0-set/original-sd.
 
+The crate carrier and storage cart use the same Quaternius CC0 Farmer rig and
+custom grip animations. The storage cart uses mritunjoy's CC0 rustic wooden
+cart (https://blendswap.com/blend/33018). Its load textures are Poly Haven's
+CC0 Medieval Wood and Hessian 230. Editable scenes and the render script are
+in external/uh-gfx/carrier-review/. Sprites are installed by
+development/install_hd_people_wind.py into content/gfx/units/carrier/.
+
 The "gust" frames of every tree (content/gfx/terrain/trees/*/gust, wind in the trees) are
 rendered from the same models as the tree's still images and carry their licences (see the
 trees above and doc/art-sources.md); scripts in development/art-sources-scripts/

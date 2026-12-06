@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Install the CC0-based HD people (16 sets) and the wind gusts of the 15 trees.
+"""Install the CC0-based HD people, storage cart and wind gusts.
 
 People: external/uh-gfx/people-cc0-set/frames/<set> replace the SD frames of the same set;
 the SD originals are kept in external/uh-gfx/people-cc0-set/original-sd/<set>. A walk lasts
@@ -29,6 +29,9 @@ WALK_MS = {
 	'as_settlerfemale0': 520, 'as_citizenfemale0': 520,
 }
 WORK_MS = {'as_hunterunit0': 1583, 'as_lumberjackunit0': 1000}  # Interact, Sword_Slash at 30 fps
+CART = ROOT / 'external/uh-gfx/carrier-review/frames/as_cart_trial'
+CART_ACTIONS = {'idle': 1, 'idle_full': 1, 'move': 18, 'move_full': 18}
+CART_MS = 500
 GUST_MS = 1760
 WIND = [ROOT / 'external/uh-gfx/maple-wind-review/as_maple0']
 WIND += sorted(p.parent for p in (ROOT / 'external/uh-gfx/tree-wind-review').glob('*/as_*/gust'))
@@ -71,6 +74,27 @@ def install_people():
 	return count
 
 
+def install_cart():
+	target = GFX / 'units/carrier' / CART.name
+	files = []
+	for action, count in CART_ACTIONS.items():
+		for heading in range(0, 360, 45):
+			rotation = CART / action / str(heading)
+			expected = [rotation / f'{i:02d}@2x.png' for i in range(count)]
+			assert sorted(rotation.glob('*.png')) == expected, rotation
+			for path in expected:
+				with Image.open(path) as image:
+					assert image.mode == 'RGBA' and image.size == (192, 160), path
+			files.extend(expected)
+	for path in files:
+		dest = target / path.relative_to(CART)
+		dest.parent.mkdir(parents=True, exist_ok=True)
+		shutil.copy2(path, dest)
+	for action in CART_ACTIONS:
+		timing(target / action, CART_MS)
+	return len(files)
+
+
 def install_wind():
 	count = 0
 	for source in WIND:
@@ -91,8 +115,9 @@ def install_wind():
 
 def main():
 	people = install_people()
+	cart = install_cart()
 	wind = install_wind()
-	print(f'Installed {people} HD people frames (16 sets, SD kept in original-sd) and {wind} gust frames ({len(WIND)} trees)')
+	print(f'Installed {people} HD people frames (16 sets, SD kept in original-sd) plus {cart} cart frames and {wind} gust frames ({len(WIND)} trees)')
 
 
 if __name__ == '__main__':
