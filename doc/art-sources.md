@@ -212,7 +212,7 @@ Notes: `lamoot-source.html`, `weapon-guy-source.html`
 
 Notes: `LICENSE.txt`
 Addresses: <https://github.com/unknown-horizons/gfx/blob/master/unknownscribe/tiles/grasstiles-BLENDER_v263a.blend>
-Used by: `render_hd_alvearies.py`, `render_hd_cattlerun.py`, `render_hd_farm.py`, `render_hd_potato_field.py`, `render_hd_vineyard.py`
+Used by: `render_hd_alvearies.py`, `render_hd_cattlerun.py`, `render_hd_farm.py`, `render_hd_potato_field.py`, `render_hd_vineyard.py`, `tower_base.py`
 
 | file | bytes | sha256 |
 |---|---|---|
@@ -289,7 +289,7 @@ Used by: `install_hd_lookout.py`, `render_hd_lookout.py`
 
 Original Unknown Horizons scenes (kaschte/buildings/uh_*_lumberjack-BLENDER_v24x.blend), https://github.com/unknown-horizons/gfx, CC BY-SA 3.0.
 
-Used by: `install_hd_lumberjack.py`, `render_hd_church_clinker.py`, `render_hd_church_wooden.py`, `render_hd_clay_pit.py`, `render_hd_farm.py`, `render_hd_lumberjack.py`, `render_hd_school.py`, `render_hd_settler_warehouse.py`, `render_hd_weaver.py`
+Used by: `install_hd_carry.py`, `install_hd_lumberjack.py`, `render_hd_church_clinker.py`, `render_hd_church_wooden.py`, `render_hd_clay_pit.py`, `render_hd_farm.py`, `render_hd_lumberjack.py`, `render_hd_school.py`, `render_hd_settler_warehouse.py`, `render_hd_weaver.py`
 
 | file | bytes | sha256 |
 |---|---|---|
@@ -380,7 +380,7 @@ Addresses: <https://poly.pizza/m/7pn3R6hPvE> <https://static.poly.pizza/81f2f0cf
 
 Notes: `SOURCES.md`
 Addresses: <https://poly.pizza/m/7pn3R6hPvE> <https://poly.pizza/m/I1gTjmuK2m> <https://poly.pizza/m/Yg2bQZO6Hj> <https://poly.pizza/m/qJ2gsTUBHL> <https://poly.pizza/m/y9KWOVG21R>
-Used by: `install_hd_people_wind.py`
+Used by: `install_hd_carry.py`, `install_hd_people_wind.py`
 
 | file | bytes | sha256 |
 |---|---|---|
@@ -397,8 +397,8 @@ Used by: `install_hd_people_wind.py`
 | `external/uh-gfx/people-cc0-set/scenes/as_female.blend` | 11758792 | `d95e9c690375943cc84df3cae303ebc4ed9387145c7a01f87ec5e8a945dc0c21` |
 | `external/uh-gfx/people-cc0-set/scenes/as_female2.blend` | 11799301 | `13e43e5e886325fdbeea6dbe37c81169d476c6a5cd42aaba905261ee6b5981c1` |
 | `external/uh-gfx/people-cc0-set/scenes/as_herder0.blend` | 10189765 | `0b4eb7efdcba8570af8c1341c70dfd4e3980bb7088dbb38282073b43d29b7e5a` |
-| `external/uh-gfx/people-cc0-set/scenes/as_hunterunit0.blend` | 11804698 | `893750b7c63705aff6464b1db8b377b2bf73f5871769b5bf244d8c46087e6e2e` |
-| `external/uh-gfx/people-cc0-set/scenes/as_lumberjackunit0.blend` | 10270254 | `24139f93de8637ca74c2ed2cb49d631d68c9fa9a210c72c3458260cbe0c3c64c` |
+| `external/uh-gfx/people-cc0-set/scenes/as_hunterunit0.blend` | 13180271 | `e1dc10d9e121b04e29ea95fbf98133b2b8dd327e3b8328684c3ada63ec756479` |
+| `external/uh-gfx/people-cc0-set/scenes/as_lumberjackunit0.blend` | 10592806 | `cd0bcdb467425572ea7194361e2d037796e5d32a8ed94bb24310f50dc4681aea` |
 | `external/uh-gfx/people-cc0-set/scenes/as_male.blend` | 10217368 | `51040d8d41d85050aa2fff6eddd4043fd2ecbf7afea1cd03a0291f714107c5fc` |
 | `external/uh-gfx/people-cc0-set/scenes/as_male2.blend` | 10192602 | `4997696c3c85a3d42504f591bd51242c3d48557f83b66a98e456aafb17f72f17` |
 | `external/uh-gfx/people-cc0-set/scenes/as_male3.blend` | 10245789 | `0ecc504f79e8725204448f030b406c8ee8c880fa9202ebc25d2b1dca13895e68` |
@@ -823,7 +823,7 @@ Poly Haven assets, CC0 1.0, https://polyhaven.com/a/<folder name>.
 
 Notes: `LICENSE-CC0.txt`
 Addresses: <https://polyhaven.com/a/dirt> <https://polyhaven.com/license>
-Used by: `make_hd_roads.py`, `render_hd_status_icons.py`
+Used by: `make_hd_roads.py`, `render_hd_status_icons.py`, `tower_base.py`
 
 | file | bytes | sha256 |
 |---|---|---|
@@ -1033,6 +1033,200 @@ Poly Haven assets, CC0 1.0, https://polyhaven.com/a/<folder name>.
 | `external/polyhaven/namaqualand_boulder_04/textures/namaqualand_boulder_04_nor_gl_1k.exr` | 1895531 | `2ee20939c6040c460951836f16845eca44d47a3a88eeaa79ed4ee460ffb1fcab` |
 | `external/polyhaven/namaqualand_boulder_04/textures/namaqualand_boulder_04_rough_1k.exr` | 474407 | `a1a846b5ef1f87bb18ab66c07e526d2e679e2a916e72443b0c65dfc3f11e557e` |
 
+## external/polyhaven/old-trial-sprites
+
+Poly Haven assets, CC0 1.0, https://polyhaven.com/a/<folder name>.
+
+Notes: `README.md`
+
+| file | bytes | sha256 |
+|---|---|---|
+| `external/polyhaven/old-trial-sprites/ambient/as_rock_ph0/idle/135/0.png` | 4537 | `2bf72284466b0767e504f75d36e11208556c228b0b759399e7f61739822662b4` |
+| `external/polyhaven/old-trial-sprites/ambient/as_rock_ph0/idle/225/0.png` | 4891 | `8b07b4b9d7b53ea57b55a8ae334ee4f8f99d4563c66ac926df69aab6516ec1f6` |
+| `external/polyhaven/old-trial-sprites/ambient/as_rock_ph0/idle/315/0.png` | 5022 | `c264620af58ddc977ec34d3e0b45e094877db16ccf1dbd74c748f804a523500e` |
+| `external/polyhaven/old-trial-sprites/ambient/as_rock_ph0/idle/45/0.png` | 4623 | `474ac94061e7c52a4166b803294988712c4f471818fd2be5513df71c63f16da9` |
+| `external/polyhaven/old-trial-sprites/ambient/as_rock_ph1/idle/135/0.png` | 5780 | `71665add5e05ec47f2cb9f560d229b0be35f7499657351ac0e8c14cac2c20c01` |
+| `external/polyhaven/old-trial-sprites/ambient/as_rock_ph1/idle/225/0.png` | 5706 | `3f37621af8016a90d3a453a7a2f5b84c3fd26026c516025e54f29f738f93a8b3` |
+| `external/polyhaven/old-trial-sprites/ambient/as_rock_ph1/idle/315/0.png` | 5934 | `2cd267357d73b4a945705841ec719a3eedf90d4303842eec9930067e07b5f4ea` |
+| `external/polyhaven/old-trial-sprites/ambient/as_rock_ph1/idle/45/0.png` | 6122 | `5742cd2a3d6db4bcecb182849151b8d31fa6dda70dbdfd953d8033233e555981` |
+| `external/polyhaven/old-trial-sprites/ambient/as_rock_ph2/idle/135/0.png` | 7133 | `5f768acf85c8c4f60cac370759b8cf874dcfacb3c6a713f1535f142a71463c11` |
+| `external/polyhaven/old-trial-sprites/ambient/as_rock_ph2/idle/225/0.png` | 6872 | `bd18997c176780470974420bc585ffaaf1c5ff1d9505cbae1b241cc0711f4568` |
+| `external/polyhaven/old-trial-sprites/ambient/as_rock_ph2/idle/315/0.png` | 6633 | `769ffef91c54389cae8ee16462190e0e6b96db3a6cc9c680c7f7416e17445a9d` |
+| `external/polyhaven/old-trial-sprites/ambient/as_rock_ph2/idle/45/0.png` | 6298 | `4b84c640ff91cbe4ff40a4ed25be5d4e4caa66dd06b8782bdc7541506e0b0476` |
+| `external/polyhaven/old-trial-sprites/ambient/as_rock_ph3/idle/135/0.png` | 5654 | `8d952cc0f615e55db1d8a74833b2d8fe9c94d747db5281ff4590ff1ddb808cd6` |
+| `external/polyhaven/old-trial-sprites/ambient/as_rock_ph3/idle/225/0.png` | 5252 | `e8e68bd2357ec2455abae8a3a1e6695b2e5faed296d7b2594ab6f62ab41c2665` |
+| `external/polyhaven/old-trial-sprites/ambient/as_rock_ph3/idle/315/0.png` | 5289 | `b636ab0774af871b83afacc7d14b3187a90969e0e013945177bc906695ed74f4` |
+| `external/polyhaven/old-trial-sprites/ambient/as_rock_ph3/idle/45/0.png` | 5304 | `27ce619505730d73a89535075bd18ab31e4826b81a7e417bbbc1457fc564ff4c` |
+| `external/polyhaven/old-trial-sprites/ambient/as_rock_ph4/idle/135/0.png` | 6491 | `ddcdc5196fde8e785926e220fabacf7eb9d4c506dee92068153b88d8e94e6ff4` |
+| `external/polyhaven/old-trial-sprites/ambient/as_rock_ph4/idle/225/0.png` | 6523 | `d505e575537f2c428eb8a02e0b4f5ea8288e5f4a3ef91177bfc17181ca4f1bd0` |
+| `external/polyhaven/old-trial-sprites/ambient/as_rock_ph4/idle/315/0.png` | 6745 | `ed0bf43a9af0e445f68081f2a4b533a7cb437f50a94737cc8102b4eccba0332a` |
+| `external/polyhaven/old-trial-sprites/ambient/as_rock_ph4/idle/45/0.png` | 6899 | `c59c429ddcad2c2a0bafc882a5be071d2d59d26b90128f7d143eb214c5c2bbd4` |
+| `external/polyhaven/old-trial-sprites/ambient/as_rock_ph5/idle/135/0.png` | 5660 | `7cd60c3a90ae6948088454de5daed8d16ed2e64ce1626b261f7fa4b6aa0f5a6c` |
+| `external/polyhaven/old-trial-sprites/ambient/as_rock_ph5/idle/225/0.png` | 5695 | `59ed33d2dac252b8f7f809e6f83119ad4bc9732427fec16192b492cc445215a1` |
+| `external/polyhaven/old-trial-sprites/ambient/as_rock_ph5/idle/315/0.png` | 5970 | `b6ea61af077389d9334258665c0da162332ee098b31453937edadc6b1fc6db8e` |
+| `external/polyhaven/old-trial-sprites/ambient/as_rock_ph5/idle/45/0.png` | 6198 | `ee545399f46c9251cd8e87c50811b9155d256fc02146168cb7dea9691dd9286b` |
+| `external/polyhaven/old-trial-sprites/overview.png` | 148932 | `a741bc9140fd9314b961831c0ddd9a1cea11d20ec478fe6566180bf4c92f69a2` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph0/idle_full/135/0.png` | 16040 | `7a78edb6b37fdb39b0d529996afcf99f0a077598d8e96d5983b728d3f2322e04` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph0/idle_full/225/0.png` | 15496 | `7a40131408af5541529431d79a9055bbe116560d3b224d884bdb52ecb001557d` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph0/idle_full/315/0.png` | 14085 | `adee89b2ada702abb2a7dda41ad308f7355111f06adf5bd1ba11246b0b6e8a01` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph0/idle_full/45/0.png` | 15200 | `a2cd8e9492a295c4698ae381c7eb4cb986b361dbd0cb4369f25450d0772ad868` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph0/work/135/0.png` | 2819 | `8f6f09d5a30c44a563c5f9895106cf2e987781ac8965fbe37df980ee4c06eab9` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph0/work/135/1.png` | 5580 | `4cca5c45135bafd36041a9ff81ce6d7fab3720ef7883d5107178feee5ed21456` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph0/work/135/2.png` | 8190 | `2de456d37c9c493c7bfa7b5464fd66a099ac42606c72e3d1ae1dd7dfde8c99fa` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph0/work/135/3.png` | 12852 | `82b05eb2fb37b4ea49958e415c65fe7539a5bed9ad1cb2dbd369a9dba9b6ccac` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph0/work/225/0.png` | 2724 | `98802ea3708a60ff41bcbb4d543a42a073d4c98a2d87d4bd7f44daaed822a764` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph0/work/225/1.png` | 5547 | `700f2b9bef507b5eb5970b6a5616d9e3d33cc051f69f1f60648c70992db0af49` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph0/work/225/2.png` | 7776 | `5339a8c5dc0597ade8624de6c6da92aa6b06751740d5d3a5a2dec271556ab998` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph0/work/225/3.png` | 12340 | `38ecb5fd5e1f144f2475b8afe4d3517fab9b3270bcfa49038d28926bbef1b71c` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph0/work/315/0.png` | 2680 | `018820f442eca80ff97bac03bdb0ee28dddc4495951bf11b88659c4445b95506` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph0/work/315/1.png` | 5176 | `d213f31affd243f22c3460ddd3dd565d622fac71af3769d08d9a0d77acaa97a1` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph0/work/315/2.png` | 7359 | `8b22f26b3bd7016190a790914a36e6e60b58b87fff820179770795d826fde248` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph0/work/315/3.png` | 11350 | `47f18fa245ae266e55d687d93775530efdcaa9b8fc1a5e81bf0522cd3c09486b` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph0/work/45/0.png` | 2795 | `57766d6bf814b7356f5ba9e52256b705826d4795335abac3b9f0bd2085910e75` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph0/work/45/1.png` | 5384 | `943ddac38a64fe94ac21132f3394bc4e6798efc0a11b2f02f4ebe3702e718685` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph0/work/45/2.png` | 7729 | `f7918ffbc1f8e03905beacf9b2d5277cde049721e48698e6d99047867f013f5c` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph0/work/45/3.png` | 12164 | `1eaa5308dde76fb6340171faa6c17858c0a604c646b444f890321d0c78a617f7` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph1/idle_full/135/0.png` | 11830 | `d507559f0cf5dac0b2d8219ed87964c878b3b7df3272ff5088d8a8b27532228d` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph1/idle_full/225/0.png` | 12224 | `39ef7ee35a61b3c741668a54309de7f395b7c34ea994360f40ee6f8026510f85` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph1/idle_full/315/0.png` | 11732 | `eab859ef8b5bec28f80f112d24d29a91ad9cd223300db207b09f068e02baba20` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph1/idle_full/45/0.png` | 10904 | `03c7c4fcebd3fd698f45c8b6e5af855635344f47a2a745ac4ec3bdab250b820e` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph1/work/135/0.png` | 2151 | `b08efd60475643ff5a0151f311bb55e8b1ca0b013d02f41db30de24d44c585d2` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph1/work/135/1.png` | 4280 | `2011686c53a937e3c14dd800fe31077f01df26471ed1266932e9551715ab669c` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph1/work/135/2.png` | 6165 | `575dfc98e15d5b9ba93bdbf04eb86138b561c60af6feb1f33ae3014112942966` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph1/work/135/3.png` | 9381 | `45b7a9e35069c982b32fa8ef8974c00695b293b74756fdb3dc840cf58cbae1c7` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph1/work/225/0.png` | 2096 | `6e867d20604ef5739632d563e170722e5e9ada571dae8d890b5fc3cc18efa360` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph1/work/225/1.png` | 4434 | `6df80b3fca090086d8506184c8d87a84f120c6664090cffeecbf9a765873d06e` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph1/work/225/2.png` | 6410 | `471f67d125d7de0263d67290cc485a9e2d9db24ed8b16c775e770bc0ce21e736` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph1/work/225/3.png` | 9846 | `b32cfd97dc9a41157d07d9388dafe80f396631bcffd011bbea9674042686fb3b` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph1/work/315/0.png` | 2042 | `c53e13e53ab464032e83da7cc36848249591c42018fec9b7fa9d30f807a4c713` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph1/work/315/1.png` | 4318 | `03fda1388ba1523235fc6b1d0182fa8b18930286fe601b651ff6ee4a4a71d1f4` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph1/work/315/2.png` | 6249 | `45e75161244deeeb669e9776911ef4d43a2cad0b208ff357622ba5ba2631743c` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph1/work/315/3.png` | 9354 | `6c85a4eb6f5b477eba3712d38ac6bcbaeedc5cbb482936c62953f22f37930de2` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph1/work/45/0.png` | 2036 | `8f7f56a7deb4cff722d2ba8165c5b920e782673dc7536d08c8b0cd9e43b6cd80` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph1/work/45/1.png` | 4208 | `f405072334b35f42d78a737fd2e73d813dfb93952c8333ae6668346d4f1c80ec` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph1/work/45/2.png` | 5850 | `ce86bb9033b2d83d14da29c834da1305621594902f3c887d339a2cf4a72c2680` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph1/work/45/3.png` | 8821 | `1192e0a5f438988f56a8c2a71aaf15d979977bfb7dc99354f593ff7da9b69e2e` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph2/idle_full/135/0.png` | 12605 | `bd00ec4b1a321565ac0592210cdc8dc3bce5fcd9d29ac62d1ee8ce7230dc0b95` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph2/idle_full/225/0.png` | 14965 | `d7966e2de47dac838dd5aff1db9f084d6be01a4c657b9d0be71e3af18c601429` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph2/idle_full/315/0.png` | 13566 | `094ce15f0b4087ca0b7cc748a9bc80dffbdca06664cecda5a357629984f266a7` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph2/idle_full/45/0.png` | 13836 | `668add21ae1b90a158c732d836f1d4b632f65403f65b645538c88e554bf40a9e` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph2/work/135/0.png` | 2545 | `cf96f3cdab19b77b203bfbe76869a95b3a720018c01dd2121cbad4ff723fbf6b` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph2/work/135/1.png` | 4866 | `b79a2d076b9414fe5daf54d395df72805b0d526678fedcb3ca92b464c32783a8` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph2/work/135/2.png` | 6776 | `f93e15b0fa199556b659413fd3130a494e6cb80192d98c6d8e3d5adb12162d1e` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph2/work/135/3.png` | 10265 | `f8aa1d1a9fcdf36848bc231320bcb1a2d20b80c327beb0c5cbe754d73641d1ab` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph2/work/225/0.png` | 2722 | `8b1f9e3531e7146652adaa8a3ec4aa24bf3c142307aaf7ac007e4be04291c0e5` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph2/work/225/1.png` | 5436 | `c3c00c4245a1bfe58a7e1032226f127c6e18d7ba4642ab77b1acf951bb87f8ab` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph2/work/225/2.png` | 7684 | `7a3915be1b7ab3afacbf7f39a2ead2441c516dd52d080162669f5d9287a3d24d` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph2/work/225/3.png` | 11943 | `4290c6a011b89c9dbc97c6343a399f105237153a9640ed2e96a0956e91d04fea` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph2/work/315/0.png` | 2645 | `55e89f94a9ce99b843115936dbe1c5cb0c020d0d22de5cde708bbf7bd9d36ac1` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph2/work/315/1.png` | 5080 | `92bc2618cdb38054a234be7032640ac7f17a4abed4f52614dbd69b0f501572aa` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph2/work/315/2.png` | 7177 | `6a3cd145b11c1edd76d8592db700a5376b0c186ed191dd8ec9eb15be1e85c7c2` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph2/work/315/3.png` | 10941 | `c69f2d7f22d153f99ef62978387593b6ff19029871fee008b14d39ac16ad2f77` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph2/work/45/0.png` | 2671 | `5ef859f8f0bc04a6bc2be95d58a74090fb205853bb6df6007ad149b3d9f698e1` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph2/work/45/1.png` | 5131 | `d59794735d572f0c744db5a3ddc7bcf9c752ba192189b4be31b7df4cddfe17c2` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph2/work/45/2.png` | 7202 | `c68e92493db8ec05279946495f74ef96c09b474e4e95b8cf4d83a4ad4f58cd76` |
+| `external/polyhaven/old-trial-sprites/trees/as_broadleaf_ph2/work/45/3.png` | 11076 | `7920c745e8b31a257fff993ac30f317c474697cf5a51c228c32c8ff65289c0f2` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_a/idle_full/135/0.png` | 11031 | `4be5ec90faa29673f95317d354130c16440ec2dc4acf58a6609e7962714a5408` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_a/idle_full/225/0.png` | 10883 | `c8ced1b00892999d7f6257978b76c9882ce7e793cac1f4c1c8b014bc220a4411` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_a/idle_full/315/0.png` | 10872 | `dbd3a575b2bafd90e5572256d68ec5edcd9ba2f569df76cb147438407eb08146` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_a/idle_full/45/0.png` | 11297 | `630debeee582549254883dcfd185db7fb89e9ab0c256c0604687940ebf5d10c7` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_a/work/135/0.png` | 2141 | `ab113448b7aa6373ed51fa6e231ac6b409a9f0350d27c14b086c77c7ddec9482` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_a/work/135/1.png` | 5454 | `585cb1480d911f4abea84abbdcd7727acabfe3c94be12a4f17eb96f6fed7c96f` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_a/work/135/2.png` | 6623 | `b5ac3196cbd363e76411a52329ec734c36e491a01864bd236e09d9698f14288d` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_a/work/135/3.png` | 8924 | `9c11196cb3abfd41e2375ca4f609b6327a113838b903a906d2acf6f3500f54a9` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_a/work/225/0.png` | 2185 | `f7bf31b72f40af2ca7fc1a4c736ce1bc0b7df95f95e2dc47490f206737e43f5d` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_a/work/225/1.png` | 5456 | `69277e4afc875c081b8bffedd801fa588461c985337c1ee7b362e3ecae092cc2` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_a/work/225/2.png` | 6467 | `76283e7acdf54a67f8d23d86afebf1ec597cffa561c4ccdd4be3d4657c7fbd83` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_a/work/225/3.png` | 8796 | `27f050fa5f08e5ba7bdd83bf05e36eb06af080def42273f3683d450069e78525` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_a/work/315/0.png` | 2224 | `fc93dd3988f350784b13c0017e1843a8ee0a3c128b1741c0c83521b231030427` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_a/work/315/1.png` | 5259 | `c29eef3eaa55c67b9034f13de12afcc443327fbb1ec599f1221cc489e3df12c4` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_a/work/315/2.png` | 6593 | `b52906da3a0776e0104c52e45ac4f811b6d5e67e6305eb95526d6f84d47f1c58` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_a/work/315/3.png` | 8839 | `e69cd897c9c0589f229e257959d85d485f0de07fee8af857c62178392a439062` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_a/work/45/0.png` | 2215 | `146fd3401719e231bec802518571b6c21b3a9107d14b28d79fae6705dabb2a83` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_a/work/45/1.png` | 5447 | `2b30a0adf0442fae1984da83c2db4fc71527adf08955c056998a965ffb736cc3` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_a/work/45/2.png` | 6790 | `fe91489661c15c12ef0b1b246c45166eb438c5fd34717f5293061f6a435a3d6b` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_a/work/45/3.png` | 9152 | `3e478fb1f5f931430395a71e4778e0f44420d01e56536e6ecd7bf99863a7c309` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_b/idle_full/135/0.png` | 11607 | `18884cedb22257ef89d9adc4d1361ce712ae53a44cd0f40e9c051c3dc046cfc9` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_b/idle_full/225/0.png` | 11664 | `55c91b9d14a2bc3191e4d6757e4044f0de506f90c2027a8d16fa3a98fcb371d8` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_b/idle_full/315/0.png` | 11665 | `d9517dac61f28dcb91e5cffc9c3406f1842a331dc4b6ad16bdd0c08dba445fa6` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_b/idle_full/45/0.png` | 11513 | `94950c42984322dfabaf3d1fc0ca2b4ae2b3917de54691885eba8d8712c68218` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_b/work/135/0.png` | 2523 | `e09c3e86ca01c4dbc71b68aad0527dc4386fcc6b7c682c55573ce5f8938deb09` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_b/work/135/1.png` | 4820 | `89ecfb15379ca5eed42b09d13103715719fe8ff1ba7685fa4ccd0ca160c8ae45` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_b/work/135/2.png` | 6911 | `34fde5fb72d9c275afc7b926d3b09e204829b86fbbaa13c511142d13cf242b91` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_b/work/135/3.png` | 9408 | `aa3e8ba6c0c7d92701ad6bd44ce7794e5b5f16fa099ed52e335d7835ed5df0f9` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_b/work/225/0.png` | 2630 | `9ae9b031552e7358299dfe94d320eeebfb69b948647751fab9a039071147a6c8` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_b/work/225/1.png` | 4898 | `91569940f11e517182c529df3f2eedb8546d566b56553d45b9cf5a11b64aac07` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_b/work/225/2.png` | 6951 | `1eff10fdc60d27062c7b03283bae1c8966ec4aa8c2ec039c796f4c4acc7d891a` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_b/work/225/3.png` | 9351 | `33d9dcf63756f84e6c37a792517f59291d869ff55b83808ee04e32445a11fa9f` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_b/work/315/0.png` | 2617 | `e353645963bd5a455ff536b184d8fa9a7e87f2719118bfcd8c489a4695e57066` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_b/work/315/1.png` | 4840 | `d735a7893a5596656d95cc8df01f067d90befa00750c2a12f522df9717509b09` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_b/work/315/2.png` | 6951 | `cf99f8ba6e21fb793506e9158de4e14a139bb31d969c54a8c24f38af3a3e05f5` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_b/work/315/3.png` | 9424 | `9168328cfed06a6adbe85c8d61b23c78b6d0551d0fe26e3cb24f51fba4edc22f` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_b/work/45/0.png` | 2622 | `e7851d3041367a77fe135879d7088cc35da07c03ca17cc928cffdbcce2d16f17` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_b/work/45/1.png` | 4840 | `26cad917137ecaa7486f46e21ac817c3e30c21f118d15d0506a5f4c145dd643e` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_b/work/45/2.png` | 6855 | `8f5770cc6bce2892f71c0d12ff75d28ae5172e2914c1f8125b85b4cde2054d69` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_b/work/45/3.png` | 9172 | `2ace28182ca10393de46d4e6e4e40f19cd618548e057c19cdef98f329af65b26` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_c/idle_full/135/0.png` | 10173 | `4081de0fddaf0c2fa7070fc4ca96a882ba785694af8bf42422a90959a4512551` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_c/idle_full/225/0.png` | 10306 | `e72d7ca4c14688e76c1d6d1dbcf9ae634177fa1e57c14165b75c337527bfd6de` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_c/idle_full/315/0.png` | 10040 | `6e21f8ecf8dac333406b27c2a49a4f7a1c5beb6138ea181fed362de6a88ff1b4` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_c/idle_full/45/0.png` | 9843 | `79f385fdd05c0d318280228c689d4358eac428da0b40f4d15240aeb9ed4d17fc` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_c/work/135/0.png` | 2501 | `ee1574bfd65d6508fdc9f80da97f8d2cdfe576e2073576455d2cd8934710648c` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_c/work/135/1.png` | 5526 | `50685265ec02e174b4f791e6238c954287f9dc754b256af8d1f0ef9468ce5aa2` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_c/work/135/2.png` | 6197 | `75f0a477e4e8dee022d0d717da689b51f446ddee51cd053a9e7bfc3de65e6215` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_c/work/135/3.png` | 8201 | `4da907cde1d1fa18277b7ea1938fcc835691eaa45288ba6c100cc059a4bf7da4` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_c/work/225/0.png` | 2510 | `093cc53f96bda227e24a2eb1e27cd392b822be3bb1aa9875af196fc263886cf2` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_c/work/225/1.png` | 5771 | `132e515807d6a99792ea589517ab3e34e6974051bc697d78f5a92b81a45943a8` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_c/work/225/2.png` | 6214 | `46679653b213ee5d81990380ae43f6ca72af77ba58fab35a8d26b120e087c0f8` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_c/work/225/3.png` | 8286 | `c1367ad2dc61cd406359af7111aabbdd0e4085ffddad1736bb16265ba0e88dc9` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_c/work/315/0.png` | 2667 | `516b72ae00164cd6a13fce978f59c6547e466f31a7f5750b03a4d30e3f0e6fbc` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_c/work/315/1.png` | 5604 | `07f52369c3ef879a6f5f8d62715ff3cfecaac108d86e7d855aae4aca19420bd2` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_c/work/315/2.png` | 6144 | `0265b499308a44f6220e925d92030939269f42ace16335bccbbff1a5bd95c5cb` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_c/work/315/3.png` | 8089 | `1f2206bd69e6f515e1fc2c33aab26b2e13cf45118c80ce11202600589ba80f51` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_c/work/45/0.png` | 2587 | `cfe976ced5d692298a4ce603c76cfd5d78154b14dcc2006811ad549cbf12e9de` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_c/work/45/1.png` | 5741 | `ff17ab57d951d4e4928f9bc8ae1d1bede7adb1f2f28bbe840fde55bd2e5e7ae1` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_c/work/45/2.png` | 6073 | `ecf650e577adb35fe51df0f5bc09900307bf38fb74221ad6fcfd7ea6acb7b6ae` |
+| `external/polyhaven/old-trial-sprites/trees/as_fir_ph_c/work/45/3.png` | 7874 | `83cc4f4c25d7a4abbc108ce1d346f5683f70af4cb589e777fc07a9689faca3fe` |
+| `external/polyhaven/old-trial-sprites/trees/as_pine_ph_a/idle_full/135/0.png` | 11915 | `6586bd79b2f99287310bda72496445352876f7557d5e53e6f9e10df89804a14d` |
+| `external/polyhaven/old-trial-sprites/trees/as_pine_ph_a/idle_full/225/0.png` | 11570 | `8e1d4f81deeeeb22b5ec15a1f01af00f5288962cef0f1b346e7ae3d7ba42c081` |
+| `external/polyhaven/old-trial-sprites/trees/as_pine_ph_a/idle_full/315/0.png` | 11426 | `cfc6142b7d107300d28170bf99fde5a1f6158fdaf086e674c25fc10b5fd162db` |
+| `external/polyhaven/old-trial-sprites/trees/as_pine_ph_a/idle_full/45/0.png` | 12131 | `3c44650714523999a752345ac1f27aa8fa2c3b183519e80050c813b50d4b2121` |
+| `external/polyhaven/old-trial-sprites/trees/as_pine_ph_a/work/135/0.png` | 2206 | `6799617ca5d178d73c7b3bc7554bd7a5306f43311c949f418f116007db93481c` |
+| `external/polyhaven/old-trial-sprites/trees/as_pine_ph_a/work/135/1.png` | 4781 | `5ed58f1c93c67fa4b37423f27cd0a75562fdaa903beb969cd1feb5ac8971b7d1` |
+| `external/polyhaven/old-trial-sprites/trees/as_pine_ph_a/work/135/2.png` | 6976 | `0e650a02d7daae9a031b48a67c20e0aac8a8cadbd281932d9061878e899f3f87` |
+| `external/polyhaven/old-trial-sprites/trees/as_pine_ph_a/work/135/3.png` | 9534 | `13c084bf22825be823543cdde71ff30b677a36ccfaa9f284e6452ba109c78fdc` |
+| `external/polyhaven/old-trial-sprites/trees/as_pine_ph_a/work/225/0.png` | 2298 | `e95e9b53ce1a1ce5323ab78ebc9f272948f754c06046c790de21d8fd8e710509` |
+| `external/polyhaven/old-trial-sprites/trees/as_pine_ph_a/work/225/1.png` | 4741 | `278241a9f72d14cb8ddad1a5c774d3ba554ef685dfd06047f381b403d45a6878` |
+| `external/polyhaven/old-trial-sprites/trees/as_pine_ph_a/work/225/2.png` | 6893 | `ca1be311c2a41677c28e6af68b68f3985d7ecefe036d7a6daf7182897b2f4ada` |
+| `external/polyhaven/old-trial-sprites/trees/as_pine_ph_a/work/225/3.png` | 9193 | `db8348593a3645c390e85d032d8490e36610aa8af280c3af432ae61645aef8a6` |
+| `external/polyhaven/old-trial-sprites/trees/as_pine_ph_a/work/315/0.png` | 2251 | `d632880f86f58bb80e70bc5b32e72536d7fa0064487d9a933240ea2b245df12a` |
+| `external/polyhaven/old-trial-sprites/trees/as_pine_ph_a/work/315/1.png` | 4689 | `d9f091e07e4ed5d9489d3438c55f2b3a915584c3ded3652dabbdf6b7c69f88c2` |
+| `external/polyhaven/old-trial-sprites/trees/as_pine_ph_a/work/315/2.png` | 6730 | `6be6f3f6d3fd6de0b270170cda29a390a353b88bab1a140e3b7598a49271cd91` |
+| `external/polyhaven/old-trial-sprites/trees/as_pine_ph_a/work/315/3.png` | 9036 | `29f34eae6f436b6f852ecc3c62c7950b969a127c7ed6a930c2625032a18a6341` |
+| `external/polyhaven/old-trial-sprites/trees/as_pine_ph_a/work/45/0.png` | 2279 | `f17e830ed6ed7c80ffe59aaed12e7ed05f0540fa458c827810634bcf96f4d66b` |
+| `external/polyhaven/old-trial-sprites/trees/as_pine_ph_a/work/45/1.png` | 4886 | `1c4b552515822ea66c4eed16c9822eac8875dd559f513804e625e1521465a398` |
+| `external/polyhaven/old-trial-sprites/trees/as_pine_ph_a/work/45/2.png` | 7009 | `330b0585b4f4d0e4183173ff8943f27241f652260d87a53842b36d436de98446` |
+| `external/polyhaven/old-trial-sprites/trees/as_pine_ph_a/work/45/3.png` | 9633 | `35d0a546a68fd151014834e57bb7750d66ba0e817c7a0d42d90803f9137db880` |
+| `external/polyhaven/old-trial-sprites/trees/as_pine_ph_b/idle_full/135/0.png` | 13493 | `b69a01d52744f236caa2963d0369cef0197921fce1a8cf41675052431c9b301d` |
+| `external/polyhaven/old-trial-sprites/trees/as_pine_ph_b/idle_full/225/0.png` | 12778 | `157eb38f0ae9535617c3bb94495b11f5cdd37b19bd78e83f563ecf9ba55ac0e4` |
+| `external/polyhaven/old-trial-sprites/trees/as_pine_ph_b/idle_full/315/0.png` | 13473 | `b5015438240c073268a2eb011d98135441152a70a07f415d3d90f1d18a404a74` |
+| `external/polyhaven/old-trial-sprites/trees/as_pine_ph_b/idle_full/45/0.png` | 13276 | `a15d7df503b77d2cf14c6dfb1a180f2702419731d06ec58f5e5d8e23d3411f4f` |
+| `external/polyhaven/old-trial-sprites/trees/as_pine_ph_b/work/135/0.png` | 2278 | `4038836cfbc0847e79518817de1009b8ce32f5ade95fabc61f78802de580151b` |
+| `external/polyhaven/old-trial-sprites/trees/as_pine_ph_b/work/135/1.png` | 5227 | `00a68ed1aa30b32bf6b8279a6a66aebd5212e4c0a9c454cf3473bbf26419b865` |
+| `external/polyhaven/old-trial-sprites/trees/as_pine_ph_b/work/135/2.png` | 7769 | `6aeb7e5f742f71bbd108cb7b92214c7613acc73e6aaa562f4e0033ffb7d72955` |
+| `external/polyhaven/old-trial-sprites/trees/as_pine_ph_b/work/135/3.png` | 10761 | `43cf2f81f5321f4fba45e1f9ed6af34591db3ab5e63341f4b2fc93e9846dea39` |
+| `external/polyhaven/old-trial-sprites/trees/as_pine_ph_b/work/225/0.png` | 2353 | `930caa63cd8d0872a0bd900ff2eb0425c9a972fb1a3720818c02eb92565c35d9` |
+| `external/polyhaven/old-trial-sprites/trees/as_pine_ph_b/work/225/1.png` | 5274 | `a1f43e9f5439c9c192ec07375132e2b470b875d6036b1846dee855636fcb0bc8` |
+| `external/polyhaven/old-trial-sprites/trees/as_pine_ph_b/work/225/2.png` | 7404 | `79e3722abf61ef35dc7c7716d494f42dd76c7658a711204aa0976a5c62bb61b3` |
+| `external/polyhaven/old-trial-sprites/trees/as_pine_ph_b/work/225/3.png` | 10154 | `50b9ce3757e455cba0ece038fc968e1a751612ca9c28cd4398ef73c872ea5ac2` |
+| `external/polyhaven/old-trial-sprites/trees/as_pine_ph_b/work/315/0.png` | 2324 | `21342d3565e4addb9ae67a5f92fac7d5edb38c1ca4b4f8bc50b817bfdcf0ef22` |
+| `external/polyhaven/old-trial-sprites/trees/as_pine_ph_b/work/315/1.png` | 5287 | `f1e4e12063b9359fc14b232c20cd042be9a258a05958e6def384d59157024d2f` |
+| `external/polyhaven/old-trial-sprites/trees/as_pine_ph_b/work/315/2.png` | 7800 | `2ebc98f7f74d8bc47661ebe8446de69b3af767f2db17e02275d8df4b1931b415` |
+| `external/polyhaven/old-trial-sprites/trees/as_pine_ph_b/work/315/3.png` | 10722 | `5eb774f684c96cde5bba4c7ce4038fc01a0742fb1986bdc26d1322387eeb9b3a` |
+| `external/polyhaven/old-trial-sprites/trees/as_pine_ph_b/work/45/0.png` | 2329 | `8036aeffabd9edaa90e30e370739757da7c313f7f70d21d28c1bbf1687f62c9b` |
+| `external/polyhaven/old-trial-sprites/trees/as_pine_ph_b/work/45/1.png` | 5148 | `bfaf6fa3f0f26a16a57bb8592f60ae9f834f155715018e28fc85eb0dde9b72fd` |
+| `external/polyhaven/old-trial-sprites/trees/as_pine_ph_b/work/45/2.png` | 7451 | `10b56e2c6acc7a9c897f00266ce2b036fb64edbfa628ec891ed7a0e5fec646a9` |
+| `external/polyhaven/old-trial-sprites/trees/as_pine_ph_b/work/45/3.png` | 10335 | `a077c9219e71091b3050bfeaaaf2f1d9af098819a4a745b777549507de471134` |
+
 ## external/polyhaven/patterned_paving_02
 
 Poly Haven assets, CC0 1.0, https://polyhaven.com/a/<folder name>.
@@ -1114,6 +1308,7 @@ Used by: `compare_hd_trees.py`, `preview_more_hd_trees.py`
 
 Poly Haven assets, CC0 1.0, https://polyhaven.com/a/<folder name>.
 
+Used by: `tower_base.py`
 
 | file | bytes | sha256 |
 |---|---|---|
@@ -1126,6 +1321,7 @@ Poly Haven assets, CC0 1.0, https://polyhaven.com/a/<folder name>.
 
 Poly Haven assets, CC0 1.0, https://polyhaven.com/a/<folder name>.
 
+Used by: `tower_base.py`
 
 | file | bytes | sha256 |
 |---|---|---|
