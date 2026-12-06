@@ -164,6 +164,9 @@ maple-wind-review and tree-wind-review.
 "Deer" and "Stag" by Quaternius, released under CC0 1.0, rendered at native
 2x resolution by development/render_hd_deer.py into
 content/gfx/units/animals/as_fallowdeer0/ and as_reddeer0/ respectively.
+The "Deer" is also the roe the hunter carries home across his shoulders
+(content/gfx/units/hunter/as_hunterunit0/*_full, rendered by
+development/art-sources-scripts/people-cc0-set/render.py).
 The matte materials and calmer idle animation are adapted for To The Unknown.
 The historical action IDs are retained for saved games; these are replacement
 models, not the original Unknown Horizons deer sources.
@@ -405,9 +408,9 @@ http://opengameart.org/content/irelands-coast-game-edition-live-players
 "Rabbit" by Sherkiz, kept as development/models/rabbit.glb and rendered at native 2x resolution with
 development/render_hd_small_animals.py into content/gfx/units/animals/as_rabbit0/ .
 Source: https://poly.pizza/m/Km89u3twcR
-It also hangs from the hand of the Unknown Horizons hunter in
+It also hangs from the hand of the hunter in
 content/gfx/units/hunter/as_hunterunit0/move_full_rabbit/ and idle_full_rabbit/
-(development/make_hunter_rabbit.py).
+(development/art-sources-scripts/people-cc0-set/render.py).
 
 "Flying seagull" by Poly by Google, kept as development/models/seagull.glb and
 rendered with development/render_bird.py into content/gfx/units/birds/as_seagull0/ .

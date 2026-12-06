@@ -8,7 +8,7 @@ from pathlib import Path
 
 import bmesh
 import bpy
-from mathutils import Quaternion, Vector
+from mathutils import Matrix, Quaternion, Vector
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
@@ -18,6 +18,12 @@ spec = importlib.util.spec_from_file_location("farmer_style", ROOT.parent / "peo
 style = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(style)
 HEADINGS = tuple(range(0, 360, 45))
+# loads carried home (run from the repository root): a roe and a hare, both CC0
+DEER = Path("external/uh-gfx/deer/quaternius-deer.glb").resolve()
+RABBIT = Path("development/models/rabbit.glb").resolve()
+BARK = (.10, .066, .040)
+HEARTWOOD = (.42, .29, .15)
+ARM_HOLDS = {}  # load group -> the IK constraints of the arms that hold it (on while it shows)
 
 
 def material(name, color):
@@ -138,6 +144,96 @@ def bind(obj, rig, bone):
     obj.matrix_world = world
 
 
+def frozen(path, action, frame, length, axis_forward, axis_down, at, name, head=(0, -1, 0), legs=(0, 0, -1)):
+    """A model in one pose (frame -1: the action's last) as a plain mesh, scaled to *length*
+    along its head-to-tail axis: its *head* direction (model space) turned to *axis_forward*,
+    its *legs* direction to *axis_down*, its middle at *at*."""
+    before = set(bpy.context.scene.objects)
+    # the importer takes over materials of the same name (the figure's recoloured "Brown",
+    # "Black"...): kept out of its way under other names meanwhile
+    kept = {m: m.name for m in bpy.data.materials}
+    for m in kept:
+        m.name = "kept " + m.name
+    bpy.ops.import_scene.gltf(filepath=str(path))
+    for m in bpy.data.materials:
+        if m not in kept:
+            m.name = "load " + m.name
+    for m, name in kept.items():
+        m.name = name
+    new = set(bpy.context.scene.objects) - before
+    rig = next(o for o in new if o.type == "ARMATURE")
+    mesh = next(o for o in new if o.type == "MESH" and o.find_armature() == rig)
+    names = [o.name for o in new]
+    act = next(a for a in bpy.data.actions
+               if a.name.split(".")[0].endswith("|" + action) and not a.name.startswith("CharacterArmature"))
+    rig.animation_data.action = act
+    for track in rig.animation_data.nla_tracks:
+        track.mute = True
+    was = bpy.context.scene.frame_current
+    bpy.context.scene.frame_set(int(frame if frame >= 0 else act.frame_range[1]))
+    bpy.context.view_layer.update()
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    data = bpy.data.meshes.new_from_object(mesh.evaluated_get(depsgraph), depsgraph=depsgraph)
+    data.transform(mesh.matrix_world.copy())
+    for n in names:
+        if n in bpy.data.objects:
+            bpy.data.objects.remove(bpy.data.objects[n], do_unlink=True)
+    bpy.context.scene.frame_set(was)
+    obj = bpy.data.objects.new(name, data)
+    bpy.context.scene.collection.objects.link(obj)
+
+    def basis(first, second):
+        first = Vector(first).normalized()
+        second = Vector(second)
+        second = (second - first * second.dot(first)).normalized()
+        return Matrix((first, second, first.cross(second))).transposed()  # columns
+    model = basis(head, legs)
+    target = basis(axis_forward, axis_down)
+    along = model.col[0]
+    cos = [v.co.copy() for v in data.vertices]
+    reach = [c.dot(along) for c in cos]
+    scale = length / (max(reach) - min(reach))
+    lo = Vector([min(c[i] for c in cos) for i in range(3)])
+    hi = Vector([max(c[i] for c in cos) for i in range(3)])
+    data.transform(Matrix.Translation(-(lo + hi) / 2))
+    data.transform((target @ model.transposed()).to_4x4() @ Matrix.Scale(scale, 4))
+    obj.location = at
+    for face in data.polygons:
+        face.use_smooth = True
+    return obj
+
+
+def log(name, start, end, radius):
+    bark = material(name + " bark", BARK)
+    wood = material(name + " end grain", HEARTWOOD)
+    trunk = rod(name, start, end, radius, bark)
+    direction = (Vector(end) - Vector(start)).normalized()
+    ends = []
+    for p in (start, end):
+        cap = rod(name + " cut", Vector(p) - direction * .004, Vector(p) + direction * .004, radius * .93, wood)
+        ends.append(cap)
+    return [trunk] + ends
+
+
+def hold(rig, bone, side, hand, elbow):
+    """The arm of *side* reaches *hand* (IK over the wrist, lower and upper arm), its elbow towards *elbow*."""
+    marks = []
+    for label, at in (("hand", hand), ("elbow", elbow)):
+        mark = bpy.data.objects.new(f"{side} {label} target", None)
+        bpy.context.scene.collection.objects.link(mark)
+        mark.location = at
+        bind(mark, rig, bone)
+        marks.append(mark)
+    # the rig's bones are nearly zero long (glTF): the chain ends at the wrist, whose tail is
+    # its head, and bends the lower and upper arm
+    ik = rig.pose.bones[f"Wrist.{side}"].constraints.new("IK")
+    ik.target, ik.pole_target = marks
+    ik.pole_angle = math.pi
+    ik.chain_count = 3
+    return ik
+
+
+
 def pose(scene, rig, action, frame):
     rig.animation_data.action = action
     scene.frame_set(int(frame), subframe=frame-int(frame))
@@ -243,6 +339,7 @@ def soften_stride(rig, actions, amount):
 
 def equipment(rig, accessories):
     obj = {}
+    holds = {}
     mat = material("Dark leather and oak", OAK)
     steel = material("Forged steel", (.22,.23,.22))
     cloth = material("Flax and wicker", (.32,.216,.105))
@@ -266,24 +363,30 @@ def equipment(rig, accessories):
     if "bow" in accessories:
         ends = [(x,y-.06+.127*math.cos(i*math.pi/16-math.pi/2),z+.285*math.sin(i*math.pi/16-math.pi/2)) for i in range(17)]
         obj["bow"] = [cord("Hunting bow",ends,.024,mat),rod("Bowstring",ends[0],ends[-1],.005,cloth)]
-        game = material("Game hide", (.185,.133,.085))
-        obj["game"] = [ellipsoid("Game bundle", (x-.04,y+.07,z-.18),(.087,.077,.16),game)]
-        obj["rabbit"] = [ellipsoid("Rabbit body", (x-.035,y+.056,z-.17),(.073,.074,.142),game),
-                         ellipsoid("Rabbit head", (x-.035,y+.061,z-.29),(.055,.058,.068),game)]
-        for offset in (-.03,.026):
-            obj["rabbit"].append(ellipsoid("Drooping rabbit ear", (x-.035+offset,y+.063,z-.379),
-                                           (.018,.021,.087),game))
+        # carried home across the shoulders, both hands at its legs (limp: the last frame of
+        # its death; it lies on its side in the model, legs towards -X), or a hare held by the
+        # hind legs in a still right hand
+        obj["game"] = [frozen(DEER, "Death", -1, .74, (1, 0, -.2), (0, -.45, -1), (0, .06, 1.60), "Roe carried",
+                              legs=(-1, 0, 0))]
+        hand = (-.25, -.16, 1.06)
+        obj["rabbit"] = [frozen(RABBIT, "Bunny_idle", 1, .46, (0, 0, -1), (0, 1, 0),
+                                Vector(hand) + Vector((0, 0, -.27)), "Hare carried")]
+        holds["game"] = {"L": ((.19, -.2, 1.38), (.55, .1, 1.0)), "R": ((-.19, -.2, 1.38), (-.55, .1, 1.0))}
+        holds["rabbit"] = {"R": (hand, (-.45, .35, 1.15))}
     if "axe" in accessories:
         obj["axe"] = [rod("Axe handle",(x,y,z-.18),(x,y,z+.29),.027,mat),
             ellipsoid("Axe head",(x,y-.047,z+.264),(.039,.111,.063),steel)]
-        obj["loaded"] = [rod("Split timber",(.07+dx,.143+dy,.94),(.07+dx,.143+dy,1.49),.054,mat)
-                      for dx,dy in ((-.09,0),(0,.055),(.087,0))]
+        # a log balanced on the left shoulder, held by the left hand; the axe stays in the right
+        obj["loaded"] = log("Log on the shoulder", (.17, -.70, 1.59), (.17, .58, 1.50), .085)
         for prop in obj["loaded"]:
             bind(prop,rig,"Chest")
+        holds["loaded"] = {"L": ((.20, -.36, 1.47), (.55, .15, 1.05))}
     for group, items in obj.items():
-        if group != "loaded":
-            for prop in items:
-                bind(prop,rig,"Wrist.R")
+        for prop in items:
+            bind(prop,rig,"Chest" if group in ("loaded","game","rabbit") else "Wrist.R")
+    ARM_HOLDS.clear()
+    for group, arms in holds.items():
+        ARM_HOLDS[group] = [hold(rig, "Chest", side, hand, elbow) for side, (hand, elbow) in arms.items()]
     return obj
 
 
@@ -388,6 +491,8 @@ def render(name, args):
                 visible=False
             for obj in values:
                 obj.hide_render=not visible
+            for ik in ARM_HOLDS.get(group, ()):
+                ik.mute=not visible
         motion=actions[clip]
         start,end=motion.frame_range
         for heading in headings:
@@ -407,6 +512,8 @@ def render(name, args):
         for group, values in props.items():
             for obj in values:
                 obj.hide_render=group in ("loaded","game","rabbit")
+            for ik in ARM_HOLDS.get(group, ()):
+                ik.mute=True
         for obj in scene.objects:
             if obj.hide_render or obj.name == "Ground shadow":
                 obj.hide_set(True)

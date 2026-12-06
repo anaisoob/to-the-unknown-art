@@ -21,7 +21,8 @@ and its later development. The history of Unknown Horizons itself is in
   licences in [doc/LICENSE](doc/LICENSE).
 - People and workers are new figures, made from CC0 models by Quaternius with
   clothes for every tier and tools for every trade; their steps match how fast they
-  walk.
+  walk. The lumberjack carries a log home on his shoulder, the hunter a roe across
+  his shoulders or a hare in his hand, held with their hands.
 - Every tree has a short gust of wind (the Godot game plays it now and then; this
   FIFE version does not).
 
