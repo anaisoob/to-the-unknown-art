@@ -1,7 +1,7 @@
-From d46f4ad9404c77d09bec74bc5f4ecc185e99d598 Mon Sep 17 00:00:00 2001
+From b8f277f31676a3a06285be08cd44739bedccc376 Mon Sep 17 00:00:00 2001
 From: anaisoob <anaisoob@tutamail.com>
 Date: Tue, 10 Nov 2026 20:33:05 +0100
-Subject: [PATCH 08/10] fix(video): texture border of copied edge pixels, no
+Subject: [PATCH 08/17] fix(video): texture border of copied edge pixels, no
  purple lines on Intel
 
 Intel's OpenGL driver sampled beyond the edge of scaled textures and drew

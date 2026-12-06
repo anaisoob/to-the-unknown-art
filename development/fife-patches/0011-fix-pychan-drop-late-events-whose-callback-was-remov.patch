@@ -1,7 +1,8 @@
-From 95b4454f3364f7591ce4a7e893a0fa0ac83c5e69 Mon Sep 17 00:00:00 2001
+From 79d5aa0ec8944a3c9b14fe6d43a54812249f81d0 Mon Sep 17 00:00:00 2001
 From: anaisoob <anaisoob@tutamail.com>
 Date: Thu, 12 Nov 2026 19:52:57 +0100
-Subject: [PATCH] fix(pychan): drop late events whose callback was removed
+Subject: [PATCH 11/17] fix(pychan): drop late events whose callback was
+ removed
 
 Redirected events are delivered one engine cycle later. When the callback
 was removed in between (e.g. the widget of a tooltip went away), the

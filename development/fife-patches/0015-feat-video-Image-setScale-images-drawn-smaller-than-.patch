@@ -1,8 +1,8 @@
-From 6d4bc80027b419a698593b585ac8edb209d7f21e Mon Sep 17 00:00:00 2001
+From a0ab3706dcffcb7930644d2262a59b5c0baa8520 Mon Sep 17 00:00:00 2001
 From: anaisoob <anaisoob@tutamail.com>
 Date: Mon, 16 Nov 2026 22:17:32 +0100
-Subject: [PATCH] feat(video): Image::setScale, images drawn smaller than their
- pixels (HD images)
+Subject: [PATCH 15/17] feat(video): Image::setScale, images drawn smaller than
+ their pixels (HD images)
 
 An image made at twice the resolution of the others gets scale 0.5: LayerCache
 places and sizes instances at width * scale, height * scale (shifts in those

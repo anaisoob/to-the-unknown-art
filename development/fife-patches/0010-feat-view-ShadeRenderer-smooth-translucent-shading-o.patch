@@ -1,7 +1,7 @@
-From 04f3cacc44488ad64c2c2c6d9118b2db228f867e Mon Sep 17 00:00:00 2001
+From 22e07c121db59973f9f5a2a8bfb27e8d96a64d62 Mon Sep 17 00:00:00 2001
 From: anaisoob <anaisoob@tutamail.com>
 Date: Tue, 10 Nov 2026 23:22:42 +0100
-Subject: [PATCH 10/10] feat(view): ShadeRenderer, smooth translucent shading
+Subject: [PATCH 10/17] feat(view): ShadeRenderer, smooth translucent shading
  over map cells
 
 Draws a colour over a grid of map cells with an alpha value at every cell

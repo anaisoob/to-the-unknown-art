@@ -1,8 +1,8 @@
-From 72fdc7d760b387f835c4842ccc70cb556645822f Mon Sep 17 00:00:00 2001
+From 5f45049d103acc61254f952ed7ed265754956796 Mon Sep 17 00:00:00 2001
 From: anaisoob <anaisoob@tutamail.com>
 Date: Sat, 14 Nov 2026 23:48:20 +0100
-Subject: [PATCH] fix(gui): fifechan pinned and patched: visible, blinking text
- field caret
+Subject: [PATCH 13/17] fix(gui): fifechan pinned and patched: visible,
+ blinking text field caret
 
 Pin fifechan to ad88467d and apply CMake/patches/fifechan-textfield-caret.patch:
 the text field leaves three pixels before the text, so the caret at the start of

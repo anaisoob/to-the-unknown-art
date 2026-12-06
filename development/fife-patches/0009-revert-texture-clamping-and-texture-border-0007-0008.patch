@@ -1,7 +1,7 @@
-From 73c792f715aba47106bdc8fbd483eabf205ff7fe Mon Sep 17 00:00:00 2001
+From 39a2474363dacabcbb9e34d827193728afd8ba2b Mon Sep 17 00:00:00 2001
 From: anaisoob <anaisoob@tutamail.com>
 Date: Tue, 10 Nov 2026 22:23:34 +0100
-Subject: [PATCH 09/10] revert: texture clamping and texture border (0007,
+Subject: [PATCH 09/17] revert: texture clamping and texture border (0007,
  0008)
 
 They did not fix the purple lines along moving sprites. The cause was the

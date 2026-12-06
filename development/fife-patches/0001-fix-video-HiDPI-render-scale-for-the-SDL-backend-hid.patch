@@ -1,7 +1,7 @@
-From 3df1d2a50e87dade011000a9440b776f50ed48b2 Mon Sep 17 00:00:00 2001
+From 89546f46b8d8c2d7318d5c13de290fcdf1011a0b Mon Sep 17 00:00:00 2001
 From: anaisoob <anaisoob@tutamail.com>
 Date: Sun, 8 Nov 2026 15:05:22 +0100
-Subject: [PATCH 01/10] fix(video): HiDPI render scale for the SDL backend,
+Subject: [PATCH 01/17] fix(video): HiDPI render scale for the SDL backend,
  hide the system cursor again
 
 On HiDPI windows (Wayland with display scaling) the SDL renderer output

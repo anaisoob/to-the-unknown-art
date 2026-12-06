@@ -1,7 +1,8 @@
-From 6ab88b4d64595816e0d6b63dec2c670d7f0d8af2 Mon Sep 17 00:00:00 2001
+From cb240ad769d329d3273993f1151e3afc9f40458c Mon Sep 17 00:00:00 2001
 From: anaisoob <anaisoob@tutamail.com>
 Date: Sat, 14 Nov 2026 23:07:56 +0100
-Subject: [PATCH] fix(video): capture queued screenshots before presenting
+Subject: [PATCH 12/17] fix(video): capture queued screenshots before
+ presenting
 
 Keyboard callbacks run before rendering a frame. Queue the capture until
 endFrame, while the window backbuffer contains the completed scene and GUI,

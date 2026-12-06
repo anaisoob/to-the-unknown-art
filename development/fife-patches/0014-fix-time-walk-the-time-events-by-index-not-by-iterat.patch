@@ -1,7 +1,8 @@
-From 8ab7ce9314f684490acdd41ddcef17aa361e5d4f Mon Sep 17 00:00:00 2001
+From 3f36d9818679c9406e548056d982c82ec24db732 Mon Sep 17 00:00:00 2001
 From: anaisoob <anaisoob@tutamail.com>
 Date: Sun, 15 Nov 2026 17:35:06 +0100
-Subject: [PATCH] fix(time): walk the time events by index, not by iterator
+Subject: [PATCH 14/17] fix(time): walk the time events by index, not by
+ iterator
 
 TimeManager::update walked its event list with a range-for, although the comment
 above it says not to use iterators there. An event that runs a nested main loop
